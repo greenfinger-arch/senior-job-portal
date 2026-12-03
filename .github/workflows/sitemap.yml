@@ -1,4 +1,4 @@
-name: Generate Sitemap
+name: Build SSG and Generate Sitemap
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
     paths:
       - 'posts/**'
       - '**.html'
+      - 'build.js'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -17,66 +19,21 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # 💡 핵심 수정 사항: 전체 깃 히스토리를 가져와야 각 파일별 정확한 마지막 수정일을 읽을 수 있습니다.
+          fetch-depth: 0
 
-      - name: Generate Sitemap XML
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies & Run SSG Build
         run: |
-          TODAY=$(date +%Y-%m-%d)
-          
-          # sitemap.xml 헤더 작성
-          echo '<?xml version="1.0" encoding="UTF-8"?>' > sitemap.xml
-          echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> sitemap.xml
-          
-          # 1. 고정 페이지(홈 및 주요 카테고리) 추가
-          pages=("" "jobs.html" "side-hustle.html" "education.html" "welfare.html" "senior-startup.html")
-          
-          for page in "${pages[@]}"; do
-            echo "<url>" >> sitemap.xml
-            if [ -z "$page" ]; then
-              echo "<loc>https://rework5060.com/</loc>" >> sitemap.xml
-              echo "<priority>1.0</priority>" >> sitemap.xml
-            else
-              echo "<loc>https://rework5060.com/${page}</loc>" >> sitemap.xml
-              echo "<priority>0.8</priority>" >> sitemap.xml
-            fi
-            echo "<lastmod>${TODAY}</lastmod>" >> sitemap.xml
-            echo "<changefreq>daily</changefreq>" >> sitemap.xml
-            echo "</url>" >> sitemap.xml
-          done
+          npm install
+          node build.js
 
-          # 2. posts 폴더 내 마크다운 기사 목록 동적 추가
-          if [ -d "posts" ]; then
-            for file in posts/*.md; do
-              if [ -f "$file" ]; then
-                filename=$(basename "$file" .md)
-                slug=$(grep -m 1 "^slug:" "$file" | sed 's/slug:[[:space:]]*//g' | tr -d '"' | tr -d "'" | tr -d '\r')
-                
-                if [ -z "$slug" ]; then
-                  slug=$(echo "$filename" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')
-                fi
-                
-                # 파일의 Git 마지막 수정일 추출 (fetch-depth: 0이 설정되어야 정상 작동함)
-                file_date=$(git log -1 --format="%ai" -- "$file" | cut -d' ' -f1)
-                if [ -z "$file_date" ]; then
-                  file_date="${TODAY}"
-                fi
-                
-                echo "<url>" >> sitemap.xml
-                echo "<loc>https://rework5060.com/${slug}</loc>" >> sitemap.xml
-                echo "<lastmod>${file_date}</lastmod>" >> sitemap.xml
-                echo "<changefreq>monthly</changefreq>" >> sitemap.xml
-                echo "<priority>0.6</priority>" >> sitemap.xml
-                echo "</url>" >> sitemap.xml
-              fi
-            done
-          fi
-
-          # sitemap.xml 푸터 닫기
-          echo '</urlset>' >> sitemap.xml
-
-      - name: Commit and Push Sitemap if Changed
+      - name: Commit and Push Built Pages
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-generate clean sitemap.xml" && git push)
+          git config --global user.email "github-actions[bot]@://github.com"
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: build static pages and update sitemap.xml" && git push)
