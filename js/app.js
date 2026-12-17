@@ -20,12 +20,29 @@ const REVERSE_CATEGORY_MAP = {
   "senior-startup": "시니어 창업"
 };
 
-// 외부에 buildArticleUrl이 없을 경우를 대비한 기본 URL 생성기
-function resolveArticleUrl(slug) {
-  if (typeof window.buildArticleUrl === "function") {
-    return window.buildArticleUrl(slug);
+// build.js와 동일한 기사 URL 생성 규칙 (/post/<slug>.html)
+function buildArticleUrl(slug) {
+  const clean = String(slug || "")
+    .trim()
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/\.html$/i, "");
+  const parts = clean.split("/");
+  const safeSlug = parts[parts.length - 1];
+  if (!safeSlug || safeSlug === "." || safeSlug === "..") return "/";
+  return `/post/${encodeURIComponent(safeSlug)}.html`;
+}
+
+// build.js와 동일한 발행일 파싱 기준 (YYYY-MM-DD → 로컬 00:00:00)
+function parsePublishDate(rawValue) {
+  if (!rawValue) return new Date(0);
+  if (rawValue instanceof Date) return rawValue;
+  const str = String(rawValue).trim();
+  const match = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 0, 0, 0, 0);
   }
-  return `/${encodeURIComponent(slug)}`;
+  const parsed = new Date(str);
+  return Number.isNaN(parsed.getTime()) ? new Date(0) : parsed;
 }
 
 function escapeHtml(value) {
@@ -71,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function renderArticleCard(article) {
-    const url = resolveArticleUrl(article.slug);
+    const url = buildArticleUrl(article.slug);
     return `
       <article class="info-card">
         <div class="card-image">
@@ -167,21 +184,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (shouldScroll) scrollToGridTop();
   }
 
-  // 2. 정적 HTML 카드가 이미 존재하면 우선 9개씩 표시 (API 실패/지연 대비)
+  // 2. build.js로 생성된 정적 HTML 카드가 이미 존재하면 즉시 9개씩 표시
   const staticCards = Array.from(grid.querySelectorAll('article.info-card'));
   if (staticCards.length > 0) {
     renderMode = 'dom';
     allItems = staticCards;
     currentPage = 1;
     applyPage(false);
+    // 정적 SSG 카드가 이미 렌더링된 상태이므로 불필요한 GitHub API 재호출을 건너뜀
+    return;
   }
 
-  // 3. GitHub API 기반 동적 로딩
+  // 3. 정적 카드가 없는 경우에만 GitHub API 기반 동적 로딩 (폴백)
   const currentCategoryKey = (grid.dataset.category || '').trim();
   const targetKoreanCategory = REVERSE_CATEGORY_MAP[currentCategoryKey] || null;
 
   if (typeof window.jsyaml === 'undefined') {
-    console.warn("js-yaml 라이브러리가 로드되지 않아 동적 파싱을 건너뜁니다.");
+    grid.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">등록된 기사가 곧 업데이트될 예정입니다.</p>';
     return;
   }
 
@@ -194,11 +213,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const mdFiles = Array.isArray(files) ? files.filter(file => file.name && file.name.endsWith('.md')) : [];
 
     if (mdFiles.length === 0) {
-      if (staticCards.length === 0) {
-        grid.innerHTML = '<p style="grid-column: 1 / -1; color: #64748b; padding: 40px 0; text-align: center;">등록된 기사가 없습니다.</p>';
-        if (pillarArea) pillarArea.innerHTML = '';
-        if (paginationEl) paginationEl.style.display = 'none';
-      }
+      grid.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">등록된 기사가 없습니다.</p>';
+      if (pillarArea) pillarArea.innerHTML = '';
+      if (paginationEl) paginationEl.style.display = 'none';
       return;
     }
 
@@ -221,9 +238,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       const categoryName = String(metadata.category || '기타').trim();
-      const catKey = String(metadata.categoryKey || CATEGORY_MAP[categoryName] || '').trim();
-      const parsedDate = metadata.date ? new Date(metadata.date) : null;
-      const validDate = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : new Date(0);
+      const catKey = String(CATEGORY_MAP[categoryName] || metadata.categoryKey || '').trim();
+      const parsedDate = parsePublishDate(metadata.date);
 
       return {
         slug: String(slug).trim(),
@@ -231,9 +247,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         category: categoryName,
         categoryKey: catKey,
         date: metadata.date ? String(metadata.date).substring(0, 10) : '',
-        rawDate: validDate,
+        rawDate: parsedDate,
         summary: metadata.excerpt || metadata.summary || metadata.description || '',
-        thumbnail: metadata.thumbnail || 'https://picsum.photos/600/380',
+        thumbnail: metadata.thumbnail || 'https://rework5060.com/images/logo.png',
         isPillar: metadata.is_pillar === true
       };
     });
@@ -255,7 +271,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       : publishedArticles;
 
     if (filteredArticles.length === 0) {
-      grid.innerHTML = '<p style="grid-column: 1 / -1; color: #64748b; padding: 40px 0; text-align: center;">등록된 기사가 곧 업데이트될 예정입니다.</p>';
+      grid.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">등록된 기사가 곧 업데이트될 예정입니다.</p>';
       if (pillarArea) pillarArea.innerHTML = '';
       if (paginationEl) paginationEl.style.display = 'none';
       return;
@@ -265,7 +281,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const regularArticles = filteredArticles.filter(item => item !== pillarArticle);
 
     if (pillarArticle && pillarArea) {
-      const pillarUrl = resolveArticleUrl(pillarArticle.slug);
+      const pillarUrl = buildArticleUrl(pillarArticle.slug);
       pillarArea.innerHTML = `
         <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
           <div class="card-image">
@@ -295,8 +311,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   } catch (err) {
     console.error("CMS 데이터 로딩 실패:", err);
-    if (staticCards.length === 0) {
-      grid.innerHTML = '<p style="grid-column: 1 / -1; color: #64748b; padding: 40px 0; text-align: center;">기사를 불러오는 중 오류가 발생했습니다.</p>';
-    }
+    grid.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">기사를 불러오는 중 오류가 발생했습니다.</p>';
   }
 });
