@@ -1,970 +1,111 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시니어 일자리 · 자격증 · 창업 가이드 아카이브 | 시니어내일포럼</title>
-  <meta name="description" content="5060 시니어 맞춤 일자리, 유망 자격증, 소자본 창업, 디지털·AI 활용 가이드를 한곳에 모은 시니어내일포럼 핵심 아카이브입니다." />
-  <link rel="canonical" href="https://rework5060.com/jobs/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="시니어내일포럼" />
-  <meta property="og:title" content="시니어 일자리 · 자격증 · 창업 가이드 아카이브 | 시니어내일포럼" />
-  <meta property="og:description" content="5060 세대의 재취업, 자격증 취득, 창업 및 실전 가이드를 주제별로 살펴보세요." />
-  <meta property="og:url" content="https://rework5060.com/jobs/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시니어 재취업 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 맞춤 일자리, 재취업 전략, 중장년 이력서·면접 준비 및 현장 직무 가이드 아카이브.">
+  <link rel="canonical" href="https://rework5060.com/jobs.html">
+  <link rel="stylesheet" href="/style.css">
 
-  <script id="collectionJsonLd" type="application/ld+json">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "시니어 일자리 · 자격증 · 창업 가이드 아카이브",
-    "description": "5060 시니어 맞춤 일자리, 유망 자격증, 창업 및 실전 가이드 모음",
-    "url": "https://rework5060.com/jobs/",
-    "inLanguage": "ko-KR",
-    "numberOfItems": 36
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://rework5060.com/jobs.html/#webpage",
+        "name": "시니어 재취업",
+        "description": "5060 시니어 맞춤 일자리 및 재취업 가이드 정보 모음.",
+        "url": "https://rework5060.com/jobs.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://rework5060.com/jobs.html/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "홈",
+            "item": "https://rework5060.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "시니어 재취업",
+            "item": "https://rework5060.com/jobs.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #0f766e;
-      --radius: 16px;
-      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    .container {
-      width: min(1180px, 92vw);
-      margin: 0 auto;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .nav-links a:hover { color: var(--primary); }
-
-    .hero {
-      padding: 42px 0 28px;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #dbeafe;
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      margin: 8px 0 12px;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .section {
-      padding: 24px 0 36px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-
-    .section-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: #bfdbfe;
-      color: var(--primary);
-    }
-
-    .filter-btn.is-active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1 1 240px;
-      max-width: 340px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .info-card:hover {
-      transform: translateY(-3px);
-      border-color: #bfdbfe;
-    }
-
-    .card-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: var(--surface-soft);
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.76rem;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.42;
-      font-weight: 700;
-    }
-
-    .card-summary {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      color: var(--muted);
-    }
-
-    .site-footer {
-      margin-top: 32px;
-      padding: 28px 0 42px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 960px) {
-      .hero-card,
-      .pillar-grid,
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hero-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .pillar-grid,
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-card {
-        padding: 22px;
-      }
-    }
-  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="https://rework5060.com/">
-        <span>시니어내일포럼</span>
-        <span class="brand-badge">5060 가이드</span>
-      </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#pillars">핵심 필라</a>
-        <a href="#archive">전체 아카이브</a>
-        <a href="https://rework5060.com/">홈으로</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand-logo">
+      <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    </a>
+    <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="주요 카테고리">
+      <ul>
+        <li><a href="/">전체보기</a></li>
+        <li><a href="/jobs.html" class="active">시니어 재취업</a></li>
+        <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+        <li><a href="/education.html">교육/자격증</a></li>
+        <li><a href="/welfare.html">정부 지원금</a></li>
+        <li><a href="/senior-startup.html">시니어 창업</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content container">
+  <section class="category-header">
+    <h1 class="page-title">시니어 재취업</h1>
+    <p class="page-subtitle">5060 세대의 경력 연계 일자리 탐색, 서류·면접 준비 및 실무 전환 가이드 아카이브</p>
+  </section>
+
+  <div id="pillarArea" class="pillar-container"></div>
+
+  <section id="articleSection" class="latest-articles">
+    <div class="section-header">
+      <h2 class="section-subtitle">시니어 재취업 심층 아카이브</h2>
+    </div>
+
+    <div class="card-grid" id="articleGrid" data-category="jobs">
+      <p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">기사를 불러오는 중입니다...</p>
+    </div>
+
+    <nav class="pagination-controls" id="paginationControls" aria-label="기사 목록 페이지 이동"></nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
     </div>
-  </header>
+  </div>
+</footer>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div>
-            <span class="badge">실전 재취업 · 자격증 · 창업</span>
-            <h1>5060 시니어 일자리 &amp; 새 출발 가이드</h1>
-            <p>퇴직 후 재취업 준비부터 국가·민간 유망 자격증, 소자본 창업, 디지털·AI 활용법까지 한눈에 탐색할 수 있도록 정리한 큐레이션 허브입니다.</p>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-num" id="statTotalCount">36편</div>
-              <div class="stat-label">등록된 실전 가이드</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">3대 축</div>
-              <div class="stat-label">일자리 · 자격증 · 창업</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">5060 맞춤</div>
-              <div class="stat-label">경력 연계 · 실무 중심</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">상시 업데이트</div>
-              <div class="stat-label">현장 정보 반영</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="pillars">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">핵심 필라 가이드</h2>
-          <p class="section-desc">가장 먼저 읽어두면 좋은 분야별 대표 로드맵입니다.</p>
-        </div>
-
-        <div class="pillar-grid" id="pillarArea">
-          <article class="info-card pillar-card" data-category="일자리">
-            <img
-              class="card-thumb"
-              src="https://rework5060.com/wp-content/uploads/senior-jobs-complete-guide-2026.jpg"
-              alt="5060 시니어 일자리 재취업 완벽 가이드"
-              fetchpriority="high"
-            />
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge">일자리 핵심</span>
-                <time datetime="2026-03-10">2026-03-10</time>
-              </div>
-              <h3 class="card-title">5060 시니어 일자리 재취업 완벽 가이드</h3>
-              <p class="card-summary">퇴직 이후 경력을 살려 재취업할 때 필요한 채용 채널, 직무 전환 전략, 면접 및 서류 준비 순서를 체계적으로 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/senior-jobs-complete-guide-2026/">
-                <span>가이드 보기</span>
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="info-card pillar-card" data-category="자격증">
-            <img
-              class="card-thumb"
-              src="https://rework5060.com/wp-content/uploads/5060-promising-certificates-ranking.jpg"
-              alt="5060 유망 자격증 추천 순위와 취득 전략"
-              fetchpriority="high"
-            />
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge">자격증 핵심</span>
-                <time datetime="2026-03-18">2026-03-18</time>
-              </div>
-              <h3 class="card-title">5060 유망 자격증 추천 순위와 취득 전략</h3>
-              <p class="card-summary">돌봄, 안전, 시설관리, 교육·상담 등 중장년층의 현장 수요와 활용도가 높은 자격증을 비교하고 준비 기간을 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-promising-certificates-ranking/">
-                <span>가이드 보기</span>
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="info-card pillar-card" data-category="창업">
-            <img
-              class="card-thumb"
-              src="https://rework5060.com/wp-content/uploads/5060-small-business-startup-guide.jpg"
-              alt="5060 소자본 창업 체크리스트와 실패 줄이기"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <div class="card-meta">
-                <span class="badge">창업 핵심</span>
-                <time datetime="2026-03-25">2026-03-25</time>
-              </div>
-              <h3 class="card-title">5060 소자본 창업 체크리스트와 실패 줄이기</h3>
-              <p class="card-summary">초기 투자 비용 관리, 상권 및 고객 검증, 운영 고정비 통제까지 퇴직 후 창업을 시작하기 전 반드시 점검할 항목을 모았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-small-business-startup-guide/">
-                <span>가이드 보기</span>
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="archive">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">주제별 실전 가이드 아카이브</h2>
-            <p class="section-desc" id="archiveCountText">총 36편의 가이드를 확인할 수 있습니다.</p>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <div class="filter-tabs" role="tablist" aria-label="카테고리 필터">
-            <button type="button" class="filter-btn is-active" data-filter="전체">전체</button>
-            <button type="button" class="filter-btn" data-filter="일자리">일자리</button>
-            <button type="button" class="filter-btn" data-filter="자격증">자격증</button>
-            <button type="button" class="filter-btn" data-filter="창업">창업</button>
-            <button type="button" class="filter-btn" data-filter="디지털·AI">디지털·AI</button>
-          </div>
-          <div class="search-wrap">
-            <label for="guideSearch" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">가이드 검색</label>
-            <input
-              id="guideSearch"
-              class="search-input"
-              type="search"
-              placeholder="키워드로 가이드 검색 (예: 요양, 자격증, 창업)"
-            />
-          </div>
-        </div>
-
-        <div class="cards-grid" id="articleGrid">
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/senior-job-center-guide.jpg" alt="고용센터·중장년내일센터 활용법" fetchpriority="high" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-02">2026-04-02</time></div>
-              <h3 class="card-title">고용센터·중장년내일센터 활용법</h3>
-              <p class="card-summary">생애경력설계, 직업훈련 연계, 동행면접 등 중장년 지원 기관을 알차게 이용하는 방법을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/senior-job-center-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-part-time-flex-jobs.jpg" alt="5060 시간제·단시간 일자리 찾기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-06">2026-04-06</time></div>
-              <h3 class="card-title">5060 시간제·단시간 일자리 찾기</h3>
-              <p class="card-summary">체력 부담을 줄이면서 소득을 보완할 수 있는 단시간·교대·프로젝트형 일자리 탐색 요령을 다룹니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-part-time-flex-jobs/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-resume-interview-tips.jpg" alt="중장년 이력서·자기소개서·면접 핵심 포인트" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-10">2026-04-10</time></div>
-              <h3 class="card-title">중장년 이력서·자기소개서·면접 핵심 포인트</h3>
-              <p class="card-summary">과거 직함 나열보다 현장에서 바로 쓸 수 있는 문제해결 역량과 성실성을 강조하는 작성법을 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-resume-interview-tips/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/facility-security-job-guide.jpg" alt="시설관리·경비·미화 직무 실무 안내" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-14">2026-04-14</time></div>
-              <h3 class="card-title">시설관리·경비·미화 직무 실무 안내</h3>
-              <p class="card-summary">공동주택 및 빌딩 관리 현장의 근무 형태, 급여 구조, 사전 교육 및 준비 사항을 알기 쉽게 설명합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/facility-security-job-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/caregiver-job-guide-5060.jpg" alt="요양보호사·돌봄 현장 취업 가이드" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-18">2026-04-18</time></div>
-              <h3 class="card-title">요양보호사·돌봄 현장 취업 가이드</h3>
-              <p class="card-summary">재가방문 및 시설 근무 환경의 차이와 면접 시 확인해야 할 근무 조건, 건강·체력 관리 팁을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/caregiver-job-guide-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/logistics-delivery-5060.jpg" alt="물류·배송·운전 직무 진입 전 체크사항" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-22">2026-04-22</time></div>
-              <h3 class="card-title">물류·배송·운전 직무 진입 전 체크사항</h3>
-              <p class="card-summary">운전 적성·자격 요건, 차량 및 연료·보험 비용 계산, 무리 없는 동선 계획 등 현실적인 점검 항목을 담았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/logistics-delivery-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-career-transition-roadmap.jpg" alt="사무·관리직에서 현장·서비스직 전환 로드맵" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-04-26">2026-04-26</time></div>
-              <h3 class="card-title">사무·관리직에서 현장·서비스직 전환 로드맵</h3>
-              <p class="card-summary">업무 환경 변화에 적응하기 위한 심리적 준비와 단계별 현장 체험 전략을 제시합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-career-transition-roadmap/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/senior-work-wage-pension-check.jpg" alt="재취업 소득과 연금·건강보험료 확인 포인트" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-05-02">2026-05-02</time></div>
-              <h3 class="card-title">재취업 소득과 연금·건강보험료 확인 포인트</h3>
-              <p class="card-summary">근로소득 발생 시 연금 수령액과 보험료 변동에 영향을 주는 주요 기준을 미리 확인하는 법을 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/senior-work-wage-pension-check/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="일자리">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-local-job-hunting-tips.jpg" alt="지역 기반 구인구직 정보 꼼꼼히 찾는 법" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">일자리</span><time datetime="2026-05-08">2026-05-08</time></div>
-              <h3 class="card-title">지역 기반 구인구직 정보 꼼꼼히 찾는 법</h3>
-              <p class="card-summary">출퇴근 시간을 줄이면서도 신뢰할 수 있는 지역 일자리 공고를 선별하고 지원하는 기준을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-local-job-hunting-tips/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/yoyangbohosa-exam-guide.jpg" alt="요양보호사 자격증 취득 절차와 공부 요령" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-05-14">2026-05-14</time></div>
-              <h3 class="card-title">요양보호사 자격증 취득 절차와 공부 요령</h3>
-              <p class="card-summary">교육원 선택, 이론·실기 교육 이수, 시험 대비 기출 풀이까지 한 번에 이해할 수 있도록 구성했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/yoyangbohosa-exam-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/building-maintenance-certificate.jpg" alt="건물관리·전기·소방 관련 실무 자격 안내" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-05-20">2026-05-20</time></div>
-              <h3 class="card-title">건물관리·전기·소방 관련 실무 자격 안내</h3>
-              <p class="card-summary">시설 관리 현장에서 선호하는 주요 자격증의 특징과 본인의 기초 배경에 맞는 선택 기준을 비교합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/building-maintenance-certificate/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/lifeguard-safety-instructor-cert.jpg" alt="안전·응급·생활체육 지도 자격 활용법" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-05-26">2026-05-26</time></div>
-              <h3 class="card-title">안전·응급·생활체육 지도 자격 활용법</h3>
-              <p class="card-summary">지역 기관과 커뮤니티 프로그램에서 활용할 수 있는 안전 및 건강 교육 관련 자격 정보를 모았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/lifeguard-safety-instructor-cert/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/organizer-counselor-cert-5060.jpg" alt="정리수납·상담·코칭 자격 취득 시 점검할 점" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-06-03">2026-06-03</time></div>
-              <h3 class="card-title">정리수납·상담·코칭 자격 취득 시 점검할 점</h3>
-              <p class="card-summary">자격 취득 이후 실제 실습 기회와 수익 연결 가능성까지 함께 따져보는 현실적인 선택 기준을 담았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/organizer-counselor-cert-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-cert-study-plan.jpg" alt="기억력·집중력을 살리는 5060 자격증 공부법" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-06-10">2026-06-10</time></div>
-              <h3 class="card-title">기억력·집중력을 살리는 5060 자격증 공부법</h3>
-              <p class="card-summary">짧은 시간이라도 매일 반복하는 오답 노트와 핵심 요약 중심의 효율적인 학습 루틴을 제안합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-cert-study-plan/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/vocational-training-card-guide.jpg" alt="직업훈련 참여 전 교육과정 고르는 기준" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-06-16">2026-06-16</time></div>
-              <h3 class="card-title">직업훈련 참여 전 교육과정 고르는 기준</h3>
-              <p class="card-summary">수강률, 실습 비중, 수료 후 취업 연계 실적 등을 확인해 내게 맞는 훈련 과정을 고르는 방법을 설명합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/vocational-training-card-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/driving-heavy-license-5060.jpg" alt="운전·면허 관련 자격 업그레이드 안내" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-06-22">2026-06-22</time></div>
-              <h3 class="card-title">운전·면허 관련 자격 업그레이드 안내</h3>
-              <p class="card-summary">승합·화물 등 관련 면허 및 자격 취득 요건과 안전 운전 역량 점검 포인트를 한눈에 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/driving-heavy-license-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/food-hygiene-cooking-cert.jpg" alt="조리·식품위생 관련 자격과 현장 활용" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-06-28">2026-06-28</time></div>
-              <h3 class="card-title">조리·식품위생 관련 자격과 급식·외식 연계</h3>
-              <p class="card-summary">급식 시설 및 외식·소규모 식품 업종에서 요구하는 기본 자격과 위생 관리 원칙을 다룹니다.</p>
-              <a class="card-footer" href="https://rework5060.com/food-hygiene-cooking-cert/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="자격증">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/cert-vs-experience-5060.jpg" alt="자격증 취득과 현장 경험, 무엇부터 시작할까?" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">자격증</span><time datetime="2026-07-04">2026-07-04</time></div>
-              <h3 class="card-title">자격증 취득과 현장 경험, 무엇부터 시작할까?</h3>
-              <p class="card-summary">목표 직무에 따라 자격증이 먼저 필요한 경우와 현장 체험을 병행하는 것이 유리한 경우를 구분합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/cert-vs-experience-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-low-cost-startup-ideas.jpg" alt="초기 자본 부담을 낮춘 5060 창업 아이템 구상" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-07-10">2026-07-10</time></div>
-              <h3 class="card-title">초기 자본 부담을 낮춘 5060 창업 아이템 구상</h3>
-              <p class="card-summary">과도한 인테리어와 임대료 부담을 피하면서 경력과 전문성을 살릴 수 있는 창업 방향을 살펴봅니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-low-cost-startup-ideas/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-startup-breakeven-cashflow.jpg" alt="창업 전 반드시 계산해야 할 손익분기점과 현금흐름" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-07-16">2026-07-16</time></div>
-              <h3 class="card-title">창업 전 반드시 계산해야 할 손익분기점과 현금흐름</h3>
-              <p class="card-summary">매출 목표보다 더 중요한 고정비 방어와 초기 운영 자금 확보 기준을 쉬운 사례로 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-startup-breakeven-cashflow/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/local-service-startup-5060.jpg" alt="동네 밀착형 서비스 창업 준비 절차" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-07-22">2026-07-22</time></div>
-              <h3 class="card-title">동네 밀착형 서비스 창업 준비 절차</h3>
-              <p class="card-summary">지역 주민의 생활 불편을 해결하는 서비스 업종에서 단골을 만들고 신뢰를 쌓는 운영 노하우를 담았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/local-service-startup-5060/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-franchise-contract-check.jpg" alt="가맹·위탁 계약 전 살펴봐야 할 핵심 조항" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-07-28">2026-07-28</time></div>
-              <h3 class="card-title">가맹·위탁 계약 전 살펴봐야 할 핵심 조항</h3>
-              <p class="card-summary">로열티, 물품 공급 조건, 영업 지역 보호, 중도 해지 기준 등 계약 전 꼼꼼히 확인할 사항을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-franchise-contract-check/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-pilot-test-before-opening.jpg" alt="본격 오픈 전 소규모 시범 운영으로 검증하기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-08-04">2026-08-04</time></div>
-              <h3 class="card-title">본격 오픈 전 소규모 시범 운영으로 검증하기</h3>
-              <p class="card-summary">큰돈을 들이기 전에 실제 고객 반응과 소요 시간, 원가 구조를 시험해 보는 안전한 검증 단계를 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-pilot-test-before-opening/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-customer-service-trust.jpg" alt="중장년 창업자의 강점인 신뢰·응대 역량 살리기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-08-10">2026-08-10</time></div>
-              <h3 class="card-title">중장년 창업자의 강점인 신뢰·응대 역량 살리기</h3>
-              <p class="card-summary">약속 준수, 차분한 소통, 책임감 있는 사후 관리로 재방문율을 높이는 실전 고객 응대 팁을 소개합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-customer-service-trust/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-tax-accounting-basics.jpg" alt="개인사업자 세무·장부 관리 기초 가이드" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-08-16">2026-08-16</time></div>
-              <h3 class="card-title">개인사업자 세무·장부 관리 기초 가이드</h3>
-              <p class="card-summary">사업용 계좌 구분, 증빙 자료 보관, 부가가치세·종합소득세 일정 관리 등 초보 사업자가 놓치기 쉬운 기본을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-tax-accounting-basics/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-retirement-savings-allocation.jpg" alt="노후 자금과 창업 자금을 분리해 관리하는 법" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-08-22">2026-08-22</time></div>
-              <h3 class="card-title">노후 자금과 창업 자금을 분리해 관리하는 법</h3>
-              <p class="card-summary">생활비·의료비 등 필수 노후 자산을 지키면서 감당 가능한 범위 내에서 사업 자금을 운용하는 원칙을 다룹니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-retirement-savings-allocation/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="창업">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-consulting-lecture-side.jpg" alt="경력 기반 자문·강의·컨설팅 시작하기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">창업</span><time datetime="2026-08-28">2026-08-28</time></div>
-              <h3 class="card-title">경력 기반 자문·강의·컨설팅 시작하기</h3>
-              <p class="card-summary">오랜 직장 생활에서 쌓은 전문 지식을 핵심 주제 몇 가지로 압축해 강의나 자문으로 연결하는 방법을 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-consulting-lecture-side/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-ai-daily-helper.jpg" alt="5060을 위한 AI 생활·업무 도우미 입문" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-09-04">2026-09-04</time></div>
-              <h3 class="card-title">5060을 위한 AI 생활·업무 도우미 입문</h3>
-              <p class="card-summary">복잡한 용어 없이 글 요약, 일정 정리, 질문하기 등 일상과 일자리 준비에 바로 쓰는 AI 활용법을 알려드립니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-ai-daily-helper/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-smartphone-security-guide.jpg" alt="스마트폰 금융·문자 사기 예방과 보안 설정" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-09-10">2026-09-10</time></div>
-              <h3 class="card-title">스마트폰 금융·문자 사기 예방과 보안 설정</h3>
-              <p class="card-summary">출처 불명 링크 차단, 앱 권한 점검, 인증 보안 강화 등 안심하고 스마트폰을 쓰기 위한 필수 설정을 정리했습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-smartphone-security-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-online-job-apply-guide.jpg" alt="모바일·PC로 구직 지원과 이력서 제출하기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-09-16">2026-09-16</time></div>
-              <h3 class="card-title">모바일·PC로 구직 지원과 이력서 제출하기</h3>
-              <p class="card-summary">회원가입부터 이력서 파일 저장, 온라인 입사지원, 면접 일정 확인까지 막힘 없이 진행하는 절차를 안내합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-online-job-apply-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-ai-prompt-examples.jpg" alt="원하는 답을 끌어내는 쉬운 질문 작성법" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-09-22">2026-09-22</time></div>
-              <h3 class="card-title">원하는 답을 끌어내는 쉬운 질문 작성법</h3>
-              <p class="card-summary">상황, 목적, 형식을 짧게 덧붙이는 것만으로 훨씬 쓸모 있는 답변을 얻는 실전 질문 템플릿을 제공합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-ai-prompt-examples/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-local-promotion-maps-sns.jpg" alt="소규모 매장·서비스를 알리는 지도·SNS 기본기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-09-28">2026-09-28</time></div>
-              <h3 class="card-title">소규모 매장·서비스를 알리는 지도·SNS 기본기</h3>
-              <p class="card-summary">영업시간과 위치 안내, 사진 등록, 공지 작성 등 지역 고객이 정보를 쉽게 찾도록 돕는 기본 운영법을 다룹니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-local-promotion-maps-sns/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-cloud-photo-document-backup.jpg" alt="중요 사진·문서·자격증 사본 안전하게 보관하기" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-10-05">2026-10-05</time></div>
-              <h3 class="card-title">중요 사진·문서·자격증 사본 안전하게 보관하기</h3>
-              <p class="card-summary">폰 교체나 분실에 대비해 자격증, 이력서, 주요 영수증과 사진을 체계적으로 분류하고 백업하는 법을 설명합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-cloud-photo-document-backup/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-video-call-zoom-guide.jpg" alt="화상 면접·온라인 교육·원격 상담 준비 가이드" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-10-12">2026-10-12</time></div>
-              <h3 class="card-title">화상 면접·온라인 교육·원격 상담 준비 가이드</h3>
-              <p class="card-summary">카메라 각도, 조명, 마이크 테스트, 조용한 환경 만들기 등 화상 연결 전에 꼭 해봐야 할 점검 사항을 모았습니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-video-call-zoom-guide/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-
-          <article class="info-card" data-category="디지털·AI">
-            <img class="card-thumb" src="https://rework5060.com/wp-content/uploads/5060-digital-fatigue-balance.jpg" alt="디지털 피로를 줄이는 건강한 화면 사용 습관" loading="lazy" />
-            <div class="card-body">
-              <div class="card-meta"><span class="badge">디지털·AI</span><time datetime="2026-10-19">2026-10-19</time></div>
-              <h3 class="card-title">디지털 피로를 줄이는 건강한 화면 사용 습관</h3>
-              <p class="card-summary">글자 크기 조절, 알림 정리, 눈 휴식 시간 확보 등 오랫동안 편안하게 디지털 기기를 쓰는 습관을 제안합니다.</p>
-              <a class="card-footer" href="https://rework5060.com/5060-digital-fatigue-balance/"><span>자세히 보기</span><span>→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p style="margin:0;">© 2026 시니어내일포럼 (rework5060.com). 5060 세대의 일자리, 자격증, 창업 및 실전 정보를 제공합니다.</p>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const grid = document.getElementById("articleGrid");
-      const cards = Array.from(grid.querySelectorAll(".info-card"));
-      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
-      const searchInput = document.getElementById("guideSearch");
-      const countText = document.getElementById("archiveCountText");
-      const statTotal = document.getElementById("statTotalCount");
-      const jsonLdEl = document.getElementById("collectionJsonLd");
-
-      const totalCount = cards.length;
-      if (statTotal) statTotal.textContent = `${totalCount}편`;
-      if (jsonLdEl) {
-        try {
-          const data = JSON.parse(jsonLdEl.textContent);
-          data.numberOfItems = totalCount;
-          jsonLdEl.textContent = JSON.stringify(data, null, 2);
-        } catch (_) {}
-      }
-
-      let activeCategory = "전체";
-      let searchQuery = "";
-
-      function updateCards() {
-        const q = searchQuery.trim().toLowerCase();
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const cat = card.getAttribute("data-category") || "";
-          const text = card.textContent.toLowerCase();
-          const matchCategory = activeCategory === "전체" || cat === activeCategory;
-          const matchQuery = !q || text.includes(q);
-          const show = matchCategory && matchQuery;
-
-          card.style.display = show ? "" : "none";
-          if (show) visibleCount += 1;
-        });
-
-        let emptyBox = grid.querySelector(".empty-state");
-        if (visibleCount === 0) {
-          if (!emptyBox) {
-            emptyBox = document.createElement("div");
-            emptyBox.className = "empty-state";
-            emptyBox.textContent = "조건에 맞는 가이드가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.";
-            grid.appendChild(emptyBox);
-          }
-        } else if (emptyBox) {
-          emptyBox.remove();
-        }
-
-        if (countText) {
-          if (activeCategory === "전체" && !q) {
-            countText.textContent = `총 ${totalCount}편의 가이드를 확인할 수 있습니다.`;
-          } else {
-            countText.textContent = `검색 및 필터 결과 ${visibleCount}편 (전체 ${totalCount}편)`;
-          }
-        }
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.getAttribute("data-filter") || "전체";
-          buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
-          updateCards();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener("input", (e) => {
-          searchQuery = e.target.value || "";
-          updateCards();
-        });
-      }
-
-      updateCards();
-    })();
-  </script>
+<script src="/js/app.js"></script>
 </body>
 </html>
