@@ -20,30 +20,33 @@ const REVERSE_CATEGORY_MAP = {
   "senior-startup": "시니어 창업"
 };
 
+// 외부에 buildArticleUrl이 없을 경우를 대비한 기본 URL 생성기
+function resolveArticleUrl(slug) {
+  if (typeof window.buildArticleUrl === "function") {
+    return window.buildArticleUrl(slug);
+  }
+  return `/${encodeURIComponent(slug)}`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   // 1. 모바일 메뉴 토글
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
   }
-
-  // 2. 글로벌 링크 클릭 예외 처리
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href) return;
-    if (
-      href.startsWith('http') ||
-      href.startsWith('//') ||
-      href.endsWith('.html') ||
-      href === '/' ||
-      href.startsWith('#')
-    ) {
-      return;
-    }
-  });
 
   const grid = document.getElementById('articleGrid');
   const pillarArea = document.getElementById('pillarArea');
@@ -51,7 +54,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (!grid) return;
 
-  // 📌 페이지네이션 공통 상태 및 컨트롤 함수
+  // 페이지네이션 공통 상태 및 컨트롤 함수
   let allItems = [];
   let currentPage = 1;
   let renderMode = 'dom'; // 'dom' (정적 카드 토글) | 'data' (JS 배열 렌더링)
@@ -68,20 +71,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function renderArticleCard(article) {
+    const url = resolveArticleUrl(article.slug);
     return `
       <article class="info-card">
         <div class="card-image">
-          <span class="badge badge-blue">${article.category}</span>
-          <img src="${article.thumbnail}" alt="${article.title}" loading="lazy">
-</div>
+          <span class="badge badge-blue">${escapeHtml(article.category)}</span>
+          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(article.title)}" loading="lazy">
+        </div>
         <div class="card-body">
           <h3 class="card-title">
-            <a href="${buildArticleUrl(article.slug)}">${article.title}</a>
+            <a href="${escapeHtml(url)}">${escapeHtml(article.title)}</a>
           </h3>
-          <p class="card-text">${article.summary}</p>
+          <p class="card-text">${escapeHtml(article.summary)}</p>
           <div class="card-meta">
-            <span>${article.date}</span>
-            <a href="${buildArticleUrl(article.slug)}" class="read-more">자세히 보기 &rarr;</a>
+            <span>${escapeHtml(article.date)}</span>
+            <a href="${escapeHtml(url)}" class="read-more">자세히 보기 &rarr;</a>
           </div>
         </div>
       </article>
@@ -108,7 +112,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!paginationEl) return;
     const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
 
-    // 전체 글 수가 9개 이하(1페이지 이하)면 숨김
     if (totalPages <= 1) {
       paginationEl.innerHTML = '';
       paginationEl.style.display = 'none';
@@ -164,7 +167,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (shouldScroll) scrollToGridTop();
   }
 
-  // 3. 정적 HTML 카드가 이미 존재하면 우선 9개씩 표시 (API 실패/지연 대비)
+  // 2. 정적 HTML 카드가 이미 존재하면 우선 9개씩 표시 (API 실패/지연 대비)
   const staticCards = Array.from(grid.querySelectorAll('article.info-card'));
   if (staticCards.length > 0) {
     renderMode = 'dom';
@@ -173,17 +176,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     applyPage(false);
   }
 
-  // 4. GitHub API 기반 동적 로딩 (기존 로직 유지)
-  const currentCategoryKey = grid.dataset.category;
+  // 3. GitHub API 기반 동적 로딩
+  const currentCategoryKey = (grid.dataset.category || '').trim();
   const targetKoreanCategory = REVERSE_CATEGORY_MAP[currentCategoryKey] || null;
+
+  if (typeof window.jsyaml === 'undefined') {
+    console.warn("js-yaml 라이브러리가 로드되지 않아 동적 파싱을 건너뜁니다.");
+    return;
+  }
 
   try {
     const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
     const res = await fetch(listUrl);
-    if (!res.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+    if (!res.ok) throw new Error(`포스트 목록을 불러올 수 없습니다. (HTTP ${res.status})`);
     const files = await res.json();
 
-    const mdFiles = files.filter(file => file.name.endsWith('.md'));
+    const mdFiles = Array.isArray(files) ? files.filter(file => file.name && file.name.endsWith('.md')) : [];
 
     if (mdFiles.length === 0) {
       if (staticCards.length === 0) {
@@ -198,12 +206,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const articlePromises = mdFiles.map(async (file) => {
       const rawRes = await fetch(file.download_url);
+      if (!rawRes.ok) return null;
       const text = await rawRes.text();
-      const parts = text.split(/^---$/m);
+      const parts = text.split(/^---\s*$/m);
 
       let metadata = {};
       if (parts.length >= 3) {
-        metadata = jsyaml.load(parts[1]) || {};
+        metadata = window.jsyaml.load(parts[1]) || {};
       }
 
       let slug = metadata.slug;
@@ -212,7 +221,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       const categoryName = String(metadata.category || '기타').trim();
-      const catKey = metadata.categoryKey || CATEGORY_MAP[categoryName] || '';
+      const catKey = String(metadata.categoryKey || CATEGORY_MAP[categoryName] || '').trim();
+      const parsedDate = metadata.date ? new Date(metadata.date) : null;
+      const validDate = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : new Date(0);
 
       return {
         slug: String(slug).trim(),
@@ -220,18 +231,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         category: categoryName,
         categoryKey: catKey,
         date: metadata.date ? String(metadata.date).substring(0, 10) : '',
-        rawDate: metadata.date ? new Date(metadata.date) : new Date(0),
+        rawDate: validDate,
         summary: metadata.excerpt || metadata.summary || metadata.description || '',
         thumbnail: metadata.thumbnail || 'https://picsum.photos/600/380',
         isPillar: metadata.is_pillar === true
       };
     });
 
-    const articles = await Promise.all(articlePromises);
+    const articles = (await Promise.all(articlePromises)).filter(Boolean);
     const publishedArticles = articles.filter(item => item.rawDate <= now);
     publishedArticles.sort((a, b) => b.rawDate - a.rawDate);
 
-    // 카테고리 필터링 (필터 변경 시 1페이지로 초기화)
     const filteredArticles = (currentCategoryKey && currentCategoryKey !== 'all')
       ? publishedArticles.filter(item => {
           const itemCat = String(item.category).trim();
@@ -254,21 +264,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pillarArticle = filteredArticles.find(item => item.isPillar === true);
     const regularArticles = filteredArticles.filter(item => item !== pillarArticle);
 
-if (pillarArticle && pillarArea) {
+    if (pillarArticle && pillarArea) {
+      const pillarUrl = resolveArticleUrl(pillarArticle.slug);
       pillarArea.innerHTML = `
         <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
           <div class="card-image">
             <span class="badge" style="background-color: var(--primary);">EXPERT INSIGHT</span>
-            <img src="${pillarArticle.thumbnail}" alt="${pillarArticle.title}" loading="lazy">
+            <img src="${escapeHtml(pillarArticle.thumbnail)}" alt="${escapeHtml(pillarArticle.title)}" loading="lazy">
           </div>
           <div class="card-body">
             <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800;">
-              <a href="${buildArticleUrl(pillarArticle.slug)}">${pillarArticle.title}</a>
+              <a href="${escapeHtml(pillarUrl)}">${escapeHtml(pillarArticle.title)}</a>
             </h2>
-            <p class="card-text">${pillarArticle.summary}</p>
+            <p class="card-text">${escapeHtml(pillarArticle.summary)}</p>
             <div class="card-meta">
-              <span>${pillarArticle.date}</span>
-              <a href="${buildArticleUrl(pillarArticle.slug)}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
+              <span>${escapeHtml(pillarArticle.date)}</span>
+              <a href="${escapeHtml(pillarUrl)}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
             </div>
           </div>
         </article>
@@ -277,7 +288,6 @@ if (pillarArticle && pillarArea) {
       pillarArea.innerHTML = '';
     }
 
-    // 📌 동적 데이터 기반 페이지네이션 전환 (1페이지로 초기화)
     renderMode = 'data';
     allItems = regularArticles;
     currentPage = 1;
@@ -285,7 +295,6 @@ if (pillarArticle && pillarArea) {
 
   } catch (err) {
     console.error("CMS 데이터 로딩 실패:", err);
-    // 정적 카드가 이미 표시되어 있다면 오류 메시지로 덮어쓰지 않고 유지
     if (staticCards.length === 0) {
       grid.innerHTML = '<p style="grid-column: 1 / -1; color: #64748b; padding: 40px 0; text-align: center;">기사를 불러오는 중 오류가 발생했습니다.</p>';
     }
