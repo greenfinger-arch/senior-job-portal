@@ -3,27 +3,26 @@ const path = require('path');
 const yaml = require('js-yaml');
 const { marked } = require('marked');
 
-const SITE_URL = 'https://floraldays.com';
+const SITE_URL = 'https://rework5060.com';
+const SITE_NAME = '시니어내일포럼';
 const ROOT_DIR = __dirname;
 const POSTS_DIR = path.join(ROOT_DIR, 'posts');
 const POST_OUT_DIR = path.join(ROOT_DIR, 'post');
 
 const CATEGORY_MAP = {
-  '나무의사·국가자격증 스터디': 'study',
-  '수목진료 및 병해충 실무 SOP': 'sop',
-  '식물 트렌드 & 스마트 가드닝': 'trend',
-  '홈가드닝 & 반려식물 클리닉': 'homecare',
-  '도시숲, 생태 및 나무 인문학': 'ecostory',
-  '식물 창업·전업 & 매장 리뉴얼': 'biz'
+  '시니어 재취업': 'jobs',
+  '중장년 부업/N잡': 'side-hustle',
+  '교육/자격증': 'education',
+  '정부 지원금': 'welfare',
+  '시니어 창업': 'senior-startup'
 };
 
 const CATEGORY_PAGES = [
-  'study.html',
-  'sop.html',
-  'trend.html',
-  'homecare.html',
-  'ecostory.html',
-  'biz.html'
+  'jobs.html',
+  'side-hustle.html',
+  'education.html',
+  'welfare.html',
+  'senior-startup.html'
 ];
 
 const POLICY_PAGES = [
@@ -135,19 +134,19 @@ function renderPillarHtml(pillarArticle) {
   const url = buildArticleUrl(pillarArticle.slug);
 
   return `
-    <article class="info-card pillar-card" style="margin-bottom: 32px;">
+    <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
       <div class="card-image">
-        <span class="badge" style="background-color: var(--accent);">EXPERT INSIGHT</span>
+        <span class="badge" style="background-color: var(--primary);">EXPERT INSIGHT</span>
         <img src="${thumb}" alt="${title}" loading="lazy">
       </div>
       <div class="card-body">
-        <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800; color: #ffffff;">
+        <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800;">
           <a href="${url}">${title}</a>
         </h2>
-        <p class="card-text" style="color: rgba(255,255,255,0.9);">${summary}</p>
-        <div class="card-meta" style="border-top-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);">
+        <p class="card-text">${summary}</p>
+        <div class="card-meta">
           <span>${dateStr}</span>
-          <a href="${url}" class="read-more" style="color: #ffffff; font-weight: 700;">전체 가이드 읽기 &rarr;</a>
+          <a href="${url}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
         </div>
       </div>
     </article>
@@ -175,7 +174,7 @@ function renderCardsHtml(articles) {
     return `
       <article class="info-card">
         <div class="card-image">
-          <span class="badge badge-green">${category}</span>
+          <span class="badge badge-blue">${category}</span>
           <img src="${thumb}" alt="${cleanTitle}" loading="lazy">
         </div>
         <div class="card-body">
@@ -225,7 +224,7 @@ function injectIntoSlot(htmlContent, id, innerHtml) {
 
 function buildArticlePage(templateHtml, article) {
   const canonicalUrl = `${SITE_URL}${buildArticleUrl(article.slug)}`;
-  const fullTitle = `${article.title} - 플로럴데이즈 (Floraldays)`;
+  const fullTitle = `${article.title} - ${SITE_NAME}`;
   const description = article.summary || article.title;
   const ogImage = normalizeThumbnail(article.thumbnail);
   const categoryName = article.category || '기타';
@@ -246,7 +245,7 @@ function buildArticlePage(templateHtml, article) {
         <div class="article-meta-info">
           <span>발행일: ${escapeHtml(article.dateStr)}</span>
           <span>•</span>
-          <span>플로럴데이즈 편집국</span>
+          <span>${SITE_NAME} 편집국</span>
           <span>•</span>
           <span>소요 시간 약 ${readingTime}분</span>
         </div>
@@ -269,7 +268,7 @@ function buildArticlePage(templateHtml, article) {
         datePublished: article.dateStr,
         author: {
           '@type': 'Organization',
-          name: '플로럴데이즈',
+          name: SITE_NAME,
           url: SITE_URL
         }
       },
@@ -289,7 +288,7 @@ function buildArticlePage(templateHtml, article) {
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="플로럴데이즈 (Floraldays)">
+  <meta property="og:site_name" content="${SITE_NAME}">
   <meta property="og:title" content="${escapeHtml(fullTitle)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(ogImage)}">
@@ -354,7 +353,8 @@ function run() {
 
       const title = String(meta.title || slug).trim();
       const category = String(meta.category || '기타').trim();
-      const categoryKey = String(meta.categoryKey || CATEGORY_MAP[category] || '').trim();
+      // categoryKey는 한글 카테고리명 기준 매핑을 우선 적용해 오기입(예: business 등) 방지
+      const categoryKey = String(CATEGORY_MAP[category] || meta.categoryKey || '').trim();
       const series = String(meta.series || extractSeriesName(title) || '').trim();
 
       return {
@@ -421,4 +421,3 @@ function run() {
 }
 
 run();
-
