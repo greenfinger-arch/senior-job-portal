@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="매출 정체기 극복을 위한 고마진 사이드 메뉴 조합, 배달 샵인샵(Shop in Shop) 도입의 실익과 리스크, 상권 경쟁점 분석 및 반경 1km 지역 밀착 마케팅 전략을 다룹니다.">
+  <link rel="canonical" href="https://rework5060.com/chicken-store-sales-rebound-menu-renewal">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략 - 시니어내일포럼">
+  <meta property="og:description" content="매출 정체기 극복을 위한 고마진 사이드 메뉴 조합, 배달 샵인샵(Shop in Shop) 도입의 실익과 리스크, 상권 경쟁점 분석 및 반경 1km 지역 밀착 마케팅 전략을 다룹니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/chicken-store-sales-rebound-menu-renewal.jpg">
+  <meta property="og:url" content="https://rework5060.com/chicken-store-sales-rebound-menu-renewal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략">
+  <meta name="twitter:description" content="매출 정체기 극복을 위한 고마진 사이드 메뉴 조합, 배달 샵인샵(Shop in Shop) 도입의 실익과 리스크, 상권 경쟁점 분석 및 반경 1km 지역 밀착 마케팅 전략을 다룹니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/chicken-store-sales-rebound-menu-renewal.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략","description":"매출 정체기 극복을 위한 고마진 사이드 메뉴 조합, 배달 샵인샵(Shop in Shop) 도입의 실익과 리스크, 상권 경쟁점 분석 및 반경 1km 지역 밀착 마케팅 전략을 다룹니다.","image":["https://rework5060.com/images/uploads/chicken-store-sales-rebound-menu-renewal.jpg"],"datePublished":"2027-01-06","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/chicken-store-sales-rebound-menu-renewal#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략","item":"https://rework5060.com/chicken-store-sales-rebound-menu-renewal"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-06</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 30분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/chicken-store-sales-rebound-menu-renewal.jpg" class="article-thumb" alt="[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 오픈 빨 떨어지고 매출이 꺾였을 때가 진짜 승부처다</a></li>
+<li><a href="#side-menu">1단계: 사이드 메뉴(떡볶이·치즈볼) 결합으로 객단가 끌어올리기</a></li>
+<li><a href="#shop-in-shop">2단계: 샵인샵(Shop in Shop) 창업의 실익과 주의사항</a></li>
+<li><a href="#local-marketing">3단계: 반경 1km 상권 경쟁점 분석 및 오프라인 밀착 마케팅</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 매출 슬럼프 탈출을 위한 3대 리뉴얼 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 오픈 빨 떨어지고 매출이 꺾였을 때가 진짜 승부처다</h2>
+<p>창업 후 3-6개월이 지나 이른바 &#39;오픈 빨&#39;이 빠지고 나면 대부분의 치킨집이 첫 번째 매출 슬럼프에 직면합니다.</p>
+<p>상권 내 신규 경쟁점이 들어서거나 계절적 비수기에 접어들면 매출이 반토막 나는 것은 흔한 일입니다. 이때 무작정 치킨 가격을 깎거나 무리하게 광고비만 늘리는 방식은 제 살 깎아 먹기가 되기 쉽습니다. 슬럼프를 벗어나려면 <strong>메뉴 조합 체질 개선(객단가 상승)</strong>과 <strong>기존 주방 설비를 활용한 매출 다각화(샵인샵/지역 마케팅)</strong>라는 구조적 솔루션이 필요합니다.</p>
+<hr>
+<h2><a id="side-menu"></a>2. 1단계: 사이드 메뉴(떡볶이·치즈볼) 결합으로 객단가 끌어올리기</h2>
+<p>치킨 단품만 판매해서는 주문 건당 객단가가 20,000원에 고정되지만, 사이드 메뉴를 세트화하면 객단가를 <strong>26,000원~30,000원</strong>으로 끌어올릴 수 있습니다.</p>
+<blockquote>
+<h4>📊 치킨 단품 vs 사이드 결합 세트 마진율 대조</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">치킨 단품 (후라이드 1마리)</th>
+<th align="left">치킨 + 떡볶이 + 치즈볼 세트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>판매 가격</strong></td>
+<td align="left">20,000원</td>
+<td align="left"><strong>28,000원</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>원자재비</strong></td>
+<td align="left">8,000원 (원가율 40%)</td>
+<td align="left"><strong>10,200원 (원가율 36.4%)</strong> <em>(※ 사이드 원가율 20% 내외)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>배달비 / 수수료 (건당)</strong></td>
+<td align="left">5,200원 (26.0%)</td>
+<td align="left"><strong>5,200원 (18.5%)</strong> <em>(※ 건당 고정 배달비 비율 감소)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>점주 차감 후 마진</strong></td>
+<td align="left"><strong>6,800원 (34.0%)</strong></td>
+<td align="left"><strong>12,600원 (45.0%)</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<ul>
+<li><strong>인기 3대 사이드 메뉴 전략</strong>: <ol>
+<li><strong>국물/로제 떡볶이</strong>: 치킨의 느끼함을 잡아주며 여성 및 가족 단위 고객 선호도 최상.</li>
+<li><strong>모짜렐라 치즈볼</strong>: 냉동 기성품 튀김 조리로 3분 만에 완성되는 최고 효자 아이템.</li>
+<li><strong>닭목살/닭똥집 튀김</strong>: 남는 튀김유와 파우더를 그대로 활용할 수 있어 재고 소진에 유리.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2><a id="shop-in-shop"></a>3. 2단계: 샵인샵(Shop in Shop) 창업의 실익과 주의사항</h2>
+<p>샵인샵이란 <strong>하나의 주방 및 매장에서 배달 앱 상에 별도의 2번째, 3번째 브랜드 상호를 등록해 함께 운영하는 방식</strong>입니다.</p>
+<ol>
+<li><strong>샵인샵의 핵심 실익</strong><ul>
+<li><strong>추가 임대료/설비비 0원</strong>: 기존 치킨집 주방의 튀김기, 냉장고, 포장대를 그대로 활용합니다.</li>
+<li><strong>카테고리 다변화</strong>: 치킨 외에 &#39;야식 닭발&#39;, &#39;찜닭&#39;, &#39;떡볶이 전문점&#39; 브랜드를 추가 등록하여 주간/야간 비수기 타임의 깃발 노출을 극대화합니다.</li>
+</ul>
+</li>
+<li><strong>샵인샵 도입 시 반드시 경계해야 할 3대 주의사항</strong><ul>
+<li><strong>조리 복잡도로 인한 피크타임 과부하</strong>: 메뉴가 지나치게 복잡해지면 메인 치킨 조리 시간이 지연되어 본래 브랜드의 맛과 서비스가 저하됩니다.</li>
+<li><strong>원자재 재고 부패 로스</strong>: 원자재 공유가 불가능한 메뉴를 과도하게 늘리면 재고 폐기율이 상승합니다. (반드시 기존 원육/튀김기 활용 가능한 카테고리 선정 필수)</li>
+<li><strong>배달 앱 동일 사업자 제재 확인</strong>: 배달 플랫폼의 샵인샵 등록 규정(사업자당 최대 브랜딩 수 제한)을 사전에 확인해야 합니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="local-marketing"></a>4. 3단계: 반경 1km 상권 경쟁점 분석 및 오프라인 밀착 마케팅</h2>
+<p>온라인 배달 앱 광고에만 의존해서는 슬럼프를 탈출하기 어렵습니다. 매장 반경 1km 내 주거 상권을 타깃으로 한 <strong>오프라인 밀착 마케팅</strong>을 병행해야 합니다.</p>
+<blockquote>
+<h4>🎯 반경 1km 상권 재탈환 3단계 행동 지침</h4>
+<ol>
+<li><strong>경쟁 매장 벤치마킹 (주요 5개소 분석)</strong><ul>
+<li>경쟁점의 배달 앱 리뷰, 시그니처 메뉴, 포장 할인 금액, 깃발 위치를 조사하여 우리 매장의 부족한 점(가격, 포장 혜택, 사이드 구성)을 보완합니다.</li>
+</ul>
+</li>
+<li><strong>아파트 단지 및 동네 생활권 직투 타깃팅</strong><ul>
+<li>관리사무소 승인 후 아파트 게시판 광고문 부착, 혹은 지역 당근마켓 &#39;동네생활&#39; 소식란에 &quot;주민 전용 방문 포장 3,000원 할인 쿠폰&quot;을 발급하세요.</li>
+</ul>
+</li>
+<li><strong>B2B 단체 주문 개척 (학교, 학원, 관공서, 교회)</strong><ul>
+<li>근처 학원가나 스포테인먼트 시설, 동호회에 간식용 순살 치킨 세트 전단지와 함께 시식용 컵치킨 샘플을 전하는 발품 마케팅을 진행하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 매출 슬럼프 탈출을 위한 3대 리뉴얼 수칙</h2>
+<ol>
+<li><strong>시그니처 특제 소스 1종 전격 도입</strong><br>&quot;어디서나 먹을 수 있는 후라이드&quot; 대신, &#39;청양마요&#39;, &#39;갈릭버터&#39;, &#39;매콤 옥수수&#39; 등 매장만의 시그니처 소스를 개발해 튀김 옷이나 드레싱으로 강조하세요.</li>
+<li><strong>배달 박스 및 패키지 리뉴얼</strong><br>오래된 느낌을 주는 구형 포장 박스를 깔끔하고 위생적인 신형 디자인 박스로 바꾸는 것만으로도 고객은 새로운 매장으로 인식합니다.</li>
+<li><strong>위생 등급제 지정 신청을 통한 신뢰도 제고</strong><br>식약처 음식점 위생등급(매우 우수 등)을 획득하여 배달 앱 배너에 노출하면 위생에 민감한 아이 부모 고객층의 재주문율이 크게 상승합니다.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 프랜차이즈 vs 전수창업 vs 양도양수 선택 기준</strong><br>➔ <a href="https://rework5060.com/chicken-store-startup-franchise-vs-independent-transfer">초기 창업비용 현실 비교부터 필수 시설 조건까지</a></li>
+<li><strong>[2편] 2만 원짜리 치킨 한 마리 팔면 내 손에 얼마 남을까?</strong><br>➔ <a href="https://rework5060.com/chicken-store-margin-delivery-app-cost">원가율, 배달 수수료 가두리 탈출법, 형태별 마진 구조</a></li>
+<li><strong>[3편] 튀김기 선택부터 조리 동선 최적화까지</strong><br>➔ <a href="https://rework5060.com/chicken-store-fryer-kitchen-layout">수유식 vs 일반 튀김기 비교, 10분 조리 스케줄링 및 주방 동선</a></li>
+<li><strong>[4편] 튀김유 관리와 육계 로스 방지 노하우</strong><br>➔ <a href="https://rework5060.com/chicken-store-oil-meat-loss-management">산가 측정지 활용 식용유 교체 기법, 해동/염지 보관과 폐기율 1% 관리</a></li>
+<li><strong>[5편] 배달 앱 수수료 폭탄 피하고 단골 만드는 법</strong><br>➔ <a href="https://rework5060.com/chicken-store-delivery-marketing-review">깃발 마케팅 전략, 포장 고객 유도, 리뷰 이벤트와 악성 리뷰 방어</a></li>
+<li><strong>[6편] 주방 화상 사고부터 알바 노무 리스크 관리</strong><br>➔ <a href="https://rework5060.com/chicken-store-labor-safety-management">주방 미끄럼/화상 안전 관리, 피크타임 알바 주휴수당 세팅</a></li>
+<li><strong>[7편] 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략</strong><br>➔ 사이드 메뉴 추가 객단가 상승, 샵인샵 도입, 지역 밀착 마케팅</li>
+<li><strong>[8편] 부부/가족 경영과 1인 자동화 치킨집의 미래</strong><br>➔ <a href="https://rework5060.com/chicken-store-automation-family-management">로봇 튀김기 생산성 분석, 부부 경영 역할 분담, 절세 및 장기 리스크 방어</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 샵인샵 브랜드를 추가할 때 로열티나 가맹비가 많이 드나요?</strong><br>A1. 최근에는 가맹비나 교육비 없이 재료만 공급받는 무가맹비 샵인샵 브랜드가 많습니다. 다만 계약 전 원자재 공급 단가가 지나치게 높게 책정되어 있는지 마진율을 반드시 사전 정산해 보아야 합니다.</p>
+<p><strong>Q2. 사이드 메뉴를 너무 많이 늘리면 조리가 느려지지 않나요?</strong><br>A2. 그렇습니다. 따라서 사이드 메뉴는 원육과 동일한 튀김기에서 3분 이내 조리가 완료되는 제품(치즈볼, 감자튀김 등)이나, 완제품을 용기에 담기만 하면 되는 단순 조리 위주로 3-4종 이내로 엄선하여 구성해야 합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "치킨집 창업·운영의 모든 것 ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략",
+          "item": "https://rework5060.com/chicken-store-sales-rebound-menu-renewal"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[치킨집 창업·운영의 모든 것] ⑦ 슬럼프 극복: 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략",
+      "image": [
+        "https://rework5060.com/images/uploads/chicken-store-sales-rebound-menu-renewal.jpg"
+      ],
+      "datePublished": "2027-01-06T12:00:00+09:00",
+      "dateModified": "2027-01-06T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "치킨집 매출 슬럼프 탈출법, 고마진 사이드 메뉴 구성, 배달 샵인샵 도입 실익 및 반경 1km 상권 마케팅 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

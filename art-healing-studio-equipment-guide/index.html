@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 &amp; 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="요가, 필라테스, 발레, 댄스 스튜디오 기구 수급 및 시설 세팅 가이드입니다. 필라테스 대기구(리포머/바렐/체어) 공장 직거래 및 리퍼브 중고 수급법, 우퍼 음향 &amp; 아로마 환기 인프라, 소도구 알뜰 매입 노하우를 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/art-healing-studio-equipment-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 &amp; 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우 - 시니어내일포럼">
+  <meta property="og:description" content="요가, 필라테스, 발레, 댄스 스튜디오 기구 수급 및 시설 세팅 가이드입니다. 필라테스 대기구(리포머/바렐/체어) 공장 직거래 및 리퍼브 중고 수급법, 우퍼 음향 &amp; 아로마 환기 인프라, 소도구 알뜰 매입 노하우를 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/art-healing-studio-equipment-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/art-healing-studio-equipment-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 &amp; 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우">
+  <meta name="twitter:description" content="요가, 필라테스, 발레, 댄스 스튜디오 기구 수급 및 시설 세팅 가이드입니다. 필라테스 대기구(리포머/바렐/체어) 공장 직거래 및 리퍼브 중고 수급법, 우퍼 음향 &amp; 아로마 환기 인프라, 소도구 알뜰 매입 노하우를 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/art-healing-studio-equipment-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 & 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우","description":"요가, 필라테스, 발레, 댄스 스튜디오 기구 수급 및 시설 세팅 가이드입니다. 필라테스 대기구(리포머/바렐/체어) 공장 직거래 및 리퍼브 중고 수급법, 우퍼 음향 & 아로마 환기 인프라, 소도구 알뜰 매입 노하우를 해부합니다.","image":["https://rework5060.com/images/uploads/art-healing-studio-equipment-guide.jpg"],"datePublished":"2027-03-10","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/art-healing-studio-equipment-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 & 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우","item":"https://rework5060.com/art-healing-studio-equipment-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 &amp; 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-10</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 32분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/art-healing-studio-equipment-guide.jpg" class="article-thumb" alt="[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 &amp; 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#vision">[비전 창] 고품격 기구 세팅과 센스 있는 인프라가 회원 가치를 높인다</a></li>
+<li><a href="#equipment-sourcing">[기구 수급] 예산 40% 절감! 필라테스 대기구 &amp; 발레 바 공장 직거래 vs 리퍼브 전략</a></li>
+<li><a href="#acoustic-and-aroma">[감성 인프라] 몰입감을 극대화하는 고음질 우퍼 음향 &amp; 아로마 공기청정 환기 설비</a></li>
+<li><a href="#props-sourcing">[소도구 알뜰 매입] 폼롤러, 요가 매트, 릴리즈 집기 공동구매 &amp; 품질 유지 노하우</a></li>
+<li><a href="#real-case">[현장 인터뷰] &quot;대기구 리퍼브 매입과 아로마 환기 세팅으로 초기 비용 1,500만 원 아낀 이야기&quot;</a></li>
+<li><a href="#solution">[실전 체크리스트] 기구 수급 시 실패를 막는 3대 골임 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="vision"></a>1. [비전 창] 고품격 기구 세팅과 센스 있는 인프라가 회원 가치를 높인다</h2>
+<p>&quot;필라테스 대기구 브랜드가 너무 많은데 신품을 꼭 사야 할까요?&quot;<br>&quot;수업 공간에 들어섰을 때 감성을 자극하는 향기와 음악은 어떻게 세팅해야 할까요?&quot;</p>
+<p>아트·힐링 스튜디오의 핵심 가치는 <strong>&#39;수강생이 온전히 자신에게 집중할 수 있는 오감 만족 환경&#39;</strong>을 제공하는 것입니다. 신체 안전과 직결되는 대기구(리포머, 바렐, 체어, 캐딜락)와 발레 바(Barre)는 견고함과 정밀함을 검증해야 하며, 아로마 향기와 공기 순환, 풍부한 울림의 음향 스피커는 스튜디오의 고급스러운 인상을 완성합니다.</p>
+<p>3부에서는 초기 개원 예산을 대폭 아끼면서도 고급 감성을 유지하는 <strong>대기구 직거래 및 리퍼브 매입법, 전문 음향/아로마 환기 세팅, 소도구 알뜰 공동구매 노하우</strong>를 공개합니다.</p>
+<hr>
+<h2><a id="equipment-sourcing"></a>2. [기구 수급] 예산 40% 절감! 필라테스 대기구 &amp; 발레 바 공장 직거래 vs 리퍼브 전략</h2>
+<p>대기구 필라테스 6:1 그룹실과 개인 레슨실을 세팅할 때 신품 풀세트는 3,000만 원 이상의 부담이 발생하므로, <strong>국내 제조 공장 B2B 직거래</strong>나 <strong>전문 리퍼브 중고 채널</strong>을 조합하는 것이 영리합니다.</p>
+<blockquote>
+<h4>📐 대기구 &amp; 핵심 집기 수급 채널 및 체크 포인트</h4>
+<table>
+<thead>
+<tr>
+<th align="left">기구/집기 항목</th>
+<th align="left">필수 수급 품목 &amp; 규격</th>
+<th align="left">알뜰 수급 전략 및 점검 포인트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>필라테스 대기구</strong></td>
+<td align="left"><strong>리포머, 바렐, 체어, 캐딜락 (또는 캐포머)</strong></td>
+<td align="left"><strong>국내 가구 제조 공장 B2B 직거래</strong> (가죽 도색 선택 가능) 또는 폐업 리퍼브 전문업체 수급 (스프링 장력 및 로프 상태 검수)</td>
+</tr>
+<tr>
+<td align="left"><strong>성인/취미 발레 바</strong></td>
+<td align="left"><strong>월 마운트 고정식 원목 바 &amp; 이동식 알루미늄 바</strong></td>
+<td align="left">원목 손잡이 가시 마감 및 하부 고정 앵커 프레임 흔들림 점검</td>
+</tr>
+<tr>
+<td align="left"><strong>플라잉 요가 해먹</strong></td>
+<td align="left"><strong>고탄성 실크 해먹 &amp; 안전 카라비너 세트</strong></td>
+<td align="left">안전 하중 500kg 이상 정품 도매 수급 및 마모 주기 교체</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="acoustic-and-aroma"></a>3. [감성 인프라] 몰입감을 극대화하는 고음질 우퍼 음향 &amp; 아로마 공기청정 환기 설비</h2>
+<p>수강생들의 호흡과 동작 몰입을 유도하기 위해서는 공간 전체에 잔잔하게 울리는 <strong>멀티 천장 스피커</strong>와 땀 냄새를 즉시 없애는 <strong>공기청정 디퓨저 인프라</strong>가 필수입니다.</p>
+<blockquote>
+<h4>💡 감성 오감 인프라 세팅 3대 핵심 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>천장 매립형 블루투스 앰프 &amp; 분산 배치 4채널 스피커 세팅</strong>  </p>
+<ul>
+<li>한쪽 벽면에만 대형 스피커를 놓으면 음량이 편중됩니다. 천장 사각지대에 4개의 소형 우퍼 스피커를 분산 설치하여 은은한 공간 음향(Surround Sound)을 구현하세요.</li>
+</ul>
+</li>
+<li><p><strong>HVAC 공기순환 환기 덕트 + 대형 헤파필터 공기청정기</strong>  </p>
+<ul>
+<li>운동 중 수강생들의 이산화탄소와 땀 습기를 즉시 배출하도록 강제 급배기 환기팬을 시공하고 실평수 1.5배 용량의 공기청정기를 가동하세요.</li>
+</ul>
+</li>
+<li><p><strong>천연 천연 에센셜 오일 아로마 발향 디퓨저 세팅</strong>  </p>
+<ul>
+<li>인공 향료 대신 라벤더, 유칼립투스 등 천연 아로마 오일을 사용하는 가습 발향 디퓨저를 안내 데스크와 수강실 입구에 배치해 힐링 정체성을 부여하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="props-sourcing"></a>4. [소도구 알뜰 매입] 폼롤러, 요가 매트, 릴리즈 집기 공동구매 &amp; 품질 유지 노하우</h2>
+<p>수업에 대량으로 쓰이는 소도구는 소모품 성격이 강하므로, <strong>스포츠 도매 몰이나 원장 공동구매 커뮤니티</strong>를 활용하면 구매 비용을 50% 이상 절감할 수 있습니다.</p>
+<blockquote>
+<h4>⚙️ 소도구 필수 품목 &amp; 도매 수급 가이드</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>친환경 TPE/NBR 요가 매트 &amp; 루프 밴드</strong>  </p>
+<ul>
+<li>미끄럼 방지가 탁월한 6mm-8mm 친환경 TPE 매트를 20-30개 단위 대량 도매 수급하세요.</li>
+</ul>
+</li>
+<li><p><strong>EPP 고밀도 폼롤러 &amp; 짐볼 &amp; 마사지 볼</strong>  </p>
+<ul>
+<li>변형이 적은 EPP 재질 폼롤러와 내하중 방폭 짐볼을 골라 단체 주문하고, 마사지볼은 1:1 세트로 제공하세요.</li>
+</ul>
+</li>
+<li><p><strong>요가 블록 &amp; 서클 링 &amp; 발레 스트레칭 밴드</strong>  </p>
+<ul>
+<li>고밀도 EVA 요가 블록과 필라테스 서클 링은 색상을 베이지/파스텔 톤으로 통일하여 스튜디오 인테리어와 조화를 이루도록 하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="real-case"></a>5. [현장 인터뷰] &quot;대기구 리퍼브 매입과 아로마 환기 세팅으로 초기 비용 1,500만 원 아낀 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 30대 후반 J원장(서울 송파구, 필라테스 &amp; 요가 스튜디오 2년 차)의 실전 인터뷰</h4>
+<p><strong>Q. 대기구 수급 시 비용을 아낀 비결은 무엇인가요?</strong><br>&quot;유명 브랜드의 S급 폐업 리퍼브 대기구 6세트를 리퍼브 전문 업체를 통해 신품가 대비 45% 저렴하게 매입했습니다. 원목 상태와 가죽 패드만 가죽 염색으로 깨끗이 재단하니 수강생들은 새것으로 알고 있습니다.&quot;</p>
+<p><strong>Q. 수강생 만족도를 높인 최고의 시설 세팅은 무엇인가요?</strong><br>&quot;천장 분산 스피커에서 흘러나오는 잔잔한 음악과 들어서는 순간 느껴지는 아로마 향기입니다. 수강생들이 &#39;여기만 오면 마음이 차분해진다&#39;며 지인들을 소개해 주어 마케팅 비용 없이 만석을 채웠습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 체크리스트] 기구 수급 시 실패를 막는 3대 골임 수칙</h2>
+<ol>
+<li><strong>필라테스 대기구 구매 시 &#39;A/S 스프링 교체 보장&#39; 계약 체결</strong><br>스프링은 도중 소모되는 핵심 안전 부품이므로 1-2년 무상 보증 및 개별 스프링 수급이 언제든 가능한 국내 제조/유통사를 선택하세요.</li>
+<li><strong>발레 바 및 해먹 고정 부위 &#39;주 1회 안전 점검 일지&#39; 작성</strong><br>월 마운트 나사 풀림이나 해먹 카라비너 마모 상태를 매주 수요일 전 코치진이 점검하도록 자율 규정을 세우세요.</li>
+<li><strong>소도구 소독용 &#39;친환경 알코올 소독 스프레이 &amp; 건타월&#39; 상시 배치</strong><br>수업 종료 후 수강생이 직접 매트와 폼롤러를 소독하고 닦을 수 있도록 소독용품을 깔끔하게 진열해 위생 신뢰도를 높이세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 심신 치유와 예술의 만남! 요가·필라테스·발레·댄스 유망 분야 TOP 4</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-market-and-bep-guide">유망 종목 분석, 자유업 vs 체육시설업 vs 학원 법적 비교, BEP 산출</a></li>
+<li><strong>[2편] 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-location-guide">플라잉 요가 천장 보강, 댄스 스튜디오 음향 방음, 조명 및 피난 동선</a></li>
+<li><strong>[3편] 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우</strong><br>➔ 대기구 공장 직거래, 고급 우퍼 스피커 세팅, 소도구 알뜰 매입</li>
+<li><strong>[4편] 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-curriculum-guide">강사 자격 검증, 3.3% 비율제 노무 계약, 체형 분석 피드백</a></li>
+<li><strong>[5편] 인스타그램 감성 숏폼, 당근마켓 무료 체험 &amp; 네이버 예약 유치</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-marketing-guide">포토존 인스타 바이럴, 당근마켓 모객, 네이버 플레이스 체험단</a></li>
+<li><strong>[6편] 면세/과세 혼재 세무, 수강료 환불 규정 및 상해 영업배상책임보험</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-tax-and-safety-guide">과세/면세 세무 정산, 코치 노무 분쟁 예방, 낙상 상해 보험 및 안전 동의서</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 중고 필라테스 대기구를 구매할 때 꼭 확인해야 할 결함은 무엇인가요?</strong><br>A1. 캐리지(Carriage)의 바퀴 레일 구름 상태, 캐리지 가죽 찢어짐, 도킹 스프링의 미세 균열 및 녹 발생 여부를 반드시 직접 시연해 확인해야 합니다. 프레임이 원목인 경우 목재 균열이나 비틀림이 없는지 수평계로 측정해 보는 것이 좋습니다.</p>
+<p><strong>Q2. 소형 스튜디오인데 대형 공기청정기 대신 소형 공기청정기 여러 대를 놓아도 될까요?</strong><br>A2. 30평 이상의 공간에서는 소형 여러 대보다 <strong>대형 강력 헤파필터 공기청정기 1~2대</strong>와 <strong>천장 환기팬</strong>을 결합하는 것이 공기 순환율 측면에서 훨씬 우수합니다. 운동 시 발생하는 미세먼지와 이산화탄소를 빠르게 외부로 배출해야 수강생들이 답답함을 느끼지 않습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/art-healing-studio-equipment-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 & 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우",
+          "item": "https://rework5060.com/art-healing-studio-equipment-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[아트·힐링 스튜디오 창업 가이드] ③ 기구 수급 & 시설 세팅: 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우",
+      "image": [
+        "https://rework5060.com/images/uploads/art-healing-studio-equipment-guide.jpg"
+      ],
+      "datePublished": "2027-03-10T12:00:00+09:00",
+      "dateModified": "2027-03-10T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "필라테스 대기구(리포머/바렐/체어) 공장 직거래 및 리퍼브 중고 수급법, 천장 우퍼 스피커 & 아로마 디퓨저 세팅, 요가 매트/소도구 알뜰 매입 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

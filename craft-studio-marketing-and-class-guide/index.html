@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="공예 스튜디오의 원데이 클래스 모객 및 단골 전환 노하우를 해부합니다. 당근마켓 동네소식과 네이버 플레이스를 활용한 동네 밀착 홍보, 2시간 완성 타깃별 커리큘럼 구성, 수강생 만족도를 높여 정규반으로 전환하는 감성 소통법을 완벽 정리합니다.">
+  <link rel="canonical" href="https://rework5060.com/craft-studio-marketing-and-class-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략 - 시니어내일포럼">
+  <meta property="og:description" content="공예 스튜디오의 원데이 클래스 모객 및 단골 전환 노하우를 해부합니다. 당근마켓 동네소식과 네이버 플레이스를 활용한 동네 밀착 홍보, 2시간 완성 타깃별 커리큘럼 구성, 수강생 만족도를 높여 정규반으로 전환하는 감성 소통법을 완벽 정리합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/craft-studio-marketing-and-class-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/craft-studio-marketing-and-class-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략">
+  <meta name="twitter:description" content="공예 스튜디오의 원데이 클래스 모객 및 단골 전환 노하우를 해부합니다. 당근마켓 동네소식과 네이버 플레이스를 활용한 동네 밀착 홍보, 2시간 완성 타깃별 커리큘럼 구성, 수강생 만족도를 높여 정규반으로 전환하는 감성 소통법을 완벽 정리합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/craft-studio-marketing-and-class-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) & 모객 100% 원데이 클래스 운영 전략","description":"공예 스튜디오의 원데이 클래스 모객 및 단골 전환 노하우를 해부합니다. 당근마켓 동네소식과 네이버 플레이스를 활용한 동네 밀착 홍보, 2시간 완성 타깃별 커리큘럼 구성, 수강생 만족도를 높여 정규반으로 전환하는 감성 소통법을 완벽 정리합니다.","image":["https://rework5060.com/images/uploads/craft-studio-marketing-and-class-guide.jpg"],"datePublished":"2027-02-23","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/craft-studio-marketing-and-class-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) & 모객 100% 원데이 클래스 운영 전략","item":"https://rework5060.com/craft-studio-marketing-and-class-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-02-23</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 33분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/craft-studio-marketing-and-class-guide.jpg" class="article-thumb" alt="[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 오픈만 하면 오지 않는다, &#39;지역 밀착형 감성 마케팅&#39;의 힘</a></li>
+<li><a href="#local-marketing">1단계: 동네 주민의 발길을 사로잡는 3대 홍보 채널 (당근마켓·네이버 플레이스·인스타그램)</a></li>
+<li><a href="#curriculum-design">2단계: 실패 없는 2시간 타깃별(커플·주부·키즈) 원데이 클래스 커리큘럼 구성법</a></li>
+<li><a href="#retention-secrets">3단계: 재방문율과 정규반 전환율을 80%로 올리는 감성 서비스 &amp; 사진 연출 화법</a></li>
+<li><a href="#real-case">현장 실전 사례: &quot;인스타그램만 하다 지친 원장이 당근마켓과 포토존 서비스로 만석 달성한 이야기&quot;</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 수강생 모객을 2배로 늘리는 3대 실전 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 오픈만 하면 오지 않는다, &#39;지역 밀착형 감성 마케팅&#39;의 힘</h2>
+<p>&quot;공방에 예쁜 작품을 진열해 두었는데, 왜 원데이 클래스 수강생 문의가 없을까요?&quot;</p>
+<p>공방 창업 후 가장 크게 당황하는 순간은 정성껏 준비한 클래스 스케줄이 비어있을 때입니다. 특히 대형 광고비를 쓰기 어려운 소형 스튜디오일수록 대대적인 유료 광고보다 <strong>&#39;걸어서 방문할 수 있는 동네 주민&#39;</strong>과 <strong>&#39;특별한 날 힐링을 원하는 지역 수강생&#39;</strong>을 정확히 타깃팅하는 감성 마케팅이 핵심입니다.</p>
+<p>5060 시니어 여성 원장님의 섬세함과 따뜻함은 수강생들에게 큰 편안함을 줍니다. 5부에서는 비용 부담 없는 지역 밀착형 홍보 채널 활용법부터 수강생의 감동을 끌어내는 원데이 클래스 운영 및 정규반 전환 기술을 다룹니다.</p>
+<hr>
+<h2><a id="local-marketing"></a>2. 1단계: 동네 주민의 발길을 사로잡는 3대 홍보 채널 (당근마켓·네이버 플레이스·인스타그램)</h2>
+<p>공방 수강생의 70%는 걸어서 오거나 차량으로 15분 이내 거리에 거주하는 지역 주민입니다.</p>
+<blockquote>
+<h4>📐 공방 모객 효과 최상! 3대 마케팅 채널 활용 가이드</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>당근마켓 &#39;동네소식&#39; &amp; 비즈프로필 등록</strong>  </p>
+<ul>
+<li>공방 인근 아파트 단지 주민을 대상으로 &#39;주부 힐링 오전 클래스&#39;, &#39;주말 아이와 함께 만드는 캔들&#39; 등의 이벤트 글을 올리세요. &#39;첫 방문 10% 할인 쿠폰&#39;을 첨부하면 문의가 크게 늘어납니다.</li>
+</ul>
+</li>
+<li><p><strong>네이버 플레이스지도 등록 &amp; &#39;네이버 예약&#39; 연동</strong>  </p>
+<ul>
+<li>수강생이 &#39;지역명 + 공방&#39; 또는 &#39;지역명 + 원데이 클래스&#39;를 검색할 때 최상단에 노출되도록 상호와 대표 작품 사진을 정갈하게 등록하고, 네이버 예약을 연동해 즉시 결제가 가능하게 만드세요.</li>
+</ul>
+</li>
+<li><p><strong>지역 키워드 기반 인스타그램 피드 연출</strong>  </p>
+<ul>
+<li>거창한 디자인 피드보다 <strong>[따뜻한 햇살 아래 완성된 작품 + 수강생의 제작 과정 샷]</strong>을 매일 1장씩 업로드하세요. 해시태그에 <code>#동네이름공방</code>, <code>#동네이름원데이클래스</code>를 포함하는 것이 포인트입니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="curriculum-design"></a>3. 2단계: 실패 없는 2시간 타깃별(커플·주부·키즈) 원데이 클래스 커리큘럼 구성법</h2>
+<p>원데이 클래스는 수강생이 지치지 않고 <strong>&#39;2시간 이내에 고품질 작품을 완성&#39;</strong>하여 만족감을 느끼게 만드는 것이 성패를 가릅니다.</p>
+<blockquote>
+<h4>⚙️ 타깃별 원데이 클래스 커리큘럼 기획 표</h4>
+<table>
+<thead>
+<tr>
+<th align="left">타깃 구분</th>
+<th align="left">추천 수업 아이템</th>
+<th align="left">타깃 맞춤형 운영 핵심 포인트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>주부 / 시니어 힐링반</strong></td>
+<td align="left">천연비누, 조향, 라탄 소품, 자수</td>
+<td align="left"><strong>평일 오전 타임(10:30~12:30)</strong> 운영, 차 한 잔과 함께 다정한 담소를 나눌 수 있는 포근한 분위기 조성</td>
+</tr>
+<tr>
+<td align="left"><strong>MZ 커플 데이트반</strong></td>
+<td align="left">커플 캔들, 가죽 카드지갑, 레진 코스터</td>
+<td align="left"><strong>주말 및 저녁 타임</strong> 운영, 서로의 작품을 만들어 선물하는 이벤트 요소와 인증샷 포토존 연출</td>
+</tr>
+<tr>
+<td align="left"><strong>초등 / 키즈 체험반</strong></td>
+<td align="left">석고방향제 채색, 키링 만들기, 비누 조물락</td>
+<td align="left"><strong>방학 및 토요일 오전</strong> 운영, 위험한 가열 기구 사용을 배제하고 안전한 도구 위주로 구성</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="retention-secrets"></a>4. 3단계: 재방문율과 정규반 전환율을 80%로 올리는 감성 서비스 &amp; 사진 연출 화법</h2>
+<p>단순히 작품 만드는 법만 가르치는 공방은 재방문이 어렵습니다. <strong>&#39;공간에서의 특별한 경험&#39;</strong>을 선물해야 단골이 됩니다.</p>
+<blockquote>
+<h4>💡 수강생 감동 및 정규반 전환 3대 감성 소통 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>웰컴 드링크와 감성 음악이 흐르는 첫인상</strong>  </p>
+<ul>
+<li>클래스 시작 전 수강생이 공방에 들어서면 따뜻한 허브티나 원두커피 등 웰컴 드링크를 대접하고 잔잔한 잔잔한 음악을 틀어 긴장을 풀어주세요.</li>
+</ul>
+</li>
+<li><p><strong>수강생 인스타 감성 &#39;인생 작품 사진&#39; 촬영 서비스</strong>  </p>
+<ul>
+<li>수업 마무리에 공방 포토존에서 수강생의 작품을 예쁘게 구도 잡아 스마트폰으로 찍어준 뒤, 보정본을 에어드랍이나 카카오톡으로 전송해 주세요. 만족도가 폭발적으로 상승합니다.</li>
+</ul>
+</li>
+<li><p><strong>자연스러운 정규반/자격증반 안내 화법</strong>  </p>
+<ul>
+<li>&quot;오늘 손재주가 정말 뛰어나시네요. 다음 단계인 정규반에서는 더 깊이 있는 기법을 배우실 수 있어요&quot;라며 완성작을 칭찬함과 동시에 자연스럽게 다음 클래스 혜택을 안내하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="real-case"></a>5. 현장 실전 사례: &quot;인스타그램만 하다 지친 원장이 당근마켓과 포토존 서비스로 만석 달성한 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 50대 중반 H원장(경기도 용인시, 조향&amp;캔들 공방 2년 차)의 진솔한 고백</h4>
+<p>&quot;공방을 열고 매일 밤 인스타그램에 사진을 올리고 해시태그를 달았지만, 막상 예약으로 이어지는 건 한 달에 몇 건 안 됐습니다.&quot;</p>
+<ul>
+<li><strong>1. 당근마켓 &#39;우리 동네 힐링 공방&#39; 소식글 전환</strong><br>&quot;멀리서 오길 기대하기보다 당근마켓 동네소식에 &#39;자녀 등교 후 나만의 향수 만들기 주부 클래스&#39; 글을 올렸더니, 바로 그주에 동네 주민 8명이 신청을 했습니다.&quot;</li>
+<li><strong>2. 포토존 사진 전송과 웰컴 티 서비스의 위력</strong><br>&quot;수업 때 따뜻한 차를 내어드리고 완성된 향수병을 예쁜 조명 포토존에서 찍어서 카톡으로 보내드렸더니, 수강생들이 자기 인스타그램과 동네 맘카페에 자발적으로 후기를 써주었습니다.&quot;</li>
+<li><strong>3. 원데이 수강생의 40%가 정규반으로 전환</strong><br>&quot;소소한 정성에 감동받은 수강생들이 친구를 데리고 재방문하거나 정규 자격증반을 등록하면서, 지금은 한 달 전 예약이 마감되는 알짜 공방으로 자리 잡았습니다.&quot;</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. 전문가 한 끗 솔루션: 수강생 모객을 2배로 늘리는 3대 실전 수칙</h2>
+<ol>
+<li><strong>네이버 예약 후기 작성 시 &#39;미니 소품 증정&#39; 이벤트</strong><br>네이버 예약을 이용한 수강생이 현장에서 텍스트/사진 후기를 남겨주면 작은 석고방향제나 미니 비누를 선물하여 매장 평점 리뷰를 누적하세요.</li>
+<li><strong>2인 이상 동반 예약 시 수강료 할인 패키지 제공</strong><br>&quot;친구/연인/엄마와 함께 오면 10% 할인&quot; 혜택을 제시하면 1인 수강생이 자연스럽게 지인을 동반하여 예약 인원이 2배로 늘어납니다.</li>
+<li><strong>수업 후 3일 이내 &#39;감사 안부 메시지&#39; 발송</strong><br>&quot;만드신 작품은 예쁘게 잘 사용하고 계시나요?&quot;라는 안부 문자와 함께 작품 관리 팁을 보내주면 감동적인 원장의 세심함이 기억에 남게 됩니다.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션</strong><br>➔ <a href="https://rework5060.com/craft-studio-startup-bep-guide">시니어 유망 공예 종목, 3대 수익 구조, 5~10평 소형 공방 BEP 정밀 산출</a></li>
+<li><strong>[2편] 상가 임대 vs 공유 공방 vs 홈클래스 비교 및 사업자 등록·행정 요건</strong><br>➔ <a href="https://rework5060.com/craft-studio-location-and-permit-guide">공간별 장단점, 간이과세 선택, KC 인증 및 화장품 제조업 법적 등록</a></li>
+<li><strong>[3편] 감성 아틀리에 인테리어 &amp; 필수 작업 집기 및 원자재 알뜰 세팅법</strong><br>➔ <a href="https://rework5060.com/craft-studio-interior-and-equipment-guide">셀프 인스타 감성 인테리어, 수도·환기 시설 체크, 동대문·방산시장 도매 수급</a></li>
+<li><strong>[4편] 네이버 스마트스토어 &amp; 아이디어스 연계 소품 판매 및 단체 출강 유치법</strong><br>➔ <a href="https://rework5060.com/craft-studio-sales-and-lecture-guide">아이디어스 입점 포트폴리오, 학교·기업 출강 제안서, 파손 없는 패키징</a></li>
+<li><strong>[5편] SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략</strong><br>➔ 당근마켓 동네소식 활용, 원데이 클래스 커리큘럼, 포토존 촬영 감성 소통</li>
+<li><strong>[6편] 공방 원장이 알아야 할 배상책임보험, 현금영수증 &amp; 세무·절세 가이드</strong><br>➔ <a href="https://rework5060.com/craft-studio-tax-and-insurance-guide">공방 영업배상책임보험, 현금영수증 의무발행, 적격증빙 보관 및 소득세 절세</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 인스타그램을 처음 해보는 50대인데 게시글을 매일 올려야 하나요?</strong><br>A1. 매일 글을 올릴 필요는 없습니다. 주 2-3회 정도 정갈하게 정리된 수강생 작품 사진과 짧은 수업 스토리를 올리는 것으로 충분합니다. 억지로 인스타그램에 많은 시간을 쓰기보다 당근마켓 동네소식과 네이버 플레이스 관리에 더 집중하는 것이 동네 수강생 모객에 훨씬 효과적입니다.</p>
+<p><strong>Q2. 원데이 클래스 당일 노쇼(No-Show)를 방지하는 방법이 있나요?</strong><br>A2. 사전 구두 예약만 받을 경우 노쇼 확률이 높습니다. 반드시 <strong>&#39;선입금 시스템(네이버 예약 결제 또는 계좌이체 예약금 50% 이상)&#39;</strong>을 도입하고, 수업 1일 전 안내 문자(주차, 오시는 길)를 발송하여 노쇼를 사전 차단해야 합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/craft-studio-marketing-and-class-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) & 모객 100% 원데이 클래스 운영 전략",
+          "item": "https://rework5060.com/craft-studio-marketing-and-class-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[시니어 여성 창업 완벽 가이드] ⑤ SNS 감성 마케팅(인스타그램·당근마켓) & 모객 100% 원데이 클래스 운영 전략",
+      "image": [
+        "https://rework5060.com/images/uploads/craft-studio-marketing-and-class-guide.jpg"
+      ],
+      "datePublished": "2027-02-23T12:00:00+09:00",
+      "dateModified": "2027-02-23T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "지역 밀착형 마케팅, 당근마켓 및 네이버 플레이스 소통, 2시간 타깃별 원데이 클래스 커리큘럼, 정규반 전환 감성 화법 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 안전 시공법 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="수십 년 경력의 어린이 체육 마스터가 전하는 키즈 스포츠 센터 인테리어 지침서입니다. 50mm 고밀도 친환경 매트 시공, 벽면 360도 쿠션, 학부모 라운지 유리 파티션, 대용량 덕트 환기 및 UV 교구 소독 존 세팅법을 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/kids-sports-master-interior-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 안전 시공법 - 시니어내일포럼">
+  <meta property="og:description" content="수십 년 경력의 어린이 체육 마스터가 전하는 키즈 스포츠 센터 인테리어 지침서입니다. 50mm 고밀도 친환경 매트 시공, 벽면 360도 쿠션, 학부모 라운지 유리 파티션, 대용량 덕트 환기 및 UV 교구 소독 존 세팅법을 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/kids-sports-master-interior-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/kids-sports-master-interior-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 안전 시공법">
+  <meta name="twitter:description" content="수십 년 경력의 어린이 체육 마스터가 전하는 키즈 스포츠 센터 인테리어 지침서입니다. 50mm 고밀도 친환경 매트 시공, 벽면 360도 쿠션, 학부모 라운지 유리 파티션, 대용량 덕트 환기 및 UV 교구 소독 존 세팅법을 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/kids-sports-master-interior-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 & 안전 시공법","description":"수십 년 경력의 어린이 체육 마스터가 전하는 키즈 스포츠 센터 인테리어 지침서입니다. 50mm 고밀도 친환경 매트 시공, 벽면 360도 쿠션, 학부모 라운지 유리 파티션, 대용량 덕트 환기 및 UV 교구 소독 존 세팅법을 공개합니다.","image":["https://rework5060.com/images/uploads/kids-sports-master-interior-guide.jpg"],"datePublished":"2027-03-21","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/kids-sports-master-interior-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 & 안전 시공법","item":"https://rework5060.com/kids-sports-master-interior-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 안전 시공법</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-21</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 33분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/kids-sports-master-interior-guide.jpg" class="article-thumb" alt="[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 안전 시공법">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 키즈 체육관 인테리어의 본질: &#39;안전성&#39;과 &#39;학부모 시각적 안심&#39;의 조화</a></li>
+<li><a href="#safety-mat-and-cushion">[충격 흡수 &amp; 충돌 방지] 50mm 고밀도 친환경 안전 매트 &amp; 벽면·기둥 360도 안전 쿠션 시공법</a></li>
+<li><a href="#parents-lounge">[시각적 신뢰 연출] 통유리 파티션 &amp; 음향 차단 설계의 학부모 관람존(Parents Lounge)</a></li>
+<li><a href="#hygiene-and-ventilation">[위생 &amp; 환경 인프라] 대용량 덕트 환기 시스템 &amp; 자외선(UV) 교구 소독 존 구축</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;인테리어 시공 시 사고와 재공사를 막는 3대 체크포인트&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 완벽한 안전 감성 키즈 공간을 위한 3대 골임 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 키즈 체육관 인테리어의 본질: &#39;안전성&#39;과 &#39;학부모 시각적 안심&#39;의 조화</h2>
+<p>&quot;아이들이 넘어지거나 벽에 부딪혀도 다치지 않는 완벽한 충격 흡수 바닥재를 어떻게 골라야 할까요?&quot;<br>&quot;학부모들이 수업 과정을 편안하게 관람하면서도 아이들의 고함이나 비명 소리로 소란스럽지 않은 대기 공간은 어떻게 연출해야 하나요?&quot;</p>
+<p>수십 년간 유아·어린이 체육 현장을 지도하고 시설을 설계하며 내린 결론은, <strong>키즈 체육관의 인테리어는 단순한 미적 연출이 아니라 &#39;아이들의 안전을 지키는 과학이자 학부모의 신뢰를 확보하는 마케팅 도구&#39;</strong>라는 점입니다.</p>
+<p>아이들은 동작의 제어력이 성인보다 부족해 순식간에 구조물에 부딪히거나 낙상 사고가 발생할 수 있습니다. 반면 학부모들은 관람석에서 우리 아이가 얼마나 안전한 환경에서 전문적인 교육을 받는지 정밀하게 관찰합니다. 이번 2부에서는 사고율을 제로로 낮추고 학부모 팬덤을 형성하는 감성 공간 설계 기술을 완벽하게 공개합니다.</p>
+<hr>
+<h2><a id="safety-mat-and-cushion"></a>2. [충격 흡수 &amp; 충돌 방지] 50mm 고밀도 친환경 안전 매트 &amp; 벽면·기둥 360도 안전 쿠션 시공법</h2>
+<p>아이들이 마음껏 뛰어놀고 구르더라도 관절에 무리가 가지 않으며, 낙상 시 충격을 완전히 흡수하는 바닥재와 벽면 감싸기 작업은 가장 우선되어야 하는 핵심 인프라입니다.</p>
+<blockquote>
+<h4>🏆 키즈 안심 자재 및 시공 비교 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">공간 및 설비</th>
+<th align="left">필수 추천 스펙 &amp; 자재</th>
+<th align="left">시공 팁 및 마스터의 조언</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>바닥 안전 매트</strong></td>
+<td align="left"><strong>50mm 고밀도 EVA/PE 가교 폼 + 친환경 PU 가죽 마감</strong></td>
+<td align="left">매트 사이 틈새로 먼지가 들어가지 않도록 <strong>무봉제 열가열 밀착 시공</strong> 필수</td>
+</tr>
+<tr>
+<td align="left"><strong>벽면 &amp; 기둥 쿠션</strong></td>
+<td align="left"><strong>높이 1.5m 이상 360도 고밀도 스펀지 안전 쿠션</strong></td>
+<td align="left">모서리 라운딩 처리 및 아이들이 손으로 뜯지 못하도록 하단부 내구성 보강</td>
+</tr>
+<tr>
+<td align="left"><strong>천장 &amp; 구조물</strong></td>
+<td align="left"><strong>천장 노출형 빔 패딩 보강 &amp; 안전 그물망</strong></td>
+<td align="left">점프/트램폴린 동작 시 천장 구조물 부상을 막기 위한 유효 높이 최소 3m 확보</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="parents-lounge"></a>3. [시각적 신뢰 연출] 통유리 파티션 &amp; 음향 차단 설계의 학부모 관람존(Parents Lounge)</h2>
+<p>학부모가 수업 과정을 실시간으로 지켜보며 안심할 수 있는 대기 공간은 재등록률을 결정짓는 핵심 접점입니다.</p>
+<blockquote>
+<h4>💡 학부모 관람존(Parents Lounge) 설계 3대 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>이중 강화 접합 유리(12mm 이상) 파티션으로 소음 차단 및 시야 확보</strong>  </p>
+<ul>
+<li>아이들의 소음이나 공 튕기는 소리가 관람존으로 넘어오지 않도록 음향 차단 방음 유리를 시공하되, 시야 방해 요소(프레임)를 최소화하세요.</li>
+</ul>
+</li>
+<li><p><strong>카페형 워킹 데스크 &amp; 스마트폰 충전 단자 세팅</strong>  </p>
+<ul>
+<li>대기 시간 동안 학부모가 노트북이나 스마트폰 업무를 볼 수 있도록 바 테이블과 콘센트, 쾌적한 원목 의자를 배치하세요.</li>
+</ul>
+</li>
+<li><p><strong>무료 원두커피 머신 &amp; 웰컴 디스펜서 비치</strong>  </p>
+<ul>
+<li>단순한 기다림의 시간이 아닌 &#39;원내에서의 힐링 시간&#39;이 되도록 정갈한 음료 서비스를 준비하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="hygiene-and-ventilation"></a>4. [위생 &amp; 환경 인프라] 대용량 덕트 환기 시스템 &amp; 자외선(UV) 교구 소독 존 구축</h2>
+<p>성인보다 호흡수가 많고 면역력이 약한 아이들을 위해 체육관 내부의 공기질 관리와 사용 교구의 위생 관리는 필수적입니다.</p>
+<blockquote>
+<h4>⚙️ 위생 및 환기 인프라 구축 3대 원칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>시간당 6회 이상 공기 순환이 가능한 &#39;대용량 강제 급배기 덕트&#39; 설치</strong>  </p>
+<ul>
+<li>아이들이 격렬하게 움직일 때 발생하는 이산화탄소와 미세먼지를 외부로 신속히 배출하고 신선한 공기를 유입시키세요.</li>
+</ul>
+</li>
+<li><p><strong>전용 &#39;자외선(UV-C) 교구 소독 보관장&#39; 오픈형 세팅</strong>  </p>
+<ul>
+<li>수업에 사용된 공, 밸런스 보드, 폼롤러 등을 수업 후 즉시 소독장에 넣어 관리하는 모습을 학부모가 볼 수 있게 배치하세요.</li>
+</ul>
+</li>
+<li><p><strong>항균 바닥 청소 로봇 &amp; 미세먼지 측정 디스플레이 비치</strong>  </p>
+<ul>
+<li>관람존 벽면에 실시간 초미세먼지 및 공기질 지수를 보여주는 모니터를 비치하여 청정 환경을 입증하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;인테리어 시공 시 사고와 재공사를 막는 3대 체크포인트&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 수십 개 키즈 체육관 현장 공사를 총괄하며 정리한 체크리스트</h4>
+<ul>
+<li><p><strong>첫 번째 체크: &quot;안전 매트 자재의 어린이제품안전특별법(KC인증) 필증을 확인했는가?&quot;</strong><br>➔ 저가형 매트는 프탈레이트계 가소제나 유해 물질이 방출될 수 있습니다. 반드시 유해 물질 불검출 KC 인증을 받은 친환경 자재인지 서류를 확인하세요.</p>
+</li>
+<li><p><strong>두 번째 체크: &quot;출입문 및 화장실 문에 &#39;손끼임 방지 고무 패킹&#39;을 전면 시공했는가?&quot;</strong><br>➔ 아이들의 가장 흔한 손가락 상해 사고는 출입문 틈새 손끼임입니다. 모든 강화유리문과 목재문에 손끼임 방지 장치를 필수 시공하세요.</p>
+</li>
+<li><p><strong>세 번째 체크: &quot;학부모 관람존과 수강실 바닥의 단차(문턱)를 완전히 없앴는가?&quot;</strong><br>➔ 문턱이 있으면 뛰어다니는 아이들이 걸려 넘어지거나 음료를 들고 이동하는 학부모가 발을 삐끗할 수 있습니다. 전체 평면의 바닥 단차를 제로(Zero)로 맞추세요.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 완벽한 안전 감성 키즈 공간을 위한 3대 골임 수칙</h2>
+<ol>
+<li><strong>매트 시공 후 48시간 이상 환기 및 냄새 제거(Bake-Out) 실시</strong><br>개원 전 보일러 및 온풍기를 가동하여 자재 잔여 냄새를 완전히 배출시킨 후 수강생을 맞이하세요.</li>
+<li><strong>모든 벽면 기둥의 각진 모서리에 &#39;초고밀도 L자형 고무 가드&#39; 부착</strong><br>안전 쿠션이 미처 덮지 못하는 사각지대 및 스위치 주변 모서리까지 이중 보호 장치를 세팅하세요.</li>
+<li><strong>학부모 관람존에 &#39;수업 안내 모니터 &amp; 실시간 CCTV 모니터&#39; 설치</strong><br>유리창으로 보이지 않는 사각지대까지 카메라로 관람존 모니터에 송출하여 완벽한 신뢰감을 전달하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 학술 이론과 현장을 결합한 키즈 체육 정체성 수립 &amp; 상권 분석법</strong><br>➔ <a href="https://rework5060.com/kids-sports-master-concept-and-location-guide">단순 놀이 체육에서 하이엔드 전환, 초품아·유치원 상권 분석, 학부모 브랜딩</a></li>
+<li><strong>[2편] 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 &amp; 매트/교구 시공법</strong><br>➔ 50mm 고밀도 안전 매트, 학부모 라운지 유리 파티션, 환기 &amp; 위생 시스템</li>
+<li><strong>[3편] 3세 유아부터 17세 청소년까지: 뇌 발달 &amp; 성장판 자극 맞춤형 시퀀스</strong><br>➔ <a href="https://rework5060.com/kids-sports-master-curriculum-guide">연령별 감각통합, 키성장 트램폴린, 체성분 및 평발/거북목 측정 리포트</a></li>
+<li><strong>[4편] 학부모를 사로잡는 보이스·태도 검증 면접법 &amp; 강사 교육 프로토콜</strong><br>➔ <a href="https://rework5060.com/kids-sports-master-instructor-guide">15분 아이 눈높이 데모 수업, 3분 학부모 브리핑 훈련, 프리랜서 노무 계약</a></li>
+<li><strong>[5편] 당근마켓 무료 체험, 등하원 차량 동선 확보 &amp; 재등록률 95% 리텐션</strong><br>➔ <a href="https://rework5060.com/kids-sports-master-marketing-guide">노란색 셔틀 오퍼레이션, 체형 측정 체험권, 매월 성장 성과 리포트</a></li>
+<li><strong>[6편] 키즈 체육관 허가법, 100% 안전사고 대처 &amp; 영업배상책임보험</strong><br>➔ <a href="https://rework5060.com/kids-sports-master-risk-guide">체육시설업 인허가 구분, 골든타임 응급 매뉴얼, 키즈 전용 배상보험</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 50mm 안전 매트 시공 시 청소와 관리가 어렵지 않나요? 아이들이 침이나 음료를 쏟으면 어떻게 하나요?</strong><br>A1. 표면이 발수 처리된 친환경 PU 가죽으로 마감된 매트를 선택하면 음료나 땀이 내부로 침투하지 않습니다. 매일 수업 종료 후 친환경 소독 에탄올을 이용한 습식 청소 로봇을 가동하고, 주 1회 자외선 살균 소독을 진행하면 청결한 상태를 완벽하게 유지할 수 있습니다.</p>
+<p><strong>Q2. 인테리어 예산이 부족할 때 가장 먼저 아껴야 할 항목과 절대 아끼면 안 되는 항목은 무엇인가요?</strong><br>A2. 천장 화려한 조명이나 고급 대리석 자재 등 단순 장식 비용은 아끼더라도, <strong>바닥 50mm 고밀도 매트, 벽면 360도 안전 쿠션, 그리고 이중 강화 방음 유리</strong>에는 절대로 예산을 줄여서는 안 됩니다. 안전 인프라의 부실은 즉각적인 상해 사고와 학부모 이탈로 이어지기 때문입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/kids-sports-master-interior-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 & 안전 시공법",
+          "item": "https://rework5060.com/kids-sports-master-interior-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[어린이 체육 창업 마스터 클래스] ② 아이는 안전하고 학부모는 신뢰하는 키즈 체육관 공간 설계 & 안전 시공법",
+      "image": [
+        "https://rework5060.com/images/uploads/kids-sports-master-interior-guide.jpg"
+      ],
+      "datePublished": "2027-03-21T12:00:00+09:00",
+      "dateModified": "2027-03-21T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "수십 년 경력의 어린이 체육 마스터가 전하는 키즈 스포츠 센터 인테리어 실전 가이드. 50mm 안전 매트, 360도 벽면 쿠션, 학부모 라운지 및 환기·소독 시스템."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

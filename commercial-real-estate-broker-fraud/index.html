@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[시니어 창업·투자 잔혹사] ④ &quot;대기업 브랜드 입점 확정!&quot;… 권리금 뻥튀기와 허위 상권에 낚인 사장님 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="창업 컨설팅업체의 \&quot;유명 프랜차이즈 및 대기업 브랜드 입점이 확정되어 있다\&quot;는 말만 믿고 높은 권리금과 분양가를 치르고 상가를 임차했던 60대 은퇴자. 개업 후 입점 약속은 거짓으로 드러났고, 유동인구가 없는 유령 상권에서 손실을 입었습니다. 상가 컨설팅 사기 수법과 입점 의향서(LOI)의 허구성, 상권 파악 프로세스를 분석합니다.">
+  <link rel="canonical" href="https://rework5060.com/commercial-real-estate-broker-fraud">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[시니어 창업·투자 잔혹사] ④ &quot;대기업 브랜드 입점 확정!&quot;… 권리금 뻥튀기와 허위 상권에 낚인 사장님 - 시니어내일포럼">
+  <meta property="og:description" content="창업 컨설팅업체의 \&quot;유명 프랜차이즈 및 대기업 브랜드 입점이 확정되어 있다\&quot;는 말만 믿고 높은 권리금과 분양가를 치르고 상가를 임차했던 60대 은퇴자. 개업 후 입점 약속은 거짓으로 드러났고, 유동인구가 없는 유령 상권에서 손실을 입었습니다. 상가 컨설팅 사기 수법과 입점 의향서(LOI)의 허구성, 상권 파악 프로세스를 분석합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/commercial-real-estate-broker-fraud.jpg">
+  <meta property="og:url" content="https://rework5060.com/commercial-real-estate-broker-fraud">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[시니어 창업·투자 잔혹사] ④ &quot;대기업 브랜드 입점 확정!&quot;… 권리금 뻥튀기와 허위 상권에 낚인 사장님">
+  <meta name="twitter:description" content="창업 컨설팅업체의 \&quot;유명 프랜차이즈 및 대기업 브랜드 입점이 확정되어 있다\&quot;는 말만 믿고 높은 권리금과 분양가를 치르고 상가를 임차했던 60대 은퇴자. 개업 후 입점 약속은 거짓으로 드러났고, 유동인구가 없는 유령 상권에서 손실을 입었습니다. 상가 컨설팅 사기 수법과 입점 의향서(LOI)의 허구성, 상권 파악 프로세스를 분석합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/commercial-real-estate-broker-fraud.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[시니어 창업·투자 잔혹사] ④ \"대기업 브랜드 입점 확정!\"… 권리금 뻥튀기와 허위 상권에 낚인 사장님","description":"창업 컨설팅업체의 \\\"유명 프랜차이즈 및 대기업 브랜드 입점이 확정되어 있다\\\"는 말만 믿고 높은 권리금과 분양가를 치르고 상가를 임차했던 60대 은퇴자. 개업 후 입점 약속은 거짓으로 드러났고, 유동인구가 없는 유령 상권에서 손실을 입었습니다. 상가 컨설팅 사기 수법과 입점 의향서(LOI)의 허구성, 상권 파악 프로세스를 분석합니다.","image":["https://rework5060.com/images/uploads/commercial-real-estate-broker-fraud.jpg"],"datePublished":"2026-12-17","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/commercial-real-estate-broker-fraud#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[시니어 창업·투자 잔혹사] ④ \"대기업 브랜드 입점 확정!\"… 권리금 뻥튀기와 허위 상권에 낚인 사장님","item":"https://rework5060.com/commercial-real-estate-broker-fraud"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[시니어 창업·투자 잔혹사] ④ &quot;대기업 브랜드 입점 확정!&quot;… 권리금 뻥튀기와 허위 상권에 낚인 사장님</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-12-17</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 32분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/commercial-real-estate-broker-fraud.jpg" class="article-thumb" alt="[시니어 창업·투자 잔혹사] ④ &quot;대기업 브랜드 입점 확정!&quot;… 권리금 뻥튀기와 허위 상권에 낚인 사장님">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;대기업 유명 카페 들어온다더니, 6개월째 문 닫힌 유령 상가입니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - &quot;수익률 10% 보장&quot;… 허위 LOI와 권리금 뻥튀기의 덫</a></li>
+<li><a href="#substance">2단계: 실체(Substance) - 컨설팅 브로커들이 은퇴자를 낚는 3대 허위 마케팅</a></li>
+<li><a href="#action">3단계: 대처 및 법적 대응(Action) - 기망 행위에 의한 계약 취소 및 손해배상 청구</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: &#39;유령 상권&#39;을 피하기 위한 상가 현장 검증 3대 원칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;대기업 유명 카페 들어온다더니, 6개월째 문 닫힌 유령 상가입니다&quot;</h2>
+<p>30년 직장 생활을 마치고 인생 2막을 준비하던 박영호 씨(62세). 은퇴 후 안정적인 월세 수익과 소규모 매장 운영을 꿈꾸던 그에게 한 분양/창업 컨설팅 업체의 브로커 D씨가 접근했습니다.</p>
+<p>&quot;사장님, 이 건물 1층 자리는 노다지입니다. 옆 매장에 이미 대기업 유명 프랜차이즈 카페 입점이 확정(LOI 체결)되어 있어서 오픈만 하면 매일 유동인구가 터집니다. 권리금 조금 더 주시더라도 지금 잡으셔야 합니다.&quot;</p>
+<p>D씨가 보여준 &#39;입점 의향서(LOI)&#39;와 &#39;수익률 보장 확약서&#39;를 본 박 씨는 망설임 없이 기존 시세보다 8,000만 원이나 높은 권리금과 프리미엄을 주고 상가 임대차 계약을 체결했습니다. 하지만 개업 후 수개월이 지나도록 약속했던 대기업 브랜드는 들어오지 않았고, 매장이 위치한 상권은 평일 낮에도 사람 한 명 지나가지 않는 전형적인 &#39;유령 상권&#39;이었습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - &quot;수익률 10% 보장&quot;… 허위 LOI와 권리금 뻥튀기의 덫</h2>
+<p>개업 초기, 박 씨는 매일 아침 문을 열었지만 하루 매출이 10만 원을 넘기 힘들었습니다. 컨설팅 브로커 D씨가 장담했던 &quot;대기업 브랜드 입점으로 인한 상권 활성화&quot;는 눈을 씻고 찾아봐도 없었습니다.</p>
+<p>참다못한 박 씨가 D씨에게 항의하자, D씨는 &quot;본사 사정으로 입명이 조금 늦어지는 것뿐이다. 계약서상 원인 제공은 본사가 한 것이니 나한테 책임 묻지 마라&quot;며 발뼘했습니다. 나아가 박 씨가 직접 해당 대기업 프랜차이즈 본사에 확인한 결과, <strong>&quot;해당 상가에 입점 검토조차 진행한 적이 없으며, 전달된 입점 의향서는 브로커가 임의로 만든 가짜 문서&quot;</strong>라는 절망적인 답변을 받았습니다.</p>
+<p>매달 나가는 비싼 임대료와 관리비를 견디지 못한 박 씨는 결국 1년 만에 손해를 안고 영업을 중단해야 했습니다.</p>
+<h3>💬 박영호 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;대기업 본사 도인이 찍힌 의향서 종이 한 장을 완벽히 믿었습니다.<br>유동인구가 넘쳐날 거라는 말만 믿고 평생 모은 퇴직금으로 권리금까지 얹어줬는데, 하루 종일 손님 3명 오는 유령 상가일 줄은 꿈에도 몰랐습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="substance"></a>3. 2단계: 실체(Substance) - 컨설팅 브로커들이 은퇴자를 낚는 3대 허위 마케팅</h2>
+<p>부동산 분양 시장과 상가 컨설팅 업계에서 시니어 초보 창업자를 노리는 대표적인 기망 수법은 다음과 같습니다.</p>
+<h3>💡 상가 컨설팅 사기의 3대 트릭</h3>
+<ol>
+<li><strong>&#39;입점 의향서(LOI)&#39;와 &#39;입점 확정 계약서&#39;의 의도적 혼동</strong><br>LOI(Letter of Intent)는 단순히 &quot;조건이 맞으면 입점을 검토해 보겠다&quot;는 비강제적 의향서에 불과하며, 법적 강제력이 전혀 없습니다. 브로커들은 이를 마치 &#39;입점 계약 완료&#39;인 것처럼 속여 높은 권리금을 요구합니다.</li>
+<li><strong>법적 효력 없는 &#39;수익률 확약서(Guarantee)&#39; 연출</strong><br>&quot;연 수익률 8-10% 확정 보장&quot;이라는 문구를 써서 각서를 작성해주지만, 법인 자본금이 수백만 원에 불과한 유령 컨설팅업체 명의로 작성되어 부도 시 법적 배상 청구가 불가능합니다.</li>
+<li><strong>가짜 바닥 권리금 생성 및 뻥튀기</strong><br>신축 상가처럼 원래 권리금이 없는 곳에 컨설팅업체가 중간에서 &#39;바닥 권리금&#39; 명목으로 수천만 원을 붙인 뒤 건물주와 브로커가 나누어 갖는 일명 &#39;업계약/권리금 찢기&#39; 수법입니다.</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📊 법적 강제성 없는 문서 vs 실제 계약 체결 문서 비교</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">허위/과장 컨설팅 문서 (LOI 및 확약서)</th>
+<th align="left">법적 효력이 있는 실제 계약 문서</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>문서 종류</strong></td>
+<td align="left"><strong>입점 의향서(LOI), 수익률 보장 확약서</strong></td>
+<td align="left"><strong>정식 가맹 계약서, 상가 임대차 계약서</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>법적 강제력</strong></td>
+<td align="left"><strong>없음 (단순 의향 표명 및 민사상 이행 불가)</strong></td>
+<td align="left"><strong>있음 (계약 위반 시 위약금 및 손해배상 가능)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>주요 주체</strong></td>
+<td align="left">컨설팅 브로커, 분양 대행사 명의</td>
+<td align="left">브랜드 본사 법인, 건물주(임대인) 정식 도인</td>
+</tr>
+<tr>
+<td align="left"><strong>검증 방법</strong></td>
+<td align="left">브로커의 구두 설명에만 의존</td>
+<td align="left"><strong>해당 브랜드 본사 법무/가맹팀 직접 유선 확인</strong></td>
+</tr>
+</tbody></table>
+<p>⚠️ <strong>핵심 포인트:</strong> 컨설팅업체가 제시하는 <strong>&#39;입점 의향서(LOI)&#39;나 &#39;수익률 확약서&#39;는 법적 보장을 해주지 않습니다.</strong> 반드시 해당 브랜드 본사에 직접 사실 확인을 거쳐야 합니다!</p>
+</blockquote>
+<hr>
+<h2><a id="action"></a>4. 3단계: 대처 및 법적 대응(Action) - 기망 행위에 의한 계약 취소 및 손해배상 청구</h2>
+<p>피해를 확인한 박 씨는 부동산 전문 변호사의 조력을 받아 즉시 법적 조치에 착수했습니다.</p>
+<ol>
+<li><strong>형사 고소 (사기 및 불법 중개 행위)</strong><br>허위 입점 의향서를 제작하고 대기업 입점이 확정된 것처럼 속여 권리금을 편취한 컨설팅 브로커 D씨를 <strong>&#39;사기죄&#39;</strong> 및 <strong>&#39;공인중개사법 위반(무등록 중개 및 과장 광고)&#39;</strong> 혐의로 경찰에 고소했습니다.</li>
+<li><strong>민사 소송 (임대차 계약 취소 및 권리금 반환 청구)</strong><br>&quot;계약 체결의 중요한 요소였던 대기업 입점 사실이 허위였다&quot;는 점을 입증하여 민법 제110조(사기·강박에 의한 의사표시)에 의거한 <strong>임대차 계약 취소 및 권리금/손해배상 청구 소송</strong>을 제기했습니다.</li>
+</ol>
+<p>수사 과정에서 브로커 D씨의 문서 위조 정황이 드러났고, 형사 처벌을 피하기 위해 D씨와 분양 대행사는 박 씨에게 <strong>편취했던 권리금 8,000만 원 전액과 초기 인테리어 비용 일부를 합의금으로 반환</strong>했습니다.</p>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: &#39;유령 상권&#39;을 피하기 위한 상가 현장 검증 3대 원칙</h2>
+<ol>
+<li><strong>1단계 - 브랜드 본사에 직접 유선으로 입점 여부 조회</strong>: 컨설팅업체의 말만 믿지 말고, 입점 예정이라는 브랜드 본사의 가맹/개발팀에 직접 전화하여 해당 주소지에 정식 임대차/가맹 계약이 체결되었는지 서면으로 확인하세요.</li>
+<li><strong>2단계 - 시간대별·요일별 &#39;수동 유동인구&#39; 직접 측정</strong>: <ul>
+<li>평일/주말, 출근/점심/퇴근/야간 시간대별로 최소 3일 이상 현장에 상주하며 유동인구 수와 연령대를 직접 카운팅해야 합니다.</li>
+<li>소상공인시장진흥공단의 <strong>&#39;상권정보시스템&#39;</strong>을 통해 해당 동네의 상권 변화 지수와 매출 통계를 검증하세요.</li>
+</ul>
+</li>
+<li><strong>3단계 - 신축 상가 &#39;바닥 권리금&#39; 요구 시 계약 중단</strong>: 기존 영업자가 없는 신축 상가나 공실 상가에 &#39;바닥 권리금&#39;을 요구한다면 브로커의 중간 착복일 가능성이 높으므로 즉시 거래를 중단해야 합니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 상권 분석 및 부동산 분쟁 공식 지원 기관</strong><br>
+  • <strong>소상공인 빅데이터 상권현황 (무료 상권 분석 지원)</strong><br>
+  ➔ <a href="https://bigdata.sbiz.or.kr" target="_blank" rel="noopener noreferrer">소상공인 상권정보시스템 바로가기</a><br>
+  • <strong>한국부동산원 임대차분쟁조정위원회</strong><br>
+  ➔ <a href="https://www.reb.or.kr" target="_blank" rel="noopener noreferrer">한국부동산원 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 지인 동업의 함정</strong><br>➔ <a href="https://rework5060.com/senior-business-partnership-trap-loss-case">돈만 대면 내가 다 할게… 선후배 동업으로 통장 털린 60대</a></li>
+<li><strong>[2편] 고수익 확정 투자(유사수신) 사기</strong><br>➔ <a href="https://rework5060.com/senior-ponzi-scheme-investment-fraud">매월 3% 고정 수익 보장… 연금 통장 반토막 난 확정 수익의 덫</a></li>
+<li><strong>[3편] 명의 대여 및 연대보증의 비극</strong><br>➔ <a href="https://rework5060.com/senior-identity-borrowing-guarantee-risk">이름만 올려주면 세금 처리해 줄게… 신용불량자로 전락한 시니어</a></li>
+<li><strong>[4편] 부동산 상가 및 컨설팅 브로커 사기 (현재글)</strong><br>➔ <a href="https://rework5060.com/commercial-real-estate-broker-fraud">대기업 브랜드 입점 확정! 권리금 뻥튀기와 허위 상권에 낚인 사장님</a></li>
+<li><strong>[5편] 안전 자산 수호 및 대처 가이드</strong><br>➔ <a href="https://rework5060.com/senior-asset-protection-legal-guide">이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 입점 의향서(LOI)를 보여주면서 계약을 독촉하는데 정말 믿으면 안 되나요?</strong><br>A1. LOI는 법적 속박력이 없는 단순한 의사 표시 문서입니다. 계약 조건이 맞지 않으면 언제든 취소될 수 있으므로, 해당 브랜드와 건물주 간에 정식 &#39;임대차 계약서&#39;가 작성되었는지를 확인하기 전까지는 절대로 추가 권리금이나 가계약금을 지급해서는 안 됩니다.</p>
+<p><strong>Q2. 컨설팅 브로커에게 속아서 준 권리금을 돌려받을 수 있나요?</strong><br>A2. 브로커가 허위 사실(가짜 브랜드 입점, 매출 조작 등)을 고지하여 계약을 유도했다면 사기죄 성립 및 민사상 계약 취소가 가능합니다. 브로커와의 대화 녹음, 카카오톡 메시지, 컨설팅 계약서 등의 정황 증거를 확보하여 법적 대응을 진행해야 합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "시니어 창업·투자 잔혹사 ④ 대기업 브랜드 입점 확정! 권리금 뻥튀기와 허위 상권에 낚인 사장님",
+          "item": "https://rework5060.com/commercial-real-estate-broker-fraud"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[시니어 창업·투자 잔혹사] ④ "대기업 브랜드 입점 확정!"… 권리금 뻥튀기와 허위 상권에 낚인 사장님",
+      "image": [
+        "https://rework5060.com/images/uploads/commercial-real-estate-broker-fraud.jpg"
+      ],
+      "datePublished": "2026-12-17T12:00:00+09:00",
+      "dateModified": "2026-12-17T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "컨설팅 업체의 허위 입점 의향서와 권리금 뻥튀기에 속아 유령 상가에 입점했던 60대 은퇴자의 실화와 부동산 상가 사기 대처 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

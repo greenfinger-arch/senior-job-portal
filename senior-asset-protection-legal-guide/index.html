@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="창업 사기 및 투자 피해를 인지했을 때 골든타임을 놓치지 않고 가압류·가처분 및 형사 고소를 진행하는 실전 대처 프로세스와, 평생 모은 은퇴 자금을 지키기 위한 시니어 안전 투자 5계명을 정리해 드립니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-asset-protection-legal-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명 - 시니어내일포럼">
+  <meta property="og:description" content="창업 사기 및 투자 피해를 인지했을 때 골든타임을 놓치지 않고 가압류·가처분 및 형사 고소를 진행하는 실전 대처 프로세스와, 평생 모은 은퇴 자금을 지키기 위한 시니어 안전 투자 5계명을 정리해 드립니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-asset-protection-legal-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-asset-protection-legal-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명">
+  <meta name="twitter:description" content="창업 사기 및 투자 피해를 인지했을 때 골든타임을 놓치지 않고 가압류·가처분 및 형사 고소를 진행하는 실전 대처 프로세스와, 평생 모은 은퇴 자금을 지키기 위한 시니어 안전 투자 5계명을 정리해 드립니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-asset-protection-legal-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명","description":"창업 사기 및 투자 피해를 인지했을 때 골든타임을 놓치지 않고 가압류·가처분 및 형사 고소를 진행하는 실전 대처 프로세스와, 평생 모은 은퇴 자금을 지키기 위한 시니어 안전 투자 5계명을 정리해 드립니다.","image":["https://rework5060.com/images/uploads/senior-asset-protection-legal-guide.jpg"],"datePublished":"2026-12-18","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-asset-protection-legal-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명","item":"https://rework5060.com/senior-asset-protection-legal-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-12-18</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 30분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-asset-protection-legal-guide.jpg" class="article-thumb" alt="[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;사기인 걸 깨달았을 때, 가장 먼저 해야 할 일은 울분이 아닙니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 골든타임을 놓쳐 재산을 모두 잃는 은퇴자들</a></li>
+<li><a href="#substance">2단계: 실체(Substance) - 법적 효력을 갖는 골든타임 3단계 대처 프로세스</a></li>
+<li><a href="#action">3단계: 대처 및 수호(Action) - 소송과 보전 처분을 통한 피해 회수 실전</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 은퇴 자금 사수를 위한 시니어 안전 투자 5계명</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;사기인 걸 깨달았을 때, 가장 먼저 해야 할 일은 울분이 아닙니다&quot;</h2>
+<p>동업자의 배임, 가짜 상권 권리금 사기, 고수익 확정 투자 사기… 피해 사실을 뒤늦게 깨달은 은퇴자 대다수는 깊은 절망감과 배신감에 빠집니다. 하지만 상대방에게 전화를 걸어 항의하고 울분을 토하는 사이, 가해자들은 이미 통장의 잔고를 빼돌리고 부동산을 명의 이전하여 <strong>&#39;재산 은닉&#39;</strong>을 마칩니다.</p>
+<p>사기 및 배임 피해를 인지했을 때 가장 중요한 것은 <strong>&#39;속도&#39;</strong>입니다. 상대방이 도주하거나 재산을 빼돌리기 전, 법적 보전 처분을 거쳐 가해자의 재산을 묶어두어야만 단 1원이라도 더 피해금을 회수할 수 있습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 골든타임을 놓쳐 재산을 모두 잃는 은퇴자들</h2>
+<p>퇴직금 2억 원을 고수익 투자처에 맡겼다가 사기를 당한 김철수 씨(63세). 이상함을 눈치채고 가해자에게 연락을 취했을 때, 가해자는 &quot;다음 달에 이자까지 합쳐서 모두 돌려주겠다&quot;며 차일피일 확약서만 쓰며 시간을 끌었습니다.</p>
+<p>김 씨는 그 말을 믿고 3개월을 기다렸으나, 가해자는 이미 본인 명의의 아파트를 처분하고 법인 통장의 잔액을 모두 현금화하여 잠적한 뒤였습니다. 법원 판결을 받아내더라도 상대방 명의의 재산이 없으면 강제 집행이 불가능해집니다.</p>
+<blockquote>
+<h4>📊 사기 피해 인지 후 대응 시간에 따른 회수율 차이</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">골든타임 대응 (피해 인지 2주 이내)</th>
+<th align="left">지연 대응 (3개월 이상 경과)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>주요 조치</strong></td>
+<td align="left"><strong>즉시 증거 확보 및 계좌·부동산 가압류</strong></td>
+<td align="left">가해자의 거짓 변명에 속아 단순 기다림</td>
+</tr>
+<tr>
+<td align="left"><strong>가해자 상태</strong></td>
+<td align="left">재산 은닉 전, 채권 보전 가능</td>
+<td align="left"><strong>재산 처분/은닉 완료, 법적 공시 상태 명의 이전</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>피해 회수율</strong></td>
+<td align="left"><strong>합의 및 강제집행을 통한 50~80% 이상 회수</strong></td>
+<td align="left"><strong>실제 회수율 5% 미만 (승소해도 집행 불능)</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="substance"></a>3. 2단계: 실체(Substance) - 법적 효력을 갖는 골든타임 3단계 대처 프로세스</h2>
+<p>피해를 인지한 즉시 아래 3단계 절차를 정석대로 밟아야 가해자를 압박하고 재산을 사수할 수 있습니다.</p>
+<blockquote>
+<h4>📊 피해 최소화를 위한 3단계 대처 프로세스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">1단계: 증거 수집</th>
+<th align="left">2단계: 보전 처분</th>
+<th align="left">3단계: 형사·민사 병행</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>핵심 절차</strong></td>
+<td align="left">카톡, 통화 녹취, 입금 내역 확보</td>
+<td align="left">가압류 및 가처분 신청</td>
+<td align="left">형사 고소 및 민사 손해배상 소송</td>
+</tr>
+</tbody></table>
+</blockquote>
+<ol>
+<li><p><strong>1단계: 객관적 정황 증거 수집</strong></p>
+<ul>
+<li><strong>통화 녹취</strong>: &quot;원금 보장이라고 하지 않았냐&quot;, &quot;대기업 입점이 확정되었다고 하지 않았냐&quot; 등의 질문으로 가해자의 기망 행위를 인정하는 음성 녹음 확보.</li>
+<li><strong>금융 거래 내역</strong>: 계좌 이체 내역서, 무통장 입금증 등 자금 이동 경로 증빙.</li>
+<li><strong>메신저 및 계약서</strong>: 카카오톡, 문자 메시지, 과장 광고 전단지, 최초 작성 계약서 원본.</li>
+</ul>
+</li>
+<li><p><strong>2단계: 가압류·가처분 신청 (재산 동결)</strong></p>
+<ul>
+<li>민사 소송 판결이 나오기까지 보통 6개월-1년 이상 소요되므로, 소송에 앞서 가해자의 <strong>은행 계좌, 부동산, 사업장 카드 매출 채권 등에 가압류</strong>를 신청하여 재산을 동결해야 합니다.</li>
+</ul>
+</li>
+<li><p><strong>3단계: 형사 고소 및 민사 소송 병행</strong></p>
+<ul>
+<li>단순 채무 불이행이 아닌 <strong>&#39;사기&#39;</strong> 및 <strong>&#39;업무상 배임·횡령&#39;</strong> 혐의로 경찰에 고소장을 접수합니다.</li>
+<li>형사 고소를 통해 수사 기관의 구속 압박을 유도하여 <strong>합의금 명목으로 피해금을 우선 회수</strong>하는 전략을 취합니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="action"></a>4. 3단계: 대처 및 수호(Action) - 소송과 보전 처분을 통한 피해 회수 실전</h2>
+<p>실제 피해를 당한 경우, 경찰 고소장 작성 시 단순한 감정적 호소는 지양해야 합니다. 수사관이 한눈에 범죄 혐의를 파악할 수 있도록 육하원칙에 의거해 구성해야 합니다.</p>
+<h3>📝 사기·배임 고소장 작성 핵심 포인트</h3>
+<ol>
+<li><strong>피고소인의 기망 행위 명시</strong>: 계약 당시 불가능하거나 거짓이었던 사실(예: 허위 LOI, 수익률 조작)을 구체적으로 기재.</li>
+<li><strong>입금과 기망 사이의 인과관계</strong>: 피고소인의 거짓말을 믿고 돈을 송금했다는 점을 입금 날짜와 대조하여 증명.</li>
+<li><strong>피해 금액 및 편취 목적</strong>: 정확한 피해액 산정과 피고소인이 범죄 사실을 처음부터 의도했음을 입증하는 정황 제출.</li>
+</ol>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 은퇴 자금 사수를 위한 시니어 안전 투자 5계명</h2>
+<p>은퇴 후 가장 중요한 것은 &#39;수익률&#39;이 아니라 <strong>&#39;원금 수호&#39;</strong>입니다. 평생 모은 소중한 퇴직금을 지키기 위해 다음 5가지 원칙을 반드시 가슴에 새겨야 합니다.</p>
+<ol>
+<li><strong>1계명: 모르는 분야에는 단 1원도 투자하지 않는다</strong><br>본인이 직접 경험해 보지 않았거나 구조를 완벽히 이해하지 못한 특수 사업, 코인, 복잡한 금융 상품, 상가 분양에는 절대 투자하지 마세요.</li>
+<li><strong>2계명: &#39;원금 보장&#39;과 &#39;고수익&#39;이 동시에 들어간 제안은 100% 사기다</strong><br>합법적인 금융권에서 원금이 보장되면서 연 10% 이상의 고수익을 주는 상품은 존재하지 않습니다. &#39;원금 보장 확약서&#39;는 공수표에 불과합니다.</li>
+<li><strong>3계명: 계약서는 반드시 법률 전문가의 검토를 거친다</strong><br>상대방이 가져온 계약서에 선뜻 도장을 찍지 말고, 작성 전 변호사나 법무사에게 비용을 지불하더라도 독소 조항이 없는지 공증 및 검토를 받으세요.</li>
+<li><strong>4계명: 배우자와 자녀 몰래 진행하는 투자는 하지 않는다</strong><br>&quot;가족들에게 깜짝 선물로 보여주겠다&quot;는 마음으로 비밀리에 진행하는 투자는 판단력을 흐리게 만듭니다. 반드시 가족과 상의하고 객관적인 시각을 확보하세요.</li>
+<li><strong>5계명: 남에게 내 명의, 인감도장, 인감증명서를 넘기지 않는다</strong><br>명의 대여나 도장 위임은 어떠한 이유로든 본인이 모든 법적·재정적 책임을 지게 됩니다. 신분증과 인감은 오직 본인만 관리해야 합니다.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 지인 동업의 함정</strong><br>➔ <a href="https://rework5060.com/senior-business-partnership-trap-loss-case">돈만 대면 내가 다 할게… 선후배 동업으로 통장 털린 60대</a></li>
+<li><strong>[2편] 고수익 확정 투자(유사수신) 사기</strong><br>➔ <a href="https://rework5060.com/senior-ponzi-scheme-investment-fraud">매월 3% 고정 수익 보장… 연금 통장 반토막 난 확정 수익의 덫</a></li>
+<li><strong>[3편] 명의 대여 및 연대보증의 비극</strong><br>➔ <a href="https://rework5060.com/senior-identity-borrowing-guarantee-risk">이름만 올려주면 세금 처리해 줄게… 신용불량자로 전락한 시니어</a></li>
+<li><strong>[4편] 부동산 상가 및 컨설팅 브로커 사기</strong><br>➔ <a href="https://rework5060.com/commercial-real-estate-broker-fraud">대기업 브랜드 입점 확정! 권리금 뻥튀기와 허위 상권에 낚인 사장님</a></li>
+<li><strong>[5편] 안전 자산 수호 및 대처 가이드 (현재글)</strong><br>➔ <a href="https://rework5060.com/senior-asset-protection-legal-guide">이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 가해자가 돈이 없다고 배째라 식으로 나오면 어떻게 하나요?</strong><br>A1. 형사 고소를 통해 실형 위험을 가함으로써 가족이나 지인을 통해 합의금을 마련하도록 유도하는 것이 현실적인 방법입니다. 또한 가해자가 재산을 타인 명의로 빼돌렸다면 &#39;사해행위 취소소송&#39;을 통해 재산을 다시 원상복구시킨 뒤 강제집행을 진행할 수 있습니다.</p>
+<p><strong>Q2. 무료로 법률 조력을 받을 수 있는 방법이 있나요?</strong><br>A2. 대한법률구조공단을 통해 기준 중위소득 요건에 부합할 경우 무료 법률 상담 및 소송 대리 지원을 받을 수 있습니다. 또한 각 지자체 시·군·구청에서 운영하는 무료 법률상담실을 활용하는 것도 좋은 방법입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "시니어 창업·투자 잔혹사 ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명",
+          "item": "https://rework5060.com/senior-asset-protection-legal-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[시니어 창업·투자 잔혹사] ⑤ 이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-asset-protection-legal-guide.jpg"
+      ],
+      "datePublished": "2026-12-18T12:00:00+09:00",
+      "dateModified": "2026-12-18T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "창업 및 투자 사기 피해 발생 시 골든타임 대처법, 가압류·형사고소 절차와 은퇴 자금을 지키기 위한 시니어 안전 투자 5계명을 안내합니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

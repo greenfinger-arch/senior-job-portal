@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="요가, 필라테스, 발레, 댄스 스튜디오 강사 채용 및 웰니스 커리큘럼 가이드입니다. 자격증 검증 기준, 3.3% 프리랜서 비율제 정산 계약, 타깃별 맞춤 힐링 프로그램 및 모바일 체형 분석 피드백 시스템을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/art-healing-studio-curriculum-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램 - 시니어내일포럼">
+  <meta property="og:description" content="요가, 필라테스, 발레, 댄스 스튜디오 강사 채용 및 웰니스 커리큘럼 가이드입니다. 자격증 검증 기준, 3.3% 프리랜서 비율제 정산 계약, 타깃별 맞춤 힐링 프로그램 및 모바일 체형 분석 피드백 시스템을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/art-healing-studio-curriculum-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/art-healing-studio-curriculum-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램">
+  <meta name="twitter:description" content="요가, 필라테스, 발레, 댄스 스튜디오 강사 채용 및 웰니스 커리큘럼 가이드입니다. 자격증 검증 기준, 3.3% 프리랜서 비율제 정산 계약, 타깃별 맞춤 힐링 프로그램 및 모바일 체형 분석 피드백 시스템을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/art-healing-studio-curriculum-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 & 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 & 맞춤형 힐링 프로그램","description":"요가, 필라테스, 발레, 댄스 스튜디오 강사 채용 및 웰니스 커리큘럼 가이드입니다. 자격증 검증 기준, 3.3% 프리랜서 비율제 정산 계약, 타깃별 맞춤 힐링 프로그램 및 모바일 체형 분석 피드백 시스템을 해부합니다.","image":["https://rework5060.com/images/uploads/art-healing-studio-curriculum-guide.jpg"],"datePublished":"2027-03-11","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/art-healing-studio-curriculum-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 & 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 & 맞춤형 힐링 프로그램","item":"https://rework5060.com/art-healing-studio-curriculum-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-11</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 32분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/art-healing-studio-curriculum-guide.jpg" class="article-thumb" alt="[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#vision">[비전 창] 원장의 마인드와 강사의 실력이 스튜디오의 재등록률을 결정한다</a></li>
+<li><a href="#instructor-and-labor">[강사 채용 &amp; 노무] 자격증 정밀 검증 &amp; 3.3% 프리랜서 비율제 정산 계약 수칙</a></li>
+<li><a href="#curriculum-design">[웰니스 커리큘럼] 타깃별 맞춤형 클래스 (체형 교정·시니어 관절·유소년 발레·직장인 릴랙스)</a></li>
+<li><a href="#posture-analysis">[체형 분석 피드백] 신뢰도 200%! 모바일 체형 불균형 측정(Before &amp; After) 시각화 시스템</a></li>
+<li><a href="#real-case">[현장 인터뷰] &quot;비율제 인센티브 정산과 모바일 체형 일지로 재등록률 90% 달성한 이야기&quot;</a></li>
+<li><a href="#solution">[실전 체크리스트] 강사 관리 및 수업 만족도를 높이는 3대 골임 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="vision"></a>1. [비전 창] 원장의 마인드와 강사의 실력이 스튜디오의 재등록률을 결정한다</h2>
+<p>&quot;실력 있는 강사를 어떻게 검증하고 채용해야 할까요?&quot;<br>&quot;강사 이탈 시 수강생들이 한꺼번에 빠져나가지 않도록 하려면 어떤 정산 계약을 맺어야 할까요?&quot;</p>
+<p>요가, 필라테스, 발레, 댄스 스튜디오의 수강생 만족도는 <strong>&#39;강사의 티칭 디테일&#39;</strong>과 <strong>&#39;내 몸의 변화를 직접 체감하는 시각화 데이터&#39;</strong>에서 나옵니다. 특히 강사의 수업 열정을 끌어올리는 <strong>합리적인 비율제 정산 구조</strong>와 <strong>노무 분쟁 없는 프리랜서 위탁 계약</strong>, 그리고 <strong>타깃별 웰니스 커리큘럼</strong>이 갖춰져야 원장님이 자리를 비워도 스튜디오가 안정적으로 운영됩니다.</p>
+<p>4부에서는 강사 자격 검증 기준부터 3.3% 비율제 정산 노무 수칙, 타깃별 힐링 프로그램 및 체형 분석 피드백 시스템을 정밀 해부합니다.</p>
+<hr>
+<h2><a id="instructor-and-labor"></a>2. [강사 채용 &amp; 노무] 자격증 정밀 검증 &amp; 3.3% 프리랜서 비율제 정산 계약 수칙</h2>
+<p>강사의 민간 자격증 발행 기관의 공신력을 확인하고, 근로자성이 인정되어 향후 퇴직금 분쟁이 발생하지 않도록 위임 계약서를 명확히 작성해야 합니다.</p>
+<blockquote>
+<h4>📐 강사 자격 검증 &amp; 정산 모델 비교 표</h4>
+<table>
+<thead>
+<tr>
+<th align="left">정산 및 계약 형태</th>
+<th align="left">수업 단위 산출 방식</th>
+<th align="left">장단점 및 추천 스튜디오</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>고정 기본급 + 인센티브</strong></td>
+<td align="left"><strong>기본급(150~200만 원) + 수강생 1인당 추가 수당</strong></td>
+<td align="left">강사의 스튜디오 정착률 높음 / 고정비 부담 발생</td>
+</tr>
+<tr>
+<td align="left"><strong>3.3% 비율제 정산 (권장)</strong></td>
+<td align="left"><strong>수강료 매출의 40~50% 정산 (원천징수 3.3% 공제)</strong></td>
+<td align="left"><strong>강사의 모객/재등록 동기부여 극대화</strong> / 매출 비례 지출</td>
+</tr>
+<tr>
+<td align="left"><strong>시간당 고정 단가 (파트)</strong></td>
+<td align="left"><strong>수업 1시간당 3만~5만 원 고정 지급</strong></td>
+<td align="left">그룹 수업 위주 스튜디오에 유용 / 강사 유대감 상대적 낮음</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="curriculum-design"></a>3. [웰니스 커리큘럼] 타깃별 맞춤형 클래스 (체형 교정·시니어 관절·유소년 발레·직장인 릴랙스)</h2>
+<p>고객층의 라이프스타일과 방문 시간대에 맞춰 차별화된 웰니스 프로그램을 배치해야 공백 시간대 없는 스튜디오 가동률을 만들 수 있습니다.</p>
+<blockquote>
+<h4>💡 타깃별 대표 웰니스 커리큘럼 매트릭스</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>[오전 10시] 5080 시니어 &amp; 주부 &#39;관절 안심 힐링 요가/소도구&#39;</strong>  </p>
+<ul>
+<li>관절 무리 없이 척추 유연성과 하체 근력을 강화하는 아로마 테라피 겸용 소도구 클래스.</li>
+</ul>
+</li>
+<li><p><strong>[오후 3시] 유소년 &amp; 청소년 &#39;바른 자세 체형 교정 발레 &amp; 키성장&#39;</strong>  </p>
+<ul>
+<li>거북목과 굽은 등 교정에 탁월한 기초 발레 동작 및 키성장 스트레칭 프로그램.</li>
+</ul>
+</li>
+<li><p><strong>[오후 7시~9시] 직장인 &#39;거북목·골반 불균형 케어 대기구 필라테스 &amp; 릴랙스&#39;</strong>  </p>
+<ul>
+<li>하루 종일 앉아 일하는 직장인을 위한 1:6 대기구 리포머 체형 교정 및 퇴근길 스트레스 해소 클래스.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="posture-analysis"></a>4. [체형 분석 피드백] 신뢰도 200%! 모바일 체형 불균형 측정(Before &amp; After) 시각화 시스템</h2>
+<p>말로만 &quot;자세가 좋아지셨습니다&quot;라고 설명하기보다, 모바일 체형 측정 앱이나 그리드 판을 활용해 눈으로 확인시켜 주어야 재등록으로 이어집니다.</p>
+<blockquote>
+<h4>⚙️ 체형 분석 피드백 3단계 시각화 시스템</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>첫 방문 모바일 체형 측정 격자판(Grid) 정면/측면 촬영</strong>  </p>
+<ul>
+<li>어깨 높이 차이, 골반 틀어짐, 거울 속 거북목 기울기 각도를 측정하여 회원 카카오톡으로 전송하세요.</li>
+</ul>
+</li>
+<li><p><strong>10회/20회 차 수업 완료 후 동일 구도 재촬영 및 비교(Before &amp; After)</strong>  </p>
+<ul>
+<li>붉은선 오차 각도가 바르게 교정된 수치를 시각적 그래프로 비교해 보여주세요.</li>
+</ul>
+</li>
+<li><p><strong>1:1 맞춤 홈트레이닝 스트레칭 1분 영상 톡 전송</strong>  </p>
+<ul>
+<li>담당 강사가 수강생의 약점 부위(예: 골반 불균형)에 맞는 1분 홈트 영상을 전달해 케어 만족도를 올리세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="real-case"></a>5. [현장 인터뷰] &quot;비율제 인센티브 정산과 모바일 체형 일지로 재등록률 90% 달성한 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 40대 중반 H원장(서울 강남구, 필라테스 &amp; 발레 스튜디오 3년 차)의 실전 인터뷰</h4>
+<p><strong>Q. 강사진과의 노무 마찰 없이 장기 근무를 유도하는 노하우는?</strong><br>&quot;수강생 재등록 시 매출의 45%를 지급하는 비율제 위탁 계약을 체결했습니다. 강사 스스로 수강생 한 분 한 분의 체형 일지를 챙기고 카톡 피드백을 해주면서 강사의 수입도 늘고 스튜디오 재등록률도 90%로 뛰어올랐습니다.&quot;</p>
+<p><strong>Q. 수강생들이 가장 열광하는 커리큘럼 포인트는 무엇인가요?</strong><br>&quot;수업 전후 촬영한 체형 비포&amp;애프터 비교 샷입니다. 내 어깨 수평이 맞아가고 굽은 어깨가 펴진 것을 눈으로 확인한 수강생들은 100% 6개월/1년 수강권을 재결제합니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 체크리스트] 강사 관리 및 수업 만족도를 높이는 3대 골임 수칙</h2>
+<ol>
+<li><strong>강사 채용 시 &#39;시범 강의(Demo Class) 15분&#39; 필수 검증</strong><br>자격증 서류만 보지 말고 실제 톤앤매너, 큐잉(Cuing) 전달력, 수강생 동작 핸즈온(Hands-on) 스킬을 직접 시연받으세요.</li>
+<li><strong>강사 위탁 계약서에 &#39;고객 개인정보 무단 유출 및 인근 이탈 금지 특약&#39; 명시</strong><br>강사가 스튜디오 수강생을 개인 숍으로 유인하지 않도록 보안 유지 및 상경업 금지 조항을 정식 명시하세요.</li>
+<li><strong>월 1회 &#39;전 강사진 커리큘럼 시연 워크숍&#39; 진행</strong><br>모든 강사가 동일한 수준의 친절도와 티칭 디테일을 유지하도록 매월 신규 시퀀스 교류 모임을 가지세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 심신 치유와 예술의 만남! 요가·필라테스·발레·댄스 유망 분야 TOP 4</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-market-and-bep-guide">유망 종목 분석, 자유업 vs 체육시설업 vs 학원 법적 비교, BEP 산출</a></li>
+<li><strong>[2편] 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-location-guide">플라잉 요가 천장 보강, 댄스 스튜디오 음향 방음, 조명 및 피난 동선</a></li>
+<li><strong>[3편] 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-equipment-guide">대기구 공장 직거래, 고급 우퍼 스피커 세팅, 소도구 알뜰 매입</a></li>
+<li><strong>[4편] 강사진 채용 &amp; 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램</strong><br>➔ 강사 자격 검증, 3.3% 비율제 노무 계약, 체형 분석 피드백</li>
+<li><strong>[5편] 인스타그램 감성 숏폼, 당근마켓 무료 체험 &amp; 네이버 예약 유치</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-marketing-guide">포토존 인스타 바이럴, 당근마켓 모객, 네이버 플레이스 체험단</a></li>
+<li><strong>[6편] 면세/과세 혼재 세무, 수강료 환불 규정 및 상해 영업배상책임보험</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-tax-and-safety-guide">과세/면세 세무 정산, 코치 노무 분쟁 예방, 낙상 상해 보험 및 안전 동의서</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 요가/필라테스 프리랜서 강사에게 퇴직금을 주지 않으려면 어떻게 해야 하나요?</strong><br>A1. 프리랜서 계약(3.3% 원천징수)을 맺었더라도 출퇴근 시간이 엄격히 고정되어 있거나 스튜디오 업무를 지시받는 등 근로자성이 인정되면 퇴직금을 지급해야 할 수 있습니다. 순수한 출강 위탁 계약 형태를 유지하고 수업 자율성을 보장하며 계약서에 관련 내용을 명확히 해두어야 합니다.</p>
+<p><strong>Q2. 체형 분석 앱이나 촬영 기기를 꼭 고가의 정밀 장비로 사야 하나요?</strong><br>A2. 수백만 원대 전문 체형 측정 기기를 사지 않아도 됩니다. 스튜디오 벽면에 1만 원대 체형 격자 포스터를 붙이고 스마트폰 카메라로 촬영한 뒤 기본 태블릿 가이드 앱으로 각도를 측정해 주어도 수강생들의 만족도는 충분히 높습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/art-healing-studio-curriculum-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 & 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 & 맞춤형 힐링 프로그램",
+          "item": "https://rework5060.com/art-healing-studio-curriculum-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[아트·힐링 스튜디오 창업 가이드] ④ 강사진 채용 & 웰니스 커리큘럼: 자격증 검증, 프리랜서 비율제 정산 & 맞춤형 힐링 프로그램",
+      "image": [
+        "https://rework5060.com/images/uploads/art-healing-studio-curriculum-guide.jpg"
+      ],
+      "datePublished": "2027-03-11T12:00:00+09:00",
+      "dateModified": "2027-03-11T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "요가, 필라테스, 발레 강사 자격 검증 기준, 3.3% 프리랜서 비율제 정산 노무, 타깃별 웰니스 커리큘럼 및 모바일 체형 분석 시각화 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

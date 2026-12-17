@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 &amp; 원자재 수급: 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="국가자격증 학원 실습실 세팅 및 국비지원 승인 가이드입니다. 시험장 규격 실습 집기 알뜰 수급 노하우, 고용노동부 HRD-Net 직업능력개발훈련시설 인증 및 NCS 기준, 전기 증설·환기 덕트·수도 배수 시공 절감 수칙을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/academy-equipment-and-hrd-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 &amp; 원자재 수급: 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준 - 시니어내일포럼">
+  <meta property="og:description" content="국가자격증 학원 실습실 세팅 및 국비지원 승인 가이드입니다. 시험장 규격 실습 집기 알뜰 수급 노하우, 고용노동부 HRD-Net 직업능력개발훈련시설 인증 및 NCS 기준, 전기 증설·환기 덕트·수도 배수 시공 절감 수칙을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/academy-equipment-and-hrd-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/academy-equipment-and-hrd-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 &amp; 원자재 수급: 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준">
+  <meta name="twitter:description" content="국가자격증 학원 실습실 세팅 및 국비지원 승인 가이드입니다. 시험장 규격 실습 집기 알뜰 수급 노하우, 고용노동부 HRD-Net 직업능력개발훈련시설 인증 및 NCS 기준, 전기 증설·환기 덕트·수도 배수 시공 절감 수칙을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/academy-equipment-and-hrd-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 & 원자재 수급: 실습 집기·장비 알뜰 구축법 & 국비지원(HRD-Net) 시설 승인 기준","description":"국가자격증 학원 실습실 세팅 및 국비지원 승인 가이드입니다. 시험장 규격 실습 집기 알뜰 수급 노하우, 고용노동부 HRD-Net 직업능력개발훈련시설 인증 및 NCS 기준, 전기 증설·환기 덕트·수도 배수 시공 절감 수칙을 해부합니다.","image":["https://rework5060.com/images/uploads/academy-equipment-and-hrd-guide.jpg"],"datePublished":"2027-02-27","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/academy-equipment-and-hrd-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 & 원자재 수급: 실습 집기·장비 알뜰 구축법 & 국비지원(HRD-Net) 시설 승인 기준","item":"https://rework5060.com/academy-equipment-and-hrd-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 &amp; 원자재 수급: 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-02-27</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 33분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/academy-equipment-and-hrd-guide.jpg" class="article-thumb" alt="[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 &amp; 원자재 수급: 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 합격률과 국비 승인을 결정짓는 완벽한 실습실 세팅</a></li>
+<li><a href="#equipment-sourcing">1단계: 초기 비용 40% 절감! 시험장 동일 규격 실습 집기·장비 알뜰 수급 노하우</a></li>
+<li><a href="#hrd-certification">2단계: 고용노동부 HRD-Net 국비지원(내일배움카드) 훈련시설 승인 필수 요건</a></li>
+<li><a href="#facility-installation">3단계: 안전과 직결되는 3대 설비(전기 증설·환기 덕트·수도 배수) 알뜰 시공법</a></li>
+<li><a href="#real-case">현장 실전 사례: &quot;NCS 장비 수량 부족으로 국비 승인 탈락 후 재기한 이야기&quot;</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 예산과 안전을 동시에 잡는 3대 실전 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 합격률과 국비 승인을 결정짓는 완벽한 실습실 세팅</h2>
+<p>&quot;실습 장비를 모두 새것으로 갖추려니 예산이 까마득합니다.&quot;<br>&quot;국비지원(내일배움카드) 과정을 열고 싶은데 시설과 장비 기준이 너무 복잡해요.&quot;</p>
+<p>국가자격증 학원/교습소 설립 인허가를 마치면 곧바로 <strong>실습실 세팅과 장비 수급</strong>이라는 큰 과제에 부딪히게 됩니다. 특히 조리, 미용, 기술, 보건 분야는 수강생이 실기 시험장과 똑같은 환경에서 연습할 수 있는 정밀한 세팅이 필수적입니다.</p>
+<p>또한 고용노동부 <strong>HRD-Net 국비지원(내일배움카드) 인정기관</strong>으로 지정되어 수강생을 안정적으로 유치하려면 NCS(국가직무능력표준) 기준에 맞춘 시설 및 필수 장비 보유 수량을 정확히 충족해야 합니다. 3부에서는 <strong>초기 장비 구축 비용을 대폭 아끼면서 국비 승인 요건까지 단번에 통과하는 실전 노하우</strong>를 공개합니다.</p>
+<hr>
+<h2><a id="equipment-sourcing"></a>2. 1단계: 초기 비용 40% 절감! 시험장 동일 규격 실습 집기·장비 알뜰 수급 노하우</h2>
+<p>신품 장비로 실습실 전체를 채우기보다, <strong>Q-Net 실기 시험장 표준 규격</strong>에 맞는 폐업 매물 및 도매 수급 채널을 적극 활용하는 것이 합리적입니다.</p>
+<blockquote>
+<h4>📐 종목별 실습 장비 수급 노하우 및 알뜰 구매 채널</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>한국산업인력공단(Q-Net) &#39;실기시험장 시설·장비 현황&#39; 사전 확인</strong>  </p>
+<ul>
+<li>Q-Net 홈페이지에 공개된 종목별 실기시험장 시설 장비 목록을 다운로드하여 표준 규격(크기, 전력량, 용량)에 맞는 제품만 선별하세요.</li>
+</ul>
+</li>
+<li><p><strong>학원 폐업 매물 및 중고 전문 매장 활용</strong>  </p>
+<ul>
+<li>조리용 스테인리스 작업대, 미용 샴푸대, 대형 가마, 전기 실습판 등은 신품 대비 40-60% 저렴한 폐업 학원 중고 집기 전문 유통업체나 당근마켓 비즈니스를 통해 확보하세요.</li>
+</ul>
+</li>
+<li><p><strong>소모성 원자재 도매 직거래처 확보</strong>  </p>
+<ul>
+<li>실습 시 매일 소모되는 식재료, 미용 가발, 연습용 타일/마감재, 위생 용품은 지역 도매상 및 제조업체와 학원 사업자 단가 협약을 맺어 수급하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="hrd-certification"></a>3. 2단계: 고용노동부 HRD-Net 국비지원(내일배움카드) 훈련시설 승인 필수 요건</h2>
+<p>국비지원 과정을 승인받아 안정적인 정부 지원 수강료 매출을 올리기 위해서는 <strong>직업능력개발 훈련시설 인증 기준</strong>을 정확히 준수해야 합니다.</p>
+<blockquote>
+<h4>⚙️ HRD-Net 국비지원 훈련시설 심사 3대 필수 체크리스트</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분 항목</th>
+<th align="left">핵심 승인 요건</th>
+<th align="left">심사 시 유의 사항</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>1. NCS 기반 필수 장비 확보</strong></td>
+<td align="left">해당 직무 훈련과정에 지정된 <strong>NCS 필수 시설 및 장비 목록 100% 보유</strong></td>
+<td align="left">장비명, 모델명, 시리얼 번호, 사진을 HRD-Net 시스템에 등록</td>
+</tr>
+<tr>
+<td align="left"><strong>2. 정원 대비 장비 수량 비율</strong></td>
+<td align="left">훈련 정원(예: 20명) 기준 <strong>1인 1대(또는 2인 1조) 필수 장비 수량 충족</strong></td>
+<td align="left">수량이 부족할 경우 심사 점수 감점 또는 부적합 처리</td>
+</tr>
+<tr>
+<td align="left"><strong>3. 출결 관리 시스템 구축</strong></td>
+<td align="left"><strong>QR코드/비콘 단말기</strong> 및 자동 출결 관리 인프라 설치</td>
+<td align="left">훈련생 출석률 자동 연동 시스템을 원내에 갖추어야 함</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="facility-installation"></a>4. 3단계: 안전과 직결되는 3대 설비(전기 증설·환기 덕트·수도 배수) 알뜰 시공법</h2>
+<p>실습용 대형 장비를 동시에 가동할 때 차단기가 내려가거나 냄새·배수 문제가 발생하지 않도록 기초 인프라를 탄탄히 시공해야 합니다.</p>
+<blockquote>
+<h4>💡 공방/학원 3대 기초 설비 알뜰 시공 가이드</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>고전력 장비용 &#39;한전 전기 증설&#39; 및 전용 차단기 시공</strong>  </p>
+<ul>
+<li>오븐, 핫플레이트, 용접기, 헤어드라이어 등은 소비전력이 높습니다. 상가 기본 전력(5kW)에서 <strong>최소 10kW~20kW 이상 전기 증설(한전 대행)</strong>을 신청하고, 고전력 장비별 개별 차단기를 분리 시공하세요.</li>
+</ul>
+</li>
+<li><p><strong>냄새 및 열기 배출을 위한 &#39;국소 배기 덕트 &amp; 시로코팬&#39; 설치</strong>  </p>
+<ul>
+<li>조리 열기, 헤어 약제, 타일/도배 먼지 배출을 위해 작업대 상부에 소음이 적은 시로코팬 환기 덕트를 인테리어 단계에서 선시공하세요.</li>
+</ul>
+</li>
+<li><p><strong>배수관 막힘 방지 &#39;트랩 &amp; 온수기&#39; 세팅</strong>  </p>
+<ul>
+<li>미용 샴푸대, 조리 개수대, 비누/도예 실습실 배수관에는 머리카락이나 이물질을 걸러내는 <strong>그리스 트랩/이물질 포집기</strong>를 필수 설치하여 하수구 막힘을 예방하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="real-case"></a>5. 현장 실전 사례: &quot;NCS 장비 수량 부족으로 국비 승인 탈락 후 재기한 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 50대 후반 P원장(경남 창원시, 미용/네일 전문 학원 3년 차)의 진솔한 고백</h4>
+<p>&quot;학원을 오픈하고 곧바로 국비지원 인정기관 신청서를 제출했습니다. 시설이 깨끗해서 당연히 통과할 줄 알았죠.&quot;</p>
+<ul>
+<li><strong>1. 정원 20명 대비 미용 샴푸대 2대 부족으로 현장 심사 부적합</strong><br>&quot;현장 심사 평가위원들이 방문해서 장비를 점검하는데, 정원 20명 과정에 필수 장비인 미용 샴푸대가 기준 수량보다 2대 부족하다며 부적합 판정을 내렸습니다.&quot;</li>
+<li><strong>2. 폐업 매물로 샴푸대 추가 수급 및 재심사 통과</strong><br>&quot;곧바로 인근 폐업 미용실에서 상태가 좋은 샴푸대 2대를 저렴하게 매입하여 공간을 재배치하고 재심사를 신청했습니다.&quot;</li>
+<li><strong>3. 뼈저린 교훈: &quot;HRD-Net 심사 기준집을 단 한 자도 빠짐없이 체크할 것&quot;</strong><br>&quot;국비지원은 원장의 주관적인 판단이 아니라 고용노동부가 정한 <strong>&#39;정원 대비 장비 보유 수량 공식&#39;</strong>을 정확하게 맞추는 것이 성패를 가른다는 것을 배웠습니다.&quot;</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. 전문가 한 끗 솔루션: 예산과 안전을 동시에 잡는 3대 실전 수칙</h2>
+<ol>
+<li><strong>상가 계약 전 건물 전체 &#39;승계 가능 전기 용량&#39; 먼저 점검</strong><br>해당 건물의 전체 한전 수전 용량이 모자라면 전기 증설 비용(한전 납부금)이 배로 늘어납니다. 상가 관리사무소에 승계 가능 용량을 반드시 확인하세요.</li>
+<li><strong>HRD-Net &#39;장비 등록 사진&#39;은 시리얼 번호가 보이게 촬영</strong><br>국비 심사 서류 제출 시 장비의 전체 모습과 함께 제조사 라벨, 시리얼 번호가 명확히 보이는 사진을 첨부해야 서류 보완 요청 없이 신속히 승인됩니다.</li>
+<li><strong>학원용 소모품은 &#39;연간 대량 수급 단가계약&#39; 활용</strong><br>매월 소비되는 실습 원자재는 거래 도매상과 연간 단가 계약을 체결하여 결제 이월 할인 및 택배비 면제 혜택을 챙기세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 은퇴 후 제2의 커리어, 국가자격증 전문 학원/교습소의 현실과 유망 종목 TOP 5</strong><br>➔ <a href="https://rework5060.com/academy-startup-market-and-bep-guide">유망 자격증 종목, 학원 vs 교습소 행정 비교, 국비 연계 BEP 정밀 산출</a></li>
+<li><strong>[2편] 교육청 설립 허가 완벽 대비! 면적 기준, 소방법 및 주택/상가 입지 조건</strong><br>➔ <a href="https://rework5060.com/academy-location-and-permit-guide">지자체 조례 평수, 근린생활시설 용도, 소방 완비증명서 및 유해업종 거리 제한</a></li>
+<li><strong>[3편] 실습 집기·장비 알뜰 구축법 &amp; 국비지원(HRD-Net) 시설 승인 기준</strong><br>➔ 실습 장비 중고 도매 수급, 고용노동부 직업능력개발시설 인증, 전기·환기 공사</li>
+<li><strong>[4편] 강사 자격 요건, 4주/8주 단기 합격 커리큘럼 및 교재 세팅</strong><br>➔ <a href="https://rework5060.com/academy-curriculum-and-instructor-guide">강사 채용 교육청 통보, 필기·실기 밀착 커리큘럼, 합격률 90% 관리법</a></li>
+<li><strong>[5편] 당근마켓·네이버 플레이스 연계 및 국비 수강생/지자체 위탁 유치법</strong><br>➔ <a href="https://rework5060.com/academy-marketing-and-recruit-guide">지역 밀착 마케팅, 지자체 재취업 위탁 사업 수주, 합격 후기 바이럴</a></li>
+<li><strong>[6편] 학원 부가가치세 면세 가이드, 수강료 반환 기준 및 실습 안전사고 대비책</strong><br>➔ <a href="https://rework5060.com/academy-tax-and-safety-guide">학원 면세 사업자, 교육청 수강료 반환 규정, 학원안전공제회 및 배상보험</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 중고로 매입한 실습 장비도 HRD-Net 국비지원 필수 장비로 인정받을 수 있나요?</strong><br>A1. 네, 가능합니다. 신품 여부와 관계없이 NCS 지정 장비의 명칭, 성능, 표준 규격을 갖추고 있으며 수강생이 정상적으로 사용 가능한 상태라면 중고 장비도 100% 보유 장비로 인정받을 수 있습니다.</p>
+<p><strong>Q2. 전기 증설 공사 비용은 보통 어느 정도 드나요?</strong><br>A2. 한전 부담금(약 1kW당 10만 원 안팎)과 내부 전선/차단기 교체 인테리어 공사비가 소요됩니다. 5kW에서 15kW로 10kW 증설 시 한전 서류 대행비 및 내부 전기 공사비를 포함하여 보통 150만 원-250만 원 안팎의 예산이 산정됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/academy-equipment-and-hrd-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 & 원자재 수급: 실습 집기·장비 알뜰 구축법 & 국비지원(HRD-Net) 시설 승인 기준",
+          "item": "https://rework5060.com/academy-equipment-and-hrd-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[국가자격증 학원 창업 완벽 가이드] ③ 시설 세팅 & 원자재 수급: 실습 집기·장비 알뜰 구축법 & 국비지원(HRD-Net) 시설 승인 기준",
+      "image": [
+        "https://rework5060.com/images/uploads/academy-equipment-and-hrd-guide.jpg"
+      ],
+      "datePublished": "2027-02-27T12:00:00+09:00",
+      "dateModified": "2027-02-27T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "국가자격증 학원 실습 장비 알뜰 수급법, 고용노동부 HRD-Net 직업능력개발시설 인증 기준, 전기 증설 및 배수 환기 시공 절감 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

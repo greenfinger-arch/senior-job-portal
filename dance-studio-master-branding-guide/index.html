@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 댄스 스튜디오 창업 지침서입니다. 일반 취미 무용학원과 해부학 기반 메디컬 댄스 랩의 포지셔닝 비교, 3040·유아 타깃팅, 신도시 및 오피스 상권 입지 분석을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/dance-studio-master-branding-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석 - 시니어내일포럼">
+  <meta property="og:description" content="체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 댄스 스튜디오 창업 지침서입니다. 일반 취미 무용학원과 해부학 기반 메디컬 댄스 랩의 포지셔닝 비교, 3040·유아 타깃팅, 신도시 및 오피스 상권 입지 분석을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/dance-studio-master-branding-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/dance-studio-master-branding-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석">
+  <meta name="twitter:description" content="체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 댄스 스튜디오 창업 지침서입니다. 일반 취미 무용학원과 해부학 기반 메디컬 댄스 랩의 포지셔닝 비교, 3040·유아 타깃팅, 신도시 및 오피스 상권 입지 분석을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/dance-studio-master-branding-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 & 입지 분석","description":"체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 댄스 스튜디오 창업 지침서입니다. 일반 취미 무용학원과 해부학 기반 메디컬 댄스 랩의 포지셔닝 비교, 3040·유아 타깃팅, 신도시 및 오피스 상권 입지 분석을 해부합니다.","image":["https://rework5060.com/images/uploads/dance-studio-master-branding-guide.jpg"],"datePublished":"2027-04-03","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/dance-studio-master-branding-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 & 입지 분석","item":"https://rework5060.com/dance-studio-master-branding-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-04-03</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 34분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/dance-studio-master-branding-guide.jpg" class="article-thumb" alt="[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 덤핑 경쟁에 지친 무용학원: 왜 &#39;메디컬 댄스 체형 교정 랩&#39;으로 패러다임을 바꿔야 하는가?</a></li>
+<li><a href="#positioning-matrix">[포지셔닝 매트릭스] 일반 취미 무용학원 vs 하이엔드 메디컬 댄스 랩 비교 분석</a></li>
+<li><a href="#target-demographics">[타깃 데모그래픽] 3040 직장인(거북목·골반 교정 발레) &amp; 유아·초등(성장판 자극·바른 자세 발레)</a></li>
+<li><a href="#location-analysis">[상권 입지 분석] 신도시 초품아 상권 vs 오피스 밀집 지역 최적의 입지 선정 전략</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;무용 스튜디오 창업 시 초기 원장이 절대 간과해서는 안 될 3가지 입지 함정&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 실패 없는 하이엔드 무용 랩 론칭을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 덤핑 경쟁에 지친 무용학원: 왜 &#39;메디컬 댄스 체형 교정 랩&#39;으로 패러다임을 바꿔야 하는가?</h2>
+<p>&quot;월 10만 원대 대형 프랜차이즈 성인 발레 학원들이 무더기로 생겨나면서, 수강료를 낮추지 않으면 원생을 모을 수 없는 구조에 갇혔습니다.&quot;<br>&quot;발레나 무용을 가르칠 때 단순히 동작을 따라 하게 만드는 수업을 넘어, 회원의 체형 불균형과 통증을 해부학적으로 바로잡아주는 프리미엄 스튜디오로 도약하려면 어떻게 브랜딩해야 합니까?&quot;</p>
+<p>수십 년간 체육학 연구와 무용 교육 현장을 지키며 확인한 엄혹한 진실은 <strong>&#39;단순히 춤을 가르치는 학원은 가격 경쟁의 소용돌이 속에서 결국 도태되지만, 바른 정렬과 해부학적 치유를 제공하는 메디컬 댄스 랩은 불황을 타지 않는 고단가 프리미엄 비즈니스가 된다&#39;</strong>는 사실입니다.</p>
+<p>저가형 취미 학원은 1:15가 넘는 대규모 정원으로 인해 강사와 소통이 단절되고 부상 위험이 높습니다. 반면 하이엔드 메디컬 무용 스튜디오는 <strong>철저한 개인 맞춤형 체형 교정, 3D 분석 데이터, 그리고 학부모와 직장인이 신뢰할 수 있는 학술적 브랜딩</strong>을 결합해야 합니다. 이번 1부에서는 성공적인 무용 스튜디오 창업의 첫걸음인 브랜딩과 입지 분석의 정수를 공개합니다.</p>
+<hr>
+<h2><a id="positioning-matrix"></a>2. [포지셔닝 매트릭스] 일반 취미 무용학원 vs 하이엔드 메디컬 댄스 랩 비교 분석</h2>
+<p>스튜디오의 생존과 고단가 정책은 어떤 정체성을 선택하느냐에 따라 결정됩니다.</p>
+<blockquote>
+<h4>🏆 무용 스튜디오 포지셔닝 비교 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">비교 항목</th>
+<th align="left">일반 취미 무용학원 (General)</th>
+<th align="left">메디컬 댄스 체형 교정 랩 (Master Model)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>정원 및 수업</strong></td>
+<td align="left">1:15 대규모 정원, 일률적 진도</td>
+<td align="left"><strong>1:1 / 1:6 소그룹, 개인별 해부학 맞춤 시퀀스</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>가격 정책</strong></td>
+<td align="left">저단가 박리다매 (월 10만 원대)</td>
+<td align="left"><strong>고단가 프리미엄 (체형 교정 및 데이터 피드백 포함)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>주요 가치</strong></td>
+<td align="left">단순 다이어트, 취미 생활, 동작 암기</td>
+<td align="left"><strong>거북목·골반 교정, 척추 정렬, 부상 방지 댄스 아나토미</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>수익 구조</strong></td>
+<td align="left">레슨비 의존, 높은 강사 이탈률</td>
+<td align="left"><strong>레슨 + 홈케어 굿즈 + B2B 출강 다각화 파이프라인</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="target-demographics"></a>3. [타깃 데모그래픽] 3040 직장인(거북목·골반 교정 발레) &amp; 유아·초등(성장판 자극·바른 자세 발레)</h2>
+<p>하이엔드 스튜디오의 성패는 명확하고 구매력이 높은 타깃층의 니즈를 정확히 저격하는 데 달려 있습니다.</p>
+<blockquote>
+<h4>💡 핵심 타깃층별 맞춤 가치 제안 (Value Proposition)</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>3040 여성 직장인 &amp; 산후 여성 (Posture &amp; Pelvic Care)</strong>  </p>
+<ul>
+<li>하루 종일 모니터 앞에 앉아 굳어진 거북목, 굽은 등, 출산 후 틀어진 골반을 우아한 발레 동작을 통해 바로잡고 싶어 하는 고관여 소비층입니다.</li>
+</ul>
+</li>
+<li><p><strong>유아 및 초등학생 학부모 (Growth &amp; Spine Alignment)</strong>  </p>
+<ul>
+<li>스마트폰 사용으로 구부정해진 아이들의 척추측만을 예방하고, 성장판을 적절히 자극하며 바른 자세와 집중력을 길러주는 교육적 가치를 최우선으로 여깁니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="location-analysis"></a>4. [상권 입지 분석] 신도시 초품아 상권 vs 오피스 밀집 지역 최적의 입지 선정 전략</h2>
+<p>무용 스튜디오의 입지는 타깃 고객의 동선과 주차 편의성, 그리고 상가 건축물 용도에 따라 성패가 갈립니다.</p>
+<blockquote>
+<h4>⚙️ 2대 핵심 상권 입지 비교 &amp; 선택 가이드</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<table>
+<thead>
+<tr>
+<th align="left">상권 유형</th>
+<th align="left">주요 타깃</th>
+<th align="left">추천 입지 특징</th>
+<th align="left">마스터의 입지 실무 팁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>신도시 &#39;초품아&#39; 상권</strong></td>
+<td align="left">유아·초등 학부모</td>
+<td align="left">대단지 아파트 정문 상가, 학원가 빌딩 2-3층</td>
+<td align="left"><strong>주차 편리성</strong> 및 학부모 대기 라운지 공간 확보 필수</td>
+</tr>
+<tr>
+<td align="left"><strong>오피스 밀집 상권</strong></td>
+<td align="left">3040 직장인</td>
+<td align="left">지하철역 도보 3분 이내 역세권, 대형 오피스 빌딩 인근</td>
+<td align="left"><strong>퇴근 시간대(18~21시) 접근성</strong> 및 샤워 시설 구비 필수</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;무용 스튜디오 창업 시 초기 원장이 절대 간과해서는 안 될 3가지 입지 함정&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 수십 년간 스튜디오 개원과 운영을 컨설팅하며 도출한 현장 실전 수칙</h4>
+<ul>
+<li><p><strong>첫 번째 함정: &quot;임대료가 저렴하다는 이유로 주차가 불가능한 상가를 선택하지 마라&quot;</strong><br>➔ 유아 발레 학부모나 3040 직장인 수강생들은 주차가 불편하면 아무리 수업이 좋아도 등록을 망설입니다. 최소 주차 대수 확보 여부는 계약 전 1순위 체크리스트입니다.</p>
+</li>
+<li><p><strong>두 번째 함정: &quot;건축물대장상 용도가 &#39;근린생활시설&#39;이 아닌 곳에 가계약을 넣지 마라&quot;</strong><br>➔ 무용학원이나 체육시설업 신고를 위해서는 상가 건축물 용도가 정확히 부합해야 합니다. 인테리어 공사 전 구청 인허가과에서 사전 확인을 거치지 않으면 영업 정지 처분을 받을 수 있습니다.</p>
+</li>
+<li><p><strong>세 번째 함정: &quot;층고가 낮은 상가를 계약하여 점프 및 리프트 동작을 포기하지 마라&quot;</strong><br>➔ 무용 스튜디오는 바닥 탄성 공사와 천장 기구 설치를 고려할 때 최소 유효 층고 2.8m 이상이 확보되어야 답답함 없이 우아한 동작을 소화할 수 있습니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 실패 없는 하이엔드 무용 랩 론칭을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>상권 분석 시 타깃 동선과 주차 편의성, 역세권 접근성 검증</strong><br>신도시 아파트 단지 상가 또는 오피스 역세권 중 주차가 원활하고 가시성이 뛰어난 입지를 선점하세요.</li>
+<li><strong>건축물대장 용도 확인 및 관할 구청 사전 인허가 가능 여부 체크</strong><br>부동산 계약 전 근린생활시설 용도 확인과 체육시설업/교습소 신고 기준 충족 여부를 서류로 검증하세요.</li>
+<li><strong>저단가 다인원 덤핑 전략 배제 및 &#39;메디컬 댄스 체형 교정 랩&#39; 브랜드 포지셔닝</strong><br>해부학 기반 소그룹 레슨과 3D 체형 분석 데이터를 결합한 하이엔드 브랜딩으로 고단가 수강료 구조를 만드세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석</strong><br>➔ 메디컬 포지셔닝, 3040·유아 타깃팅, 신도시 초품아 및 오피스 상권 분석</li>
+<li><strong>[2편] 부상 방지 댄스 플로어, 탄성 바닥 &amp; 아치형 방음 인테리어</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-interior-guide">하부 3단 댐퍼 충격 흡수 바닥, 댄스 매트, 발레 바 및 프라이빗 룸 구획</a></li>
+<li><strong>[3편] 턴아웃·Turn-in 안전성 &amp; 연령별 맞춤 시퀀스</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-curriculum-guide">고관절 턴아웃 해부학, 4대 질환별/연령별 맞춤 무용 처방, 금기 동작</a></li>
+<li><strong>[4편] 무용 전공자 실기 구술 평가 &amp; 학부모·회원 소통 프로토콜</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-instructor-guide">15분 해부학 구술 시험, 유아 3분 성장 리포트 브리핑, 노무 계약</a></li>
+<li><strong>[5편] 발레 동작 비포&amp;애프터 모바일 리포트 &amp; 재등록률 90% 리텐션 시스템</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-marketing-guide">체형 진단 체험권 퍼널, 모바일 자세 리포트, 만료 3주 전 락인 전략</a></li>
+<li><strong>[6편] 학원/교습소/신고업 구분, 환불 약관 &amp; 무용 상해 보험</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-risk-guide">인허가 가이드, 공정위 표준 환불 위약금 산식, 영업배상책임보험</a></li>
+<li><strong>[스페셜] 오프라인을 넘어서는 수익 다각화: 댄스웨어 굿즈, 기업 출강 &amp; 온라인 발레 코스</strong><br>➔ <a href="https://rework5060.com/dance-studio-business-expansion-and-collaboration">B2B 오피스 웰니스 출강, 자체 브랜드 발레웨어, VOD 홈 턴아웃 클래스</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 평수가 25평 정도로 소규모인 상가에서도 메디컬 무용 스튜디오 창업이 가능한가요?</strong><br>A1. 네, 충분히 가능합니다. 대형 홀 하나만 두는 대신 25평 기준 1:1 프라이빗 룸(4평), 1:6 소그룹 무용 홀(12평), 탈의실 및 라운지(5평), 3D 측정 및 상담존(4평)으로 효율적으로 구획하면, 고단가 소그룹 수업을 운영하기에 오히려 아늑하고 집중도 높은 하이엔드 분위기를 연출할 수 있습니다.</p>
+<p><strong>Q2. 저가형 대형 성인 발레 학원들이 주변에 많은데, 어떻게 수강료 저항을 이겨내고 고단가로 승부할 수 있나요?</strong><br>A2. 가격 경쟁은 끝이 없습니다. 저가형 학원은 수강생이 많아 강사가 자세를 제대로 잡아주지 못하고 부상이 잦습니다. 반면 &#39;메디컬 댄스 랩&#39;은 3D 바디 스캐너로 개인별 척추 불균형을 진단하고, 무용 해부학에 기반한 안전한 턴아웃과 골반 교정 루틴을 데이터로 증명해 줍니다. &quot;내 몸을 고쳐주는 프리미엄 메디컬 레슨&quot;이라는 가치를 전달하면 수강생들은 기꺼이 높은 비용을 지불합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/dance-studio-master-branding-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 & 입지 분석",
+          "item": "https://rework5060.com/dance-studio-master-branding-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[성인·유아 무용 스튜디오 창업 마스터 클래스] ① 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 & 입지 분석",
+      "image": [
+        "https://rework5060.com/images/uploads/dance-studio-master-branding-guide.jpg"
+      ],
+      "datePublished": "2027-04-03T12:00:00+09:00",
+      "dateModified": "2027-04-03T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 무용 스튜디오 창업 가이드. 포지셔닝 매트릭스, 3040·유아 타깃팅 및 상권 입지 분석."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="재취업한 회사의 갑작스러운 경영 악화로 또다시 실직의 고통을 겪은 60대 실패담부터, 주 3일 현장 근로·정비 수당·지식 콘텐츠 판매로 '3중 소득 안전망'을 완성한 B씨의 사례까지! 5060 세대의 지속 가능한 N잡 커리어 생태계 구축 전략을 다룹니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-n-job-career-expansion-pipeline">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성 - 시니어내일포럼">
+  <meta property="og:description" content="재취업한 회사의 갑작스러운 경영 악화로 또다시 실직의 고통을 겪은 60대 실패담부터, 주 3일 현장 근로·정비 수당·지식 콘텐츠 판매로 '3중 소득 안전망'을 완성한 B씨의 사례까지! 5060 세대의 지속 가능한 N잡 커리어 생태계 구축 전략을 다룹니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-n-job-career-expansion-pipeline.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-n-job-career-expansion-pipeline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성">
+  <meta name="twitter:description" content="재취업한 회사의 갑작스러운 경영 악화로 또다시 실직의 고통을 겪은 60대 실패담부터, 주 3일 현장 근로·정비 수당·지식 콘텐츠 판매로 '3중 소득 안전망'을 완성한 B씨의 사례까지! 5060 세대의 지속 가능한 N잡 커리어 생태계 구축 전략을 다룹니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-n-job-career-expansion-pipeline.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성","description":"재취업한 회사의 갑작스러운 경영 악화로 또다시 실직의 고통을 겪은 60대 실패담부터, 주 3일 현장 근로·정비 수당·지식 콘텐츠 판매로 '3중 소득 안전망'을 완성한 B씨의 사례까지! 5060 세대의 지속 가능한 N잡 커리어 생태계 구축 전략을 다룹니다.","image":["https://rework5060.com/images/uploads/senior-n-job-career-expansion-pipeline.jpg"],"datePublished":"2026-12-03","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-n-job-career-expansion-pipeline#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성","item":"https://rework5060.com/senior-n-job-career-expansion-pipeline"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-12-03</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 27분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-n-job-career-expansion-pipeline.jpg" class="article-thumb" alt="[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#overview">단일 직장 올인의 위험, 100세 시대의 새로운 커리어 패러다임</a></li>
+<li><a href="#failure-case">[실패 사례] &quot;재취업 회사만 믿다가 폐업 한 번에 또다시 제로베이스가 됐습니다&quot; (A씨, 61세)</a></li>
+<li><a href="#success-case">[성공 사례] &quot;현장 일자리 + 정비 기술 + 지식 판매로 3중 소득망을 구축했습니다&quot; (B씨, 60세)</a></li>
+<li><a href="#comparison">실패담 vs 성공담 핵심 요인 비교</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 5060 N잡러로 도약하는 3단계 파이프라인 구축 수칙</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 단일 직장 올인의 위험, 100세 시대의 새로운 커리어 패러다임</h2>
+<p>어렵게 재취업에 성공했더라도 단 하나의 직장과 월급에만 삶 전체를 의존하는 것은 여전히 아슬아슬한 외줄 타기와 같습니다. 급변하는 경기 변동과 기업의 갑작스러운 경영 악화, 구조조정 속에서 &#39;단일 소득원&#39;은 시니어 삶의 안정성을 위협하는 가장 큰 리스크입니다.</p>
+<p>이제 5060 세대의 최종 재취업 목표는 단순한 &#39;1곳의 회사 입사&#39;를 넘어선 <strong>&#39;다각화된 지속 가능한 커리어 생태계 구축&#39;</strong>이어야 합니다. 현장 근로, 전문 기술, 지식 콘텐츠를 결합해 스스로 소득 파이프라인을 다변화하는 시니어 N잡러의 필승 전략을 소개합니다.</p>
+<hr>
+<h2><a id="failure-case"></a>2. [실패 사례] &quot;재취업 회사만 믿다가 폐업 한 번에 또다시 제로베이스가 됐습니다&quot; (A씨, 61세)</h2>
+<p>대기업 영업직 출신 A씨는 은퇴 후 1년 만에 한 중소 자재 유통기업의 영업 과장으로 재취업에 성공했습니다. 주 5일 풀타임 근무로 안정적인 월급을 받게 되자 A씨는 비로소 시니어 구직 생활이 완전히 끝났다고 안도했습니다.</p>
+<h3>💬 경험자 A씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;재취업에 성공했으니 이제 정년까지 한숨 돌렸다고 생각했습니다. 회사 일에만 100% 올인하며 다른 자격증이나 부업, 자기계발은 완전히 손을 놓고 있었죠.<br>하지만 입사 1년 반 만에 건설 경기 불황으로 회사의 자금난이 심각해지더니, 어느 날 갑자기 법인 폐업 통보를 받았습니다.<br>하루아침에 다시 무직자가 되었을 때의 절망감은 말로 다 할 수 없었습니다. 다른 준비가 전혀 되어 있지 않다 보니 또다시 제로베이스에서 이력서를 넣고 기약 없는 구직 활동을 시작해야만 했습니다. <strong>하나의 직장에만 전적으로 의존했던 것이 가장 큰 오판이었습니다.</strong>&quot;</p>
+</blockquote>
+<h3>🔴 실패 원인 분석</h3>
+<ul>
+<li><strong>단일 소득원 의존</strong>: 외부 환경 변화에 취약한 1개 직장의 월급에만 삶 전체를 위탁</li>
+<li><strong>자기계발 및 리스크 분산 부재</strong>: 근무 기간 동안 미래를 위한 추가 기술, 자격증, 네트워크 구축 소홀</li>
+<li><strong>실직 시 충격 극대화</strong>: 회사 폐업 시 대체 가능한 보조 소득망이 없어 다시 극심한 구직 난항 경험</li>
+</ul>
+<hr>
+<h2><a id="success-case"></a>3. [성공 사례] &quot;현장 일자리 + 정비 기술 + 지식 판매로 3중 소득망을 구축했습니다&quot; (B씨, 60세)</h2>
+<p>제조업 엔지니어 출신 B씨는 은퇴 후 재취업을 준비하면서 <strong>&quot;결코 한 바구니에 모든 계란을 담지 않는다&quot;</strong>는 원칙을 세웠습니다. 그는 자신의 시간과 전문성을 3가지 영역으로 나누어 &#39;3중 소득 파이프라인&#39;을 설계했습니다.</p>
+<h3>💬 경험자 B씨의 생생한 수기</h3>
+<blockquote>
+<p>&quot;첫째 파이프라인으로 주 3일 시설관리 재취업 일자리를 얻어 고정적인 기본 생활비와 4대 보험을 확보했습니다.<br>둘째로 은퇴 전 취득한 농기계정비기능사 자격증을 활용해 주말마다 지자체 귀농귀촌센터에서 농기계 정비 봉사 및 수당(일당)을 받았습니다.<br>셋째로 저녁 시간을 활용해 30년 현장 노하우를 담은 &#39;시니어 시설관리·정비 입문 가이드북&#39;을 전자책으로 출판해 크몽과 탈잉 등 플랫폼에 판매했죠.<br>어느 한쪽의 소득이 줄어들거나 끊겨도 다른 파이프라인이 든든하게 받쳐주니 심리적 불안감이 완전히 사라졌습니다. <strong>다양하게 연결된 3가지 커리어가 저에게 완벽한 삶의 안전망을 제공해 주고 있습니다.</strong>&quot;</p>
+</blockquote>
+<h3>🟢 성공 요인 분석</h3>
+<ul>
+<li><strong>주 소득원(주 3일 재취업)</strong>: 시설관리 현장 근무로 고정 기본 소득 및 복지 유호성 확보</li>
+<li><strong>보조 기술 소득원(주말 정비 수당)</strong>: 자격증 기반의 현장 기술을 바탕으로 유연한 수당형 소득 창출</li>
+<li><strong>지능형 패시브 소득원(온라인 지식 판매)</strong>: 자신의 평생 경험을 디지털 콘텐츠화하여 불특정 다수 대상 자동 소득 발생</li>
+</ul>
+<hr>
+<h2><a id="comparison"></a>4. 실패담 vs 성공담 핵심 요인 비교</h2>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">실패 사례 (A씨 - 단일 직장 올인)</th>
+<th align="left">성공 사례 (B씨 - 3중 소득 파이프라인)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>커리어 구조</strong></td>
+<td align="left">주 5일 단일 중소기업 완속 근로</td>
+<td align="left">주 3일 재취업 + 주말 기술 수당 + 저녁 콘텐츠 판매</td>
+</tr>
+<tr>
+<td align="left"><strong>위험 분산</strong></td>
+<td align="left">회사 경영 악화/폐업 시 소득 100% 단절</td>
+<td align="left">1개 소득원 차단 시에도 2개 소득망이 안정적으로 작동</td>
+</tr>
+<tr>
+<td align="left"><strong>소득 형태</strong></td>
+<td align="left">고정 월급 1종류</td>
+<td align="left">고정 월급 + 일당/수당 + 디지털 인세(패시브 인컴)</td>
+</tr>
+<tr>
+<td align="left"><strong>자기계발</strong></td>
+<td align="left">현직 업무 외 추가 자격증/학습 부재</td>
+<td align="left">전자책 작성, 자격증 활용, 디지털 플랫폼 적응</td>
+</tr>
+<tr>
+<td align="left"><strong>결과</strong></td>
+<td align="left">갑작스러운 회사 폐업으로 제로베이스 재실직</td>
+<td align="left">불안 없는 경제적 독립과 70세 이상 지속 가능한 커리어</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 5060 N잡러로 도약하는 3단계 파이프라인 구축 수칙</h2>
+<ol>
+<li><strong>1단계 - 파이프라인 1(기초 안전망): 주 3~4일 유연근무 일자리 확보</strong>: 고정적인 기본 생활비와 건강보험을 유지할 수 있는 파트타임/시설/안전/행정직 일자리를 든든한 기초 발판으로 삼으세요.</li>
+<li><strong>2단계 - 파이프라인 2(현장 기술/자격증): 주말·단기 기술 수당 창출</strong>: 자격증(정비, 조경, 안전관리, 멘토링 등)을 활용해 주말이나 휴일을 이용한 현장 프리랜서·강사·수당형 일자리를 연결하세요.</li>
+<li><strong>3단계 - 파이프라인 3(지식/경험 콘텐츠): 무자본 디지털 자산화</strong>: 평생 축적한 업무 일지, 노하우, 시행착오 극복기를 PDF 전자책이나 블로그, 강의로 제작해 크몽·숨고 등에 등록하여 자는 동안에도 소득이 발생하는 시스템을 만드세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 시니어 N잡 및 지식 콘텐츠·프리랜서 포털</strong><br>
+  • <strong>크몽(Kmong) / 숨고(Soomgo) - 시니어 노하우 및 전문가 재능 마켓</strong><br>
+  ➔ <a href="https://kmong.com" target="_blank" rel="noopener noreferrer">크몽 바로가기</a> | <a href="https://soomgo.com" target="_blank" rel="noopener noreferrer">숨고 바로가기</a><br>
+  • <strong>서울시50플러스재단 (N잡 및 프리랜서 창직 지원 사업)</strong><br>
+  ➔ <a href="https://50plus.or.kr" target="_blank" rel="noopener noreferrer">서울시50플러스포털 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 재취업한 회사에서 겸업 금지 조항이 있으면 N잡을 할 수 없나요?</strong><br>A1. 대부분의 겸업 금지 규정은 &#39;본업에 지장을 주거나 동종 업계의 경쟁 회사에서 일하는 경우&#39;를 제한합니다. 주말 봉사 수당, 개인 자격증 활용, 개인 지식 콘텐츠 판매(전자책 등)는 회사 업무에 지장을 주지 않는 범위 내에서 합법적인 외부 활동으로 인정받는 경우가 많습니다. 입사 시 관련 규정을 미리 확인해 두시는 것이 안전합니다.</p>
+<p><strong>Q2. 컴퓨터나 디지털 플랫폼에 익숙하지 않은 시니어도 전자책 판매나 N잡이 가능한가요?</strong><br>A2. 전혀 어렵지 않습니다. 처음부터 복잡한 프로그램을 다룰 필요 없이, 워드 프로세서로 A4 용지 20-30분량의 내 경험담(예: 중소기업 안전점검 한 번에 통과하는 법)을 글로 정리한 뒤 PDF 파일로 전환하여 플랫폼에 올리기만 하면 됩니다. 지자체 50플러스센터의 &#39;시니어 디지털 콘텐츠 창작 과정&#39;을 활용하시면 큰 도움을 받으실 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5060 재취업 특별 리포트 단일 직장 올인 vs 3가지 소득 파이프라인 N잡",
+          "item": "https://rework5060.com/senior-n-job-career-expansion-pipeline"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 재취업 특별 리포트] 단일 직장 올인 리스크 vs 3가지 소득 파이프라인(N잡)의 완성",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-n-job-career-expansion-pipeline.jpg"
+      ],
+      "datePublished": "2026-12-03T12:00:00+09:00",
+      "dateModified": "2026-12-03T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "단일 직장의 갑작스러운 폐업으로 실직을 경험한 실패 사례와 주 3일 근로, 정비 기술, 온라인 콘텐츠 판매로 3중 소득망을 구축한 B씨의 시니어 N잡 필승 전략을 소개합니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

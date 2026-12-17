@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="치킨집 주방 미끄럼·화상 사고 안전 대책, 산재보험 보상 절차, 피크타임 주휴수당 세팅 노하우, 5인 미만 사업장 필수 근로계약서 작성 수칙을 정리합니다.">
+  <link rel="canonical" href="https://rework5060.com/chicken-store-labor-safety-management">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서 - 시니어내일포럼">
+  <meta property="og:description" content="치킨집 주방 미끄럼·화상 사고 안전 대책, 산재보험 보상 절차, 피크타임 주휴수당 세팅 노하우, 5인 미만 사업장 필수 근로계약서 작성 수칙을 정리합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/chicken-store-labor-safety-management.jpg">
+  <meta property="og:url" content="https://rework5060.com/chicken-store-labor-safety-management">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서">
+  <meta name="twitter:description" content="치킨집 주방 미끄럼·화상 사고 안전 대책, 산재보험 보상 절차, 피크타임 주휴수당 세팅 노하우, 5인 미만 사업장 필수 근로계약서 작성 수칙을 정리합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/chicken-store-labor-safety-management.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서","description":"치킨집 주방 미끄럼·화상 사고 안전 대책, 산재보험 보상 절차, 피크타임 주휴수당 세팅 노하우, 5인 미만 사업장 필수 근로계약서 작성 수칙을 정리합니다.","image":["https://rework5060.com/images/uploads/chicken-store-labor-safety-management.jpg"],"datePublished":"2027-01-05","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/chicken-store-labor-safety-management#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서","item":"https://rework5060.com/chicken-store-labor-safety-management"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-05</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 30분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/chicken-store-labor-safety-management.jpg" class="article-thumb" alt="[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;아르바이트생이 주방에서 데였어요&quot; 초보 점주를 위협하는 노무 및 안전 리스크</a></li>
+<li><a href="#safety-industrial-accident">1단계: 주방 미끄럼·화상 위험 안전 관리 및 산재보험 적용 절차</a></li>
+<li><a href="#parttime-weekly-holiday">2단계: 피크타임(금~일) 타임 알바 채용 및 주휴수당 분절 세팅 노하우</a></li>
+<li><a href="#employment-contract">3단계: 5인 미만 사업장도 예외 없는 근로계약서 작성법 및 필수 항목</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 주방 안전 및 노무 분쟁 예방 3대 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;아르바이트생이 주방에서 데였어요&quot; 초보 점주를 위협하는 노무 및 안전 리스크</h2>
+<p>치킨집 주방은 170℃가 넘는 뜨거운 기름과 물기 있는 바닥, 날카로운 집기류가 공존하는 <strong>대표적인 고위험 작업 공간</strong>입니다.</p>
+<p>피크타임에 몰려드는 주문을 처리하다가 일어나는 화상 사고나 미끄러짐 사고는 근무자의 고통뿐만 아니라, <strong>산재 처리 부담 및 노동청 진정</strong>이라는 커다란 법적 리스크로 이어질 수 있습니다. 또한, 주휴수당이나 근로계약서 작성을 소홀히 했다가 퇴사 후 수백만 원의 벌금이나 임금 체불 진정을 당하는 점주들이 많습니다. 6편에서는 주방 안전사고 예방책부터 합법적이고 효율적인 알바 노무 관리법을 상세히 다룹니다.</p>
+<hr>
+<h2><a id="safety-industrial-accident"></a>2. 1단계: 주방 미끄럼·화상 위험 안전 관리 및 산재보험 적용 절차</h2>
+<p>고온의 기름을 다루는 치킨집에서는 사고가 발생하기 전 시설적 안전장치를 갖추는 것이 최고의 방어선입니다.</p>
+<ol>
+<li><p><strong>주방 안전 필수 3대 장비 설치</strong></p>
+<ul>
+<li><strong>내유성 조리화(안전화)</strong>: 기름과 물에 미끄러지지 않는 특수 고무 바닥 조리화 착용 의무화.</li>
+<li><strong>팔토시 &amp; 긴 앞치마</strong>: 기름 튐으로 인한 피부 화상을 막는 내열 팔토시 및 방수 앞치마 비치.</li>
+<li><strong>논슬립(Non-slip) 매트</strong>: 튀김기와 세척대 사이 바닥에 유증기 및 물기 미끄러짐 방지 매트 깔기.</li>
+</ul>
+</li>
+<li><p><strong>아르바이트생 화상 사고 시 산재보험 처리 프로세스</strong></p>
+<ul>
+<li>근로자가 단 하루를 일했더라도 <strong>1인 이상 사업장은 산재보험 의무 가입 대상</strong>입니다.</li>
+<li>사고 발생 시 지체 없이 병원 이송 후 <strong>[산재 요양급여 신청서]</strong>를 작성하여 근로복지공단에 제출하세요. 산재 처리를 진행하면 점주의 사비 지출 없이 치료비와 휴업급여가 공단에서 지급되며, 향후 민사상 손해배상 리스크를 대폭 줄일 수 있습니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="parttime-weekly-holiday"></a>3. 2단계: 피크타임(금~일) 타임 알바 채용 및 주휴수당 분절 세팅 노하우</h2>
+<p>주휴수당은 <strong>1주일 소정근로시간이 15시간 이상</strong>인 근로자에게 주 1일의 유급 휴일을 부여하는 제도입니다. (15시간 미만 초단기 근로자는 주휴수당 미적용)</p>
+<blockquote>
+<h4>💡 주휴수당 발생 여부에 따른 알바 스케줄링 전략</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">스케줄 구성</th>
+<th align="left">주 소정근로시간</th>
+<th align="left">주휴수당 발생 여부</th>
+<th align="left">비고</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>A 타입 (통상 알바)</strong></td>
+<td align="left">금/토/일 (일 6시간)</td>
+<td align="left"><strong>18시간</strong></td>
+<td align="left"><strong>발생 (주휴수당 지급 필수)</strong></td>
+<td align="left">주휴수당 = <code>(18시간 / 40시간) × 8시간 × 시급</code></td>
+</tr>
+<tr>
+<td align="left"><strong>B 타입 (쪼개기/초단기)</strong></td>
+<td align="left">금/토/일 (일 4.5시간)</td>
+<td align="left"><strong>13.5시간</strong></td>
+<td align="left"><strong>미발생 (주휴수당 0원)</strong></td>
+<td align="left">주 15시간 미만으로 세팅하여 인건비 절감</td>
+</tr>
+<tr>
+<td align="left"><strong>C 타입 (2인 분절 파트)</strong></td>
+<td align="left">알바 A (금/토 일 7h) / 알바 B (일 일 7h)</td>
+<td align="left"><strong>각 14h / 7h</strong></td>
+<td align="left"><strong>미발생 (주휴수당 0원)</strong></td>
+<td align="left">피크타임 인력 배치 효율화 및 수당 방어</td>
+</tr>
+</tbody></table>
+</blockquote>
+<p><em>(※ 단순히 주휴수당을 안 주기 위해 편법을 쓰기보다, 업무 숙련도가 중요한 메인 알바 1명(15시간 이상)과 피크타임 숏타임 알바(15시간 미만)를 조합하는 것이 매장 운영 안정성에 유리합니다.)</em></p>
+<hr>
+<h2><a id="employment-contract"></a>4. 3단계: 5인 미만 사업장도 예외 없는 근로계약서 작성법 및 필수 항목</h2>
+<p>많은 자영업자가 &quot;5인 미만 사업장이니까 괜찮겠지&quot;라고 오해하지만, <strong>근로계약서 미작성 및 미교부는 500만 원 이하의 벌금</strong>이 즉시 부과되는 형사 처벌 대상입니다.</p>
+<blockquote>
+<h4>📋 단시간(알바) 근로계약서 필수 기재 7대 항목</h4>
+<ol>
+<li><strong>근로계약 기간</strong>: 시작일 및 종료일 명시 (기간의 정함이 없는 경우 시작일만 작성)</li>
+<li><strong>근무 장소 및 담당 업무</strong>: &quot;치킨 조리, 포장, 매장 청소 등&quot; 구체적 적시</li>
+<li><strong>근로일 및 요일별 근로시간</strong>: 시작/종료 시간 및 휴게시간(4시간당 30분) 명시</li>
+<li><strong>임금 항목 및 계산법</strong>: 시급, 주휴수당 유무, 주급/월급 지급 기준일</li>
+<li><strong>주휴일</strong>: &quot;매주 일요일&quot; 등 특정 요일로 지정</li>
+<li><strong>연차유급휴가</strong>: 5인 미만 사업장은 연차/야간가산수당 의무 적용 제외 (단, 근로계약서에 별도 명시 필수)</li>
+<li><strong>교부 확인 서명</strong>: 작성 후 <strong>2부를 인쇄하여 업주와 근로자가 각각 1부씩 보관</strong></li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 주방 안전 및 노무 분쟁 예방 3대 수칙</h2>
+<ol>
+<li><strong>근로계약서 작성 시 &#39;교부 확인&#39; 문구 포함</strong><br>계약서 하단에 &quot;본 근로계약서를 서면으로 교부받았음을 확인합니다&quot;라는 문구를 넣고 알바생의 자필 서명을 받아두어야 교부 의무 위반 시비를 원천 차단할 수 있습니다.</li>
+<li><strong>전자 근로계약서 앱(알바몬, 알바천국 등) 활용</strong><br>카카오톡으로 서명을 주고받고 자동 보관되는 전자 근로계약서를 이용하면 분실 위험 없이 안전하게 노무 기록을 보존할 수 있습니다.</li>
+<li><strong>주방 내 K급 소화기 및 구급함 상시 비치</strong><br>화상 연고, 습윤 밴드, 붕대 등이 구비된 구급함을 튀김기 근처에 두고, 초기 화상 발생 시 20분간 찬물로 시키는 매뉴얼을 교육하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 프랜차이즈 vs 전수창업 vs 양도양수 선택 기준</strong><br>➔ <a href="https://rework5060.com/chicken-store-startup-franchise-vs-independent-transfer">초기 창업비용 현실 비교부터 필수 시설 조건까지</a></li>
+<li><strong>[2편] 2만 원짜리 치킨 한 마리 팔면 내 손에 얼마 남을까?</strong><br>➔ <a href="https://rework5060.com/chicken-store-margin-delivery-app-cost">원가율, 배달 수수료 가두리 탈출법, 형태별 마진 구조</a></li>
+<li><strong>[3편] 튀김기 선택부터 조리 동선 최적화까지</strong><br>➔ <a href="https://rework5060.com/chicken-store-fryer-kitchen-layout">수유식 vs 일반 튀김기 비교, 10분 조리 스케줄링 및 주방 동선</a></li>
+<li><strong>[4편] 튀김유 관리와 육계 로스 방지 노하우</strong><br>➔ <a href="https://rework5060.com/chicken-store-oil-meat-loss-management">산가 측정지 활용 식용유 교체 기법, 해동/염지 보관과 폐기율 1% 관리</a></li>
+<li><strong>[5편] 배달 앱 수수료 폭탄 피하고 단골 만드는 법</strong><br>➔ <a href="https://rework5060.com/chicken-store-delivery-marketing-review">깃발 마케팅 전략, 포장 고객 유도, 리뷰 이벤트와 악성 리뷰 방어</a></li>
+<li><strong>[6편] 주방 화상 사고부터 알바 노무 리스크 관리</strong><br>➔ [주방 미끄럼/화상 안전 관리, 피크타임 알바 주휴수당 세팅]</li>
+<li><strong>[7편] 매출이 반토막 났을 때 리뉴얼·메뉴 개편 전략</strong><br>➔ <a href="https://rework5060.com/chicken-store-sales-rebound-menu-renewal">사이드 메뉴 추가 객단가 상승, 샵인샵 도입, 지역 밀착 마케팅</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 수습기간을 두고 시급을 10% 깎아서 지급해도 되나요?</strong><br>A1. 1년 이상 근로계약을 체결한 경우에 한해 최대 3개월간 최저임금의 90%(10% 감액) 지급이 가능합니다. 단, 계약 기간이 1년 미만이거나 단기 알바인 경우 수습기간이라도 최저임금 100% 이상을 지급해야 합니다.</p>
+<p><strong>Q2. 아르바이트생이 갑자기 당일 무단 퇴사했는데 손해배상을 청구할 수 있나요?</strong><br>A2. 법적으로 손해배상 청구는 가능하지만, 사업주가 무단 퇴사로 인한 입증 가능한 입은 손해액을 입증하기가 현실적으로 매우 어렵습니다. 차라리 근로계약서에 &quot;퇴사 2주 전 통보&quot; 조항을 두고 사전 면담을 진행하는 것이 현실적입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "치킨집 창업·운영의 모든 것 ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서",
+          "item": "https://rework5060.com/chicken-store-labor-safety-management"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[치킨집 창업·운영의 모든 것] ⑥ 주방 화상 사고부터 알바 노무 리스크 관리: 안전 수칙, 주휴수당, 근로계약서",
+      "image": [
+        "https://rework5060.com/images/uploads/chicken-store-labor-safety-management.jpg"
+      ],
+      "datePublished": "2027-01-05T12:00:00+09:00",
+      "dateModified": "2027-01-05T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "치킨집 주방 화상·미끄럼 안전 사고 방지, 산재보험 처리 절차, 알바 주휴수당 분절 스케줄링, 5인 미만 근로계약서 작성법 정리 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

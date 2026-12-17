@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot; - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 실전 도장 지침서입니다. 사범님(남편)의 지도 권한과 관장님/사모님(아내)의 행정·상담 권한을 완벽히 분리하는 '도장 듀얼 시스템(Dual-SOP)'으로 주도권 충돌을 차단하고 신뢰를 끌어올리는 비결을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/couple-taekwondo-master-class-part1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot; - 시니어내일포럼">
+  <meta property="og:description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 실전 도장 지침서입니다. 사범님(남편)의 지도 권한과 관장님/사모님(아내)의 행정·상담 권한을 완벽히 분리하는 '도장 듀얼 시스템(Dual-SOP)'으로 주도권 충돌을 차단하고 신뢰를 끌어올리는 비결을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part1.jpg">
+  <meta property="og:url" content="https://rework5060.com/couple-taekwondo-master-class-part1">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot;">
+  <meta name="twitter:description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 실전 도장 지침서입니다. 사범님(남편)의 지도 권한과 관장님/사모님(아내)의 행정·상담 권한을 완벽히 분리하는 '도장 듀얼 시스템(Dual-SOP)'으로 주도권 충돌을 차단하고 신뢰를 끌어올리는 비결을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part1.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] \"남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템\"","description":"수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 실전 도장 지침서입니다. 사범님(남편)의 지도 권한과 관장님/사모님(아내)의 행정·상담 권한을 완벽히 분리하는 '도장 듀얼 시스템(Dual-SOP)'으로 주도권 충돌을 차단하고 신뢰를 끌어올리는 비결을 해부합니다.","image":["https://rework5060.com/images/uploads/couple-taekwondo-master-class-part1.jpg"],"datePublished":"2027-05-14","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/couple-taekwondo-master-class-part1#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] \"남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템\"","item":"https://rework5060.com/couple-taekwondo-master-class-part1"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot;</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-05-14</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 33분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part1.jpg" class="article-thumb" alt="[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot;">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] &quot;매트 위 지도와 로비의 학부모 응대가 섞이는 순간 도장의 신뢰는 흔들린다&quot;</a></li>
+<li><a href="#fail-case">[주도권 충돌 실사례 해부] 지도 방식 훈수와 행정 오해로 수련생을 잃었던 T 도장의 비극</a></li>
+<li><a href="#dual-sop">[부부 듀얼 역할 분담 SOP] &#39;매트 독재&#39;와 &#39;로비 독재&#39;의 완벽한 영역 분리 매트릭스</a></li>
+<li><a href="#tech-system">[피크 타임 무언의 소통 시스템] 사담을 없애고 무전기 및 디지털 알림으로 신뢰감을 높이는 법</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 부부 태권도장을 컨설팅하며 깨달은 상생의 절대 법칙&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 부부 도장 주도권 충돌 차단 및 성장을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;매트 위 지도와 로비의 학부모 응대가 섞이는 순간 도장의 신뢰는 흔들린다&quot;</h2>
+<p>&quot;수련생들이 가득한 매트 위에서 남편의 수련 지도 방식에 대해 아내가 훈수를 두거나, 로비에서 학부모님과 입관 상담 중인 아내의 대화에 남편이 불쑥 끼어들어 어설프게 단답형으로 대답합니다.&quot;<br>&quot;남편 혼자 지도와 행정을 독박 쓸 때는 체력이 고갈되었고, 부부가 함께 나서니 사소한 권한 충돌로 학부모님들 앞에서 민망한 상황이 연출됩니다. 완벽한 전문가 도장으로 인정받는 부부 분업 시스템은 어떻게 세워야 합니까?&quot;</p>
+<p>수십 년간 무도장 현장에서 수백 곳의 부부 태권도장 경영을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;도장 경영의 성공은 관장님의 무술 실력 하나만으로 결정되지 않으며, 매트 위 지도 권한(남편)과 로비 상담 및 세심한 행정 권한(아내)이 완벽히 분리되어 신뢰감을 연출할 때 비로소 완성된다&#39;</strong>는 사실입니다.</p>
+<p>이번 [부부 태권도장 경영 마스터 클래스] 제1부에서는 부부 간의 주도권 다툼을 원천 차단하고 학부모의 등록률을 극대화하는 &#39;도장 듀얼 시스템(Dual-SOP)&#39;을 전격 공개합니다.</p>
+<hr>
+<h2><a id="fail-case"></a>2. [주도권 충돌 실사례 해부] 지도 방식 훈수와 행정 오해로 수련생을 잃었던 T 도장의 비극</h2>
+<p>수도권 신도시 상권에서 의욕적으로 부부 태권도장을 개원했던 T 도장의 실제 권한 충돌 및 위기 사례입니다.</p>
+<blockquote>
+<h4>🏆 T 도장의 권한 충돌 위기 및 듀얼 SOP 극복 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">T 도장의 과거 (권한 충돌 위기)</th>
+<th align="left">마스터의 도장 듀얼 SOP (성공 반전)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>매트 위 지도</strong></td>
+<td align="left">수련 중 아내가 들어와 지도 방식 지적</td>
+<td align="left"><strong>매트 위 지도는 남편(총괄 지도자)의 절대 성역</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>로비 및 상담</strong></td>
+<td align="left">남편이 상담 중 갑자기 개입하여 어설픈 답변</td>
+<td align="left"><strong>학부모 상담 및 수련생 온보딩은 아내의 전권</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>학부모 반응</strong></td>
+<td align="left">부부의 어설픈 호흡에 불안감을 느끼고 이탈</td>
+<td align="left"><strong>전문성과 세심함을 동시에 갖춘 최고의 명문 도장 인식</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="dual-sop"></a>3. [부부 듀얼 역할 분담 SOP] &#39;매트 독재&#39;와 &#39;로비 독재&#39;의 완벽한 영역 분리 매트릭스</h2>
+<p>도장에 들어서는 순간, 남편과 아내는 &#39;부부&#39;가 아니라 &#39;총괄 지도 관장&#39;과 &#39;경영 매니저 관장&#39;으로 명확히 구획되어야 합니다.</p>
+<blockquote>
+<h4>💡 부부 도장 듀얼 역할 분담 3대 SOP</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[매트 위 영역(Mat Zone): 남편의 절대 권한 구역]</strong>  <ul>
+<li>품새, 겨루기, 인성 교육, 수련 프로그램의 모든 주도권은 총괄 지도자(남편)에게 있습니다. 수련 중에는 아내가 매트 안으로 들어오거나 수련 방식에 관여하지 않습니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[로비 및 상담실 영역(Lobby Zone): 아내의 절대 권한 구역]</strong>  <ul>
+<li>학부모 상담, 출결 시스템 관리, 수련비 정산, 셔틀버스 동선 점검은 경영 매니저(아내)가 전권을 가집니다. 남편은 아내의 상담 방침에 개입하지 않습니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[수련 종료 후 공식 피드백 타임 가동]</strong>  <ul>
+<li>수련생 지도 방식이나 상담 내용에 대해 피드백을 주고받을 때는 수련생이 모두 하원한 후 매일 오후 8시 정기 미팅 시간으로 한정하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="tech-system"></a>4. [피크 타임 무언의 소통 시스템] 사담을 없애고 무전기 및 디지털 알림으로 신뢰감을 높이는 법</h2>
+<p>아이들이 밀려들고 학부모님들이 로비에서 대기하는 피크 타임에 부부 간에 구두로 고성을 지르며 대화하는 것은 도장의 품격을 떨어뜨립니다.</p>
+<blockquote>
+<h4>⚙️ 무언의 피크 타임 디지털 소통 3대 SOP</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[무선 리시버 인이어(Ear-piece) 무전 시스템 도입]</strong>  <ul>
+<li>수련 중 차량 탑승 지연, 특정 아이 안부 확인 등 긴급 전달 사항은 소형 무선 이어폰 무전기를 통해 조용히 주고받으세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[디지털 출석 패드 및 자동 알림톡 모니터링]</strong>  <ul>
+<li>수련생이 도장 입구에 들어서며 출석 패드를 누르면, 매트 앞 디스플레이 모니터와 학부모 모바일로 자동 알림이 전송되도록 하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[피크 타임 &#39;사적 대화 금지 룰(Silent Practice Rule)&#39;]</strong>  <ul>
+<li>수련이 진행되는 오후 2시부터 7시까지는 매장 및 로비에서 부부 간 사적인 대화나 불필요한 감정 표정을 일체 자제하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 부부 태권도장을 컨설팅하며 깨달은 상생의 절대 법칙&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 부부 태권도장 현장에서 뼈저리게 느낀 실전 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;관장님의 카리스마와 사모님의 따뜻함이 결합될 때 최강의 도장이 된다&quot;</strong><br>➔ 관장님의 단호하고 위엄 있는 지도력에 사모님의 어머니 같은 세심한 케어가 더해지면 학부모님들은 절대 다른 체육관으로 아이를 옮기지 않습니다.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;아이들과 학부모가 보는 앞에서 부부 지도자가 서로를 존중해야 한다&quot;</strong><br>➔ 수련생들 앞에서 배우자를 높여주고 직함으로 부르는 모습을 보일 때, 아이들도 관장님과 사모님을 진심으로 존경하게 됩니다.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;지도의 질은 매트 위에서 나오고, 등록의 결정은 로비에서 일어난다&quot;</strong><br>➔ 운동이 아무리 훌륭해도 학부모와의 소통이 미흡하면 원생은 줄어듭니다. 두 역할 모두 동등하게 중요함을 인정해야 합니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 부부 도장 주도권 충돌 차단 및 성장을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>&#39;매트 지도(남편)&#39;와 &#39;로비 상담(아내)&#39;의 명확한 구획 분리 및 전문성 인정</strong><br>각자의 주권 지대를 침범하지 않고 상호 존중하는 비즈니스 룰을 세우세요.</li>
+<li><strong>피크 타임 무선 리시버 소통 및 디지털 출결 모니터 도입으로 품격 격상</strong><br>구두 고성 전달을 없애고 정갈한 도장 분위기를 유지하여 학부모 신뢰를 확보하세요.</li>
+<li><strong>수련생 하원 후 공식 미팅 타임을 통한 피드백 및 수련생 정보 공유</strong><br>수련 중 발생하는 오해를 즉각 표출하지 않고 체계적인 시스템으로 관리하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[부부 태권도장 경영 1편] [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot;</strong><br>➔ 매트-로비 권한 분리, 무선 리시버 소통, 듀얼 SOP</li>
+<li><strong>[부부 태권도장 경영 2편] [학부모 신뢰 락인 프로토콜] &quot;상담 한 번에 등록률 90%를 만드는 부부 공동 온보딩 시스템&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part2">합동 상담 콤비네이션, 첫 주 안심 리포트, 맘카페 입소문 루틴</a></li>
+<li><strong>[부부 태권도장 경영 3편] [관원 이탈 방지 &amp; 재등록 마감] &quot;두 달간 안 나오던 아이를 복귀시키는 웰컴백 &amp; 정원제 마감 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part3">휴면 원생 케어, 정원제 대기 순번 마케팅, 장기 수련생 락인</a></li>
+<li><strong>[부부 태권도장 경영 4편] [도장 재무 &amp; 부가 수익 파이프라인] &quot;수련생 100명으로 순수익 1천만 원을 만드는 고마진 믹스 마케팅&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part4">주말 특강 부가 수익, 도장 굿즈 제작, 부부 정액 월급 통장</a></li>
+<li><strong>[부부 태권도장 경영 5편] [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part5">명문 도장 품격 유지, 방학 리프레시 여행, 가업 승계 백업 플랜</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 관장님(남편)이 매트 위에서 수련생들에게 너무 엄하게 하거나 목소리를 높일 때 아내 입장에서 학부모님 눈치가 보여 제지하고 싶은데 어떻게 해야 하나요?</strong><br>A1. 수련 중 매트 위로 들어가 직접 제지하는 것은 관장님의 지도 권한과 위엄을 손상시키는 가장 안 좋은 대응입니다. 수련이 끝난 뒤 피드백 시간에 &quot;오늘 OO이 학부모님이 로비에서 수련 모습을 지켜보고 계셨는데, 조금 더 부드러운 인성 지도 톤으로 말씀해 주시면 학부모님이 더욱 안심하실 것 같아요&quot;라고 조율하는 것이 지혜롭습니다.</p>
+<p><strong>Q2. 신규 입관 상담 시 아내가 상담을 진행할 때 관장님은 어느 시점에 인사를 드리는 것이 학부모 신뢰를 높이기에 가장 좋은가요?</strong><br>A2. 상담의 시작부터 남편이 옆에 붙어앉아 있으면 아내의 상담 주도권이 약해질 수 있습니다. 아내가 학부모와 도장 교육 철학 및 수련비 안내를 80% 진행한 후, 상담 마지막 2분 전에 정갈한 도복 차림의 관장님이 다가와 &quot;안녕하십니까, OO이 교육을 책임질 관장 OO입니다. 믿고 맡겨주시면 바른 아이로 지도하겠습니다&quot;라고 짧고 강렬하게 인사를 건네는 것이 최고의 콤비네이션입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/couple-taekwondo-master-class-part1#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙]",
+          "item": "https://rework5060.com/couple-taekwondo-master-class-part1"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[부부 태권도장 경영 마스터 클래스] ① [부부 역할 분담의 법칙] \"남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템\"",
+      "image": [
+        "https://rework5060.com/images/uploads/couple-taekwondo-master-class-part1.jpg"
+      ],
+      "datePublished": "2027-05-14T12:00:00+09:00",
+      "dateModified": "2027-05-14T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "수십 년 경력의 전문가가 전하는 부부 태권도장 경영 지침서. 매트 지도와 로비 행정 권한 분리, 도장 듀얼 SOP 및 피크 타임 디지털 소통 시스템."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

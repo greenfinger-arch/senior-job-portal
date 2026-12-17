@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="공공 일자리 참여와 프리랜서 출강을 병행할 때 필수로 알아야 할 법률 및 행정 가이드! 5060 신중년 지도자가 지자체 신중년 경력형 일자리, 노인 일자리 사업 참여 시 적용되는 4대 보험 적용 기준과 이중 취업(중복 참여) 허용 기준 및 불이익 예방법을 완벽하게 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정 - 시니어내일포럼">
+  <meta property="og:description" content="공공 일자리 참여와 프리랜서 출강을 병행할 때 필수로 알아야 할 법률 및 행정 가이드! 5060 신중년 지도자가 지자체 신중년 경력형 일자리, 노인 일자리 사업 참여 시 적용되는 4대 보험 적용 기준과 이중 취업(중복 참여) 허용 기준 및 불이익 예방법을 완벽하게 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정">
+  <meta name="twitter:description" content="공공 일자리 참여와 프리랜서 출강을 병행할 때 필수로 알아야 할 법률 및 행정 가이드! 5060 신중년 지도자가 지자체 신중년 경력형 일자리, 노인 일자리 사업 참여 시 적용되는 4대 보험 적용 기준과 이중 취업(중복 참여) 허용 기준 및 불이익 예방법을 완벽하게 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정","description":"공공 일자리 참여와 프리랜서 출강을 병행할 때 필수로 알아야 할 법률 및 행정 가이드! 5060 신중년 지도자가 지자체 신중년 경력형 일자리, 노인 일자리 사업 참여 시 적용되는 4대 보험 적용 기준과 이중 취업(중복 참여) 허용 기준 및 불이익 예방법을 완벽하게 정리했습니다.","image":["https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg"],"datePublished":"2026-11-01","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"교육/자격증","item":"https://rework5060.com/education.html"},{"@type":"ListItem","position":3,"name":"[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정","item":"https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">교육/자격증</span>
+      <h1 class="article-title">[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-11-01</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 26분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg" class="article-thumb" alt="[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#overview">지자체 공공 일자리 사업과 프리랜서 병행의 현실</a></li>
+<li><a href="#four-insurances">공공 일자리 참여 시 4대 보험(국민·건강·고용·산재) 적용 기준</a></li>
+<li><a href="#dual-employment">이중 취업(중복 참여) 규정과 허용·제한 범위 분석</a></li>
+<li><a href="#prevention-rules">부정 수급 및 중복 참여 불이익 방지 4대 수칙</a></li>
+<li><a href="#execution-process">안전하게 병행 출강하는 실전 4단계 프로세스</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 지자체 공공 일자리 사업과 프리랜서 병행의 현실</h2>
+<p>5060 신중년 스포츠 지도자 및 헬스케어 전문가 중 상당수가 소득의 안정성을 높이기 위해 <strong>지자체 신중년 경력형 일자리, 사회공헌 활동 지원 사업, 노인 맞춤형 일자리</strong> 등 공공 사업에 참여하면서 동시에 <strong>민간 기관이나 복지관에 프리랜서 강사로 출강</strong>하고 있습니다.</p>
+<p>공공 일자리는 주 15~30시간 내외의 정기적인 수입을 보장해 주므로 매우 유용하지만, 참여 과정에서 <strong>4대 보험의 이중 가입 문제</strong>나 <strong>공공 일자리 간 중복 참여(겸직) 금지 규정</strong>을 명확히 알지 못해 불이익을 당하는 경우가 빈번히 발생합니다. 안전하고 지속 가능한 수입 구조를 만들기 위해서는 관련 규정을 정확히 숙지하고 행정 절차를 이행해야 합니다.</p>
+<blockquote>
+<p>💡 <strong>공공 일자리 병행 참여 시 3가지 핵심 체크 포인트</strong></p>
+<ul>
+<li><strong>이중 가입 가부 확인</strong>: 고용보험은 원칙적으로 중복 가입이 불가능하며, 나머지 보험은 일정 조건 충족 시 이중 가입 가능</li>
+<li><strong>중복 참여 제한 규정 확인</strong>: 동일한 시간대에 타 일자리 수당을 중복 수령하거나 참여 자격 요건(소득/재산 제한) 초과 주의</li>
+<li><strong>사전 겸직 승인 및 신고</strong>: 공공 일자리 사업장에 프리랜서 및 타 기관 출강 사실을 사전에 성실하게 신고</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="four-insurances"></a>2. 공공 일자리 참여 시 4대 보험(국민·건강·고용·산재) 적용 기준</h2>
+<p>지자체 공공 일자리에 근로자로 채용될 경우 근로 조건(근무 시간 및 소득)에 따라 4대 보험이 가입됩니다. 타 기관 출강과 병행할 때의 보험별 적용 기준은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">보험 종류</th>
+<th align="left">가입 기준 (월 60시간 이상 근무 시)</th>
+<th align="left">타 사업장 병행(이중 가입) 시 적용 규칙</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>국민연금</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 의무 가입</td>
+<td align="left">양쪽 사업장 모두 가입 가능 (각 사업장 소득에 맞춰 분할 납부, 최고 상한액 존재)</td>
+</tr>
+<tr>
+<td align="left"><strong>건강보험</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 직장가입자 적용</td>
+<td align="left">양쪽 사업장 모두 직장가입자로 이중 가입 가능 (소득에 따라 각각 부과)</td>
+</tr>
+<tr>
+<td align="left"><strong>고용보험</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 의무 가입</td>
+<td align="left"><strong>이중 가입 불가</strong> (월 수입이 많거나 주 근무 시간이 길어 주된 사업장 1곳만 가입)</td>
+</tr>
+<tr>
+<td align="left"><strong>산재보험</strong></td>
+<td align="left">근로자성 입증 시 근무 시간 상관없이 100% 사업주 부담</td>
+<td align="left"><strong>각 사업장에서 모두 적용</strong> (근무 중 발생하는 사고에 대해 각각 산재 보상)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="dual-employment"></a>3. 이중 취업(중복 참여) 규정과 허용·제한 범위 분석</h2>
+<h3>1) 공공 일자리 타 사업 간 중복 참여 (원칙적 제한)</h3>
+<ul>
+<li>정부 및 지자체 재정이 직접 투입되는 <strong>&#39;일자리 사업 2개 이상 동시에 정규 참여&#39;</strong>는 대부분 엄격히 금지됩니다. (예: 지자체 신중년 경력형 일자리 참여 중 중앙정부 노인 일자리 사업 동시 수당 수령 불가)</li>
+<li>시간대가 겹치지 않더라도 동일 재정 지원 사업 간 중복 수급은 부정 수급에 해당하여 지원금 환수 및 참여 자격 박탈 조치가 취해질 수 있습니다.</li>
+</ul>
+<h3>2) 공공 일자리 + 민간 프리랜서 출강 (조건부 허용)</h3>
+<ul>
+<li>공공 일자리 근무 시간(예: 평일 09:00~13:00) 외의 시간에 <strong>3.3% 사업소득 형태의 민간 복지관/문화센터 출강은 가능</strong>합니다.</li>
+<li>단, 참여 중인 공공 일자리의 취업규칙이나 사업 운영 지침에 <strong>&#39;겸직 금지 및 사전 승인 조항&#39;</strong>이 있는지 반드시 확인해야 합니다.</li>
+</ul>
+<hr>
+<h2><a id="prevention-rules"></a>4. 부정 수급 및 중복 참여 불이익 방지 4대 수칙</h2>
+<ol>
+<li><strong>근무 시간대 절대 중첩 금지</strong>: 공공 일자리 일과 시간과 프리랜서 출강 시간이 단 10분이라도 겹치지 않도록 스케줄 설정</li>
+<li><strong>소득 및 재산 기준 사전 점검</strong>: 일부 취약계층 대상 공공 일자리의 경우, 프리랜서 추가 소득 발생 시 참여 자격을 상실할 수 있으므로 소득 합산액 점검</li>
+<li><strong>고용보험 피보험 자격 정리</strong>: 타 사업장에서 고용보험이 이미 가입되어 있는 경우, 공공 일자리 채용 담당자에게 사전에 알려 고용보험 중복 취득 오류 방지</li>
+<li><strong>출석부 및 일지 허위 작성 금지</strong>: 실제 출근하지 않은 시간에 대한 수당을 수령할 경우 고용노동부 및 지자체 감사 시 엄중한 제재 대상</li>
+</ol>
+<hr>
+<h2><a id="execution-process"></a>5. 안전하게 병행 출강하는 실전 4단계 프로세스</h2>
+<ol>
+<li><strong>1단계 - 모집 공고문 겸직 규정 확인</strong>: 공공 일자리 모집 공고의 참여 자격 및 겸직 금지 관련 조항 확인</li>
+<li><strong>2단계 - 사업 담당자에게 사전 문의 및 신고</strong>: 참여 확정 시 기존 출강 중인 프리랜서 일정(요일 및 시간)을 담담자에게 명확히 전달</li>
+<li><strong>3단계 - 겸직 허가 신청서 제출 (필요 시)</strong>: 기관 내부 서식에 따라 외부 강의 및 겸업에 대한 승인 절차 이행</li>
+<li><strong>4단계 - 정기적인 소득 및 보험가입 내역 확인</strong>: 국민건강보험공단 및 근로복지공단 앱을 통해 4대 보험 이중 가입 처리 상태 주기적 점검</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 일자리 사업 중복 참여 및 4대 보험 정보</strong><br>
+  • <strong>고용노동부 일자리록 / 근로복지공단</strong>: 정부 재정 지원 일자리 중복 참여 확인 및 4대 보험 자격 확인<br>
+  ➔ <a href="https://www.comwel.or.kr" target="_blank" rel="noopener noreferrer">근로복지공단 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 공공 일자리를 하면서 주말에 프리랜서 강사로 일하면 고용보험은 어떻게 되나요?</strong><br>A1. 고용보험은 중복 가입이 되지 않으므로, 월 소득이 더 높거나 근무 시간이 긴 사업장 1곳에만 가입됩니다. 나머지 사업장에서는 고용보험을 제외한 산재보험 및 (조건 충족 시) 국민연금·건강보험만 적용받게 됩니다.</p>
+<p><strong>Q2. 3.3% 떼는 프리랜서 강사 수입도 공공 일자리 참여 시 소득으로 조회되나요?</strong><br>A2. 네, 그렇습니다. 5월 종합소득세 신고나 국세청 소득 자료 공유를 통해 소득 내역이 행정망으로 확인됩니다. 소득 제한이 있는 공공 일자리에 참여 중이라면 프리랜서 수입 합산액이 기준을 초과하지 않는지 사전에 점검하셔야 합니다.</p>
+<p><strong>Q3. 두 곳 이상의 지자체에서 운영하는 공공 사업에 동시에 참여할 수 있나요?</strong><br>A3. 아니요, 원칙적으로 불가합니다. 정부 및 지자체 예산이 들어가는 직접 일자리 사업은 &#39;1인 1사업 참여&#39;가 원칙입니다. 중복 참여 사실이 확인되면 한쪽 사업에서 탈락 처리되며 이미 지급된 수당이 환수될 수 있습니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 스포츠 재취업 실전 지원 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-sports-instructor-contract-settlement-checklist" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ②&gt; 프리랜서 스포츠 강사를 위한 근로계약서 및 강사료 정산 체크리스트</a></li>
+<li><a href="https://rework5060.com/senior-sports-instructor-injury-prevention-guide" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ①&gt; 강사도 몸이 재산! 지도 중 발생하기 쉬운 관절·근육 부상 예방법</a></li>
+<li><a href="https://rework5060.com/senior-custom-insole-functional-shoes-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ③&gt; 시니어 전용 맞춤형 풋케어(인솔) 및 기능성 신발 전문점 창업</a></li>
+<li><a href="https://rework5060.com/smart-senior-center-fitness-agency-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ②&gt; 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우</a></li>
+<li><a href="https://rework5060.com/park-golf-fitting-shop-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ①&gt; 파크골프장 인근 5평 피팅 숍 및 소모품 매장 소자본 창업 가이드</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "공공 일자리 4대 보험 및 겹치기 취업 규정 가이드",
+          "item": "https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg"
+      ],
+      "datePublished": "2026-11-01T12:00:00+09:00",
+      "dateModified": "2026-11-01T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2026년 5060 신중년을 위한 공공 일자리 4대 보험 가입 기준 및 중복 참여 겸직 규정 가이드! 이중 가입 수칙, 겸직 허용 범위, 부정 수급 예방법 안내입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

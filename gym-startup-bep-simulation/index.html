@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="막연한 환상을 깨고 상가 체육관 창업의 초기 총비용과 월 고정비를 정밀 산출합니다. 손익분기점(BEP)을 돌파하기 위한 최소 회원 수 산정 공식과 내 자본력에 맞는 소형 PT샵 vs 중대형 복합 체육관 선택 가이드를 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/gym-startup-bep-simulation">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션 - 시니어내일포럼">
+  <meta property="og:description" content="막연한 환상을 깨고 상가 체육관 창업의 초기 총비용과 월 고정비를 정밀 산출합니다. 손익분기점(BEP)을 돌파하기 위한 최소 회원 수 산정 공식과 내 자본력에 맞는 소형 PT샵 vs 중대형 복합 체육관 선택 가이드를 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/gym-startup-bep-simulation.jpg">
+  <meta property="og:url" content="https://rework5060.com/gym-startup-bep-simulation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션">
+  <meta name="twitter:description" content="막연한 환상을 깨고 상가 체육관 창업의 초기 총비용과 월 고정비를 정밀 산출합니다. 손익분기점(BEP)을 돌파하기 위한 최소 회원 수 산정 공식과 내 자본력에 맞는 소형 PT샵 vs 중대형 복합 체육관 선택 가이드를 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/gym-startup-bep-simulation.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션","description":"막연한 환상을 깨고 상가 체육관 창업의 초기 총비용과 월 고정비를 정밀 산출합니다. 손익분기점(BEP)을 돌파하기 위한 최소 회원 수 산정 공식과 내 자본력에 맞는 소형 PT샵 vs 중대형 복합 체육관 선택 가이드를 해부합니다.","image":["https://rework5060.com/images/uploads/gym-startup-bep-simulation.jpg"],"datePublished":"2027-02-07","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/gym-startup-bep-simulation#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션","item":"https://rework5060.com/gym-startup-bep-simulation"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-02-07</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 34분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/gym-startup-bep-simulation.jpg" class="article-thumb" alt="[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 열정만으로는 버틸 수 없는 체육관 창업, 냉정한 숫자로 시작하라</a></li>
+<li><a href="#initial-cost">1단계: 상가 체육관 창업 시 드는 초기 총비용(보증금·인테리어·장비) 정밀 산출</a></li>
+<li><a href="#fixed-cost-bep">2단계: 매달 숨만 쉬어도 나가는 월 고정비 계산 및 손익분기점(BEP) 공식</a></li>
+<li><a href="#scale-selection">3단계: &#39;객관적인 내 자본력&#39;에 맞는 체육관 규모 결정 가이드 (소형 PT샵 vs 중대형)</a></li>
+<li><a href="#real-case">현장 실전 사례: &quot;자금 계산 없이 대형 헬스장을 차렸다가 6개월 만에 위기를 맞았던 이야기&quot;</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 생존율을 극대화하는 예비 창업자의 3대 자금 원칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 열정만으로는 버틸 수 없는 체육관 창업, 냉정한 숫자로 시작하라</h2>
+<p>&quot;오랫동안 쌓아온 운동 경력과 지도자로서의 자부심이 있으니, 번듯한 상가에 체육관을 차리면 회원들은 자연스럽게 모일 것이다.&quot;</p>
+<p>많은 5060 예비 창업자들이 체육관 창업을 결심할 때 겪는 가장 위험한 착각입니다. 아무리 실력이 뛰어나도 초기 자본금 바닥과 월 고정비 압박을 견뎌내지 못하면 오픈 후 수개월 내에 문을 닫는 비극을 맞이할 수 있습니다.</p>
+<p>1부에서는 감정에 치우치지 않고 <strong>초기 총투자 비용, 월 고정비, 그리고 손익분기점(BEP)을 돌파하기 위한 최소 회원 수</strong>를 냉정하게 시뮬레이션해 봅니다.</p>
+<hr>
+<h2><a id="initial-cost"></a>2. 1단계: 상가 체육관 창업 시 드는 초기 총비용(보증금·인테리어·장비) 정밀 산출</h2>
+<p>체육관 창업 비용은 업종(PT샵, 피트니스, 무술도장 등)과 평수에 따라 천차만별이지만, 공통적으로 들어가는 항목을 뼈저리게 쪼개어 계산해야 합니다.</p>
+<blockquote>
+<h4>📐 체육관 규모별 초기 투자 비용 비교 (추정치)</h4>
+<table>
+<thead>
+<tr>
+<th align="left">비용 항목</th>
+<th align="left">소형 PT샵 / 교습소 (약 30평)</th>
+<th align="left">중대형 복합 헬스장 (약 100평 이상)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>상가 임대 보증금</strong></td>
+<td align="left">2,000만 - 5,000만 원</td>
+<td align="left">5,000만 - 1억 5,000만 원</td>
+</tr>
+<tr>
+<td align="left"><strong>인테리어 공사</strong></td>
+<td align="left">1,500만 - 3,000만 원 (바닥·거울·조명)</td>
+<td align="left">6,000만 - 1억 2,000만 원</td>
+</tr>
+<tr>
+<td align="left"><strong>운동 기구 및 머신</strong></td>
+<td align="left">1,000만 - 2,500만 원 (필수 소도구 위주)</td>
+<td align="left">8,000만 - 2억 원 이상</td>
+</tr>
+<tr>
+<td align="left"><strong>간판·기타 집기</strong></td>
+<td align="left">300만 - 500만 원 (키오스크, 음향 등)</td>
+<td align="left">1,000만 - 2,000만 원</td>
+</tr>
+<tr>
+<td align="left"><strong>초기 예비 운영자금</strong></td>
+<td align="left">1,000만 - 2,000만 원 (필수 버팀목)</td>
+<td align="left">3,000만 - 5,000만 원</td>
+</tr>
+<tr>
+<td align="left"><strong>총합계 (예상)</strong></td>
+<td align="left"><strong>약 5,800만 ~ 1억 3,000만 원</strong></td>
+<td align="left"><strong>약 2억 3,000만 ~ 5억 원 이상</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="fixed-cost-bep"></a>3. 2단계: 매달 숨만 쉬어도 나가는 월 고정비 계산 및 손익분기점(BEP) 공식</h2>
+<p>창업 비용보다 더 중요한 것은 오픈 후 매월 빠져나가는 <strong>월 고정비</strong>와 이를 메우기 위해 필요한 <strong>손익분기점(BEP)</strong> 계산입니다.</p>
+<ol>
+<li><strong>월 고정비 항목 정의</strong>  <ul>
+<li>월 임대료 및 관리비 (예: 30평 기준 월 200만-300만 원)</li>
+<li>공과금 (전기세, 수도세, 냉난방비) 및 인터넷·키오스크 구독료</li>
+<li>인건비 (직원 또는 파트타임 트레이너 고용 시)</li>
+<li>마케팅비 (당근마켓, 지역 광고, SNS 광고 집행 비용)</li>
+<li>대출 원리금 상환 및 감가상각비</li>
+</ul>
+</li>
+<li><strong>손익분기점(BEP) 최소 회원 수 산정 공식</strong>  <ul>
+<li>만약 월 총고정비가 <strong>400만 원</strong>이고, 회원 1인당 월 수강료(또는 PT 등록비)가 <strong>20만 원</strong>이며 변동 비용(카드 수수료, 소모품 등)이 인당 2만 원이라면, 1명당 순수익은 18만 원이 됩니다.</li>
+<li><strong>필요 최소 회원 수 = 월 고정비(400만 원) ÷ 1인당 순수익(18만 원) ≒ 약 23명</strong>  </li>
+<li>즉, 적자도 이익도 안 나는 상태(BEP)를 유지하려면 최소 23명의 고정 회원을 매달 확보해야 합니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="scale-selection"></a>4. 3단계: &#39;객관적인 내 자본력&#39;에 맞는 체육관 규모 결정 가이드</h2>
+<p>자본력이 부족한 상태에서 무리하게 대형 평수로 시작하면 초기 3개월 안에 자금이 고갈됩니다. 본인의 자금 줄에 맞는 체육관 모델을 선택해야 합니다.</p>
+<blockquote>
+<h4>⚙️ 소형 PT샵 vs 중대형 복합 체육관 전략적 선택</h4>
+<ol>
+<li><strong>소형 프리미엄 PT샵 / 교습소 모델 (30~40평 추천)</strong></li>
+</ol>
+</blockquote>
+<ul>
+<li><strong>특징</strong>: 원장 1인 중심, 또는 파트너 1명과 함께 운영. 고가의 대형 헬스기구 대신 프리미엄 소도구와 랙(Rack) 위주 세팅.</li>
+<li><strong>장점</strong>: 초기 투자 비용이 적고 월 고정비가 낮아(임대료 부담 경감) 초기 생존율이 매우 높음.</li>
+</ul>
+<ol start="2">
+<li><strong>중대형 복합 피트니스 센터 모델 (100평 이상)</strong>  <ul>
+<li><strong>특징</strong>: 다양한 유산소 및 웨이트 머신, 넓은 GX룸, 샤워실 완비. 다수의 트레이너 고용 필수.</li>
+<li><strong>장점</strong>: 회원 유치 폭이 넓고 브랜드 파워가 크지만, 임대료와 인건비 폭탄으로 인해 초기 회전율이 떨어지면 치명적 타격.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="real-case"></a>5. 현장 실전 사례: &quot;자금 계산 없이 대형 헬스장을 차렸다가 6개월 만에 위기를 맞았던 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 50대 초반 K원장(경기도 수원시, 120평 피트니스 센터 운영 2년 차)의 솔직한 고백</h4>
+<p>&quot;운동 지도 경력만 20년이라 체육관 운영도 자신 있었습니다. 멋진 인테리어와 수입 머신으로 120평대 센터를 차렸는데, 오픈 직후 생각지도 못한 거대한 벽에 부딪혔죠.&quot;</p>
+<ul>
+<li><strong>1. 예비비 바닥의 공포: &quot;오픈 이벤트 후 찾아온 비수기&quot;</strong><br>&quot;초기 인테리어와 기계 구입에 3억 원을 다 쏟아붓고 나니 수중에 예비비가 500만 원도 남지 않았습니다. 오픈발로 첫 달은 회원들이 몰렸으나, 2-3달 차에 비수기가 오면서 신규 등록이 뚝 끊겼습니다. 매달 월세 700만 원과 트레이너 월급 1,000만 원이 빠져나가는데 통장에 잔고가 말라가는 그 공포는 이루 말할 수 없었죠.&quot;</li>
+<li><strong>2. 고정비의 무게: &quot;사람을 줄일 수도, 안 줄일 수도 없는 기로&quot;</strong><br>&quot;회원이 줄어도 월세와 인건비는 줄어들지 않습니다. 결국 버티다 못해 직원을 내보내고 제가 직접 아침부터 밤까지 청소하고 수업까지 뛰다가 체력적으로 한계가 와서 응급실에 실려갔습니다.&quot;</li>
+<li><strong>3. 뼈저린 교훈: &quot;체육관은 규모가 아니라 &#39;현금 흐름&#39;이 살린다&quot;</strong><br>&quot;지금은 규모를 줄여 알짜배기 소형 센터로 재편한 뒤에야 비로소 숨통이 트였습니다. 예비 창업자분들께 꼭 말씀드리고 싶습니다. 총창업 비용 외에 <strong>최소 6개월 치 월 고정비를 버틸 수 있는 &#39;현금 예비비&#39;</strong>가 없으면 절대 큰 규모로 시작하지 마세요.&quot;</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. 전문가 한 끗 솔루션: 생존율을 극대화하는 예비 창업자의 3대 자금 원칙</h2>
+<ol>
+<li><strong>총창업 자금의 40%는 무조건 &#39;현금 예비비&#39;로 남겨둘 것</strong><br>인테리어와 기구 구입에 전 재산을 올인하지 마세요. 오픈 후 손익분기점에 도달할 때까지(통상 4-6개월) 적자를 메울 수 있는 현금 유동성이 생존의 열쇠입니다.</li>
+<li><strong>고정비는 낮추고, 내 노동력(인건비 절감)으로 버틸 것</strong><br>초창기에는 직원을 과도하게 채용하기보다 원장 본인이 직접 티칭과 관리를 도맡아 고정 지출을 극단적으로 슬림하게 유지해야 합니다.</li>
+<li><strong>리스 및 중고 장비를 활용한 초기 부채 최소화</strong><br>모든 운동 기구를 새 것으로 풀세팅하겠다는 욕심을 버리세요. 상태 좋은 중고 장비나 리스(Lease) 방식을 적절히 조합해 초기 자금 압박을 분산시키세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션</strong><br>➔ 초기 총비용 정밀 산출, 월 고정비 및 손익분기점 공식, 소형 vs 중대형 규모 결정 가이드</li>
+<li><strong>[2편] 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것</strong><br>➔ <a href="https://rework5060.com/gym-startup-location-guide">제2종 근린생활시설 확인, 1층 vs 고층 장단점, 층간소음 및 바닥 하중 문제</a></li>
+<li><strong>[3편] 체육관 인테리어 &amp; 운동 기구 세팅의 정석 (비용 절감 노하우)</strong><br>➔ <a href="https://rework5060.com/gym-startup-interior-guide">바닥 충격 흡수 매트, 탈의실·샤워실 방수, 린 인테리어와 중고 장비 활용법</a></li>
+<li><strong>[4편] 관할 구청 체육시설업 신고 절차 및 소방·방염·위생 안전 기준</strong><br>➔ <a href="https://rework5060.com/gym-startup-license-guide">체육시설업 등록 구비 서류, 소방완비증명서, 공중위생관리법 위생 관리</a></li>
+<li><strong>[5편] 회원 모집 마케팅 &amp; 등록률을 높이는 상담·등록 시스템 구축</strong><br>➔ <a href="https://rework5060.com/gym-startup-marketing-guide">사전 등록(Pre-Sale) 이벤트, 당근마켓 활용법, 1:1 맞춤형 상담 화법</a></li>
+<li><strong>[6편] 체육관 원장이 반드시 알아야 할 체육시설업 배상책임보험 &amp; 세무 리스크</strong><br>➔ <a href="https://rework5060.com/gym-startup-tax-and-risk-management">체육시설업자 배상책임보험 의무 가입, 3.3% 프리랜서 노무 리스크, 면세·과세 기준</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 체육관 창업 자금을 마련할 때 정부 지원금이나 소상공인 대출을 활용할 수 있나요?</strong><br>A1. 네, 가능합니다. 중소벤처기업부와 소상공인시장진흥공단에서 지원하는 소상공인 정책자금(성장기반자금, 일반경영안정자금 등)이나 지자체별 창업 지원 사업을 적극 활용하면 시중 은행보다 유리한 금리로 자금을 조달할 수 있습니다. 단, 사업계획서와 신용도 심사가 선행되어야 합니다.</p>
+<p><strong>Q2. 체육관을 오픈하기 전, 미리 회원을 모으는 &#39;사전 등록(Pre-Sale)&#39;은 언제부터 시작해야 하나요?</strong><br>A2. 통상적으로 인테리어 공사가 시작되는 시점(오픈 예정일 기준 약 1-2개월 전)부터 현수막, 당근마켓, 인근 상가 홍보를 통해 사전 등록을 진행하는 것이 좋습니다. 파격적인 얼리버드 할인가를 제시해 초기 운영 자금의 숨통을 틔우는 강력한 무기가 됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/gym-startup-bep-simulation#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션",
+          "item": "https://rework5060.com/gym-startup-bep-simulation"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[체육관 창업 완벽 가이드] ① 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션",
+      "image": [
+        "https://rework5060.com/images/uploads/gym-startup-bep-simulation.jpg"
+      ],
+      "datePublished": "2027-02-07T12:00:00+09:00",
+      "dateModified": "2027-02-07T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육관 창업 시 드는 초기 총비용과 월 고정비를 정밀 산출하고, 손익분기점을 돌파하기 위한 최소 회원 수 산정 공식과 규모별 선택 가이드를 제공합니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

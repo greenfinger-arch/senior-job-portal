@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="야외에서 햇빛을 쬐며 걷기 운동과 보람을 동시에! 70대 초고령 시니어를 위한 '도시숲·공원 생태 관리원' 및 '반려식물 병원 보조' 도전 가이드입니다. 근력 유지와 우울증 예방에 최적인 건강 친화형 일자리 참여법, 주요 업무, 지자체 사업 신청 경로 및 수입 구조를 완벽 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-urban-forest-ecological-manager-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조 - 시니어내일포럼">
+  <meta property="og:description" content="야외에서 햇빛을 쬐며 걷기 운동과 보람을 동시에! 70대 초고령 시니어를 위한 '도시숲·공원 생태 관리원' 및 '반려식물 병원 보조' 도전 가이드입니다. 근력 유지와 우울증 예방에 최적인 건강 친화형 일자리 참여법, 주요 업무, 지자체 사업 신청 경로 및 수입 구조를 완벽 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-urban-forest-ecological-manager-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조">
+  <meta name="twitter:description" content="야외에서 햇빛을 쬐며 걷기 운동과 보람을 동시에! 70대 초고령 시니어를 위한 '도시숲·공원 생태 관리원' 및 '반려식물 병원 보조' 도전 가이드입니다. 근력 유지와 우울증 예방에 최적인 건강 친화형 일자리 참여법, 주요 업무, 지자체 사업 신청 경로 및 수입 구조를 완벽 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 & 반려식물 병원 보조","description":"야외에서 햇빛을 쬐며 걷기 운동과 보람을 동시에! 70대 초고령 시니어를 위한 '도시숲·공원 생태 관리원' 및 '반려식물 병원 보조' 도전 가이드입니다. 근력 유지와 우울증 예방에 최적인 건강 친화형 일자리 참여법, 주요 업무, 지자체 사업 신청 경로 및 수입 구조를 완벽 정리했습니다.","image":["https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg"],"datePublished":"2026-11-09","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-urban-forest-ecological-manager-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 & 반려식물 병원 보조","item":"https://rework5060.com/senior-urban-forest-ecological-manager-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-11-09</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 25분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg" class="article-thumb" alt="[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#overview">70대 어르신을 위한 그린 힐링! 건강 친화형 야외 일자리의 매력</a></li>
+<li><a href="#roles">도시숲 생태 관리원 &amp; 반려식물 병원 보조의 핵심 역할</a></li>
+<li><a href="#health-benefits">야외 활동의 건강 효과: 근력 증진부터 우울증 예방까지</a></li>
+<li><a href="#workplace-income">사업 참여 경로(지자체 공공일자리·산림청) 및 수입 구조</a></li>
+<li><a href="#execution-process">안전하고 즐겁게 일하기 위한 4단계 실전 행동 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 70대 어르신을 위한 그린 힐링! 건강 친화형 야외 일자리의 매력</h2>
+<p>70대 초고령 시니어에게 가장 중요한 재취업 조건은 <strong>&#39;체력에 무리가 가지 않으면서 신체 건강을 자연스럽게 유지할 수 있는가&#39;</strong>입니다. 실내에만 머물기보다 규칙적으로 야외로 나와 햇빛을 받고 자연과 교감하는 활동은 어르신들의 신체와 정신 건강 모두에 긍정적인 영향을 미칩니다.</p>
+<p><strong>&#39;도시숲·공원 생태 관리원&#39;</strong>과 <strong>&#39;반려식물 병원(클리닉) 보조 인력&#39;</strong>은 우리 동네 공원, 산책로, 공공 정원을 가꾸며 자연을 돌보는 대표적인 <strong>건강 친화형 70+ 일자리</strong>입니다. 가벼운 걷기 운동을 병행하며 유산소 운동 효과를 누릴 수 있고, 요즘 늘어나는 지자체 반려식물 클리닉에서 주민들의 화초 정리를 돕는 보람까지 얻을 수 있어 어르신들에게 매우 인기가 높습니다.</p>
+<blockquote>
+<p>💡 <strong>70+ 생태 관리 및 반려식물 보조 일자리의 3가지 핵심 강점</strong></p>
+<ul>
+<li><strong>자연스러운 걷기 운동과 비타민 D 합성</strong>: 매일 2-3시간 야외 햇살을 받으며 걸어 다리 근력을 강화하고 비타민 D 합성을 촉진</li>
+<li><strong>신체적 부담 최소화</strong>: 무거운 짐을 옮기거나 위험한 도구를 사용하는 작업 제외, 정비 및 모니터링 중심의 적정 노동 강도</li>
+<li><strong>우울증 예방 및 정서적 안점감</strong>: 흙과 식물을 만지는 가드닝 활동을 통해 스트레스를 해소하고 우울감 완화</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 도시숲 생태 관리원 &amp; 반려식물 병원 보조의 핵심 역할</h2>
+<ul>
+<li><strong>도시숲·공원 환경 정비 및 산책로 점검</strong>: 공원 내 쓰레기 수거, 잡초 제거, 위험 시설물(파손된 벤치, 야코코넛 매트 등) 사전 점검</li>
+<li><strong>식물 생태 모니터링 및 안내</strong>: 유해 식물 제거, 계절별 꽃과 나무 생육 상태 관찰, 방문객 안전 이용 안내</li>
+<li><strong>지자체 반려식물 클리닉 접수 및 보조</strong>: 주민들이 가져온 병든 화초 분갈이 보조, 흙 섞기, 잎 닦기, 영양제 투입 지원</li>
+<li><strong>공공 정원 및 쉼터 유지 관리</strong>: 마을 가꾸기 사업단과 연계한 미니 화단 조성 및 물주기 관리</li>
+</ul>
+<hr>
+<h2><a id="health-benefits"></a>3. 야외 활동의 건강 효과: 근력 증진부터 우울증 예방까지</h2>
+<p>70대 어르신의 신체 기능 감소를 막기 위해서는 꾸준한 유산소 운동과 햇빛 노출이 필수적입니다. 생태 관리 일자리는 의학적으로도 뛰어난 건강 증진 효과를 제공합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">건강 관리 항목</th>
+<th align="left">생태 관리원 활동의 주요 효과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>하체 근력 및 균형 감각</strong></td>
+<td align="left">평지와 가벼운 산책로를 걸으며 하체 근육을 유지하고 낙상 사고 예방</td>
+</tr>
+<tr>
+<td align="left"><strong>비타민 D 및 뼈 건강</strong></td>
+<td align="left">햇빛 노출을 통한 비타민 D 자연 합성으로 골다공증 예방 및 면역력 강화</td>
+</tr>
+<tr>
+<td align="left"><strong>인지 기능 및 우울 예방</strong></td>
+<td align="left">식물의 성장 관찰과 야외 활동을 통한 멜라토닌/세로토닌 분비 촉진, 수면 장애 및 우울감 개선</td>
+</tr>
+<tr>
+<td align="left"><strong>심폐 지구력 유지</strong></td>
+<td align="left">과도하지 않은 강도로 주 3-5회 지속해서 활동하여 심뇌혈관 건강 증진</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="workplace-income"></a>4. 사업 참여 경로(지자체 공공일자리·산림청) 및 수입 구조</h2>
+<p>이 일자리는 주로 보건복지부, 산림청, 각 지자체 환경/공원녹지과에서 주관하는 공공일자리 사업으로 추진됩니다.</p>
+<h3>1) 노인일자리 공익활동형 (공원·도시숲 환경 지킴이)</h3>
+<ul>
+<li><strong>참여 자격</strong>: 만 65세 이상 (기초연금 수급자 우대, 70대 어르신 적극 참여)</li>
+<li><strong>근무 조건</strong>: 월 30시간 (주 3일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 29만 원 ~ 32만 원</strong> 내외 (활동비, 비과세)</li>
+</ul>
+<h3>2) 노인일자리 사회서비스형 &amp; 지자체 공공근로 (반려식물 클리닉·생태 가꾸기)</h3>
+<ul>
+<li><strong>참여 자격</strong>: 만 65세 이상 (사업에 따라 만 60세 이상)</li>
+<li><strong>근무 조건</strong>: 월 60시간 내외 (주 5일, 하루 3시간 내외)</li>
+<li><strong>수입 구조</strong>: <strong>월 70만 원 ~ 80만 원</strong> (주휴·연차수당 포함, 4대 보험 적용)</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 안전하고 즐겁게 일하기 위한 4단계 실전 행동 가이드</h2>
+<ol>
+<li><strong>1단계 - 내 지역 사업 모집 확인</strong>: 매년 11월-12월 &#39;노인일자리 여기&#39; 포털이나 관할 구청 공원녹지과 모집 공고 확인</li>
+<li><strong>2단계 - 건강 상태 체크 및 신청</strong>: 무릎 관절이나 야외 활동 적합성을 고려하여 적절한 유형(평지 공원 vs 산책로) 선택 신청</li>
+<li><strong>3단계 - 야외 안전 규칙 준수</strong>: 챙 넓은 모자, 미끄럼 방지 작업화, 자외선 차단제, 작업용 장갑을 반드시 준비</li>
+<li><strong>4단계 - 수분 섭취 및 체온 관리</strong>: 활동 중 20분마다 온수를 마시고, 한파·폭염 시 지정된 쉼터에서 충분한 휴식 취하기</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 산림청 및 공원 생태 정보 안내</strong><br>
+  • <strong>산림청 (Forest Service)</strong>: 도시숲 조성 및 산림치유, 생태 일자리 정보 확인<br>
+  ➔ <a href="https://www.forest.go.kr" target="_blank" rel="noopener noreferrer">산림청 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 무릎 관절염이 있는 70대 어르신도 참여할 수 있나요?</strong><br>A1. 네, 참여할 수 있습니다. 다만 경사가 심한 산책로보다는 경사가 없는 평지 공원이나 주민센터 내 반려식물 클리닉 보조 업무로 지원하시는 것을 권장합니다. 신청 시 담당자와 상담하여 본인의 신체 상태에 맞는 근무지를 배정받으실 수 있습니다.</p>
+<p><strong>Q2. 식물이나 화초에 대해 전문 지식이 없어도 신청 가능한가요?</strong><br>A2. 네, 가능합니다. 생태 관리원 및 반려식물 병원 보조 일자리는 전문 농학 지식보다는 정성스럽게 식물을 가꾸고 주변을 깨끗하게 정리하는 마음가짐이 중요합니다. 사업 참여 시 지자체나 시니어클럽에서 기본 안전 및 화초 관리 교육을 제공합니다.</p>
+<p><strong>Q3. 여름철 폭염이나 겨울철 한파 때도 야외에서 일해야 하나요?</strong><br>A3. 아니요, 어르신들의 건강과 안전이 가장 우선입니다. 폭염 경보나 한파 경보 발령 시 야외 활동은 전면 중단되며, 실내 안전 교육으로 대체되거나 단축 근무로 전환되므로 안심하고 참여하셔도 됩니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 유망 직종 및 근무 환경 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-cultural-heritage-commentator-storyteller-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ②&gt; 인생의 지혜와 이야기를 전합니다! 문화재 해설사 &amp; 전래동화 스토리텔러</a></li>
+<li><a href="https://rework5060.com/senior-silver-pedestrian-safety-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ①&gt; 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미</a></li>
+<li><a href="https://rework5060.com/senior-female-horticultural-therapist-guide" target="_blank" rel="noopener noreferrer">&lt;여성 시니어 유망 직종 ⑤&gt; 자연 속 힐링을 선사하는 여성 전문가! 병원·복지관 원예치료사</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "70+ 맞춤 일자리 도시숲 생태 관리원 및 반려식물 병원 보조 가이드",
+          "item": "https://rework5060.com/senior-urban-forest-ecological-manager-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 & 반려식물 병원 보조",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg"
+      ],
+      "datePublished": "2027-11-09T12:00:00+09:00",
+      "dateModified": "2027-11-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2027년 70대 이상 시니어를 위한 도시숲·공원 생태 관리원 및 반려식물 병원 보조 재취업 가이드! 근력 강화와 우울증 예방에 최적인 야외 일자리 신청 방법 및 수입 안내입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

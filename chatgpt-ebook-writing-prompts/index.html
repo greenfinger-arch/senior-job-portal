@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="ChatGPT를 활용해 3일 만에 전자책 초안을 완성하는 3단계 프롬프트 기술, AI 생성물 및 저작권·폰트 윤리 지침과 상업적 이용 완벽 체크리스트를 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/chatgpt-ebook-writing-prompts">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술 - 시니어내일포럼">
+  <meta property="og:description" content="ChatGPT를 활용해 3일 만에 전자책 초안을 완성하는 3단계 프롬프트 기술, AI 생성물 및 저작권·폰트 윤리 지침과 상업적 이용 완벽 체크리스트를 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/chatgpt-ebook-writing-prompts.jpg">
+  <meta property="og:url" content="https://rework5060.com/chatgpt-ebook-writing-prompts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술">
+  <meta name="twitter:description" content="ChatGPT를 활용해 3일 만에 전자책 초안을 완성하는 3단계 프롬프트 기술, AI 생성물 및 저작권·폰트 윤리 지침과 상업적 이용 완벽 체크리스트를 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/chatgpt-ebook-writing-prompts.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술","description":"ChatGPT를 활용해 3일 만에 전자책 초안을 완성하는 3단계 프롬프트 기술, AI 생성물 및 저작권·폰트 윤리 지침과 상업적 이용 완벽 체크리스트를 공개합니다.","image":["https://rework5060.com/images/uploads/chatgpt-ebook-writing-prompts.jpg"],"datePublished":"2027-01-26","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/chatgpt-ebook-writing-prompts#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술","item":"https://rework5060.com/chatgpt-ebook-writing-prompts"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-26</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 31분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/chatgpt-ebook-writing-prompts.jpg" class="article-thumb" alt="[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 하얀 화면의 공포는 끝났다, AI는 5060 지식창업의 최고 집필 보조원</a></li>
+<li><a href="#prompt-engineering">1단계: 3일 완성을 위한 ChatGPT 단계별 프롬프트 기술 (기획 ➔ 개요 ➔ 초안 집필)</a></li>
+<li><a href="#tone-editing">2단계: AI 답변의 질을 200% 올려주는 문장 교정 &amp; 페르소나 설정 노하우</a></li>
+<li><a href="#copyright-checklist">3단계: 필수 점검! AI 생성물 저작권, 상업적 이용 &amp; 폰트 안전 체크리스트</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 실패 없는 AI 전자책 집필 3대 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 하얀 화면의 공포는 끝났다, AI는 5060 지식창업의 최고 집필 보조원</h2>
+<p>&quot;글쓰기에 소질이 없는데, 전자책 한 권을 진짜 다 쓸 수 있을까요?&quot;</p>
+<p>전자책을 쓰기로 마음먹은 5060세대가 가장 크게 겪는 장벽은 바로 <strong>&#39;첫 문장을 떼지 못하는 하얀 화면의 공포&#39;</strong>입니다. 평생의 경력과 노하우는 풍부하지만, 이를 글이라는 체계적인 포맷으로 옮기는 작업은 만만치 않게 느껴집니다.</p>
+<p>하지만 이제는 걱정할 필요가 없습니다. <strong>ChatGPT</strong>와 같은 생성형 AI 툴을 활용하면 <strong>자료 조사, 목차 체계화, 초안 작성 및 문장 교정</strong>까지 단 3일 만에 끝낼 수 있습니다. AI에게 글 전체를 맡기는 것이 아니라, &#39;지식을 가진 내가 편집장(Director)이 되고 AI를 보조 작가로 활용하는 방식&#39;입니다. 4편에서는 AI를 활용해 전자책 초안을 가장 빠르고 안전하게 완성하는 프롬프트 기술을 공개합니다.</p>
+<hr>
+<h2><a id="prompt-engineering"></a>2. 1단계: 3일 완성을 위한 ChatGPT 단계별 프롬프트 기술 (기획 ➔ 개요 ➔ 초안 집필)</h2>
+<p>AI에게 무작정 &quot;전자책 써줘&quot;라고 명령하면 원론적이고 지루한 글만 출력됩니다. 명확한 <strong>역할(Role), 맥락(Context), 조건(Constraint)</strong>을 부여하는 3단계 프롬프트 공식을 활용해야 합니다.</p>
+<blockquote>
+<h4>📐 3일 완성 전자책 집필 3단계 프롬프트 수칙</h4>
+<table>
+<thead>
+<tr>
+<th align="left">집필 단계</th>
+<th align="left">프롬프트 핵심 입력 요소</th>
+<th align="left">실제 프롬프트 작성 예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Day 1: 타깃 &amp; 목차 기획</strong></td>
+<td align="left">타깃 페르소나, 핵심 해결 과제, 3단계 구조화 명령</td>
+<td align="left">&quot;너는 5060 전문 출판 기획자야. [은퇴 후 귀농]을 희망하는 50대 초보자를 위한 A4 30장 분량의 전자책 목차를 3단계(문제 정의-해결책-체크리스트)로 15개 소제목으로 짜줘.&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>Day 2: 소제목별 초안 생성</strong></td>
+<td align="left">내 경험 사례 요약 제공, 구체적 문단 분량 지정</td>
+<td align="left">&quot;아래에 내가 제공하는 경험 요약본을 바탕으로 소제목 [1-2. 첫 농지 매매 시 속지 않는 법]에 들어갈 본문 2페이지 분량을 작성해 줘. 친근한 어조와 실제 예시를 포함해 줘.&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>Day 3: 문장 다듬기 &amp; 부록</strong></td>
+<td align="left">가독성 개선, Q&amp;A 세션 및 체크리스트 자동 생성</td>
+<td align="left">&quot;위 작성된 본문의 긴 문장을 3-4줄 단위로 줄바꿈하고, 초보자가 자주 묻는 질문 5가지(Q&amp;A)와 A4 1장용 현장 점검 체크리스트 표 형태로 정리해 줘.&quot;</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="tone-editing"></a>3. 2단계: AI 답변의 질을 200% 올려주는 문장 교정 &amp; 페르소나 설정 노하우</h2>
+<p>ChatGPT가 작성한 초안이 너무 어색하거나 AI 특유의 번역투(&quot;~하는 것은 중요합니다&quot;, &quot;결론적으로&quot;)가 느껴진다면, 아래의 <strong>3대 정교화(Refining) 기법</strong>을 적용하여 나만의 생생한 목소리로 교정하세요.</p>
+<blockquote>
+<h4>⚙️ AI 초안을 &#39;내 글&#39;로 만드는 3대 문장 교정 노하우</h4>
+<ol>
+<li><strong>&#39;번역투 &amp; 기계적 표현&#39; 즉시 삭제하기</strong><ul>
+<li>&quot;우리가 알다시피&quot;, &quot;결론적으로 말씀드리면&quot;, &quot;~에 대해 알아보겠습니다&quot; 등 상투적인 AI 오프닝과 마무리 문장을 삭제하고, 바로 본론의 경험담부터 시작하세요.</li>
+</ul>
+</li>
+<li><strong>페르소나 지정 문체 명령어 활용하기</strong><ul>
+<li>프롬프트 마지막에 <strong>&quot;50대 선배가 친한 후배에게 따뜻하고 격려하듯 조언하는 &#39;해요체&#39;로 작성해 줘&quot;</strong> 또는 <strong>&quot;전문성과 신뢰감이 느껴지는 깔끔한 경어체로 다듬어 줘&quot;</strong>라고 지시합니다.</li>
+</ul>
+</li>
+<li><strong>나만의 &#39;키워드 및 경험 사례&#39; 직접 끼워넣기</strong><ul>
+<li>AI가 잡아준 뼈대와 이론 문단 사이에 &quot;내가 2023년 현장에서 실제 경험했던 에피소드&quot;나 &quot;실제 실패했던 경험 한 줄&quot;을 직접 덧붙이면 원고의 독창성(Originality)이 극대화됩니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="copyright-checklist"></a>4. 3단계: 필수 점검! AI 생성물 저작권, 상업적 이용 &amp; 폰트 안전 체크리스트</h2>
+<p>AI 툴을 사용하여 전자책을 제작하고 크몽, 탈잉 등에 판매할 때는 저작권 이슈와 플랫폼별 정책을 반드시 확인해야 승인 거절이나 법적 분쟁을 예방할 수 있습니다.</p>
+<blockquote>
+<h4>📋 AI 전자책 상업적 이용 안전 체크리스트</h4>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>ChatGPT 유료/무료 버전의 상업적 이용 권한 확인</strong><br>➔ OpenAI 정책상 ChatGPT가 생성한 텍스트 결과물의 상업적 활용 및 출판 권한은 사용자에게 부여됩니다.</li>
+<li><input disabled="" type="checkbox"> <strong>플랫폼별 &#39;AI 활용 표기&#39; 가이드라인 준수</strong><br>➔ 크몽, 탈잉 등 지식 플랫폼 규정에 따라 AI 툴 활용 여부 항목에 체크하거나 서문에 명시해야 합니다. (AI 100% 자동 생성물은 승인 반려 대상이므로 반드시 인간의 감수/수정이 포함되어야 합니다.)</li>
+<li><input disabled="" type="checkbox"> <strong>환각 현상(Hallucination) 및 팩트 체크 완료</strong><br>➔ AI가 제시한 법률, 세금, 통계 수치, 판례 등의 데이터가 최신 정보와 일치하는지 직접 검증해야 합니다.</li>
+<li><input disabled="" type="checkbox"> <strong>상업적 이용 가능한 무료 폰트 적용 여부</strong><br>➔ 전자책 PDF 변환 시 나눔글꼴, 프리텐다드, 샌드박스어그로 등 상업적 이용이 허용된 폰트만 활용했는지 점검합니다.</li>
+<li><input disabled="" type="checkbox"> <strong>이미지 저작권 안전성 확보</strong><br>➔ AI 이미지 생성 툴(Midjourney, DALL-E 등)을 사용한 표지/삽화의 상업적 이용 권한을 확인하고, 픽사베이/언스플래시 등 무료 상업용 이미지 출처를 확인합니다.</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 실패 없는 AI 전자책 집필 3대 수칙</h2>
+<ol>
+<li><strong>&#39;한 번에 긴 글 쓰기&#39; 명령을 피하고 단락별로 나누어 요청하기</strong><br>AI에게 &quot;A4 30장 다 써줘&quot;라고 하면 내용이 얕아집니다. 반드시 소제목 1개(A4 1-2장) 단위로 나누어 깊이 있는 작성을 유도하세요.</li>
+<li><strong>AI가 쓴 글의 최소 30%는 직접 수정하고 경험을 보태기</strong><br>플랫폼 심사 및 구매자 만족도를 결정짓는 것은 AI의 깔끔한 문장이 아닌 <strong>&#39;저자만의 고유한 노하우와 실전 경험&#39;</strong>입니다. AI 초안 위에 나만의 팁을 가공해 얹으세요.</li>
+<li><strong>&#39;최신 법률 및 세금 정보&#39;는 반드시 공식 기관 사이트에서 직접 확인</strong><br>AI는 과거 데이터를 기반으로 학습했거나 존재하지 않는 정보를 사실처럼 만들어낼 수 있습니다. 숫자와 법률 정보는 국세청, 정부24 등 공식 사이트에서 재검증하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 왜 5060에게 지식창업이 최적의 은퇴 창업인가?</strong><br>➔ <a href="https://rework5060.com/why-knowledge-entrepreneurship-for-seniors">무자본 고마진 사업 구조, 경력 자산화 3단계 마인드맵, 전문가 편견 깨기</a></li>
+<li><strong>[2편] 남들은 돈 내고 배우는 나의 경험: 타깃 고객 설정 노하우</strong><br>➔ <a href="https://rework5060.com/finding-target-customers-for-knowledge-business">틈새 페르소나 설정, 크몽·숨고 시장 조사, 수요 검증 3대 법칙</a></li>
+<li><strong>[3편] A4 30장으로 만드는 첫 전자책(e-Book) 기획 &amp; 목차 연출</strong><br>➔ <a href="https://rework5060.com/writing-first-ebook-guide">읽히는 목차 구성법, 크몽·탈잉 가이드라인, 전자책 표준 포맷</a></li>
+<li><strong>[4편] ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술</strong><br>➔ AI 자료 조사, 개요 작성, 문장 교정 노하우, 저작권 및 상업적 이용 체크리스트</li>
+<li><strong>[5편] 전자책을 넘어 1:1 줌(Zoom) 코칭 &amp; VOD 온라인 강의 제작</strong><br>➔ <a href="https://rework5060.com/expanded-coaching-vod-guide">VOD 및 실시간 줌 파이프라인, 5060 맞춤 커리큘럼, 만족도 200% 상승법</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. ChatGPT 무료 버전(3.5/4o-mini)으로도 전자책 초안 작성이 충분한가요?</strong><br>A1. 네, 무료 버전으로도 목차 구성과 단락별 초안 작성이 충분히 가능합니다. 다만 더욱 정교한 한국어 표현과 깊이 있는 맥락 이해를 원하신다면 플러스(유료) 요금제의 최신 모델을 활용하시는 것을 추천합니다.</p>
+<p><strong>Q2. AI가 작성한 글을 전자책으로 판매하면 크몽이나 탈잉에서 제재를 받나요?</strong><br>A2. AI가 100% 작성하고 사람이 전혀 검수하지 않은 조잡한 원고는 심사 과정에서 반려됩니다. 그러나 AI를 &#39;목차 정리 및 초안 보조&#39;로 활용하고 저자의 실제 경험과 노하우를 녹여 수정·보완한 원고는 아무런 문제 없이 등록 및 판매가 가능합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술",
+          "item": "https://rework5060.com/chatgpt-ebook-writing-prompts"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 지식창업] ④ ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술",
+      "image": [
+        "https://rework5060.com/images/uploads/chatgpt-ebook-writing-prompts.jpg"
+      ],
+      "datePublished": "2027-01-26T12:00:00+09:00",
+      "dateModified": "2027-01-26T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "ChatGPT를 활용해 3일 만에 전자책 초안을 완벽 완성하는 3단계 프롬프트 작성법, 자료 조사부터 개요 및 문장 교정 노하우, AI 생성물 상업적 이용 및 저작권 체크리스트 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

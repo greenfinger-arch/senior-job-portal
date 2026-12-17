@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot; - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 태권도장 마스터 클래스 피날레입니다. 한 상권에서 10년 이상 깊은 신뢰를 구축하며 관원 300명 명문 도장을 완성한 부부 관장님의 실전 성공 노하우, 100년 무도장 부부 동업 10대 계율, 그리고 은퇴·가업 승계 백업 플랜을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/couple-taekwondo-master-class-part5">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot; - 시니어내일포럼">
+  <meta property="og:description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 태권도장 마스터 클래스 피날레입니다. 한 상권에서 10년 이상 깊은 신뢰를 구축하며 관원 300명 명문 도장을 완성한 부부 관장님의 실전 성공 노하우, 100년 무도장 부부 동업 10대 계율, 그리고 은퇴·가업 승계 백업 플랜을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part5.jpg">
+  <meta property="og:url" content="https://rework5060.com/couple-taekwondo-master-class-part5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot;">
+  <meta name="twitter:description" content="수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 태권도장 마스터 클래스 피날레입니다. 한 상권에서 10년 이상 깊은 신뢰를 구축하며 관원 300명 명문 도장을 완성한 부부 관장님의 실전 성공 노하우, 100년 무도장 부부 동업 10대 계율, 그리고 은퇴·가업 승계 백업 플랜을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part5.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] \"관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율\"","description":"수십 년간 수많은 무도장 및 체육관 경영을 컨설팅해 온 전문가가 전하는 태권도장 마스터 클래스 피날레입니다. 한 상권에서 10년 이상 깊은 신뢰를 구축하며 관원 300명 명문 도장을 완성한 부부 관장님의 실전 성공 노하우, 100년 무도장 부부 동업 10대 계율, 그리고 은퇴·가업 승계 백업 플랜을 해부합니다.","image":["https://rework5060.com/images/uploads/couple-taekwondo-master-class-part5.jpg"],"datePublished":"2027-05-18","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/couple-taekwondo-master-class-part5#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] \"관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율\"","item":"https://rework5060.com/couple-taekwondo-master-class-part5"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot;</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-05-18</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 38분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/couple-taekwondo-master-class-part5.jpg" class="article-thumb" alt="[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot;">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] &quot;10년을 버티는 도장은 기술로 시작하지만 부부의 품격으로 완성된다&quot;</a></li>
+<li><a href="#success-case">[성공 실사례 해부] 한 지역에서 관원 300명을 돌파한 15년 차 명문 도장 K 부부의 성공 스토어</a></li>
+<li><a href="#ten-commandments">[100년 무도장 부부 동업 10대 계율] 매트 위 지도력과 로비 행정의 품격을 지속하는 비즈니스 십계명</a></li>
+<li><a href="#wellbeing-plan">[방학 리프레시 루틴 &amp; 가업 승계 백업 플랜] 번아웃 없는 웰빙 경영과 대를 잇는 명문 도장 브랜드</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 부부 명문 도장을 지켜보며 깨달은 100년 무도장의 절대 법칙&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 부부 도장 명문 브랜드 완성 및 장기 생존을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;10년을 버티는 도장은 기술로 시작하지만 부부의 품격으로 완성된다&quot;</h2>
+<p>&quot;주변 상권에 대형 인테리어를 갖춘 프랜차이즈 체육관들이 수없이 들어왔다 사라지는 동안, 10년 넘게 학부모님들의 절대적인 입소문과 신뢰를 받으며 관원 300명 규모를 유지하는 부부 도장의 비결은 무엇일까요?&quot;<br>&quot;수련생 감소와 학령인구 저하라는 시대적 위기 속에서도, 부부 지도자가 서로를 존중하며 아이들에게 삶의 가치를 가르치는 명문 도장의 지속 가능한 경영 원칙은 무엇입니까?&quot;</p>
+<p>수십 년간 대한민국 무도장 현장에서 대를 이어 사랑받는 부부 관장님들을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;단순히 수련생 수만 늘리는 도장은 마케팅에 의존하지만, 10년 이상 지역의 명문으로 군림하는 무도장은 일터에서는 최고의 비즈니스 콤비로, 집에서는 따뜻한 동반자로 완벽히 스위칭하는 부부의 품격 있는 호흡으로 완성된다&#39;</strong>는 사실입니다.</p>
+<p>이번 [부부 태권도장 경영 마스터 클래스] 대기획의 피날레인 제5부에서는 관원 300명을 이끄는 K 부부 관장님의 실전 성공 노하우와 100년 무도장 부부 동업 10대 계율을 전격 공개합니다.</p>
+<hr>
+<h2><a id="success-case"></a>2. [성공 실사례 해부] 한 지역에서 관원 300명을 돌파한 15년 차 명문 도장 K 부부의 성공 스토어</h2>
+<p>수도권의 한 대단지 아파트 상권에서 출발해 15년 동안 지역 최다 관원 수를 기록 중인 K 부부 관장님의 실제 성공 사례입니다.</p>
+<blockquote>
+<h4>🏆 관원 300명 명문 도장 K 부부의 성공 원동력 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">K 부부 명문 도장의 실전 경영 노하우</th>
+<th align="left">기대 효과 및 핵심 성과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>교육 및 품격</strong></td>
+<td align="left">관장님의 위엄 있는 인성 지도 + 사모님의 1:1 안심 케어</td>
+<td align="left">학부모 재등록률 <strong>95% 달성 &amp; 맘카페 자발적 추천</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>역할 스위칭</strong></td>
+<td align="left">수련 중 사적 대화 금지, 퇴근 후 <strong>도장 일 이야기 셧다운</strong></td>
+<td align="left">15년 동안 지도 에너지가 분산되지 않는 <strong>완벽한 상생</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>재무 및 자산</strong></td>
+<td align="left">부부 개별 정액 월급 + 수익의 20% <strong>도장 시설 충당금 적립</strong></td>
+<td align="left"><strong>자가 도장 상가 매입 성공 &amp; 안정적 은퇴 자산 구축</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="ten-commandments"></a>3. [100년 무도장 부부 동업 10대 계율] 매트 위 지도력과 로비 행정의 품격을 지속하는 비즈니스 십계명</h2>
+<p>10년 이상 지역 명문 도장을 유지해 온 부부 관장님들이 피와 땀으로 완성한 동업 십계명입니다.</p>
+<blockquote>
+<h4>💡 100년 무도장 부부 동업 10대 계율</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[제1계율: 도장 내에서는 수련생과 학부모 앞에서 서로를 직함으로 부른다]</strong>  <ul>
+<li>매트 위와 로비에서는 사적인 호칭을 버리고 &#39;총괄 관장님&#39;, &#39;경영 관장님&#39;으로 부르며 지도자의 위엄을 지키세요.</li>
+</ul>
+</li>
+<li><strong>[제2계율: 매트 위 수련 지도는 남편, 로비 상담·행정은 아내의 절대 주권임을 인정한다]</strong>  <ul>
+<li>서로의 성역에 대해 수련 중 훈수 두거나 개입하지 않는 권한 분리 원칙을 지키세요.</li>
+</ul>
+</li>
+<li><strong>[제3계율: 수련생과 학부모가 보는 앞에서 절대로 감정적 언쟁을 하지 않는다]</strong>  <ul>
+<li>지도자의 불화는 도장의 신뢰를 무너뜨리는 가장 치명적인 약점입니다. 불만은 영업 종료 후 회의 시에만 조율하세요.</li>
+</ul>
+</li>
+<li><strong>[제4계율: 무전 리시버와 디지털 출결 알림으로 피크 타임 고성 전달을 차단한다]</strong>  <ul>
+<li>구두 대화로 생기는 오해를 기계적 자동화 시스템으로 차단하여 정갈한 도장 분위기를 유지하세요.</li>
+</ul>
+</li>
+<li><strong>[제5계율: 입관 첫 주 안심 리포트와 1년 자수 띠 증정식으로 장기 관원 락인을 완성한다]</strong>  <ul>
+<li>세심한 초기 케어와 장기 수련생에 대한 명예 수여식으로 평생 단골 수련생을 만드세요.</li>
+</ul>
+</li>
+<li><strong>[제6계율: 타임별 정원 제한제를 엄격히 준수하여 지도자의 체력과 지도 퀄리티를 보존한다]</strong>  <ul>
+<li>과도한 관원 모집으로 체력이 고갈되는 것을 막고, 고품질 밀착 수련의 가치를 유지하세요.</li>
+</ul>
+</li>
+<li><strong>[제7계율: 학부모의 무리한 요구나 외부 소음에 대해 서로를 탓하지 않는 방화벽이 된다]</strong>  <ul>
+<li>외부의 진상 요인은 비즈니스의 비용일 뿐입니다. 배우자를 감싸고 단호하게 대응하세요.</li>
+</ul>
+</li>
+<li><strong>[제8계율: 수련비 통장과 가계 통장을 완전 분리하고 부부 각자의 정액 월급을 수령한다]</strong>  <ul>
+<li>정당한 노동 보상을 가시화하고 도장의 비상 예금을 상시 적립해 재무 안전망을 세우세요.</li>
+</ul>
+</li>
+<li><strong>[제9계율: 퇴근길 차량에 타는 순간 오늘 도장 일 이야기는 100% 셧다운한다]</strong>  <ul>
+<li>일터의 피로와 스트레스를 집 안으로 들여놓지 않는 완벽한 스위칭 오프 루틴을 실행하세요.</li>
+</ul>
+</li>
+<li><strong>[제10계율: 연간 수익의 일부를 부부 리프레시 포상 기금으로 적립해 함께 누린다]</strong>  <ul>
+<li>같이 땀 흘려 일군 성과를 부부만의 휴식과 백업 플랜으로 환원하여 동업의 보람을 극대화하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="wellbeing-plan"></a>4. [방학 리프레시 루틴 &amp; 가업 승계 백업 플랜] 번아웃 없는 웰빙 경영과 대를 잇는 명문 도장 브랜드</h2>
+<p>10년, 20년 지속 가능한 도장의 완성은 부부 지도자의 건강한 삶과 안정된 미래 백업 플랜으로 결실을 맺습니다.</p>
+<blockquote>
+<h4>⚙️ 지속 가능한 명문 도장 웰빙 3대 백업 플랜</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[여름·겨울 방학 시즌 &#39;부부 해외/국내 리프레시 휴가&#39; 의무화]</strong>  <ul>
+<li>방학 특강 후 최소 3-5일간 도장 문을 닫고 일과 완전히 단절된 리프레시 여행을 가짐으로써 지도 피로를 신속히 회복하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[시스템 중심 지도 이양 및 &#39;가업 승계 경영 백서&#39; 구축]</strong>  <ul>
+<li>도장 수련 프로그램, 학부모 상담 매뉴얼, 이벤트 SOP를 문서화하여 자녀나 수석 사범에게 완벽히 이양할 수 있는 가업 승계 체제를 구축하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[도장 자가 상가 매입 및 은퇴 후 부동산 자산화 세팅]</strong>  <ul>
+<li>도장 운영 수익으로 임차 매장을 자가 상가로 매입하여, 향후 지도 은퇴 후에도 임대 수익이나 브랜딩 권리금을 확보하는 노후 안전망을 완성하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 부부 명문 도장을 지켜보며 깨달은 100년 무도장의 절대 법칙&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 부부 태권도장 명문 브랜드 현장에서 뼈저리게 느낀 실전 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;관장님의 지도력은 수련생을 모으고, 사모님의 미소는 학부모를 머물게 한다&quot;</strong><br>➔ 어느 한 사람의 힘만으로는 명문 도장이 될 수 없습니다. 단호한 관장님의 리더십과 세심한 사모님의 모성적 공감이 어우러질 때 대체 불가능한 도장이 됩니다.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;아이들은 무술의 기술만 배우는 것이 아니라 부부 지도자의 품격을 배운다&quot;</strong><br>➔ 관장님과 사모님이 서로를 정중히 존중하는 모습을 보고 자란 아이들은 도장 밖에서도 예의 바르고 인성이 바른 인재로 성장합니다.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;도장은 부부의 삶을 가치 있게 만드는 터전이지, 삶을 삼키는 감옥이 되어서는 안 된다&quot;</strong><br>➔ 매일 땀 흘리며 아이들을 가르치는 보람 속에서도, 부부만의 휴식과 행복을 챙길 때 20년, 30년 지속 가능한 명문 무도장이 탄생합니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 부부 도장 명문 브랜드 완성 및 장기 생존을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>&#39;100년 무도장 부부 동업 10대 계율&#39; 확립으로 도장 내 공사 구분 및 지도 품격 유지</strong><br>호칭 격상과 매트-로비 권한 분리로 수련생과 학부모에게 존경받는 지도자 브랜드를 완성하세요.</li>
+<li><strong>정원제 조기 재등록 마감 및 고마진 부가 수익 파이프라인 정착</strong><br>수련생 100-150명 정예 규모에서도 순수익률을 극대화하는 알짜 재무 구조를 세우세요.</li>
+<li><strong>방학 시즌 부부 리프레시 휴가 사수 및 자가 상가 매입을 통한 노후 자산화</strong><br>지속 가능한 웰빙 루틴을 가동하고 도장의 가치를 대를 잇는 유산으로 완성하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[부부 태권도장 경영 1편] [부부 역할 분담의 법칙] &quot;남편은 매트 위, 아내는 로비: 주도권 충돌 없는 부부 도장 듀얼 시스템&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part1">매트-로비 권한 분리, 무선 리시버 소통, 듀얼 SOP</a></li>
+<li><strong>[부부 태권도장 경영 2편] [학부모 신뢰 락인 프로토콜] &quot;상담 한 번에 등록률 90%를 만드는 부부 공동 온보딩 시스템&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part2">합동 상담 콤비네이션, 첫 주 안심 리포트, 맘카페 입소문 루틴</a></li>
+<li><strong>[부부 태권도장 경영 3편] [관원 이탈 방지 &amp; 재등록 마감] &quot;두 달간 안 나오던 아이를 복귀시키는 웰컴백 &amp; 정원제 마감 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part3">휴면 원생 케어, 정원제 대기 순번 마케팅, 장기 수련생 락인</a></li>
+<li><strong>[부부 태권도장 경영 4편] [도장 재무 &amp; 부가 수익 파이프라인] &quot;수련생 100명으로 순수익 1천만 원을 만드는 고마진 믹스 마케팅&quot;</strong><br>➔ <a href="https://rework5060.com/couple-taekwondo-master-class-part4">주말 특강 부가 수익, 도장 굿즈 제작, 부부 정액 월급 통장</a></li>
+<li><strong>[부부 태권도장 경영 5편] [10년 지속 명문 도장의 전설] &quot;관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율&quot;</strong><br>➔ 명문 도장 품격 유지, 방학 리프레시 여행, 가업 승계 백업 플랜</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 부부 관장으로 10년 이상 오랫동안 지도하다 보면 체력적으로 지쳐 수련 지도에 매너리즘이 올 때가 있는데 어떻게 극복해야 하나요?</strong><br>A1. <strong>&#39;해외/타 지역 명문 도장 교류 및 세미나 참가&#39;</strong>를 추천합니다. 연 1회 부부가 함께 타 지역의 훌륭한 도장을 탐방하거나 지도자 세미나에 참석하여 새로운 지도법과 경영 매뉴얼을 접할 때 지도자로서의 초심과 열정이 다시 살아납니다. 또한 수석 제자나 아시스턴트 리더를 적극 활용해 보조 지도를 도입하는 것도 체력 보존에 큰 도움이 됩니다.</p>
+<p><strong>Q2. 자녀가 부모의 뒤를 이어 태권도장을 승계받아 지도자가 되고 싶어 할 때, 부부 관장으로서 어떻게 교육하고 준비시켜야 하나요?</strong><br>A2. 단순한 무술 실력 전수를 넘어 <strong>&#39;경영 SOP 문서화&#39;</strong>를 진행해야 합니다. 1부부터 4부까지 다룬 주방-로비 분업, 입관 상담 콤비네이션, 첫 주 안심 리포트, 재무 방화벽 시스템을 &#39;명문 도장 표준 매뉴얼&#39;로 단권화하세요. 자녀를 사범 단계부터 단계별로 훈련시키고 정당한 급여와 경영 권한을 부여할 때 갈등 없이 100년 가업으로 승계됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/couple-taekwondo-master-class-part5#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설]",
+          "item": "https://rework5060.com/couple-taekwondo-master-class-part5"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[부부 태권도장 경영 마스터 클래스] ⑤ [10년 지속 명문 도장의 전설] \"관원 300명을 이끄는 100년 무도장의 부부 동업 10대 계율\"",
+      "image": [
+        "https://rework5060.com/images/uploads/couple-taekwondo-master-class-part5.jpg"
+      ],
+      "datePublished": "2027-05-18T12:00:00+09:00",
+      "dateModified": "2027-05-18T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "수십 년 경력의 전문가가 전하는 부부 태권도장 경영 대피날레. 관원 300명 K 부부 성공 사례, 100년 무도장 부부 동업 10대 계율 및 가업 승계 백업 플랜."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

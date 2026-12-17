@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5060 재취업 인기 직종 분석 TOP 5 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="광고성 정보나 막연한 소문만 믿고 준비했다가 중간에 포기하는 시행착오를 줄이기 위해, 오늘은 2026년 기준 5060 신중년의 채용 수요가 높고 장기 근로가 가능한 대표 직종 TOP 5를 철저히 분석해 드립니다.">
+  <link rel="canonical" href="https://rework5060.com/top5-popular-jobs-for-5060">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="5060 재취업 인기 직종 분석 TOP 5 - 시니어내일포럼">
+  <meta property="og:description" content="광고성 정보나 막연한 소문만 믿고 준비했다가 중간에 포기하는 시행착오를 줄이기 위해, 오늘은 2026년 기준 5060 신중년의 채용 수요가 높고 장기 근로가 가능한 대표 직종 TOP 5를 철저히 분석해 드립니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/facility-manager-real-work.jpg">
+  <meta property="og:url" content="https://rework5060.com/top5-popular-jobs-for-5060">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5060 재취업 인기 직종 분석 TOP 5">
+  <meta name="twitter:description" content="광고성 정보나 막연한 소문만 믿고 준비했다가 중간에 포기하는 시행착오를 줄이기 위해, 오늘은 2026년 기준 5060 신중년의 채용 수요가 높고 장기 근로가 가능한 대표 직종 TOP 5를 철저히 분석해 드립니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/facility-manager-real-work.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"5060 재취업 인기 직종 분석 TOP 5","description":"광고성 정보나 막연한 소문만 믿고 준비했다가 중간에 포기하는 시행착오를 줄이기 위해, 오늘은 2026년 기준 5060 신중년의 채용 수요가 높고 장기 근로가 가능한 대표 직종 TOP 5를 철저히 분석해 드립니다.","image":["https://rework5060.com/images/uploads/facility-manager-real-work.jpg"],"datePublished":"2026-09-24","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/top5-popular-jobs-for-5060#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"5060 재취업 인기 직종 분석 TOP 5","item":"https://rework5060.com/top5-popular-jobs-for-5060"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">5060 재취업 인기 직종 분석 TOP 5</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-09-24</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 12분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/facility-manager-real-work.jpg" class="article-thumb" alt="5060 재취업 인기 직종 분석 TOP 5">
+    <div class="article-body">
+      <blockquote>
+<p>💡 <strong>한 줄 요약</strong>: 직종마다 요구되는 자격 조건과 근무 형태(교대 근무, 체력 강도)가 다르므로, 본인의 건강 상태와 목표 수입에 맞춰 전략적으로 선택해야 합니다.</p>
+</blockquote>
+<hr>
+<h2>1. 5060 추천 인기 직종 TOP 5 상세 분석</h2>
+<h3>① 빌딩·아파트 시설관리원</h3>
+<ul>
+<li><strong>주요 업무</strong>: 건물 내 전기, 소방, 설비 점검 및 간단한 시설 보수 Work</li>
+<li><strong>진입 장벽</strong>: ★★☆☆☆ (전기·소방 관련 기능사/수첩 소지자 우대)</li>
+<li><strong>근무 형태</strong>: 당직/교대 근무(24시간 교대 등) 또는 주간 근무</li>
+<li><strong>추천 대상</strong>: 기계/전기 분야 경력이 있거나 기술 자격증을 취득해 정년 없이 오래 일하고 싶은 남성 구직자</li>
+</ul>
+<h3>② 주택관리사 (아파트 관리사무소장)</h3>
+<ul>
+<li><strong>주요 업무</strong>: 공동주택의 운영, 관리비 집행, 시설 보수 총괄 및 입주민 민원 관리</li>
+<li><strong>진입 장벽</strong>: ★★★★☆ (주택관리사 보 자격증 필수 취득)</li>
+<li><strong>근무 형태</strong>: 주 5일 정상 출퇴근 (사무직)</li>
+<li><strong>추천 대상</strong>: 조직 관리 경험이 있고, 책임감이 높으며 전문 직종으로 은퇴 후 장기 근로를 희망하는 분</li>
+</ul>
+<h3>③ 노인맞춤돌봄 생활지원사</h3>
+<ul>
+<li><strong>주요 업무</strong>: 취약계층 어르신 가구 방문, 안부 확인, 생활 안전 점검 및 사회참여 지원</li>
+<li><strong>진입 장벽</strong>: ★☆☆☆☆ (사회복지사, 요양보호사 자격증 소지자 우대)</li>
+<li><strong>근무 형태</strong>: 하루 5시간 내외 파트타임 (주 5일)</li>
+<li><strong>추천 대상</strong>: 유연한 근무 시간을 선호하며 봉사정신과 공감 능력이 뛰어난 여성/남성 구직자</li>
+</ul>
+<h3>④ 신임 경비원 및 경비지도사</h3>
+<ul>
+<li><strong>주요 업무</strong>: 아파트·빌딩·공장 등 시설 보안, 출입 관리 및 순찰</li>
+<li><strong>진입 장벽</strong>: ★☆☆☆☆ (경비신임교육 3일 이수 필수)</li>
+<li><strong>근무 형태</strong>: 2교대, 3교대 또는 격일제 근무</li>
+<li><strong>추천 대상</strong>: 특별한 전문 기술 없이 빠르게 현장에 취업하고자 하는 60대 초·중반 구직자</li>
+</ul>
+<h3>⑤ 셔틀버스 및 운전기사 (어린이 통학/병원/기업)</h3>
+<ul>
+<li><strong>주요 업무</strong>: 학원, 병원, 지자체 시설의 승객 수송 및 차량 안전 관리</li>
+<li><strong>진입 장벽</strong>: ★★☆☆☆ (1종 대형 운전면허, 운전적성정밀검사 적성 판정)</li>
+<li><strong>근무 형태</strong>: 출퇴근 시간대 집중 근무 또는 일일 일정에 맞춘 주간 근무</li>
+<li><strong>추천 대상</strong>: 운전 경력이 풍부하고 체력적 부담이 적은 운전 직무를 선호하는 분</li>
+</ul>
+<hr>
+<h2>2. 한눈에 보는 직종별 비교표</h2>
+<table>
+<thead>
+<tr>
+<th align="left">직종명</th>
+<th align="left">평균 연령대</th>
+<th align="left">체력 부담</th>
+<th align="left">주요 필수/우대 자격</th>
+<th align="left">비고</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>시설관리원</strong></td>
+<td align="left">50대 ~ 60대 중반</td>
+<td align="left">보통 (야간 교대)</td>
+<td align="left">전기기능사, 소방안전관리자</td>
+<td align="left">기술 자격 보유 시 연봉 상승</td>
+</tr>
+<tr>
+<td align="left"><strong>주택관리사</strong></td>
+<td align="left">45세 ~ 65세</td>
+<td align="left">낮음 (사무직)</td>
+<td align="left">주택관리사(보) 자격증</td>
+<td align="left">법적 의무 배치 직종</td>
+</tr>
+<tr>
+<td align="left"><strong>생활지원사</strong></td>
+<td align="left">50대 ~ 60대 후반</td>
+<td align="left">낮음 ~ 보통</td>
+<td align="left">사회복지사, 요양보호사</td>
+<td align="left">워라밸 우수, 파트타임</td>
+</tr>
+<tr>
+<td align="left"><strong>경비원</strong></td>
+<td align="left">60대 ~ 70대 초반</td>
+<td align="left">보통 (밤샘 근무)</td>
+<td align="left">경비신임교육 이수증</td>
+<td align="left">가장 빠르게 취업 가능</td>
+</tr>
+<tr>
+<td align="left"><strong>셔틀기사</strong></td>
+<td align="left">55세 ~ 68세</td>
+<td align="left">보통 (운전 집중)</td>
+<td align="left">1종 대형, 운전적성검사</td>
+<td align="left">운전 경력자 선호</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>3. 재취업 성공률을 높이는 3가지 핵심 전략</h2>
+<h3>1) &#39;경력 내려놓기&#39;와 조직 적응력 강조</h3>
+<p>과거의 직급이나 경력을 너무 강조하기보다, 젊은 관리자나 동료와 마찰 없이 협력할 수 있는 <strong>&#39;원만한 태도&#39;</strong>를 이력서와 면접에서 보여주는 것이 가장 중요합니다.</p>
+<h3>2) 필수 교육 과정 사전 이수</h3>
+<p>경비신임교육(3일), 소방안전관리자 교육 등 <strong>단기간에 이수할 수 있는 필수 교육을 미리 준비</strong>해 두면 채용 공고가 떴을 때 즉시 지원하여 합격률을 높일 수 있습니다.</p>
+<h3>3) 공공 일자리 포털 매일 확인</h3>
+<p>민간 취업 포털뿐만 아니라 <strong>고용24</strong>, <strong>중장년일자리희망센터</strong>, <strong>노인일자리여기</strong> 등 공공 구인 사이트를 주기적으로 확인하는 습관이 필요합니다.</p>
+<hr>
+<h2>📋 재취업 준비 전 체크리스트</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 희망하는 직종의 필수 교육/자격증 유무 확인</li>
+<li><input disabled="" type="checkbox"> 본인의 건강 상태(교대 근무 가능 여부) 점검</li>
+<li><input disabled="" type="checkbox"> 최신 이력서 작성 및 사진 업데이트</li>
+<li><input disabled="" type="checkbox"> 고용24 구직 등록 신청 완료</li>
+</ul>
+<hr>
+<p>💡 <strong>관련 기사 함께 보기</strong>:</p>
+<ul>
+<li>🔗 [교육/자격증] <a href="/article?slug=...">국비지원 100% 활용해 자격증 취득하는 방법 보기</a></li>
+<li>🔗 [정부 지원금] <a href="/article?slug=...">중장년일자리희망센터 1:1 상담 신청 가이드</a></li>
+</ul>
+
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

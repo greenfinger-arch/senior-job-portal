@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="편의점 운영의 성패를 가르는 신선식품(FF) 발주 노하우, 폐기율 관리법, 재고 로스(Loss) 방지 및 절도 예방 시스템을 상세히 정리해 드립니다.">
+  <link rel="canonical" href="https://rework5060.com/convenience-store-inventory-loss-management">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템 - 시니어내일포럼">
+  <meta property="og:description" content="편의점 운영의 성패를 가르는 신선식품(FF) 발주 노하우, 폐기율 관리법, 재고 로스(Loss) 방지 및 절도 예방 시스템을 상세히 정리해 드립니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/convenience-store-inventory-loss-management.jpg">
+  <meta property="og:url" content="https://rework5060.com/convenience-store-inventory-loss-management">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템">
+  <meta name="twitter:description" content="편의점 운영의 성패를 가르는 신선식품(FF) 발주 노하우, 폐기율 관리법, 재고 로스(Loss) 방지 및 절도 예방 시스템을 상세히 정리해 드립니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/convenience-store-inventory-loss-management.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템","description":"편의점 운영의 성패를 가르는 신선식품(FF) 발주 노하우, 폐기율 관리법, 재고 로스(Loss) 방지 및 절도 예방 시스템을 상세히 정리해 드립니다.","image":["https://rework5060.com/images/uploads/convenience-store-inventory-loss-management.jpg"],"datePublished":"2026-12-27","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/convenience-store-inventory-loss-management#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템","item":"https://rework5060.com/convenience-store-inventory-loss-management"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-12-27</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 26분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/convenience-store-inventory-loss-management.jpg" class="article-thumb" alt="[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 발주 실패는 곧 적자! 편의점 점주의 일과 80%는 발주다</a></li>
+<li><a href="#inventory-management">1단계: 발주의 정석 - 신선식품(FF) 폐기율 3% 이하 유지 노하우</a></li>
+<li><a href="#sales-booster">2단계: 매출 상승 발주법 - 날씨, 지역 행사, 요일별 데이터 활용 전략</a></li>
+<li><a href="#loss-prevention">3단계: 로스(Loss) 방어 - 재고 구멍 막는 실전 보안 및 동선 관리</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 초보 점주가 빠지기 쉬운 3가지 발주 실수</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 발주 실패는 곧 적자! 편의점 점주의 일과 80%는 발주다</h2>
+<p>편의점 창업 후 점주가 매일 부딪히는 가장 큰 고민은 <strong>&quot;오늘 도시락과 삼각김밥을 몇 개나 주문해야 할까?&quot;</strong>입니다.</p>
+<p>도시락, 샌드위치, 햄버거 등 신선식품(FF, Fresh Food)은 유통기한이 1-2일로 매우 짧아 과다 발주 시 모두 점주의 손실(폐기)로 이어집니다. 반대로 폐기가 무서워 적게 발주하면 &#39;결품(재고 부족)&#39;이 발생해 찾아온 손님을 놓치고 매출 기회를 날리게 됩니다. 4편에서는 <strong>폐기율을 최소화하면서 매출을 극대화하는 실전 발주 공식</strong>과 <strong>재고 로스 방지 시스템</strong>을 다룹니다.</p>
+<hr>
+<h2><a id="inventory-management"></a>2. 1단계: 발주의 정석 - 신선식품(FF) 폐기율 3% 이하 유지 노하우</h2>
+<p>신선식품은 마진율이 높지만 유통기한 경과 시 원가 전체가 손실로 처리됩니다. 적정 폐기율 목표치는 <strong>전체 FF 매출의 2~3% 선</strong>입니다.</p>
+<blockquote>
+<h4>📊 카테고리별 유통기한 및 적정 재고 관리 수칙</h4>
+<table>
+<thead>
+<tr>
+<th align="left">카테고리</th>
+<th align="left">주요 품목</th>
+<th align="left">유통기한</th>
+<th align="left">발주 및 재고 관리 핵심 수칙</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>FF (신선식품)</strong></td>
+<td align="left">도시락, 삼각김밥, 샌드위치</td>
+<td align="left">24-36시간</td>
+<td align="left">차수별(1차/2차) 입고 타임에 맞춰 최소 수량 일일 발주</td>
+</tr>
+<tr>
+<td align="left"><strong>유제품 / 신선</strong></td>
+<td align="left">우유, 신선 컵커피, 빵류</td>
+<td align="left">7-14일</td>
+<td align="left">주중/주말 판매 패턴에 맞춘 안전재고 1.2배 유지</td>
+</tr>
+<tr>
+<td align="left"><strong>가공식품 / 음료</strong></td>
+<td align="left">라면, 과자, 음료, 주류</td>
+<td align="left">6개월-1년</td>
+<td align="left"><strong>선입선출(FIFO)</strong> 필수, 행사진열(1+1, 2+1) 사전에 수량 확보</td>
+</tr>
+<tr>
+<td align="left"><strong>비식품 / 상비약</strong></td>
+<td align="left">마스크, 세면도구, 안전상비의약품</td>
+<td align="left">1년 이상</td>
+<td align="left">결품 방지 위주의 최소 수량 정기 교체 및 수량 점검</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="sales-booster"></a>3. 2단계: 매출 상승 발주법 - 날씨, 지역 행사, 요일별 데이터 활용 전략</h2>
+<p>자동 발주 시스템(Auto Ordering)에만 의존해서는 높은 매출을 기대할 수 없습니다. 점주의 &#39;현장 데이터 예측&#39;이 결합되어야 합니다.</p>
+<ul>
+<li><strong>날씨 및 기온 변화 반영</strong>: 비나 눈이 오는 날은 부침개, 컵라면, 우산 발주를 늘리고, 기온이 갑자기 상승하는 날은 얼음컵, 음료, 생수 발주를 1.5배 이상 늘려야 합니다.</li>
+<li><strong>상권 맞춤형 입고 캘린더 작성</strong>: 인근 학교의 시험기간/방학, 공과대학 행사, 아파트 단지 분리수거일, 관공서 야근 주간 등 지역 특수 수요를 미리 발주 데이터에 반영하세요.</li>
+<li><strong>1+1 / 2+1 행사 품목 미리 확보</strong>: 매월 1일 변경되는 브랜드 행사 상품은 골든존(눈높이 진열대) 배치 수량을 감안하여 행사 개시 2-3일 전에 선발주를 완료해야 합니다.</li>
+</ul>
+<hr>
+<h2><a id="loss-prevention"></a>4. 3단계: 로스(Loss) 방어 - 재고 구멍 막는 실전 보안 및 동선 관리</h2>
+<p>재고 조사 시 실제 재고와 전산 재고가 맞지 않는 <strong>&#39;재고 로스(Loss)&#39;</strong>는 매월 수십만 원의 손실을 유발합니다.</p>
+<ol>
+<li><strong>사각지대 없는 CCTV 배치 및 반사경 설치</strong><ul>
+<li>키가 높은 진열대 사이나 고가 양주/의약품 진열대 주변은 사각지대가 없도록 카메라 각도를 조절하세요.</li>
+</ul>
+</li>
+<li><strong>알바생 근무 교대 시 &#39;시재 점검&#39; 철저화</strong><ul>
+<li>근무 교대 시 현금 시재와 문화상품권, 복권, 유심(SIM) 카드의 수량을 반드시 교대 직후 맞추는 루틴을 정착시켜야 합니다.</li>
+</ul>
+</li>
+<li><strong>검수(입고) 검사 원칙 준수</strong><ul>
+<li>배송 기사가 물건을 두고 갈 때 수량과 유통기한을 즉시 확인하는 <strong>&#39;현장 검수&#39;</strong>를 통해 미입고로 인한 로스를 사전에 방지하세요.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 초보 점주가 빠지기 쉬운 3가지 발주 실수</h2>
+<ol>
+<li><strong>&#39;감(Feeling)&#39;에 의존한 대량 발주 금지</strong><br>주말이나 비 오기 전날 &quot; 왠지 많이 팔릴 것 같다&quot;는 직감으로 과발주하지 말고, 반드시 <strong>POS 전산의 지난주 동요일 판매 데이터</strong>를 확인하세요.</li>
+<li><strong>폐기 지원금 한도에 안주하는 태도 버리기</strong><br>본사에서 폐기 지원금을 30-50% 해준다고 해서 폐기를 방치하면, 지원금을 제외한 나머지 원가 손실과 폐기물 처리비 부담이 점주에게 그대로 누적됩니다.</li>
+<li><strong>유통기한 임박 상품 &#39;타임 세일(라스트 오더)&#39; 앱 적극 활용</strong><br>유통기한이 얼마 남지 않은 신선식품은 <strong>&#39;마감세일&#39; 연계 앱 서비스</strong>를 통해 할인 판매하여 폐기 손실을 최소화하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 상권 분석과 브랜드 선택</strong><br>➔ <a href="https://rework5060.com/convenience-store-brand-location-analysis">GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지</a></li>
+<li><strong>[2편] 계약 형태와 수익 정산 구조</strong><br>➔ <a href="https://rework5060.com/convenience-store-contract-profit-structure">위탁가맹 vs 완전가맹, 매출 대비 실제 내 손에 쥐는 &#39;순수익&#39; 계산법</a></li>
+<li><strong>[3편] 초기 창업비용과 가맹계약 독소조항</strong><br>➔ <a href="https://rework5060.com/convenience-store-startup-cost-toxic-clauses">계약서 도장 찍기 전 반드시 확인해야 할 5대 독소조항과 위약금</a></li>
+<li><strong>[4편] 발주·재고 관리와 로스(Loss) 방어</strong><br>➔ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스 방지 시스템</li>
+<li><strong>[5편] 아르바이트 채용과 노무 관리</strong><br>➔ <a href="https://rework5060.com/convenience-store-part-time-labor-management">주휴수당, 야간가산수당, 근로계약서 작성법 등 점주가 알아야 할 필수 노무 가이드</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 폐기 상품은 점주가 마음대로 먹거나 가져가도 되나요?</strong><br>A1. 유통기한이 지난 상품은 정산 시스템상 &#39;폐기 등록&#39; 처리를 한 후 처리해야 합니다. 폐기 처리 완료된 상품은 점주나 스태프가 소비해도 무방하지만, 전산 처리 없이 무단 취식할 경우 재고 로스로 남게 되므로 주의해야 합니다.</p>
+<p><strong>Q2. 발주 수량을 잘못 넣어서 과다 입고되었을 때 취소가 가능한가요?</strong><br>A2. 발주 마감 시간 전이라면 POS기나 스마트발주 시스템에서 수정이 가능합니다. 하지만 발주 마감 시한이 지나 물류센터에서 출고가 시작된 이후에는 원칙적으로 취소가 불가능하므로, 발주 마감 30분 전 최종 수량 확인이 필수입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "편의점 창업·운영의 모든 것 ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템",
+          "item": "https://rework5060.com/convenience-store-inventory-loss-management"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[편의점 창업·운영의 모든 것] ④ 폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스(Loss) 방지 시스템",
+      "image": [
+        "https://rework5060.com/images/uploads/convenience-store-inventory-loss-management.jpg"
+      ],
+      "datePublished": "2026-12-27T12:00:00+09:00",
+      "dateModified": "2026-12-27T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "편의점 신선식품 폐기 줄이는 발주 공식, 날씨/상권 데이터 활용법, 재고 로스 예방 노무/보안 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

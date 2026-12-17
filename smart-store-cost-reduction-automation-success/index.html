@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="구인난과 치솟는 최저임금, 아르바이트생의 무단 결근으로 심각한 구인 스트레스에 시달리던 50대 자영업자. 테이블 오더와 서빙 로봇, 조리 자동화 기기를 도입한 '1인 스마트 매장'으로 체질을 개선해 인건비를 60% 절감하고 월 순이익을 두 배로 늘린 실전 성공기입니다.">
+  <link rel="canonical" href="https://rework5060.com/smart-store-cost-reduction-automation-success">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게 - 시니어내일포럼">
+  <meta property="og:description" content="구인난과 치솟는 최저임금, 아르바이트생의 무단 결근으로 심각한 구인 스트레스에 시달리던 50대 자영업자. 테이블 오더와 서빙 로봇, 조리 자동화 기기를 도입한 '1인 스마트 매장'으로 체질을 개선해 인건비를 60% 절감하고 월 순이익을 두 배로 늘린 실전 성공기입니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/smart-store-cost-reduction-automation-success.jpg">
+  <meta property="og:url" content="https://rework5060.com/smart-store-cost-reduction-automation-success">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게">
+  <meta name="twitter:description" content="구인난과 치솟는 최저임금, 아르바이트생의 무단 결근으로 심각한 구인 스트레스에 시달리던 50대 자영업자. 테이블 오더와 서빙 로봇, 조리 자동화 기기를 도입한 '1인 스마트 매장'으로 체질을 개선해 인건비를 60% 절감하고 월 순이익을 두 배로 늘린 실전 성공기입니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/smart-store-cost-reduction-automation-success.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게","description":"구인난과 치솟는 최저임금, 아르바이트생의 무단 결근으로 심각한 구인 스트레스에 시달리던 50대 자영업자. 테이블 오더와 서빙 로봇, 조리 자동화 기기를 도입한 '1인 스마트 매장'으로 체질을 개선해 인건비를 60% 절감하고 월 순이익을 두 배로 늘린 실전 성공기입니다.","image":["https://rework5060.com/images/uploads/smart-store-cost-reduction-automation-success.jpg"],"datePublished":"2026-12-11","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/smart-store-cost-reduction-automation-success#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게","item":"https://rework5060.com/smart-store-cost-reduction-automation-success"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-12-11</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 31분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/smart-store-cost-reduction-automation-success.jpg" class="article-thumb" alt="[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;금요일 피크타임, 알바생의 잠수 한 번에 매장이 지옥으로 변했습니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 인건비 폭등과 구인난, 피 말리는 &#39;알바 스트레스&#39;</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - 사람 대신 &#39;기술&#39;을 채용하다: 스마트 매장으로의 대전환</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - 1인 운영 체제 완성으로 고정비 60% 절감</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 소상공인 스마트 상점 지원사업 활용 및 자동화 구축 3단계</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;금요일 피크타임, 알바생의 잠수 한 번에 매장이 지옥으로 변했습니다&quot;</h2>
+<p>경기도 성남에서 25평 규모의 파스타·리조또 전문점을 운영하는 최명호 씨(54세). 은퇴 후 아내와 함께 식당을 열었지만, 영업이 정상 궤도에 오를수록 오히려 마음의 병이 깊어졌습니다.</p>
+<p>원인은 바로 &#39;사람&#39; 문제였습니다. 주말이나 피크타임만 되면 연락도 없이 출근하지 않는 아르바이트생, 수시로 인상을 요구하는 인건비 부담, 불친절한 응대로 인한 손님과의 마찰까지. 최 씨는 &quot;매장 조리보다 알바생 눈치 보고 수습하는 게 10배는 힘들었다&quot;며 당시의 참담함을 회상했습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 인건비 폭등과 구인난, 피 말리는 &#39;알바 스트레스&#39;</h2>
+<p>최 씨 매장의 월 매출은 2,500만 원 수준으로 나쁘지 않았습니다. 하지만 홀 알바생 2명과 주방 보조 1명의 인건비로만 매달 650만 원 이상이 나갔습니다. 여기에 재료비, 임대료, 공과금을 차감하고 나면 최 씨 부부가 가져가는 돈은 겨우 200만 원 남짓이었습니다.</p>
+<p>가장 결정적인 위기는 지난 연말 금요일 저녁이었습니다. 메인 홀 알바생이 예고도 없이 나타나지 않아 주문이 꼬이고 음식이 늦게 나가면서 손님들의 환불 요구와 악성 리뷰가 쏟아졌습니다. 그날 밤 최 씨는 &quot;이대로는 제풀에 지쳐 문을 닫겠다&quot;는 결론을 내렸습니다.</p>
+<h3>💬 최명호 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;시급을 더 준다고 해도 사람 구하기가 하늘의 별 따기였습니다. 겨우 구해도 며칠 일하다 연락두절되기 일쑤였죠.<br>하루 13시간씩 일하면서 알바생 수발까지 들다 보니 몸과 마음이 완전히 피폐해졌습니다. 매장을 닫든지, 아니면 혼자서 일할 수 있는 구조로 완전히 바꾸든지 선택해야 했습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - 사람 대신 &#39;기술&#39;을 채용하다: 스마트 매장으로의 대전환</h2>
+<p>최 씨는 정부에서 지원하는 <strong>&#39;스마트상점 기술보급사업&#39;</strong> 공고를 접하고, 매장 내 사람의 손길이 들어가는 동선을 모두 자동화 기기로 교체하기로 결단했습니다.</p>
+<h3>💡 최 씨가 구축한 1인 스마트 매장 3대 시스템</h3>
+<ol>
+<li><p><strong>테이블 오더(태블릿 주문) 및 QR 결제 시스템 도입</strong><br>손님이 테이블에서 직접 메뉴 사진을 보고 주문과 결제까지 완료하는 시스템을 도입해 홀 주문 접수 업무를 100% 자동화했습니다.</p>
+</li>
+<li><p><strong>서빙 로봇 렌탈을 통한 홀 동선 최소화</strong><br>주방에서 조리된 음식을 서빙 로봇에 올리고 테이블 번호만 누르면 자동으로 이동하고 회수까지 담당하도록 개편했습니다.</p>
+</li>
+<li><p><strong>주방 간소화 및 오토 웍(자동 조리기) 도입</strong><br>불 앞에서 계속 저어야 했던 리조또와 소스 조리를 자동 조리기계로 대체하여, 주방 보조 없이 최 씨 혼자서도 4인분 조리를 동시에 처리할 수 있게 만들었습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📊 최명호 씨의 스마트 매장 전환 전후 비교</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">스마트 시스템 도입 전</th>
+<th align="left">스마트 매장 전환 후</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>근무 인원</strong></td>
+<td align="left">사장 부부 + 알바 3명 (총 5명)</td>
+<td align="left"><strong>사장 부부 2인 전담</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>월 인건비</strong></td>
+<td align="left">650만 원</td>
+<td align="left"><strong>0원 (로봇/장비 렌탈료 45만 원)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>주문 처리 시간</strong></td>
+<td align="left">평균 15분</td>
+<td align="left"><strong>평균 8분 (50% 단축)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>월 순이익</strong></td>
+<td align="left"><strong>230만 원 (순이익률 9.2%)</strong></td>
+<td align="left"><strong>680만 원 (순이익률 28.3%)</strong></td>
+</tr>
+</tbody></table>
+<p>⚠️ <strong>핵심 포인트:</strong> 인건비를 대폭 낮추고 스마트 장비 렌탈료로 전환함으로써, <strong>월 고정비를 600만 원 이상 절감</strong>하고 순이익을 3배 가까이 끌어올렸습니다!</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - 1인 운영 체제 완성으로 고정비 60% 절감</h2>
+<p>스마트 매장으로 리뉴얼한 지 6개월이 지난 현재, 최 씨의 매장은 부부 2인이 여유롭게 운영하는 알짜 사업장으로 거듭났습니다.</p>
+<p>홀에 사람이 없어도 테이블 오더와 서빙 로봇이 매끄럽게 손님을 맞이하며, 손님들 역시 눈치 보지 않고 편리하게 주문할 수 있어 만족도가 높아졌습니다. 무엇보다 알바생 무단 결근이나 구인 스트레스에서 완전히 벗어나 조리와 고객 서비스 본연에만 집중할 수 있게 되었습니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>고정 인건비 100% 절감</strong>: 알바생 없이 부부 2인만으로 일 매출 100만 원 이상 수월하게 소화.</li>
+<li><strong>구인 스트레스 Zero</strong>: 직원 관리, 무단 결근, 근로계약서 분쟁 등 인적 리스크 완전 소멸.</li>
+<li><strong>회전율 증가 및 만족도 상승</strong>: 주문부터 퇴식까지 동선이 최적화되어 피크타임 회전율 40% 증가.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 소상공인 스마트 상점 지원사업 활용 및 자동화 구축 3단계</h2>
+<ol>
+<li><strong>1단계 - 정부 지원사업(국비 보조) 적극 신청</strong>: 소상공인시장진흥공단의 &#39;스마트상점 기술보급사업&#39;을 활용하면 키오스크, 테이블오더, 서빙로봇 도입 비용의 <strong>최대 70%(최대 500만~1,500만 원)</strong>까지 국비 지원을 받을 수 있습니다.</li>
+<li><strong>2단계 - 매장 구조에 맞는 기술 선택</strong>: 무작정 로봇을 사기보다 매장 통로 폭(최소 80cm 이상 확보 필요), 주방 조리 방식 등 내 매장 구조에 적합한 장비부터 단계별로 도입하세요.</li>
+<li><strong>3단계 - 디지털 취약계층을 위한 배려 장치 마련</strong>: 키오스크나 태블릿 사용이 어려운 중장년 손님을 위해 메인 카운터 대면 주문 및 현금 결제 창구는 반드시 하나쯤 유지하는 것이 좋습니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 스마트 매장 구축 국비 지원 공식 신청 기관</strong><br>
+  • <strong>소상공인 스마트상점 기술보급사업 (장비 도입비 최대 70% 지원)</strong><br>
+  ➔ <a href="https://www.sbiz.or.kr/smst/index.do" target="_blank" rel="noopener noreferrer">소상공인 스마트상점 공식 홈페이지 바로가기</a><br>
+  • <strong>소상공인시장진흥공단 (경영 안정 및 시설 자금 지원)</strong><br>
+  ➔ <a href="https://www.semas.or.kr" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 입지 실패 및 유동인구 부진 극복</strong><br>➔ <a href="https://rework5060.com/offline-store-overcoming-bad-location-commercial-analysis">C급 상권 권리금 호구에서 &#39;지역 대표 맛집&#39;으로 반전시킨 골목식당 사장님</a></li>
+<li><strong>[2편] 프랜차이즈 가맹 구조 극복</strong><br>➔ <a href="https://rework5060.com/franchise-to-independent-cafe-rebranding-success">매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 &#39;독립 점포&#39;로 자립한 50대</a></li>
+<li><strong>[3편] 구인난 및 고정비 폭등 극복</strong><br>➔ <a href="https://rework5060.com/smart-store-cost-reduction-automation-success">알바생 무단 결근에 손절, &#39;1인 스마트 시스템&#39;으로 고정비 반토막 낸 가게</a></li>
+<li><strong>[4편] 매장 노후화 및 타겟 이탈 극복</strong><br>➔ <a href="https://rework5060.com/old-store-rebranding-sns-hotplace-success">손님 발길 끊긴 20년 된 동네 가게, &#39;SNS 핫플&#39;로 탈바꿈한 60대 사장님</a></li>
+<li><strong>[5편] 상가 임대차 위기 및 영업권 수호</strong><br>➔ <a href="https://rework5060.com/commercial-lease-protection-gentrification-building-owner-success">쫓겨날 위기에서 &#39;내 매장 건물&#39; 마련까지, 젠트리피케이션을 이겨낸 집념</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 서빙 로봇이나 테이블 오더 렌탈 비용이 너무 부담스럽지 않나요?</strong><br>A1. 서빙 로봇 1대당 월 렌탈료는 약 30-40만 원선, 테이블 오더는 개당 1만 원 내외입니다. 알바생 1명 채용 시 들어가는 주휴수당 포함 월 150-200만 원의 인건비와 비교하면 4분의 1 이하 수준이므로 고정비 절감 효과가 매우 큽니다.</p>
+<p><strong>Q2. 기계 작동이나 디지털 기기 조작에 익숙지 않은 50-60대도 운영이 가능한가요?</strong><br>A2. 최근 출시되는 테이블 오더와 서빙 로봇은 스마트폰 앱 수준으로 UI가 간소화되어 있어 1-2일 교육이면 충분히 숙달됩니다. 또한 설치 업체에서 A/S 및 무상 방문 케어 서비스를 제공하므로 큰 어려움 없이 운용할 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "중장년 창업 잔혹사 극복기 ③ 알바생 무단 결근에 손절, 1인 스마트 시스템으로 고정비 반토막 낸 가게",
+          "item": "https://rework5060.com/smart-store-cost-reduction-automation-success"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[중장년 창업 잔혹사 극복기] ③ 알바생 무단 결근에 손절, '1인 스마트 시스템'으로 고정비 반토막 낸 가게",
+      "image": [
+        "https://rework5060.com/images/uploads/smart-store-cost-reduction-automation-success.jpg"
+      ],
+      "datePublished": "2026-12-11T12:00:00+09:00",
+      "dateModified": "2026-12-11T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "구인난과 인건비 폭등, 아르바이트생 관리 스트레스를 겪던 50대 자영업자가 테이블 오더, 서빙 로봇, 조리 자동화를 도입해 1인 스마트 매장으로 고정비를 절감하고 순이익을 극대화한 실전 성공 수기입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

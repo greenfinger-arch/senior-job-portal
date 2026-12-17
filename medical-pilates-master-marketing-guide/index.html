@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 마케팅 지침서입니다. 3D 체형 측정 체험권 마케팅, 모바일 비포&amp;애프터 리포트 발송, 재등록률 90%를 달성하는 자동화 리텐션 시스템을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/medical-pilates-master-marketing-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템 - 시니어내일포럼">
+  <meta property="og:description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 마케팅 지침서입니다. 3D 체형 측정 체험권 마케팅, 모바일 비포&amp;애프터 리포트 발송, 재등록률 90%를 달성하는 자동화 리텐션 시스템을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/medical-pilates-master-marketing-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/medical-pilates-master-marketing-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템">
+  <meta name="twitter:description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 마케팅 지침서입니다. 3D 체형 측정 체험권 마케팅, 모바일 비포&amp;애프터 리포트 발송, 재등록률 90%를 달성하는 자동화 리텐션 시스템을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/medical-pilates-master-marketing-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 & 재등록률 90% 리텐션 시스템","description":"체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 마케팅 지침서입니다. 3D 체형 측정 체험권 마케팅, 모바일 비포&애프터 리포트 발송, 재등록률 90%를 달성하는 자동화 리텐션 시스템을 해부합니다.","image":["https://rework5060.com/images/uploads/medical-pilates-master-marketing-guide.jpg"],"datePublished":"2027-03-31","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/medical-pilates-master-marketing-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 & 재등록률 90% 리텐션 시스템","item":"https://rework5060.com/medical-pilates-master-marketing-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-31</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 35분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/medical-pilates-master-marketing-guide.jpg" class="article-thumb" alt="[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 무분별한 가격 할인 광고는 지양하라: 신뢰를 부르는 &#39;데이터 중심 모객&#39;의 힘</a></li>
+<li><a href="#acquisition-funnel">[모객 퍼널 전략] 당근마켓·네이버 플레이스를 사로잡는 &#39;3D 체형 측정 무료 체험권&#39; 마케팅</a></li>
+<li><a href="#mobile-retention">[모바일 리텐션] 회원의 감동을 극대화하는 &#39;주간 모바일 자세 분석 비포&amp;애프터 리포트&#39;</a></li>
+<li><a href="#re-registration-system">[90% 재등록 시스템] 만료 3주 전 선제적 제안 &amp; 얼리버드 메디컬 멤버십 락인(Lock-in) 전략</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수십 년간 회원의 발길을 붙잡아 둔 리텐션 운영의 숨은 지혜&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 실패 없는 마케팅 및 재등록 자동화를 위한 3대 골임 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 무분별한 가격 할인 광고는 지양하라: 신뢰를 부르는 &#39;데이터 중심 모객&#39;의 힘</h2>
+<p>&quot;오픈 초기 전단지와 지역 카페에 &#39;파격 할인 50%&#39; 광고를 뿌렸을 때는 반짝 모객이 되었지만, 재등록 시점이 되니 전부 이탈해 버렸습니다.&quot;<br>&quot;가격을 낮추지 않고도 우리 스튜디오의 전문성을 믿고 찾아오는 고관여 회원을 꾸준히 모으고, 자연스럽게 재등록으로 이어지게 하려면 어떤 마케팅 퍼널을 구축해야 합니까?&quot;</p>
+<p>수십 년간 현장을 이끌며 터득한 마케팅의 진리는 명확합니다. <strong>&#39;가격 할인으로 모인 고객은 더 싼 곳이 생기면 떠나지만, 자신의 체형 불균형을 객관적인 데이터로 확인하고 치유를 경험한 고객은 평생 팬덤이 된다&#39;</strong>는 사실입니다.</p>
+<p>저가형 대그룹 센터는 무한 할인 경쟁에 매몰되지만, 하이엔드 메디컬 센터는 <strong>&#39;3D 체형 측정 체험&#39;이라는 강력한 가치 제안(Value Proposition)</strong>을 통해 모객하고, 모바일 리포트와 체계적인 리텐션 시스템으로 재등록률 90%를 달성해야 합니다. 이번 5부에서는 메디컬 스튜디오 마케팅의 모든 것을 해부합니다.</p>
+<hr>
+<h2><a id="acquisition-funnel"></a>2. [모객 퍼널 전략] 당근마켓·네이버 플레이스를 사로잡는 &#39;3D 체형 측정 무료 체험권&#39; 마케팅</h2>
+<p>지역 기반 예비 회원을 원내로 유입시키는 가장 강력한 첫 단추는 &#39;할인권&#39;이 아닌 &#39;정밀 진단권&#39;입니다.</p>
+<blockquote>
+<h4>🏆 하이엔드 3단계 모객 퍼널 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">퍼널 단계</th>
+<th align="left">주요 채널 및 플랫폼</th>
+<th align="left">핵심 제안 메시지 (Copywriting)</th>
+<th align="left">마스터의 전환 노하우</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>1단계: 노출 &amp; 유입</strong></td>
+<td align="left">당근마켓 동네광고 &amp; 네이버 플레이스</td>
+<td align="left"><strong>&quot;허리 통증과 거북목, 원인을 아십니까? 3D 체형 정밀 측정 무료 체험&quot;</strong></td>
+<td align="left">단순 가격 홍보 배제, <strong>전문적 진단 가치</strong> 강조</td>
+</tr>
+<tr>
+<td align="left"><strong>2단계: 원내 진단</strong></td>
+<td align="left">1:1 프라이빗 상담실</td>
+<td align="left">3D 바디 스캐너 촬영 및 족압 분석 결과 시각화</td>
+<td align="left">회원의 불균형 수치를 눈으로 보여주어 <strong>문제점 인지 극대화</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>3단계: 정규 전환</strong></td>
+<td align="left">맞춤형 메디컬 처방 세션 제안</td>
+<td align="left">&quot;회원님의 체형 교정을 위한 10회 집중 메디컬 밸런스 패키지&quot;</td>
+<td align="left">일회성 체험을 <strong>정밀 운동 처방 등록</strong>으로 자연스럽게 연결</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="mobile-retention"></a>3. [모바일 리텐션] 회원의 감동을 극대화하는 &#39;주간 모바일 자세 분석 비포&amp;애프터 리포트&#39;</h2>
+<p>등록 이후 회원의 이탈률을 0%에 가깝게 만드는 핵심 무기는 수업 직후 발송되는 모바일 피드백 리포트입니다.</p>
+<blockquote>
+<h4>💡 모바일 주간 리포트 3대 구성 요소</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>[시각적 비포&amp;애프터 비교 그래프]</strong>  </p>
+<ul>
+<li>등록 당시의 골반 기울기 수치와 현재 수치를 한눈에 비교할 수 있는 컬러 그래프를 제공하여 운동 성과를 눈으로 증명합니다.</li>
+</ul>
+</li>
+<li><p><strong>[금주 집중 수행 시퀀스 요약]</strong>  </p>
+<ul>
+<li>이번 세션에서 닫힌 흉추를 열고 전거근을 강화하기 위해 어떤 기구와 루틴을 소화했는지 핵심 요약을 제공합니다.</li>
+</ul>
+</li>
+<li><p><strong>[홈케어 과제 영상 링크]</strong>  </p>
+<ul>
+<li>집에서 스스로 실천할 수 있는 3분 폼롤러 스트레칭 영상 링크를 함께 첨부하여 스튜디오 밖에서도 케어받는 느낌을 줍니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="re-registration-system"></a>4. [90% 재등록 시스템] 만료 3주 전 선제적 제안 &amp; 얼리버드 메디컬 멤버십 락인(Lock-in) 전략</h2>
+<p>재등록 타이밍을 회원의 잔여 횟수 소진 시점에 맡기면 이미 이탈 타이밍을 놓치게 됩니다. 체계적인 자동화 락인 시스템을 가동하세요.</p>
+<blockquote>
+<h4>⚙️ 재등록률 90% 달성 3대 자동화 락인(Lock-in) 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>만료 3주 전 &#39;중간 성과 종합 보고서&#39; 면담 진행</strong>  </p>
+<ul>
+<li>남은 횟수가 3회 남았을 때 원장이 직접 지난 2개월간의 3D 체형 개선 성과를 브리핑하며 다음 단계의 메디컬 처방 목표를 제시합니다.</li>
+</ul>
+</li>
+<li><p><strong>만료 2주 전 &#39;얼리버드 메디컬 멤버십&#39; 선제적 혜택 제공</strong>  </p>
+<ul>
+<li>만료 전 미리 재등록을 확정하는 회원에게는 다음 기수 수강료 할인 또는 추가 1:1 프라이빗 세션 1회를 부여하여 미리 결제를 유도합니다.</li>
+</ul>
+</li>
+<li><p><strong>장기 회원 전용 &#39;메디컬 밸런스 유지반&#39; 승급 타이틀 부여</strong>  </p>
+<ul>
+<li>6개월 이상 꾸준히 등록한 회원에게는 일반 회원과 차별화된 &#39;메디컬 케어 3급 인증서&#39;나 우선 예약 혜택을 부여하여 소속감을 극대화합니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수십 년간 회원의 발길을 붙잡아 둔 리텐션 운영의 숨은 지혜&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 수많은 회원들의 등록과 재등록을 관리하며 정립한 현장 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;회원이 운동의 효과를 스스로 느끼기 전에 원장과 강사가 먼저 수치로 증명해 주어라&quot;</strong><br>➔ 회원은 스스로 몸이 좋아졌는지 체감하기 어려울 수 있습니다. 그때 &quot;한 달 전보다 거북목 각도가 4도 줄어들었습니다&quot;라고 수치 리포트를 내밀면 감동은 배가 됩니다.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;결석이나 운동 공백이 2주 이상 발생한 회원에게는 즉각 &#39;안부 체온 메시지&#39;를 발송하라&quot;</strong><br>➔ 회원이 바빠서 발길이 뜸해지면 자연스럽게 이탈하게 됩니다. &quot;회원님, 최근 바쁘신가요? 척추 교정 흐름이 끊기지 않도록 가벼운 홈케어 루틴을 먼저 보내드립니다&quot;라는 문자 한 통이 재등록을 살립니다.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;신규 등록보다 기존 회원의 만족도 관리가 마케팅 비용의 10분의 1로 10배의 효과를 낸다&quot;</strong><br>➔ 신규 모객 광고에만 수백만 원을 쏟지 마세요. 기존 회원이 주변 지인에게 자연스럽게 추천(Referral)하는 구조가 가장 강력하고 비용이 들지 않는 마케팅입니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 실패 없는 마케팅 및 재등록 자동화를 위한 3대 골임 수칙</h2>
+<ol>
+<li><strong>당근마켓·네이버 플레이스에 &#39;3D 체형 측정 무료 체험&#39; 상시 배너 세팅</strong><br>단순 가격 할인이 아닌 메디컬 진단 중심의 고관여 모객 퍼널을 고정 운영하세요.</li>
+<li><strong>수업 직후 카카오톡 자동 연동 &#39;모바일 자세 분석 비포&amp;애프터 리포트&#39; 체계 구축</strong><br>매주 회원이 자신의 체형 변화를 스마트폰으로 확인하며 운동 동기를 유지하도록 만드세요.</li>
+<li><strong>만료 3주 전 &#39;종합 성과 브리핑 면담 &amp; 얼리버드 락인&#39; 프로세스 매뉴얼화</strong><br>원장과 강사가 사전에 리텐션 타이밍을 공유하고 재등록 계약을 선제적으로 체결하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 가격 경쟁을 넘어서는 메디컬 체형 교정 필라테스 브랜딩 &amp; 입지 분석법</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-branding-guide">메디컬 포지셔닝, 3040·시니어·주니어 타깃팅, 오피스·아파트 상권 분석</a></li>
+<li><strong>[2편] 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-interior-guide">프라이빗 룸 구획, 3D 측정존, 기구 간격 안전 동선, E0 원목·간접 조명</a></li>
+<li><strong>[3편] 척추측만·거북목·산전산후·골프 필라테스: 질환별 메디컬 운동 처방 시퀀스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-curriculum-guide">4대 질환 처방 매트릭스, 데이터 연결 프로세스, 금기 동작, 3대 티칭 노하우</a></li>
+<li><strong>[4편] 실기 해부학 테스트 &amp; 회원 브리핑 훈련: 하이엔드 강사 채용 프로토콜</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-instructor-guide">3단계 채용 검증, 3분 브리핑 롤플레잉, 노무 계약 및 비율제 인센티브</a></li>
+<li><strong>[5편] 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템</strong><br>➔ 3D 체험권 퍼널, 모바일 비포&amp;애프터 리포트, 만료 3주 전 락인 전략</li>
+<li><strong>[6편] 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-risk-guide">체육시설업 신고, 소비자분쟁해결기준 환불 산식, 단체 배상보험</a></li>
+<li><strong>[스페셜] 오프라인을 넘어서는 수익 다각화: 기업 출강, 홈트 소도구 굿즈 &amp; 온라인 클래스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-business-expansion-and-collaboration">B2B 오피스 출강, 메디컬 소도구 유통, 온라인 자세 교정 코스</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 가격 할인 없이 &#39;3D 체형 측정 체험권&#39;만으로도 당근마켓이나 네이버에서 모객이 원활하게 되나요?</strong><br>A1. 네, 오히려 반응이 훨씬 좋습니다. 만성 허리 통증이나 거북목으로 고생하는 3040 직장인과 주부들은 1만 원짜리 싸구려 할인 수업보다 &#39;내 몸의 정확한 상태를 3D로 무료 진단해 준다&#39;는 문구에 훨씬 높은 가치를 느낍니다. 체험 상담 과정에서 원장의 전문적인 해부학 분석을 경험하면 대부분 정규 1:1이나 소그룹 수련으로 전환됩니다.</p>
+<p><strong>Q2. 재등록률 90%를 달성하기 위해 원장이 직접 챙겨야 할 가장 중요한 타이밍은 언제인가요?</strong><br>A2. 회원의 잔여 횟수가 3회 남았을 때(보통 만료 3주 전)가 골든타임입니다. 이때 회원이 스스로 재등록 여부를 고민하게 내버려 두지 말고, 원장이 직접 지난 몇 달간의 3D 체형 변화 수치를 시각 자료로 보여주며 &quot;다음 기수에는 척추 회전 가동성을 마저 완성해 봅시다&quot;라고 선제적으로 제안하는 면담이 재등록 성공의 90를 결정합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/medical-pilates-master-marketing-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 & 재등록률 90% 리텐션 시스템",
+          "item": "https://rework5060.com/medical-pilates-master-marketing-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[메디컬 필라테스 창업 마스터 클래스] ⑤ 체형 측정 체험권, 모바일 자세 분석 리포트 & 재등록률 90% 리텐션 시스템",
+      "image": [
+        "https://rework5060.com/images/uploads/medical-pilates-master-marketing-guide.jpg"
+      ],
+      "datePublished": "20027-03-31T12:00:00+09:00",
+      "dateModified": "2027-03-31T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 마케팅 가이드. 3D 체형 측정 체험권 모객 퍼널, 모바일 비포&애프터 리포트 및 재등록 락인 시스템."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

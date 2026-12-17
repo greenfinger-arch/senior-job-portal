@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="체육학 석·박사 경력의 무도 마스터가 전하는 회원 락인 마케팅 대기획 피날레입니다. 퇴원 및 휴면 상태로 돌아선 장기 미출석 회원을 비용 없이 다시 불러들이는 웰컴백 3단계 캠페인과, 회원 이탈을 방지하고 장기 재등록을 이끄는 정원제 조기 마감 스케줄링 SOP를 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/member-lockin-marketing-mix-part5">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감 - 시니어내일포럼">
+  <meta property="og:description" content="체육학 석·박사 경력의 무도 마스터가 전하는 회원 락인 마케팅 대기획 피날레입니다. 퇴원 및 휴면 상태로 돌아선 장기 미출석 회원을 비용 없이 다시 불러들이는 웰컴백 3단계 캠페인과, 회원 이탈을 방지하고 장기 재등록을 이끄는 정원제 조기 마감 스케줄링 SOP를 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/member-lockin-marketing-mix-part5.jpg">
+  <meta property="og:url" content="https://rework5060.com/member-lockin-marketing-mix-part5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감">
+  <meta name="twitter:description" content="체육학 석·박사 경력의 무도 마스터가 전하는 회원 락인 마케팅 대기획 피날레입니다. 퇴원 및 휴면 상태로 돌아선 장기 미출석 회원을 비용 없이 다시 불러들이는 웰컴백 3단계 캠페인과, 회원 이탈을 방지하고 장기 재등록을 이끄는 정원제 조기 마감 스케줄링 SOP를 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/member-lockin-marketing-mix-part5.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 & 재등록 마감] \"두 달간 안 나오던 회원의 복귀\": 휴면 회원 웰컴백 캠페인 & 정원제 조기 마감","description":"체육학 석·박사 경력의 무도 마스터가 전하는 회원 락인 마케팅 대기획 피날레입니다. 퇴원 및 휴면 상태로 돌아선 장기 미출석 회원을 비용 없이 다시 불러들이는 웰컴백 3단계 캠페인과, 회원 이탈을 방지하고 장기 재등록을 이끄는 정원제 조기 마감 스케줄링 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/member-lockin-marketing-mix-part5.jpg"],"datePublished":"2027-05-03","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/member-lockin-marketing-mix-part5#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 & 재등록 마감] \"두 달간 안 나오던 회원의 복귀\": 휴면 회원 웰컴백 캠페인 & 정원제 조기 마감","item":"https://rework5060.com/member-lockin-marketing-mix-part5"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-05-03</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 34분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/member-lockin-marketing-mix-part5.jpg" class="article-thumb" alt="[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 잊혀진 회원을 잠에서 깨워라: 신규 모객 비용 0원으로 완성하는 휴면 회원 부활 프로젝트</a></li>
+<li><a href="#welcome-back-sop">[3단계 웰컴백 캠페인 SOP] 거부감 없이 재등록을 유도하는 &#39;휴면 회원 웰컴백 3단계 퍼널&#39;</a></li>
+<li><a href="#coupon-design">[복귀 혜택 쿠폰 설계] 다시 돌아온 회원을 귀하게 맞아주는 &#39;웰컴백 기프트 &amp; 수강료 이월 카드&#39;</a></li>
+<li><a href="#deadline-lockin">[정원제 조기 마감 스케줄링] 희소성으로 이탈을 막고 연간 재등록을 완성하는 타임별 정원제 마감 SOP</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 휴면 회원을 부활시키고 마감 도장을 만들며 깨달은 절대 법칙&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 휴면 회원 부활 및 재등록 마감을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 잊혀진 회원을 잠에서 깨워라: 신규 모객 비용 0원으로 완성하는 휴면 회원 부활 프로젝트</h2>
+<p>&quot;퇴원한 지 수개월이 지난 휴면 관원들에게 안부 문자를 보내고 싶지만, 괜히 영업처럼 느껴져 거부감을 줄까 봐 망설여집니다.&quot;<br>&quot;두 달 이상 도장에 안 나오던 회원을 부담 없이 다시 수련장으로 복귀시키고, 매월 재등록 기간마다 이탈 없이 정원이 조기 마감되는 도장의 마케팅 파이프라인은 어떻게 만듭니까?&quot;</p>
+<p>대한민국 무도장 및 피트니스 마케팅 데이터베이스를 진단하며 확인한 확실한 명제는 <strong>&#39;한번 수련을 경험했던 휴면 회원은 도장의 가치와 사범님의 지도력을 이미 알고 있기 때문에, 정교한 웰컴백 명분만 제시하면 신규 관원 대비 5배 이상 높은 확률과 0원의 비용으로 복귀한다&#39;</strong>는 사실입니다.</p>
+<p>이번 [무도장 &amp; 피트니스 회원 락인 마케팅 믹스 30선] 대기획의 피날레인 제5부에서는 휴면 회원을 영구 고객으로 반전시키는 &#39;웰컴백 3단계 캠페인&#39;과 &#39;정원제 조기 마감 SOP&#39;를 해부합니다.</p>
+<hr>
+<h2><a id="welcome-back-sop"></a>2. [3단계 웰컴백 캠페인 SOP] 거부감 없이 재등록을 유도하는 &#39;휴면 회원 웰컴백 3단계 퍼널&#39;</h2>
+<p>무작정 &quot;다시 등록하세요&quot;라는 문자는 스팸이 됩니다. 회원이 잊고 있던 &#39;운동의 추억과 성장의 가치&#39;를 건드려야 합니다.</p>
+<blockquote>
+<h4>🏆 휴면 회원 부활 &amp; 정원제 조기 마감 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">단계 및 타임라인</th>
+<th align="left">핵심 마케팅 목표</th>
+<th align="left">관장 &amp; 지도진 세부 실행 SOP</th>
+<th align="left">회원의 복귀 심리 반응</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>1단계 (휴면 30일)</strong></td>
+<td align="left"><strong>추억 감성 리마인드</strong></td>
+<td align="left">과거 최전성기 수련 사진·영상과 &#39;추억 칭찬 톡&#39; 전송</td>
+<td align="left">&quot;사범님이 나를 기억하고 계시는구나&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>2단계 (휴면 60일)</strong></td>
+<td align="left"><strong>부담 없는 명분 제공</strong></td>
+<td align="left">&#39;웰컴백 1주일 무료 수련 체험 쿠폰&#39; 및 기프트 안내</td>
+<td align="left">&quot;부담 없이 한 번 가볼까?&quot;</td>
+</tr>
+<tr>
+<td align="left"><strong>3단계 (휴면 90일)</strong></td>
+<td align="left"><strong>희소성 마감 고지</strong></td>
+<td align="left">타임별 정원 마감 안내 &amp; &#39;우선 재입학 스페셜 패키지&#39;</td>
+<td align="left"><strong>&quot;자리가 꽉 차기 전에 지금 복귀해야겠다&quot;</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="coupon-design"></a>3. [복귀 혜택 쿠폰 설계] 다시 돌아온 회원을 귀하게 맞아주는 &#39;웰컴백 기프트 &amp; 수강료 이월 카드&#39;</h2>
+<p>돌아온 회원에게 &quot;왜 쉬었냐&quot;고 묻지 않고, 반가운 마음을 담은 특별 혜택을 제시하여 복귀 문턱을 완전히 낮춰줘야 합니다.</p>
+<blockquote>
+<h4>💡 휴면 회원 부활 3대 웰컴백 SOP</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[부담을 덜어주는 &#39;웰컴백 1주일 프리미엄 무료 적응 쿠폰&#39; 발송]</strong>  <ul>
+<li>결제 부담 없이 언제든 편한 날짜에 나와서 몸을 풀 수 있는 1주일 무료 수련 모바일 쿠폰을 전송하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[과거 남아있던 수강 기간 100% 이월 인정 &#39;안심 연장 케어&#39;]</strong>  <ul>
+<li>쉬는 동안 소멸한 것으로 생각했던 잔여 수강 기간을 그대로 살려주는 이월 이벤트를 전개하여 도장의 정직함을 각인시키세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[복귀 회원 전용 &#39;체형 재측정 &amp; 1:1 맞춤 신체 밸런스 리포트&#39; 제공]</strong>  <ul>
+<li>쉬는 동안 불균형해진 체형을 다시 정밀하게 측정한 비교 리포트를 전송하여 운동 재개의 필연성을 부여하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="deadline-lockin"></a>4. [정원제 조기 마감 스케줄링] 희소성으로 이탈을 막고 연간 재등록을 완성하는 타임별 정원제 마감 SOP</h2>
+<p>언제든 등록할 수 있는 도장은 미루게 됩니다. 정원제 마감을 통해 도장의 브랜드 가치와 재등록률을 극대화해야 합니다.</p>
+<blockquote>
+<h4>⚙️ 재등록률 95% 달성을 위한 정원제 마감 3대 SOP</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[매월 20일~25일 &#39;기존 회원 우선 재등록 기간&#39; 운영]</strong>  <ul>
+<li>&quot;신규 관원 모집 전, 기존 수련생의 수련 타임 보장을 위해 우선 재등록 기간을 5일간 진행합니다&quot;라는 공지를 전송하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[타임별 정원 마감 시 &#39;대기 등록 순번제&#39; 대시보드 온·오프라인 공개]</strong>  <ul>
+<li>인기 수련 타임의 마감 현황을 도장 게시판과 모바일 톡으로 실시간 공유하여 재등록의 긴장감과 희소성을 부여하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[장기 연간 멤버십 전환 시 &#39;수강료 동결 &amp; 전용 자수 띠&#39; 락인]</strong>  <ul>
+<li>6개월·1년 장기 재등록 회원에게는 수강료 인상 없는 동결 혜택과 본인 이름이 새겨진 고급 자수 띠를 선물하여 이탈을 원천 차단하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 휴면 회원을 부활시키고 마감 도장을 만들며 깨달은 절대 법칙&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 휴면 회원 부활 &amp; 마감 현장에서 뼈저리게 느낀 실전 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;휴면 회원은 도장을 싫어해서 떠난 것이 아니라, 일상에 치여 잠시 잊었을 뿐이다&quot;</strong><br>➔ 회원이 안 나온다고 서운해하지 마세요. 따뜻한 추억 영상과 부담 없는 무료 적응 쿠폰 한 장이면 1년 전 회원도 웃으며 복귀합니다.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;마감되지 않는 도장은 재등록을 사걸해야 하지만, 마감되는 도장은 회원이 줄을 선다&quot;</strong><br>➔ 언제든 등록할 수 있는 도장은 가치가 떨어집니다. 타임별 정원제 마감과 기존 회원 우선 재등록권으로 도장의 교육 자존심을 세우세요.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;복귀한 회원을 맞아줄 때는 &#39;왜 이제 왔어&#39;가 아니라 &#39;잊지 않고 돌아와 줘서 고맙다&#39;이다&quot;</strong><br>➔ 오랫동안 쉬다 온 회원의 쑥스러움을 따뜻한 환대와 웰컴 기프트로 풀어줄 때 회원은 다시는 다른 도장으로 이탈하지 않는 단골 팬이 됩니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 휴면 회원 부활 및 재등록 마감을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>휴면 30일·60일·90일 차별 감성 리마인드 및 웰컴백 3단계 퍼널 가동</strong><br>비용 0원으로 장기 휴면 회원의 기억을 되살리고 부담 없이 수련장으로 복귀시키세요.</li>
+<li><strong>1주일 무료 적응 쿠폰 및 잔여 수강 기간 100% 이월 연장 혜택 부여</strong><br>복귀에 대한 부담과 미안함을 말끔히 씻어내 주는 정직하고 세심한 안심 케어를 제공하세요.</li>
+<li><strong>매월 기존 회원 우선 재등록 기간 운영 및 타임별 정원제 마감 고지</strong><br>희소성과 가치를 부여하여 재등록률 95% 이상을 상시 유지하는 1등 도장을 완성하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[회원 락인 마케팅 1편] [등록 첫 30일 온보딩] &quot;첫 달 이탈을 제로로 만들다&quot;: 신규 회원의 빠른 적응과 학부모·회원 신뢰 락인 프로토콜</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part1">등록 5단계 온보딩 SOP, 첫 수련 칭찬 모바일 리포트, 3단계 해피콜 소통법</a></li>
+<li><strong>[회원 락인 마케팅 2편] [맘카페 &amp; 로컬 바이럴] &quot;돈 안 드는 입소문 마케팅&quot;: 지역 커뮤니티를 사로잡는 시각적 수련 리포트 &amp; 레퍼럴 유도법</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part2">지역 커뮤니티 바이럴, 3D 성장 데이터 리포트, 자연스러운 맘카페 후기 유도</a></li>
+<li><strong>[회원 락인 마케팅 3편] [지인 추천 폭발 시스템] &quot;관원이 알아서 친구를 데려오다&quot;: 친구 초대 보상 및 동반 수련 락인 프로토콜</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part3">지인 추천 레퍼럴 시스템, 원데이 특별 초대장, 동반 등록 마일리지 보상</a></li>
+<li><strong>[회원 락인 마케팅 4편] [이탈 징후 사전 차단] &quot;안 오기 시작한 회원을 다시 붙잡다&quot;: 수련 결석 감지 및 자동 출결 3-Step 케어</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part4">결석 감지 사전 경보, 결석 주기별 안부 케어, 이탈 위험군 1:1 상담 SOP</a></li>
+<li><strong>[회원 락인 마케팅 5편] [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감</strong><br>➔ 휴면 회원 웰컴백 3단계 캠페인, 복귀 혜택 쿠폰, 정원제 조기 마감 고지</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 퇴원한 지 6개월 이상 지나 연락처만 남아있는 휴면 회원들에게 문자를 보내면 원치 않는 스팸 신고를 당하지 않을까요?</strong><br>A1. 일방적인 단체 광고 문자는 스팸 신고 위험이 있습니다. 개인 메시지 형태로 <strong>&#39;감성적 추억 리포트&#39;</strong>와 함께 보내야 합니다. &quot;OO 어머니, 작년 여름 OO이가 태권도장에서 처음 기합 넣으며 찍었던 멋진 단체 사진 정리하다 생각나서 보내드립니다. 건강히 잘 지내시죠?&quot;처럼 추억 선물 형식으로 전송하면 스팸이 아닌 반가운 인사가 됩니다.</p>
+<p><strong>Q2. 재등록 마감 기간을 설정했는데 마감 기한 내에 재등록하지 않은 기존 회원은 정말로 자리를 내줘야 하나요?</strong><br>A2. 원칙을 지키는 단호함이 필요합니다. 다만 원활한 조율을 위해 마감 하루 전 &quot;어머니, 5시 타임 대기 관원이 있어 OO이 자리를 보장해 드리기 위한 우선 마감이 오늘 종료됩니다&quot;라고 개인 확인 연락을 한 번 더 드려야 합니다. 원칙을 지킬 때 학부모님들은 도장의 가치를 더 높게 평가하고 기한 내 재등록을 완료합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/member-lockin-marketing-mix-part5#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 & 재등록 마감]",
+          "item": "https://rework5060.com/member-lockin-marketing-mix-part5"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[회원 락인 마케팅 믹스 30선] ⑤ [휴면 회원 살리기 & 재등록 마감] \"두 달간 안 나오던 회원의 복귀\": 휴면 회원 웰컴백 캠페인 & 정원제 조기 마감",
+      "image": [
+        "https://rework5060.com/images/uploads/member-lockin-marketing-mix-part5.jpg"
+      ],
+      "datePublished": "2027-05-03T12:00:00+09:00",
+      "dateModified": "2027-05-03T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육학 석·박사 마스터가 전하는 회원 락인 마케팅 대기획 피날레. 휴면 회원 웰컴백 3단계 캠페인, 잔여 수강 기간 이월 쿠폰 및 정원제 조기 마감 SOP."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="광고비 없이 고객을 모으는 네이버 블로그 콘텐츠 마케팅, 카카오톡 오픈채팅방 리드 수집 기법, 그리고 '첫 무료 특강'을 유료 컨설팅으로 연결하는 세일즈 퍼널(Sales Funnel)을 완벽 정리합니다.">
+  <link rel="canonical" href="https://rework5060.com/blog-openchat-funnel-marketing">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법 - 시니어내일포럼">
+  <meta property="og:description" content="광고비 없이 고객을 모으는 네이버 블로그 콘텐츠 마케팅, 카카오톡 오픈채팅방 리드 수집 기법, 그리고 '첫 무료 특강'을 유료 컨설팅으로 연결하는 세일즈 퍼널(Sales Funnel)을 완벽 정리합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/blog-openchat-funnel-marketing.jpg">
+  <meta property="og:url" content="https://rework5060.com/blog-openchat-funnel-marketing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법">
+  <meta name="twitter:description" content="광고비 없이 고객을 모으는 네이버 블로그 콘텐츠 마케팅, 카카오톡 오픈채팅방 리드 수집 기법, 그리고 '첫 무료 특강'을 유료 컨설팅으로 연결하는 세일즈 퍼널(Sales Funnel)을 완벽 정리합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/blog-openchat-funnel-marketing.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 & 오픈채팅방 운영법","description":"광고비 없이 고객을 모으는 네이버 블로그 콘텐츠 마케팅, 카카오톡 오픈채팅방 리드 수집 기법, 그리고 '첫 무료 특강'을 유료 컨설팅으로 연결하는 세일즈 퍼널(Sales Funnel)을 완벽 정리합니다.","image":["https://rework5060.com/images/uploads/blog-openchat-funnel-marketing.jpg"],"datePublished":"2027-01-29","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/blog-openchat-funnel-marketing#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 & 오픈채팅방 운영법","item":"https://rework5060.com/blog-openchat-funnel-marketing"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-29</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 26분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/blog-openchat-funnel-marketing.jpg" class="article-thumb" alt="[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 광고비 0원으로 만드는 나만의 고정 고객 유입 채널</a></li>
+<li><a href="#blog-marketing">1단계: 검색 유입과 신뢰도를 동시에 잡는 네이버 블로그 콘텐츠 마케팅</a></li>
+<li><a href="#openchat-leads">2단계: 잠재 고객을 한곳에 모으는 카카오톡 오픈채팅방 리드 수집 기법</a></li>
+<li><a href="#sales-funnel">3단계: &#39;무료 특강&#39;에서 &#39;유료 컨설팅&#39;으로 전환시키는 3단계 세일즈 퍼널</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 지속 가능한 팬덤 구축 및 퍼널 운영 3대 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 광고비 0원으로 만드는 나만의 고정 고객 유입 채널</h2>
+<p>&quot;전자책과 강의를 만들었는데, 유료 광고를 집행하지 않고도 손님을 모을 수 있을까요?&quot;</p>
+<p>많은 5060 지식창업가들이 좋은 상품을 만들어 두고도 마케팅 예산 부담 때문에 첫 고객 확보에 애를 먹습니다. 하지만 막대한 유료 광고비를 쓰지 않고도 <strong>네이버 블로그</strong>와 <strong>카카오톡 오픈채팅방</strong>을 유기적으로 연결하면 강력한 무자본 고객 수집 시스템을 구축할 수 있습니다.</p>
+<p>7편에서는 블로그를 통한 잠재 고객 유입부터 오픈채팅방 리드 수집, 그리고 무료 특강을 거쳐 고단가 유료 컨설팅으로 자연스럽게 이어지는 <strong>세일즈 퍼널(Sales Funnel) 구축법</strong>을 안내합니다.</p>
+<hr>
+<h2><a id="blog-marketing"></a>2. 1단계: 검색 유입과 신뢰도를 동시에 잡는 네이버 블로그 콘텐츠 마케팅</h2>
+<p>블로그는 단순한 일기장이 아닌, 잠재 고객이 내 전문성을 검증하는 <strong>&#39;온라인 본진&#39;</strong>입니다. 타깃 고객의 고민을 해결하는 진정성 있는 콘텐츠가 검색 엔진을 타고 유입을 만들어냅니다.</p>
+<blockquote>
+<h4>📊 3가지 핵심 블로그 포스팅 유형</h4>
+<table>
+<thead>
+<tr>
+<th align="left">콘텐츠 유형</th>
+<th align="left">포스팅 작성 핵심 내용</th>
+<th align="left">고객에게 전달되는 가치</th>
+<th align="left">퍼널 연결 목표</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>정보 제공형</strong></td>
+<td align="left">타깃 고객이 자주 검색하는 &#39;키워드 솔루션&#39; (예: 50대 경매 실수 방지법)</td>
+<td align="left">전문성과 유용한 실무 정보</td>
+<td align="left">블로그 이웃 추가 및 신뢰 구축</td>
+</tr>
+<tr>
+<td align="left"><strong>수강생 후기형</strong></td>
+<td align="left">1:1 컨설팅 또는 전자책을 읽고 문제를 해결한 &#39;Before &amp; After&#39; 사례</td>
+<td align="left">&quot;나도 저 사람처럼 변할 수 있겠다&quot;는 확신</td>
+<td align="left">오픈채팅방 링크 클릭 유도</td>
+</tr>
+<tr>
+<td align="left"><strong>브랜딩 스토리형</strong></td>
+<td align="left">창업자가 시련을 극복하고 지식을 쌓아온 진솔한 개인적 여정</td>
+<td align="left">인간적인 공감대 및 팬덤 형성</td>
+<td align="left">무료 특강 신청 폼 작성 유도</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="openchat-leads"></a>3. 2단계: 잠재 고객을 한곳에 모으는 카카오톡 오픈채팅방 리드 수집 기법</h2>
+<p>블로그에 방문한 사람들이 한 번 읽고 나가버리지 않도록, 언제든 소통할 수 있는 <strong>&#39;오픈채팅방 커뮤니티&#39;</strong>로 모으는 전략(리드 수집)이 필수적입니다.</p>
+<blockquote>
+<h4>⚙️ 오픈채팅방 이탈을 막는 3대 운영 규칙</h4>
+<ol>
+<li><strong>명확한 참여 혜택(리드 믹서) 제공</strong><ul>
+<li>단순히 &quot;소통방입니다&quot;라고 하기보다 &quot;오픈채팅방 입장 시 &#39;A4 3장 실전 체크리스트 PDF&#39; 즉시 증정&quot;과 같이 확실한 보상을 제시하세요.</li>
+</ul>
+</li>
+<li><strong>주기적인 정보 브리핑 및 환영 모션</strong><ul>
+<li>신규 입방 시 자동 인사말 세팅 및 매주 특정 요일(예: 매주 월요일 아침)에 짧고 알찬 업계 인사이트를 공유합니다.</li>
+</ul>
+</li>
+<li><strong>상업적 스팸 엄격 관리</strong><ul>
+<li>방장 및 부방장 권한을 활용해 무분별한 광고글을 제재하여 깔끔하고 쾌적한 정보 공유 환경을 유지해야 유저가 이탈하지 않습니다.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="sales-funnel"></a>4. 3단계: &#39;무료 특강&#39;에서 &#39;유료 컨설팅&#39;으로 전환시키는 3단계 세일즈 퍼널</h2>
+<p>잠재 고객을 확보했다면, 이제 가치를 선제적으로 전달한 뒤 자연스럽게 고단가 상품 구매로 이어지도록 동선을 설계해야 합니다.</p>
+<ol>
+<li><strong>1단계: 60분 무료 줌(Zoom) 미니 특강 개최</strong><br>오픈채팅방 인원들을 대상으로 핵심 노하우의 20%를 전달하는 무료 특강을 열어 방장의 실력을 직접 검증할 수 있는 기회를 제공합니다.</li>
+<li><strong>2단계: Q&amp;A 세션을 통한 맞춤형 고민 진단</strong><br>특강 말미에 수강생 개개인의 상황을 듣고 짧게 진단해 주면서 &quot;추가적인 일대일 밀착 관리가 필요함&quot;을 인식시킵니다.</li>
+<li><strong>3단계: 한정판 유료 1:1 컨설팅 / VOD 커리큘럼 제안</strong><br>&quot;선착순 5명에게만 제공되는 1:1 밀착 코칭권&quot;이라는 한정성(Scarcity)을 부여하여 미루지 않고 즉시 구매 버튼을 누르도록 유도합니다.</li>
+</ol>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 지속 가능한 팬덤 구축 및 퍼널 운영 3대 수칙</h2>
+<ol>
+<li><strong>&#39;무료&#39; 콘텐츠에서도 아낌없이 퍼주기</strong><br>무료 특강이나 블로그 글이라고 해서 핵심을 숨기면 고객은 감동하지 않습니다. &quot;이렇게까지 다 알려준다고?&quot;라는 말이 나올 정도의 가치를 주어야 유료 결제로 전환됩니다.</li>
+<li><strong>구글 폼 / 네이버 폼을 활용한 잠재 고객 데이터 축적</strong><br>무료 특강 신청 시 이메일과 연락처를 수집해 두고, 향후 신규 전자책이나 VOD가 출시될 때 다이렉트 메일(DM) 및 문자 안내로 재구매를 만드세요.</li>
+<li><strong>꾸준한 &#39;콘텐츠 재활용(Repurposing)&#39;</strong><br>블로그에 쓴 포스팅 원고를 바탕으로 오픈채팅방 카드뉴스, 무료 특강 발표 자료, 숏폼 대본으로 변형하여 마케팅 제작 시간을 70% 이상 단축하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[4편] ChatGPT로 3일 만에 전자책 초안 완성하는 프롬프트 기술</strong><br>➔ <a href="https://rework5060.com/chatgpt-ebook-writing-prompts">AI 자료 조사, 개요 작성, 저작권 및 상업적 이용 체크리스트</a></li>
+<li><strong>[5편] 전자책을 넘어 1:1 줌 코칭 &amp; VOD 옥외 온라인 강의 제작</strong><br>➔ <a href="https://rework5060.com/expanded-coaching-vod-guide">VOD 영상 및 실시간 세미나 파이프라인, 5060 맞춤형 커리큘럼</a></li>
+<li><strong>[6편] 크몽, 클래스101, 네이버 프리미엄콘텐츠 입점 가이드</strong><br>➔ <a href="https://rework5060.com/platform-entry-guide">주요 마켓플레이스 수수료 비교, 상세페이지 카피라이팅, 썸네일 제작</a></li>
+<li><strong>[7편] 돈 안 들고 손님 모으는 블로그 &amp; 오픈채팅방 운영법</strong><br>➔ 블로그 콘텐츠 마케팅, 오픈채팅방 리드 수집, 무료특강 세일즈 퍼널</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 블로그 방문자 수가 적은데도 무료 특강 신청이나 유료 구매가 발생할까요?</strong><br>A1. 지식창업 마케팅은 단순히 &#39;방문자 수&#39;보다 &#39;타깃 명확도&#39;가 훨씬 중요합니다. 하루 방문자가 100명에 불과하더라도 내 분야에 깊은 고민을 가진 진성 타깃이라면 특강 신청 및 컨설팅 전환율이 매우 높게 나타납니다.</p>
+<p><strong>Q2. 오픈채팅방 인원이 안 늘어나는데 어떻게 홍보해야 하나요?</strong><br>A2. 블로그 포스팅 하단마다 부록 PDF 다운로드 링크를 오픈채팅방으로 연결해두고, 지식iN, 관련 카페 모임, 혹은 SNS 채널(인스타그램, 유튜브 숏폼 등)에 무료 자료 배포 이벤트를 게재하여 입장을 유도할 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 & 오픈채팅방 운영법",
+          "item": "https://rework5060.com/blog-openchat-funnel-marketing"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 지식창업] ⑦ 돈 안 들고 손님 모으는 블로그 & 오픈채팅방 운영법",
+      "image": [
+        "https://rework5060.com/images/uploads/blog-openchat-funnel-marketing.jpg"
+      ],
+      "datePublished": "2027-01-29T12:00:00+09:00",
+      "dateModified": "2027-01-29T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "광고비 없이 고객을 모으는 네이버 블로그 콘텐츠 마케팅, 카카오톡 오픈채팅방 리드 수집 기법, 그리고 '첫 무료 특강'을 유료 컨설팅으로 연결하는 세일즈 퍼널을 완벽 정리합니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

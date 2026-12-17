@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 창업 리스크 관리 지침서입니다. 체육시설업 신고 절차, 소비자분쟁해결기준 환불 약관, 예기치 못한 부상에 대비하는 메디컬 영업배상책임보험을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/medical-pilates-master-risk-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망 - 시니어내일포럼">
+  <meta property="og:description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 창업 리스크 관리 지침서입니다. 체육시설업 신고 절차, 소비자분쟁해결기준 환불 약관, 예기치 못한 부상에 대비하는 메디컬 영업배상책임보험을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/medical-pilates-master-risk-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/medical-pilates-master-risk-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망">
+  <meta name="twitter:description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 창업 리스크 관리 지침서입니다. 체육시설업 신고 절차, 소비자분쟁해결기준 환불 약관, 예기치 못한 부상에 대비하는 메디컬 영업배상책임보험을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/medical-pilates-master-risk-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 & 메디컬 영업배상책임보험 방어망","description":"체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 창업 리스크 관리 지침서입니다. 체육시설업 신고 절차, 소비자분쟁해결기준 환불 약관, 예기치 못한 부상에 대비하는 메디컬 영업배상책임보험을 해부합니다.","image":["https://rework5060.com/images/uploads/medical-pilates-master-risk-guide.jpg"],"datePublished":"2027-04-01","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/medical-pilates-master-risk-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 & 메디컬 영업배상책임보험 방어망","item":"https://rework5060.com/medical-pilates-master-risk-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-04-01</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 35분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/medical-pilates-master-risk-guide.jpg" class="article-thumb" alt="[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 성공적인 오픈만큼 중요한 것: 철저한 법률·행정 방어망 구축</a></li>
+<li><a href="#licensing">[인허가 및 신고] 체육시설업 vs 자유업(평생교육시설) 선택 기준과 관할 관청 실무 가이드</a></li>
+<li><a href="#refund-policy">[환불 및 계약 약관] 소비자분쟁해결기준에 따른 위약금 산식 &amp; 공정거래 표준 약관</a></li>
+<li><a href="#insurance-defense">[안전사고 방어망] 메디컬 필라테스 전용 영업배상책임보험 가입 및 응급 매뉴얼</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수십 년간 센터를 운영하며 행정 및 법적 분쟁을 완벽히 예방한 노하우&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 완벽한 리스크 방어망 구축을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 성공적인 오픈만큼 중요한 것: 철저한 법률·행정 방어망 구축</h2>
+<p>&quot;인테리어와 강사 채용을 마치고 당당하게 오픈했는데, 관할 구청으로부터 체육시설업 미신고 지적을 받아 영업정지 위기에 처했습니다.&quot;<br>&quot;회원이 운동 중 허리 통증 악화를 주장하며 환불 및 손해배상을 요구할 때, 어떤 법적 약관과 보험으로 스튜디오를 안전하게 방어해야 합니까?&quot;</p>
+<p>수십 년간 체육관과 스튜디오를 기획하고 운영하며 깨달은 가장 냉혹한 진실은 <strong>&#39;아무리 수업이 훌륭하고 매출이 높아도, 인허가와 환불 약관, 그리고 안전사고 보험이라는 법적 방어망이 무너지면 한순간에 모든 공든 탑이 무너진다&#39;</strong>는 사실입니다.</p>
+<p>초보 원장들이 가장 소홀히 하기 쉬운 부분이 바로 이 행정·법률 리스크 관리입니다. 하이엔드 메디컬 스튜디오는 감성적 브랜딩 위에 <strong>철저한 합법적 인허가, 투명한 소비자분쟁 환불 산식, 그리고 단체 영업배상책임보험</strong>이라는 견고한 방어벽을 동시에 세워야 합니다. 대기획의 대미를 장식할 6부에서는 스튜디오의 안전한 방패가 될 리스크 관리의 모든 것을 해부합니다.</p>
+<hr>
+<h2><a id="licensing"></a>2. [인허가 및 신고] 체육시설업 vs 자유업(평생교육시설) 선택 기준과 관할 관청 실무 가이드</h2>
+<p>필라테스 스튜디오를 창업할 때 가장 먼저 부딪히는 관문은 상가 건축물 용도 확인과 관할 구청 인허가 신고입니다.</p>
+<blockquote>
+<h4>🏆 체육시설업 신고 vs 자유업(서비스업) 비교 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">비교 항목</th>
+<th align="left">체육시설업 신고 (체육도장업/기타 체육시설업)</th>
+<th align="left">자유업 / 평생교육시설 (문화예술 교육)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>건축물 용도 요건</strong></td>
+<td align="left"><strong>근린생활시설 2종 (바닥면적 500㎡ 미만 시 필수)</strong></td>
+<td align="left">교육연구시설, 근린생활시설 (지자체별 상이)</td>
+</tr>
+<tr>
+<td align="left"><strong>필수 구비 서류</strong></td>
+<td align="left">시설 배치도, 안전점검 확인서, 대표자 자격증</td>
+<td align="left">사업자등록증 및 임대차계약서</td>
+</tr>
+<tr>
+<td align="left"><strong>신용카드 할부</strong></td>
+<td align="left"><strong>소비자보호법 적용 (할부 항변권 보장 필수)</strong></td>
+<td align="left">일반 과세 사업자 카드 결제</td>
+</tr>
+<tr>
+<td align="left"><strong>마스터의 실무 조언</strong></td>
+<td align="left">필라테스 대기구 센터는 관할 구청에 따라 체육시설업 신고를 요구하는 경우가 많으므로 <strong>임대차 계약 전 구청 체육과 사전 확인 필수</strong></td>
+<td align="left"></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="refund-policy"></a>3. [환불 및 계약 약관] 소비자분쟁해결기준에 따른 위약금 산식 &amp; 공정거래 표준 약관</h2>
+<p>회원이 개인 사정으로 중도 해지를 요구할 때, 자의적인 환불 규정을 적용하면 한국소비자원 분쟁 조정으로 이어져 큰 타격을 입게 됩니다.</p>
+<blockquote>
+<h4>💡 공정거래위원회 표준 약관 기반 환불 산식</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>[개시일 이전 해지 시]: 총 결제 대금의 10% 공제 후 환급</strong>  </p>
+<ul>
+<li>계약 체결 후 수업이 시작되기 전이라면 위약금 10%를 제외한 금액을 전액 환급합니다.</li>
+</ul>
+</li>
+<li><p><strong>[개시일 이후 해지 시]: 이용 일수(또는 횟수) 차감 + 총 결제 대금의 10% 위약금</strong>  </p>
+<ul>
+<li>환급액 = 총 결제 금액 - (회차별 정상 단가 × 실제 이용 횟수) - 총 결제 금액의 10% (위약금)</li>
+</ul>
+</li>
+<li><p><strong>[이벤트성 특가/사은품 지급 시 환불 주의사항]</strong>  </p>
+<ul>
+<li>사은품으로 제공된 소도구(폼롤러 등)를 이미 개봉·사용했거나 파손된 경우, 해당 소비자가격 정가를 차감한 후 환불 산식을 적용한다는 조항을 계약서에 반드시 명시하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="insurance-defense"></a>4. [안전사고 방어망] 메디컬 필라테스 전용 영업배상책임보험 가입 및 응급 매뉴얼</h2>
+<p>수련 중 회원이 리포머 스프링 반동에 부상을 입거나 스트레칭 중 근육 파열 등의 사고가 발생했을 때를 대비한 안전 장치입니다.</p>
+<blockquote>
+<h4>⚙️ 메디컬 스튜디오 필수 안전 방어망 3대 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>단체 &#39;영업배상책임보험(시설소유자 특별약관)&#39; 의무 가입</strong>  </p>
+<ul>
+<li>일반 화재보험에만 가입하지 말고, 운동 시설 내에서 발생하는 신체 상해 사고를 보장하는 전문 영업배상책임보험에 매년 갱신 가입하세요.</li>
+</ul>
+</li>
+<li><p><strong>회원 등록 시 &#39;건강 상태 고지서 및 면책 동의서&#39; 서면 징구</strong>  </p>
+<ul>
+<li>기저 질환(디스크, 골다공증, 고혈압 등) 유무를 사전에 자필 서명으로 고지받고, 강사의 지도 지침을 따르지 않아 발생한 부상에 대한 면책 동의를 확보하세요.</li>
+</ul>
+</li>
+<li><p><strong>원내 &#39;응급처치 골든타임 매뉴얼&#39; 비치 &amp; 비상 연락망 구축</strong>  </p>
+<ul>
+<li>응급 폼박스, 제세동기(AED) 위치 숙지 및 인근 종합병원 응급실까지의 이송 동선 매뉴얼을 강사진과 공유하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수십 년간 센터를 운영하며 행정 및 법적 분쟁을 완벽히 예방한 노하우&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 현장에서 수많은 행정 실무와 고객 분쟁을 조율하며 터득한 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;부동산 계약을 체결하기 전에 반드시 건축물대장상 &#39;근린생활시설&#39; 용도를 구청에 확인하라&quot;</strong><br>➔ 인테리어를 전부 끝낸 후 건축물 용도 위반으로 판명되면 영업신고 자체가 불가능해집니다. 계약서 작성 특약사항에 &quot;체육시설업 영업신고 불가 시 계약 무효 및 계약금 반환&quot; 조항을 반드시 넣으세요.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;환불 분쟁이 발생했을 때 감정적으로 대응하지 말고 공정위 표준 약관 산식을 그대로 내밀어라&quot;</strong><br>➔ 회원이 무리한 전액 환불을 요구할 때 주관적으로 대응하면 민원으로 번집니다. 공정거래위원회 표준 약관에 명시된 공식 계산 산식을 문서로 출력해 차분히 설명하면 대부분 원만히 합의됩니다.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;사고는 예고 없이 찾아오므로, 보험 증서는 항상 데스크 눈에 잘 띄는 곳에 비치하라&quot;</strong><br>➔ 영업배상책임보험 가입 증서와 안전 수칙 안내문을 원내 게시판에 비치하는 것만으로도 회원들에게 &quot;법적으로 안전하게 보호받는 전문 센터&quot;라는 신뢰를 줍니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 완벽한 리스크 방어망 구축을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>상가 임대차 계약 전 건축물 용도 확인 및 구청 사전 방문 검토</strong><br>근린생활시설 여부를 확인하고 체육시설업 신고 기준을 완벽히 충족하는 상가만 선점하세요.</li>
+<li><strong>공정거래위원회 표준 약관에 근거한 투명한 중도 해지 계약서 구비</strong><br>위약금 10% 및 회차별 정상 단가 차감 산식이 포함된 전자 계약 시스템을 구축하세요.</li>
+<li><strong>메디컬 필라테스 전용 영업배상책임보험 가입 및 고지서 징구</strong><br>시설 소유자 배상보험을 가입하고, 등록 시 회원 건강 고지서와 면책 동의서에 자필 서명을 받으세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 가격 경쟁을 넘어서는 메디컬 체형 교정 필라테스 브랜딩 &amp; 입지 분석법</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-branding-guide">메디컬 포지셔닝, 3040·시니어·주니어 타깃팅, 오피스·아파트 상권 분석</a></li>
+<li><strong>[2편] 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-interior-guide">프라이빗 룸 구획, 3D 측정존, 기구 간격 안전 동선, E0 원목·간접 조명</a></li>
+<li><strong>[3편] 척추측만·거북목·산전산후·골프 필라테스: 질환별 메디컬 운동 처방 시퀀스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-curriculum-guide">4대 질환 처방 매트릭스, 데이터 연결 프로세스, 금기 동작, 3대 티칭 노하우</a></li>
+<li><strong>[4편] 실기 해부학 테스트 &amp; 회원 브리핑 훈련: 하이엔드 강사 채용 프로토콜</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-instructor-guide">3단계 채용 검증, 3분 브리핑 롤플레잉, 노무 계약 및 비율제 인센티브</a></li>
+<li><strong>[5편] 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-marketing-guide">3D 체험권 퍼널, 모바일 비포&amp;애프터 리포트, 만료 3주 전 락인 전략</a></li>
+<li><strong>[6편] 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망</strong><br>➔ 체육시설업 신고, 공정위 환불 산식, 영업배상책임보험 및 건강 고지서</li>
+<li><strong>[스페셜] 오프라인을 넘어서는 수익 다각화: 기업 출강, 홈트 소도구 굿즈 &amp; 온라인 클래스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-business-expansion-and-collaboration">B2B 오피스 출강, 메디컬 소도구 유통, 온라인 자세 교정 코스</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 상가 임대차 계약을 먼저 체결한 후 구청에 갔는데 체육시설업 신고가 안 된다고 하면 어떻게 해야 하나요?</strong><br>A1. 절대 미리 계약금을 지불하거나 인테리어 공사를 시작하시면 안 됩니다. 반드시 부동산 계약서 작성 시 <strong>&quot;본 상가는 필라테스 체육시설업 영업신고 인허가 대상이며, 관할 관청의 허가 불가 시 본 계약은 무효로 하고 계약금은 즉시 반환한다&quot;</strong>는 특약사항을 공인중개사의 입하에 명시해야 안전합니다.</p>
+<p><strong>Q2. 회원이 3개월 등록 후 1개월만 이용하고 개인 사정으로 전액 환불을 요구할 때, 이벤트 할인 특가였다면 환불 기준이 달라지나요?</strong><br>A2. 공정거래위원회 표준 약관에 따르면 이벤트를 이유로 환불을 전면 거부하거나 과도한 위약금을 물리는 것은 무효입니다. 다만, 할인 전 &#39;정상 회차별 단가&#39;를 기준으로 이미 이용한 횟수를 차감하고, 위약금 10%를 공제한 금액을 산정하여 계약서에 사전 고지된 환불 규정대로 처리하면 법적으로 완벽하게 방어할 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/medical-pilates-master-risk-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[메디컬 필라테스 창업 마스터 클래스] ⑥ (대미) 인허가 완벽 가이드, 환불 약관 & 메디컬 영업배상책임보험 방어망",
+          "item": "https://rework5060.com/medical-pilates-master-risk-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[메디컬 필라테스 창업 마스터 클래스] ⑥ 인허가 완벽 가이드, 환불 약관 & 메디컬 영업배상책임보험 방어망",
+      "image": [
+        "https://rework5060.com/images/uploads/medical-pilates-master-risk-guide.jpg"
+      ],
+      "datePublished": "2027-04-01T12:00:00+09:00",
+      "dateModified": "2027-04-01T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 창업 리스크 가이드. 체육시설업 신고, 공정위 환불 위약금 산식 및 영업배상책임보험 방어망."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="70대 시니어의 정겨운 이웃 사랑과 지역 지식이 가치 있는 사회 활동이 됩니다! 골목길·전통시장·관광지를 안내하는 '실버 마을 가이드' 및 독거 어르신을 보살피는 '노노케어(老老Care)' 도전 가이드입니다. 지자체 주민센터 연계 사업 신청법, 수입 구조, 노노케어의 공동체적 가치를 완벽히 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-village-guide-nono-care-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조 - 시니어내일포럼">
+  <meta property="og:description" content="70대 시니어의 정겨운 이웃 사랑과 지역 지식이 가치 있는 사회 활동이 됩니다! 골목길·전통시장·관광지를 안내하는 '실버 마을 가이드' 및 독거 어르신을 보살피는 '노노케어(老老Care)' 도전 가이드입니다. 지자체 주민센터 연계 사업 신청법, 수입 구조, 노노케어의 공동체적 가치를 완벽히 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-village-guide-nono-care-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-village-guide-nono-care-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조">
+  <meta name="twitter:description" content="70대 시니어의 정겨운 이웃 사랑과 지역 지식이 가치 있는 사회 활동이 됩니다! 골목길·전통시장·관광지를 안내하는 '실버 마을 가이드' 및 독거 어르신을 보살피는 '노노케어(老老Care)' 도전 가이드입니다. 지자체 주민센터 연계 사업 신청법, 수입 구조, 노노케어의 공동체적 가치를 완벽히 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-village-guide-nono-care-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 & 노노케어 돌봄 보조","description":"70대 시니어의 정겨운 이웃 사랑과 지역 지식이 가치 있는 사회 활동이 됩니다! 골목길·전통시장·관광지를 안내하는 '실버 마을 가이드' 및 독거 어르신을 보살피는 '노노케어(老老Care)' 도전 가이드입니다. 지자체 주민센터 연계 사업 신청법, 수입 구조, 노노케어의 공동체적 가치를 완벽히 정리했습니다.","image":["https://rework5060.com/images/uploads/senior-village-guide-nono-care-guide.jpg"],"datePublished":"2026-10-10","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-village-guide-nono-care-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 & 노노케어 돌봄 보조","item":"https://rework5060.com/senior-village-guide-nono-care-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-10-10</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 25분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-village-guide-nono-care-guide.jpg" class="article-thumb" alt="[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#overview">동네 사정에 밝은 70대 시니어의 지역 밀착형 사회 참여</a></li>
+<li><a href="#roles">실버 마을 가이드 &amp; 노노케어(老老Care)의 핵심 역할</a></li>
+<li><a href="#nono-care-value">&#39;노노케어&#39;의 가치: 외로움 해소와 강한 공동체 의식 형성</a></li>
+<li><a href="#application-income">주민센터·노인복지관 연계 사업 참여 절차 및 활동 수당</a></li>
+<li><a href="#execution-process">70+ 어르신을 위한 현장 실전 4단계 행동 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 동네 사정에 밝은 70대 시니어의 지역 밀착형 사회 참여</h2>
+<p>오랜 세월 한 지역에 거주하며 골목 구석구석의 역사와 전통시장, 동네 이웃들의 사정을 누구보다 잘 알고 계신 70대 어르신들은 지역 사회의 살아있는 <strong>&#39;지식 창고&#39;</strong>이자 <strong>&#39;따뜻한 파수꾼&#39;</strong>입니다.</p>
+<p><strong>&#39;실버 마을 가이드(지역 정주인구 안내원)&#39;</strong>와 <strong>&#39;노노케어(老老Care) 돌봄 보조&#39;</strong>는 이러한 70대 시니어의 지역 밀착형 경험을 가장 잘 살릴 수 있는 맞춤 일자리입니다. 외부 방문객에게 친근하게 동네 길과 관광지, 전통시장을 안내하고, 혼자 계신 독거 어르신의 안부를 살피며 말벗이 되어주는 활동은 지역 사회의 유대감을 높이고 어르신 본인에게도 커다란 삶의 보람을 안겨줍니다.</p>
+<blockquote>
+<p>💡 <strong>70+ 실버 마을 가이드 &amp; 노노케어의 3가지 핵심 강점</strong></p>
+<ul>
+<li><strong>이웃 및 세대 간 친밀함</strong>: 수십 년간 쌓아온 정겨운 소통 능력으로 방문객 및 이웃 어르신에게 높은 친밀감 형성</li>
+<li><strong>외로움 및 고립감 완화</strong>: 지속적인 이웃 방문과 외부 소통을 통해 어르신 본인의 고독감 예방 및 우울증 감소</li>
+<li><strong>생활 밀착형 부담 없는 활동</strong>: 익숙한 동네 안에서 이동하므로 출퇴근 부담이 적고 규칙적인 일상 유지 가능</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 실버 마을 가이드 &amp; 노노케어(老老Care)의 핵심 역할</h2>
+<ul>
+<li><strong>골목길 및 전통시장 길라잡이</strong>: 지역 관광객 및 외지 방문객 대상 골목길 안내, 맛집 및 전통시장 점포 소개</li>
+<li><strong>지역 관광지 및 문화 공간 현장 안심 안내</strong>: 마을 도서관, 주민 쉼터, 공공 정원 등에서 이용객 질서 유도 및 안내</li>
+<li><strong>독거 어르신 안부 확인 및 말벗 (노노케어)</strong>: 정기적인 전화·방문을 통한 건강 상태 점검, 정서적 지원 및 대화 나누기</li>
+<li><strong>복지 사각지대 발굴 보조</strong>: 도움이 필요한 취약계층 어르신 발견 시 주민센터 사회복지 담당자에게 연계 및 보고</li>
+</ul>
+<hr>
+<h2><a id="nono-care-value"></a>3. &#39;노노케어&#39;의 가치: 외로움 해소와 강한 공동체 의식 형성</h2>
+<p>&#39;어르신이 어르신을 돌본다&#39;는 의미의 <strong>노노케어(老老Care)</strong>는 초고령사회에서 가장 정서적 교감이 뛰어난 돌봄 모델로 평가받고 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구 분</th>
+<th align="left">노노케어(老老Care)의 주요 효과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>공감대 형성</strong></td>
+<td align="left">연배와 살아온 시대적 배경이 비슷하여 연령 차이가 나는 케어 인력보다 깊은 친밀감과 공감대 형성</td>
+</tr>
+<tr>
+<td align="left"><strong>사회적 고립 예방</strong></td>
+<td align="left">돌봄을 받는 어르신과 돌봄을 제공하는 70대 어르신 모두 외로움이 해소되고 삶의 활력 회복</td>
+</tr>
+<tr>
+<td align="left"><strong>안전망 구축</strong></td>
+<td align="left">고독사 예방, 건강 이상 징후 조기 발견 등 지역 사회 안전망을 촘촘하게 유지하는 핵심 역할 수행</td>
+</tr>
+<tr>
+<td align="left"><strong>자부심 증진</strong></td>
+<td align="left">누군가에게 도움이 되는 존재라는 자존감과 강한 마을 공동체 의식 함양</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="application-income"></a>4. 주민센터·노인복지관 연계 사업 참여 절차 및 활동 수당</h2>
+<p>실버 마을 가이드와 노노케어는 주로 보건복지부 노인일자리 사업의 <strong>&#39;공익활동형&#39;</strong> 및 <strong>&#39;사회서비스형&#39;</strong>으로 운영됩니다.</p>
+<h3>1) 노인일자리 공익활동형 (노노케어·마을 지킴이)</h3>
+<ul>
+<li><strong>신청 자격</strong>: 만 65세 이상 (기초연금 수급자 우대, 70대 어르신 참여율 높음)</li>
+<li><strong>근무 형태</strong>: 월 30시간 (주 3일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 29만 원 ~ 32만 원</strong> (비과세 활동비 지급)</li>
+</ul>
+<h3>2) 사회서비스형 및 지자체 특화사업 (지역 안내원·돌봄 코디)</h3>
+<ul>
+<li><strong>신청 자격</strong>: 만 65세 이상 (상대적으로 신체 활동이 원활한 어르신)</li>
+<li><strong>근무 형태</strong>: 월 60시간 내외 (주 5일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 70만 원 ~ 75만 원</strong> (주휴수당 포함, 4대 보험 적용)</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 70+ 어르신을 위한 현장 실전 4단계 행동 가이드</h2>
+<ol>
+<li><strong>1단계 - 거주지 관할 주민센터 및 복지관 방문</strong>: 주민센터 복지팀이나 관할 노인복지관, 시니어클럽의 노인일자리 공고 확인</li>
+<li><strong>2단계 - 나에게 맞는 역할 선택</strong>: 외향적이고 말하기를 좋아하면 &#39;마을 가이드&#39;, 경청하고 보살피는 것을 잘하면 &#39;노노케어&#39; 선택</li>
+<li><strong>3단계 - 기본 소통 및 안전 교육 이수</strong>: 지자체에서 제공하는 노노케어 활동 에티켓, 개인정보 보호, 응급처치 교육 수료</li>
+<li><strong>4단계 - 매칭된 이웃·근무지 방문</strong>: 배정된 독거 어르신 가구 정기 방문 또는 지정된 마을 안내 거점에서 활기찬 활동 시작</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 노인일자리 지원 및 복지 정보 안내</strong><br>
+  • <strong>복지로 (보건복지부)</strong>: 중앙정부 및 지자체 노인 복지서비스, 돌봄 일자리 종합 안내<br>
+  ➔ <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 노노케어로 방문하는 어르신 가구에서 거부감을 나타내면 어떻게 하나요?</strong><br>A1. 처음 방문 시에는 담당 사회복지사나 전담 인력이 동행하여 인사를 나누고 소통을 돕습니다. 거창한 수발을 들기보다 따뜻한 인사와 말벗, 안부 확인으로 자연스럽게 다가가기 때문에 대부분의 어르신들이 금방 마음을 열고 반가워하십니다.</p>
+<p><strong>Q2. 마을 가이드를 하려면 동네 역사를 모두 외워야 하나요?</strong><br>A2. 아닙니다. 지자체나 시니어클럽에서 꼭 알아야 할 주요 동네 안내 지점과 전통시장 약도가 담긴 소책자(팜플렛)를 제공합니다. 거창한 역사학적 지식보다는 동네 어르신 특유의 친근한 길 안내와 정겨운 소통이 더 중요합니다.</p>
+<p><strong>Q3. 활동 중 방문 대상 어르신에게 긴급 상황(건강 악화 등)이 발생하면 어떻게 조치하나요?</strong><br>A3. 사전 교육을 통해 긴급 연락망을 구축해 둡니다. 활동 중 건강 이상이나 위험 상황을 발견하면 즉시 119 신고 및 관할 주민센터 사회복지 담당자에게 연락하여 전문적인 조치가 이루어지도록 보고하는 역할을 수행합니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 유망 직종 및 근무 환경 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-urban-forest-ecological-manager-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ③&gt; 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조</a></li>
+<li><a href="https://rework5060.com/senior-cultural-heritage-commentator-storyteller-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ②&gt; 인생의 지혜와 이야기를 전합니다! 문화재 해설사 &amp; 전래동화 스토리텔러</a></li>
+<li><a href="https://rework5060.com/senior-silver-pedestrian-safety-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ①&gt; 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "70+ 맞춤 일자리 실버 마을 가이드 및 노노케어 가이드",
+          "item": "https://rework5060.com/senior-village-guide-nono-care-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[70+ 맞춤 일자리 ④] 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 & 노노케어 돌봄 보조",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-village-guide-nono-care-guide.jpg"
+      ],
+      "datePublished": "2027-11-10T12:00:00+09:00",
+      "dateModified": "2027-11-10T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2027년 70대 이상 시니어를 위한 실버 마을 가이드 및 노노케어(老老Care) 돌봄 보조 가이드! 주민센터 연계 사업 신청법, 노노케어의 정서적 가치, 수입 구조 안내입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

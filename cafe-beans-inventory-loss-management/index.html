@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="원두 디게싱(Degassing) 최적 보관법, 유통기한 폐기 로스 제로화, 우유 스팀 손실 및 시즌 음료 시럽 재고 절감 전략, 단골을 부르는 시그니처 메뉴 개발 수칙을 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/cafe-beans-inventory-loss-management">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴 - 시니어내일포럼">
+  <meta property="og:description" content="원두 디게싱(Degassing) 최적 보관법, 유통기한 폐기 로스 제로화, 우유 스팀 손실 및 시즌 음료 시럽 재고 절감 전략, 단골을 부르는 시그니처 메뉴 개발 수칙을 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/cafe-beans-inventory-loss-management.jpg">
+  <meta property="og:url" content="https://rework5060.com/cafe-beans-inventory-loss-management">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴">
+  <meta name="twitter:description" content="원두 디게싱(Degassing) 최적 보관법, 유통기한 폐기 로스 제로화, 우유 스팀 손실 및 시즌 음료 시럽 재고 절감 전략, 단골을 부르는 시그니처 메뉴 개발 수칙을 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/cafe-beans-inventory-loss-management.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴","description":"원두 디게싱(Degassing) 최적 보관법, 유통기한 폐기 로스 제로화, 우유 스팀 손실 및 시즌 음료 시럽 재고 절감 전략, 단골을 부르는 시그니처 메뉴 개발 수칙을 공개합니다.","image":["https://rework5060.com/images/uploads/cafe-beans-inventory-loss-management.jpg"],"datePublished":"2027-01-11","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/cafe-beans-inventory-loss-management#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴","item":"https://rework5060.com/cafe-beans-inventory-loss-management"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-11</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 28분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/cafe-beans-inventory-loss-management.jpg" class="article-thumb" alt="[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 버려지는 원두 한 움큼, 우유 한 컵이 매장 순이익을 갉아먹는다</a></li>
+<li><a href="#degassing-inventory">1단계: 원두 디게싱(Degassing) 보관법과 유통기한 로스 제로화 전략</a></li>
+<li><a href="#milk-seasonal-loss">2단계: 우유 스팀 손실 줄이기 및 시즌 음료 시럽·재고 통제법</a></li>
+<li><a href="#signature-menu">3단계: 맛의 기복을 없애고 단골을 만드는 시그니처 메뉴 개발 수칙</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 카페 재고 로스 1% 이하 유지 3대 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 버려지는 원두 한 움큼, 우유 한 컵이 매장 순이익을 갉아먹는다</h2>
+<p>&quot;생각보다 잔손이 많이 가고 버려지는 재료가 이렇게 많을 줄 몰랐습니다.&quot; 카페를 시작한 많은 초보 점주들이 공통적으로 토로하는 고충입니다.</p>
+<p>그라인더 세팅(캘리브레이션)을 맞추며 버리는 원두, 스팀 피처에 어설프게 남아 개수대에 버려지는 우유, 계절이 지나 유통기한이 지나버린 시즌 음료 시럽과 과일 청은 눈에 잘 띄지 않지만 <strong>매월 수십만 원의 순이익을 사라지게 만드는 주범</strong>입니다. 재료의 특성을 정확히 이해하고 재고 관리 시스템을 구축하면, 동일한 매출에서도 순수익을 10-15% 이상 끌어올릴 수 있습니다. 4편에서는 원두와 우유, 부자재 로스를 원천 차단하는 정밀 재고 관리법을 소개합니다.</p>
+<hr>
+<h2><a id="degassing-inventory"></a>2. 1단계: 원두 디게싱(Degassing) 보관법과 유통기한 로스 제로화 전략</h2>
+<p>로스팅된 원두는 내부의 이산화탄소가 빠져나가는 <strong>디게싱(Degassing)</strong> 과정을 거쳐야 커피 추출 시 풍부한 크레마와 가려진 향미가 제대로 발현됩니다.</p>
+<ol>
+<li><strong>로스팅 일자별 디게싱 및 골든 타임 준수</strong><ul>
+<li><strong>로스팅 후 3~7일</strong>: 이산화탄소 배출이 가장 활발한 시기. 바로 추출하면 거품이 과도하게 발생하고 맛이 거칠어집니다.</li>
+<li><strong>로스팅 후 7~21일 (골든 타임)</strong>: 커피의 맛과 향이 가장 안정적이며 에스프레소 추출 수율이 가장 높은 시기입니다.</li>
+<li><strong>로스팅 후 30일 이상</strong>: 산화가 진행되어 향미가 급격히 떨어지므로 일반 음료 사용을 지양해야 합니다.</li>
+</ul>
+</li>
+<li><strong>선입선출(FIFO) 기반 발주 주기 세팅</strong><ul>
+<li>1kg 단위 봉투를 무작정 쌓아두지 말고, 매장의 <strong>주간 평균 원두 소모량(예: 주 15kg)</strong>에 맞춰 2주 단위 분할 발주를 진행하세요.</li>
+<li>원두 봉투 상단에 <strong>입고일 및 권장 사용 시작일 스티커</strong>를 부착하여 먼저 들어온 원두부터 사용하는 선입선출을 철저히 기각하세요.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="milk-seasonal-loss"></a>3. 2단계: 우유 스팀 손실 줄이기 및 시즌 음료 시럽·재고 통제법</h2>
+<p>음료 재료비 중 가장 큰 비중을 차지하는 우유와 시럽의 손실만 막아도 월 고정 비용을 크게 아낄 수 있습니다.</p>
+<blockquote>
+<h4>🥛 재료별 손실(Loss) 방지 세부 가이드</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">주요 손실 원인</th>
+<th align="left">실전 로스 방지 솔루션</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>우유 (Milk)</strong></td>
+<td align="left">컵 용량보다 과도하게 우유를 부어 스티밍 후 남은 우유 폐기</td>
+<td align="left"><strong>피처 용량별(180ml/240ml) 정량 눈금선 표시</strong> 및 피처 크기 세분화 사용</td>
+</tr>
+<tr>
+<td align="left"><strong>시즌 시럽 / 파우더</strong></td>
+<td align="left">유행성 메뉴 출시 후 잔여 재고 유통기한 경과</td>
+<td align="left">베이스 시럽을 공유할 수 있는 <strong>크로스오버(Cross-over) 메뉴</strong> 개발</td>
+</tr>
+<tr>
+<td align="left"><strong>생과일 / 청 (Juice)</strong></td>
+<td align="left">과일 부패 및 곰팡이 발생으로 인한 전량 폐기</td>
+<td align="left"><strong>수제 청 냉동 소분 보관</strong> 및 생과일 대신 냉동 과일 베이싱 활용</td>
+</tr>
+</tbody></table>
+</blockquote>
+<ul>
+<li><strong>재사용 금지 원칙</strong>: 스팀 후 남은 미지근한 우유에 새 우유를 섞어 재스팀하는 것은 위생적으로 위험할 뿐만 아니라, 우유 단백질 변성으로 인해 음료의 풍미를 심각하게 떨어뜨립니다. 반드시 잔당 정량 계량을 습관화하세요.</li>
+</ul>
+<hr>
+<h2><a id="signature-menu"></a>4. 3단계: 맛의 기복을 없애고 단골을 만드는 시그니처 메뉴 개발 수칙</h2>
+<p>어느 바리스타가 제조하더라도 <strong>&#39;동일한 품질과 비주얼&#39;</strong>이 유지되는 시그니처 메뉴는 매장의 강력한 무기가 됩니다.</p>
+<blockquote>
+<h4>☕ 시그니처 메뉴 개발 및 맛 표준화 3대 수칙</h4>
+<ol>
+<li><strong>제조 공정의 단순화 (3단계 이내)</strong><ul>
+<li>음료 제조 시 들어가는 재료가 5가지 이상 넘어가면 피크타임 조리 지연과 제조 실수가 빈번해집니다. 베이스 시럽/크림을 미리 제조해 두고 &quot;베이스 + 샷 + 토핑&quot; 3단계로 끝내세요.</li>
+</ul>
+</li>
+<li><strong>레시피 시각화 타일 및 계량 도구 비치</strong><ul>
+<li>눈대중 계량은 금물입니다. 펌프형 디스펜서, 소스 컵, g 단위 저울을 필수 배치하고, 바 정면에 <strong>시각적 레시피 카드</strong>를 붙여두세요.</li>
+</ul>
+</li>
+<li><strong>지역 상권 타깃 맞춤형 원료 결합</strong><ul>
+<li>예: 5060 주거 상권 ➔ &#39;흑임자 크림라떼&#39;, &#39;쑥 인절미 라떼&#39; / 오피스 상권 ➔ &#39;대용량 연유 아인슈페너&#39; 등 타깃이 확실한 시그니처 1~2종 집중 육성.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 카페 재고 로스 1% 이하 유지 3대 수칙</h2>
+<ol>
+<li><strong>그라인더 원두 잔량(Doser/Chute) 청소 습관화</strong><br>퇴근 전 그라인더 통을 비우지 않으면 밤새 산화된 원두 가루가 다음 날 첫 잔에 섞여 커피 맛을 망칩니다. 매일 마감 청소를 준수하세요.</li>
+<li><strong>우유 거래처 주 3회 정기 배송 세팅</strong><br>우유는 유통기한이 짧으므로 한 번에 많이 받지 말고, 납품 대리점과 협의하여 주 3회 정기 배송 체계를 갖추세요.</li>
+<li><strong>월간 &#39;재고 조사표&#39; 작성을 통한 이상 유출 파악</strong><br>월말 포스(POS)상 음료 판매량과 실제 소모된 원두/우유/부자재 수량을 대조하여 과도한 유출이나 오남용이 없는지 점검하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 저가 커피 vs 대형 브런치 vs 특화 카페, 5060 선택 기준</strong><br>➔ <a href="https://rework5060.com/cafe-startup-lowcost-vs-specialty-cost-analysis">회전율 현실, 모델별 차별화 전략, 초기 창업비용 및 입지 분석</a></li>
+<li><strong>[2편] 아메리카노 한 잔 팔면 얼마 남을까? 원가율과 마진율</strong><br>➔ <a href="https://rework5060.com/cafe-margin-coffee-cost-dessert-strategy">원두/우유/부자재 원가율 분석, 공과금 영향, 디저트 결합 객단가 전략</a></li>
+<li><strong>[3편] 커피 머신 선택부터 동선 최적화까지</strong><br>➔ <a href="https://rework5060.com/cafe-machine-selection-bar-layout">2구 vs 3구 머신 비교, 동선 교차 없는 바 레이아웃, 추출 매뉴얼</a></li>
+<li><strong>[4편] 원두 재고 관리와 원가 절감 노하우</strong><br>➔ 원두 디게싱 보관, 우유 스팀 손실 감소, 시그니처 메뉴 개발</li>
+<li><strong>[5편] 네이버 플레이스 상위 노출과 포장/배달 전략</strong><br>➔ <a href="https://rework5060.com/cafe-naver-place-delivery-packaging">네이버 스마트플레이스 노출, 캔 세일링 포장, 카공족 대응법</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 남은 원두를 밀폐 용기에 담아 냉동 보관해도 되나요?</strong><br>A1. 가정용으로는 가능하지만, 매장용 원두의 냉동 보관은 권장하지 않습니다. 냉동실에서 꺼낼 때 온도 차로 인해 원두 표면에 수분이 맺히는 결로 현상이 발생하여 커피 향미가 파괴되고 그라인더 날이 부식될 수 있습니다. 서늘하고 직사광선이 없는 상온 보관이 가장 좋습니다.</p>
+<p><strong>Q2. 우유 대신 멸균우유를 사용하면 원가를 많이 아낄 수 있나요?</strong><br>A2. 멸균우유는 일반 고소한 신선우유에 비해 보관 기간이 길고 가격이 저렴하지만, 특유의 고온 가열 특유의 고소한 단맛과 특유의 향이 라떼의 풍미를 바꿀 수 있습니다. 매장 라떼 맛의 기준을 잡은 뒤 신선우유와 멸균우유의 혼합 비율이나 호불호를 테스트해 보는 것을 권장합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "카페 창업·리뉴얼·전업의 모든 것 ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴",
+          "item": "https://rework5060.com/cafe-beans-inventory-loss-management"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[카페 창업·리뉴얼·전업의 모든 것] ④ 원두 재고 관리와 원가 절감 노하우: 디게싱, 우유 로스 방지, 시그니처 메뉴",
+      "image": [
+        "https://rework5060.com/images/uploads/cafe-beans-inventory-loss-management.jpg"
+      ],
+      "datePublished": "2027-01-11T12:00:00+09:00",
+      "dateModified": "2027-01-11T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "원두 디게싱 보관법, 우유 스팀 손실 감소, 시즌 음료 재고 관리 및 시그니처 메뉴 개발 표준화 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

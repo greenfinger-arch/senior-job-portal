@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="요가, 필라테스, 발레, 댄스 스튜디오의 공간 연출 및 인허가 완벽 가이드입니다. 플라잉 요가 천장 보강, 발레 바 및 댄스 바닥 2중 방진 시공, 주백색 조명 연출과 피난 안전 동선 확보법을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/art-healing-studio-location-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드 - 시니어내일포럼">
+  <meta property="og:description" content="요가, 필라테스, 발레, 댄스 스튜디오의 공간 연출 및 인허가 완벽 가이드입니다. 플라잉 요가 천장 보강, 발레 바 및 댄스 바닥 2중 방진 시공, 주백색 조명 연출과 피난 안전 동선 확보법을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/art-healing-studio-location-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/art-healing-studio-location-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드">
+  <meta name="twitter:description" content="요가, 필라테스, 발레, 댄스 스튜디오의 공간 연출 및 인허가 완벽 가이드입니다. 플라잉 요가 천장 보강, 발레 바 및 댄스 바닥 2중 방진 시공, 주백색 조명 연출과 피난 안전 동선 확보법을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/art-healing-studio-location-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 & 인허가 가이드","description":"요가, 필라테스, 발레, 댄스 스튜디오의 공간 연출 및 인허가 완벽 가이드입니다. 플라잉 요가 천장 보강, 발레 바 및 댄스 바닥 2중 방진 시공, 주백색 조명 연출과 피난 안전 동선 확보법을 해부합니다.","image":["https://rework5060.com/images/uploads/art-healing-studio-location-guide.jpg"],"datePublished":"2027-03-09","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/art-healing-studio-location-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 & 인허가 가이드","item":"https://rework5060.com/art-healing-studio-location-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-09</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 31분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/art-healing-studio-location-guide.jpg" class="article-thumb" alt="[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#vision">[비전 창] 감성을 자극하는 공간이 수강 등록률을 결정한다</a></li>
+<li><a href="#space-design">[공간 설계] 종목별 맞춤 공간 규격 (플라잉 요가 천장 보강 &amp; 탄성 원목 바닥)</a></li>
+<li><a href="#noise-vibration">[방음·방진] 민원 제로! 댄스·무용 스튜디오 음향 진동 차단 &amp; 2중 완충 시공법</a></li>
+<li><a href="#lighting-and-safety">[안전·인테리어] 따뜻한 주백색 조명, 전면 거울 시공 &amp; 탈의실 피난 안전 동선</a></li>
+<li><a href="#real-case">[현장 인터뷰] &quot;천장 보강 공사와 바닥 방음 시공으로 민원 없이 만석 달성한 이야기&quot;</a></li>
+<li><a href="#solution">[실전 체크리스트] 재공사를 막는 인테리어 &amp; 인허가 3대 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="vision"></a>1. [비전 창] 감성을 자극하는 공간이 수강 등록률을 결정한다</h2>
+<p>&quot;플라잉 요가 해먹을 달아야 하는데 천장 텍스 마감이 약해서 낙상 사고가 나지 않을까 걱정입니다.&quot;<br>&quot;댄스 클래스 음악 소리와 점프 진동 때문에 아래층 상가에서 민원이 들어올까 두렵습니다.&quot;</p>
+<p>요가, 필라테스, 성인 발레, 댄스 스튜디오는 수강생이 <strong>&#39;공간에 들어서는 순간 치유받는 느낌&#39;</strong>을 받아야 합니다. 하지만 시각적인 감성 인테리어에만 치중하고 <strong>천장 하중 보강, 바닥 충격 완충, 진동 방음, 소방 피난 동선</strong>을 제대로 설계하지 않으면 대형 안전사고나 층간 민원으로 영업이 중단될 수 있습니다.</p>
+<p>2부에서는 종목별 특성에 맞춘 정밀 공간 세팅법과 인허가 및 방음/방진 실전 노하우를 공개합니다.</p>
+<hr>
+<h2><a id="space-design"></a>2. [공간 설계] 종목별 맞춤 공간 규격 (플라잉 요가 천장 보강 &amp; 탄성 원목 바닥)</h2>
+<p>수업 중 동작의 안전성과 기구의 하중을 견디기 위해서는 상가 수평 층고와 천장 앵커 보강 구조를 철저히 검측해야 합니다.</p>
+<blockquote>
+<h4>📐 종목별 공간 규격 &amp; 시공 요건 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">종목 구분</th>
+<th align="left">최소 추천 유효 층고</th>
+<th align="left">천장 및 바닥 필수 시공 조건</th>
+<th align="left">추천 인테리어 포인트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>플라잉 요가</strong></td>
+<td align="left"><strong>3.2m 이상</strong> (천장 슬래브까지)</td>
+<td align="left"><strong>천장 콘크리트 슬래브 앙카 볼트 보강</strong> (1인당 200kg 이상 견딤)</td>
+<td align="left">아치형 구조물 &amp; 간접 조명</td>
+</tr>
+<tr>
+<td align="left"><strong>성인 발레 &amp; 바레</strong></td>
+<td align="left">2.8m 이상</td>
+<td align="left"><strong>탄성 댄스 플로어 (고무 충격 흡수재 + 원목)</strong></td>
+<td align="left">고정식/이동식 발레 바 (Barre)</td>
+</tr>
+<tr>
+<td align="left"><strong>기구 필라테스</strong></td>
+<td align="left">2.7m 이상</td>
+<td align="left"><strong>대기구 분산 하중 설계</strong> (리포머/캐딜락 간격 1.5m 확보)</td>
+<td align="left">네추럴 우드 &amp; 주백색 웜톤</td>
+</tr>
+<tr>
+<td align="left"><strong>방송 &amp; 현대 댄스</strong></td>
+<td align="left">3.0m 이상</td>
+<td align="left"><strong>2중 방진 고무 블럭 + 충격 분산 하부틀</strong></td>
+<td align="left">고음질 스피커 &amp; 라인 조명</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="noise-vibration"></a>3. [방음·방진] 민원 제로! 댄스·무용 스튜디오 음향 진동 차단 &amp; 2중 완충 시공법</h2>
+<p>스피커의 저음 울림(우퍼 진동)과 수강생들의 착지 진동은 상가 건물을 타고 타 매장으로 전달되어 대형 민원의 원인이 됩니다.</p>
+<blockquote>
+<h4>💡 층간 진동 &amp; 음향 차단 3단계 레이어링 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>1차 레이어: 고밀도 방진 고무 패드 (20mm~30mm) 바닥 접착</strong>  </p>
+<ul>
+<li>콘크리트 슬래브 바닥 위에 직접 밀착 시공하여 착지 충격파를 1차적으로 차단합니다.</li>
+</ul>
+</li>
+<li><p><strong>2차 레이어: 아시바/장장 하부틀 + 흡음재(충진재) 삽입</strong>  </p>
+<ul>
+<li>바닥과 스튜디오 상부층 사이에 공기층을 형성하고 흡음재를 채워 음향 우퍼 진동을 흡수합니다.</li>
+</ul>
+</li>
+<li><p><strong>스피커 방진 스파이크 &amp; 벽면 방음 아트보드 시공</strong>  </p>
+<ul>
+<li>대형 스피커 하단에 방진 고무 패드를 고정하고, 벽면에 방염 흡음 아트보드를 설치해 잔향을 잡으세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="lighting-and-safety"></a>4. [안전·인테리어] 따뜻한 주백색 조명, 전면 거울 시공 &amp; 탈의실 피난 안전 동선</h2>
+<p>수강생이 거울 속 자신의 동작을 아름답게 인식하고 편안하게 쉬어갈 수 있도록 조명과 동선을 기획해야 합니다.</p>
+<blockquote>
+<h4>⚙️ 감성 연출 &amp; 소방 안전 3대 가이드</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>3,000K~4,000K 주백색/주황색 간접 조명 세팅</strong>  </p>
+<ul>
+<li>눈부심을 유발하는 노출형 형광등 대신 천장 매립형 라인 조명과 벽면 간접 조명을 활용해 따뜻한 힐링 분위기를 만드세요.</li>
+</ul>
+</li>
+<li><p><strong>은경 5mm 정품 거울 이음새 정밀 밀착 시공</strong>  </p>
+<ul>
+<li>동작 왜곡을 막기 위해 5mm 두께의 정품 은경 거울을 바닥 수평에 맞춰 오차 없이 시공하세요.</li>
+</ul>
+</li>
+<li><p><strong>탈의실 &amp; 샤워실 비상 피난 동선 및 완강기 위치 확보</strong>  </p>
+<ul>
+<li>수강생 밀집 구역인 탈의실 복도는 최소 폭 1.2m 이상을 확보하고 비상구 유도등과 소화기를 눈에 띄게 배치하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="real-case"></a>5. [현장 인터뷰] &quot;천장 보강 공사와 바닥 방음 시공으로 민원 없이 만석 달성한 이야기&quot;</h2>
+<blockquote>
+<h4>💬 [사례] 40대 초반 K원장(경기 고양시, 플라잉 요가 &amp; 댄스 스튜디오 운영)의 실전 인터뷰</h4>
+<p><strong>Q. 플라잉 요가 해먹 설치 시 가장 신경 쓴 부분은 무엇인가요?</strong><br>&quot;텍스 천장 내부의 콘크리트 슬래브까지 전산 볼트를 박는 앵커 보강 공사를 진행했습니다. 안전 가중치 테스트를 거쳐 수강생들이 해먹 위에서 인버전(역자세)을 취해도 전혀 흔들림이 없도록 세팅했습니다.&quot;</p>
+<p><strong>Q. 아래층 상가와의 소음 민원은 어떻게 해결하셨나요?</strong><br>&quot;댄스실 바닥에 30mm 방진 고무 블럭을 먼저 깔고 공기층을 둔 2중 댄스 플로어를 시공했습니다. 2년 동안 단 한 건의 층간소음 민원도 없이 저녁 댄스 클래스를 안심하고 운영하고 있습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 체크리스트] 재공사를 막는 인테리어 &amp; 인허가 3대 수칙</h2>
+<ol>
+<li><strong>상가 계약 전 천장 점검구를 열어 &#39;실제 슬래브 높이&#39; 체크</strong><br>텍스 천장 속 실제 콘크리트 상단까지의 높이가 플라잉 요가나 댄스에 충분한지 줄자로 직접 측정하세요.</li>
+<li><strong>바닥재 및 벽면 쿠션재 구매 시 &#39;방염 성적서&#39; 필수 수급</strong><br>소방 완비 실사 시 방염 자재 필증이 없으면 재시공 명령이 떨어지므로 반드시 방염 자재를 선택하세요.</li>
+<li><strong>스피커 배선 및 아로마 디퓨저 전원선 사전 매립 처리</strong><br>인테리어 목공 작업 시 스피커 선과 조명 배선을 벽체 내부로 매립하여 단정한 공간을 유지하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 심신 치유와 예술의 만남! 요가·필라테스·발레·댄스 유망 분야 TOP 4</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-market-and-bep-guide">유망 종목 분석, 자유업 vs 체육시설업 vs 학원 법적 비교, BEP 산출</a></li>
+<li><strong>[2편] 감성 힐링 공간 세팅! 층고·거울·소음 차단 &amp; 인허가 가이드</strong><br>➔ 플라잉 요가 천장 보강, 댄스 스튜디오 음향 방음, 조명 및 피난 동선</li>
+<li><strong>[3편] 필라테스 대기구·발레 바·음향 설비 알뜰 수급 노하우</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-equipment-guide">대기구 공장 직거래, 고급 우퍼 스피커 세팅, 소도구 알뜰 매입</a></li>
+<li><strong>[4편] 자격증 검증, 프리랜서 비율제 정산 &amp; 맞춤형 힐링 프로그램</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-curriculum-guide">강사 자격 검증, 3.3% 비율제 노무 계약, 체형 분석 피드백</a></li>
+<li><strong>[5편] 인스타그램 감성 숏폼, 당근마켓 무료 체험 &amp; 네이버 예약 유치</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-marketing-guide">포토존 인스타 바이럴, 당근마켓 모객, 네이버 플레이스 체험단</a></li>
+<li><strong>[6편] 면세/과세 혼재 세무, 수강료 환불 규정 및 상해 영업배상책임보험</strong><br>➔ <a href="https://rework5060.com/art-healing-studio-tax-and-safety-guide">과세/면세 세무 정산, 코치 노무 분쟁 예방, 낙상 상해 보험 및 안전 동의서</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 일반 상가 건물에 플라잉 요가 해먹을 설치할 때 건물이 하중을 견딜 수 있나요?</strong><br>A1. 네, 문제없습니다. 건물 콘크리트 천장 슬래브(골조)에 직접 정밀 앙카 볼트를 시공하면 앙카 1개당 약 500kg 이상의 인장 하중을 견딥니다. 단, 석고보드나 텍스 마감재에 임시로 고정하면 절대 안 되며 반드시 골조 시공을 진행해야 합니다.</p>
+<p><strong>Q2. 댄스 스튜디오 전면 거울이 습기 때문에 뿌옇게 흐려지는데 어떻게 해결하나요?</strong><br>A2. 수강생들의 체온과 땀으로 인한 습기 방지를 위해 거울 하단에 은은한 난방 필름을 매립하거나 대형 제습기 및 환기 덕트를 함께 세팅하면 상시 선명하고 깨끗한 거울 상태를 유지할 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/art-healing-studio-location-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 & 인허가 가이드",
+          "item": "https://rework5060.com/art-healing-studio-location-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[아트·힐링 스튜디오 창업 가이드] ② 감성 힐링 공간 세팅! 층고·거울·소음 차단 & 인허가 가이드",
+      "image": [
+        "https://rework5060.com/images/uploads/art-healing-studio-location-guide.jpg"
+      ],
+      "datePublished": "2027-03-09T12:00:00+09:00",
+      "dateModified": "2027-03-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "요가, 필라테스, 발레, 댄스 스튜디오 공간 연출, 플라잉 요가 천장 보강, 댄스 플로어 2중 방진 매트 시공, 주백색 조명 및 소방 안전 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

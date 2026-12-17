@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="단기 공공근로와 단순 노무 현장을 전전하며 체력적 한계에 부딪힌 60대 시니어의 실패담부터, 기존 영업 경력을 살려 사회적기업 서포터즈 리더로 안정적으로 활동 중인 성공담까지! 고부가가치 전문직형 시니어 공공일자리 발굴법을 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공 - 시니어내일포럼">
+  <meta property="og:description" content="단기 공공근로와 단순 노무 현장을 전전하며 체력적 한계에 부딪힌 60대 시니어의 실패담부터, 기존 영업 경력을 살려 사회적기업 서포터즈 리더로 안정적으로 활동 중인 성공담까지! 고부가가치 전문직형 시니어 공공일자리 발굴법을 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/senior-public-jobs-simple-labor-vs-professional-knowledge.jpg">
+  <meta property="og:url" content="https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공">
+  <meta name="twitter:description" content="단기 공공근로와 단순 노무 현장을 전전하며 체력적 한계에 부딪힌 60대 시니어의 실패담부터, 기존 영업 경력을 살려 사회적기업 서포터즈 리더로 안정적으로 활동 중인 성공담까지! 고부가가치 전문직형 시니어 공공일자리 발굴법을 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/senior-public-jobs-simple-labor-vs-professional-knowledge.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공","description":"단기 공공근로와 단순 노무 현장을 전전하며 체력적 한계에 부딪힌 60대 시니어의 실패담부터, 기존 영업 경력을 살려 사회적기업 서포터즈 리더로 안정적으로 활동 중인 성공담까지! 고부가가치 전문직형 시니어 공공일자리 발굴법을 정리했습니다.","image":["https://rework5060.com/images/uploads/senior-public-jobs-simple-labor-vs-professional-knowledge.jpg"],"datePublished":"2026-10-09","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공","item":"https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2026-10-09</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 27분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/senior-public-jobs-simple-labor-vs-professional-knowledge.jpg" class="article-thumb" alt="[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#overview">용돈벌이 공공근로 너머, 시니어 지식일자리가 뜨는 이유</a></li>
+<li><a href="#failure-case">[실패 사례] &quot;정보 없이 단순 노무 전전하다 체력만 망가졌습니다&quot; (A씨, 61세)</a></li>
+<li><a href="#success-case">[성공 사례] &quot;30년 영업 경력 살려 지자체 서포터즈 리더로 일합니다&quot; (B씨, 60세)</a></li>
+<li><a href="#comparison">실패담 vs 성공담 핵심 요인 비교</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 고부가가치 전문직형 공공일자리 발굴 3단계</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 용돈벌이 공공근로 너머, 시니어 지식일자리가 뜨는 이유</h2>
+<p>은퇴 후 공공일자리를 알아보는 많은 60대 시니어들이 가장 먼저 접하는 것은 <strong>&#39;환경 정비, 교통 지도, 단순 보조&#39;</strong>와 같은 단기 노무형 공공근로입니다. 그러나 정보 탐색 없이 진입한 단순 노무 일자리는 낮은 임금과 체력적 한계, 비정기적인 계약 구조로 인해 오래 지속하기 어렵습니다.</p>
+<p>반면, 최근 정부와 지자체, 사회적기업에서는 시니어들의 오랜 사회적 경험과 직무 전문성을 활용하는 <strong>&#39;사회공헌형 지식일자리&#39;</strong>와 <strong>&#39;신직업 서포터즈&#39;</strong> 사업을 대폭 확대하고 있습니다. 단순 용돈벌이를 넘어 자신의 경력을 가치 있게 재투자하는 시니어 일자리 발굴 전략을 살펴봅니다.</p>
+<hr>
+<h2><a id="failure-case"></a>2. [실패 사례] &quot;정보 없이 단순 노무 전전하다 체력만 망가졌습니다&quot; (A씨, 61세)</h2>
+<p>금융권에서 퇴직한 A씨는 은퇴 후 사회적 고립감과 불안감에 조급해졌습니다. 일자리 정보나 준비 과정 없이 집 근처 주민센터에서 모집하는 단기 공공근로와 인력 시장의 단순 노무 현장에 곧바로 뛰어들었습니다.</p>
+<h3>💬 경험자 A씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;퇴직하고 집에만 있으니 답답해서 무작정 주민센터 공공근로 신청서를 넣었습니다. 주로 도로변 잡초 제거나 공공시설 청소를 맡았는데, 평생 사무실에서 컴퓨터만 보던 제게 더위와 추위 속 육체노동은 너무 큰 무리였습니다.<br>무릎 관절염이 심해져 병원비가 더 나왔고, 몇 달 지나면 계약이 끊겨 다시 일자리를 구하러 다녀야 했습니다. 비정기적인 수입과 체력적 한계 때문에 자존감도 많이 떨어졌죠. <strong>내가 수십 년 동안 쌓아온 경험과 능력이 아무 소용없어진 것 같아 마음이 참 씁쓸했습니다.</strong>&quot;</p>
+</blockquote>
+<h3>🔴 실패 원인 분석</h3>
+<ul>
+<li><strong>정보 탐색 부재</strong>: 지자체 및 유관기관의 다양한 전문 시니어 일자리 정책을 알아보지 않고 가장 단순한 모집 공고만 응모</li>
+<li><strong>경력과의 단절</strong>: 과거 직무 경험(금융, 상담, 사무)과 전혀 무관한 단순 육체노동을 선택하여 체력적 과부하 발생</li>
+<li><strong>비단기·비정기 일자리 순환</strong>: 지속성이 낮은 단기 일자리 위주 선택으로 불안정한 수입 구조 초래</li>
+</ul>
+<hr>
+<h2><a id="success-case"></a>3. [성공 사례] &quot;30년 영업 경력 살려 지자체 서포터즈 리더로 일합니다&quot; (B씨, 60세)</h2>
+<p>대기업 유통 및 영업 파트에서 근무하다 퇴직한 B씨는 은퇴 후 지자체 시니어클럽과 신중년지원센터를 방문해 꼼꼼히 정보를 수집했습니다. 자신의 영업·마케팅 노하우를 살릴 수 있는 <strong>&#39;지역 소상공인 디지털 전환 서포터즈&#39;</strong> 사업을 발견하고 응모했습니다.</p>
+<h3>💬 경험자 B씨의 생생한 수기</h3>
+<blockquote>
+<p>&quot;퇴직 후 시니어클럽 담당자와 상담하면서 우리 나이대도 전문성을 살릴 수 있는 일자리가 많다는 걸 알게 되었습니다. 저는 30년 영업 경력과 최근 배운 디지털 스마트폰 활용법을 결합해 소상공인 서포터즈에 지원했죠.<br>전통시장 상인분들에게 온라인 지도 등록, SNS 홍보, 스마트 오더 기기 사용법을 알려드리고 상담해 드리는 일입니다. 상인분들이 &#39;선생님 덕분에 매출이 올랐다&#39;고 고마워하실 때 보람이 엄청납니다.<br>지금은 서포터즈 팀 리더로 활동하며 연간 단위 프로젝트로 지속적인 수입과 보람을 동시에 얻고 있습니다. <strong>경험을 나누며 사회에 기여한다는 자부심이 제 삶의 새로운 원동력입니다.</strong>&quot;</p>
+</blockquote>
+<h3>🟢 성공 요인 분석</h3>
+<ul>
+<li><strong>전문 플랫폼 활용</strong>: 시니어클럽, 신중년지원센터 등 시니어 전문 기관을 통한 고부가가치 공공일자리 정보 확보</li>
+<li><strong>기존 경력과 신기술 결합</strong>: 과거 직무 노하우(영업/상담)에 간단한 디지털 역량을 더해 차별화된 가치 창출</li>
+<li><strong>팀 리더십 및 장기 프로젝트 참여</strong>: 단기성 노동이 아닌 연간 단위 지체/사회적기업 연계 사업으로 지속성 확보</li>
+</ul>
+<hr>
+<h2><a id="comparison"></a>4. 실패담 vs 성공담 핵심 요인 비교</h2>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">실패 사례 (A씨 - 단순 노무 공공근로)</th>
+<th align="left">성공 사례 (B씨 - 지식형 사회적 일자리)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>일자리 유형</strong></td>
+<td align="left">단기 공공근로 (청소, 환경 정비)</td>
+<td align="left">지자체/사회적기업 서포터즈 (디지털 전환)</td>
+</tr>
+<tr>
+<td align="left"><strong>정보 탐색 경로</strong></td>
+<td align="left">주민센터 단순 모집 공고</td>
+<td align="left">시니어클럽, 신중년지원센터 전문 상담</td>
+</tr>
+<tr>
+<td align="left"><strong>경력 연계성</strong></td>
+<td align="left">이전 경력 완전 단절 (체력 중심)</td>
+<td align="left">기존 직무 경험(영업/상담) + 디지털 역량 활용</td>
+</tr>
+<tr>
+<td align="left"><strong>지속성 및 수입</strong></td>
+<td align="left">3-6개월 단기 계약, 비정기 수입</td>
+<td align="left">연간 단위 지속 프로젝트, 안정적 활동비</td>
+</tr>
+<tr>
+<td align="left"><strong>만족도 및 보람</strong></td>
+<td align="left">체력 한계, 관절 통증, 자존감 저하</td>
+<td align="left">지역사회 기여, 높은 보람과 자부심 형성</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 고부가가치 전문직형 공공일자리 발굴 3단계</h2>
+<ol>
+<li><strong>1단계 - 전문 시니어 전용 종합 포털 및 센터 활용</strong>: 단순히 동주민센터 공고만 보지 마시고, <strong>노인일자리여기</strong>, <strong>신중년지원센터</strong>, <strong>지역 시니어클럽</strong>에 방문하여 상담을 신청하세요.</li>
+<li><strong>2단계 - &#39;경력 재패키징&#39;과 디지털 기본기 습득</strong>: 과거의 경력(회계, 영업, 인사, 교직 등)에 카드뉴스 제작, 스마트폰 활용, 기초 엑셀 등 간편한 디지털 스킬을 더하면 지원 가능한 일자리가 3배 이상 늘어납니다.</li>
+<li><strong>3단계 - 사회적기업 및 비영리 단체 연계 프로젝트 타깃팅</strong>: 지자체 복지형 일자리보다 기술 지도, 경영 자문, 아동/청소년 멘토링, 전통시장 서포터즈 등 지식 전달형 사회공헌 사업을 우선 탐색하세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 고부가가치 시니어 일자리 공식 탐색 포털</strong><br>
+  • <strong>노인일자리여기 (보건복지부 한국노인인력개발원)</strong><br>
+  ➔ <a href="https://www.seniorro.or.kr" target="_blank" rel="noopener noreferrer">노인일자리여기 바로가기</a><br>
+  • <strong>서울시50플러스포털 (신중년 전문 일자리/교육)</strong><br>
+  ➔ <a href="https://50plus.or.kr" target="_blank" rel="noopener noreferrer">서울시50플러스포털 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 지식형 공공일자리는 특별한 자격증이나 높은 학력이 있어야만 지원할 수 있나요?</strong><br>A1. 그렇지 않습니다. 거창한 자격증보다 <strong>수십 년간 사회생활에서 쌓은 소통 능력, 경청 태도, 기본 직무 경험</strong>이 훨씬 중요하게 평가됩니다. 지자체 센터에서 제공하는 사전 직무 교육(10-20시간)만 이수하면 누구나 활동할 수 있습니다.</p>
+<p><strong>Q2. 사회공헌형 일자리의 활동비 수준과 근무 시간은 어떻게 되나요?</strong><br>A2. 보통 주 15시간(월 60시간) 내외로 근무하며, 월 70만 원-150만 원 수준의 활동비나 임금을 지원받습니다. 전업 길이는 짧지만 체력적 부담이 적고 자기 시간을 유지할 수 있어 만족도가 매우 높습니다.</p>
+<hr>
+<h3>🔗 [5060 재취업 리얼 리포트] 연재 기사 모아보기</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-business-startup-success-failure-cases" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ①&gt; 생계형 프랜차이즈의 함정 vs 소자본 기술 창업의 반전</a></li>
+<li><a href="https://rework5060.com/senior-reemployment-executive-vs-practical-worker" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ②&gt; 대기업 이사님의 눈높이 실패 vs 현장 친화형 임원의 실무 재취업 성공</a></li>
+<li><a href="https://rework5060.com/senior-technical-certification-vs-practical-training" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ③&gt; 자격증 맹신주의의 낙방 vs 현장 실무 이수자의 반전 채용</a></li>
+<li><strong>&lt;5060 재취업 리얼 리포트 ④&gt; 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공</strong></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5060 재취업 리얼 리포트 단순 노무 공공근로 vs 전문성 지식일자리",
+          "item": "https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 재취업 리얼 리포트 ④] 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-public-jobs-simple-labor-vs-professional-knowledge.jpg"
+      ],
+      "datePublished": "2026-10-09T12:00:00+09:00",
+      "dateModified": "2026-10-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "단기 공공근로의 한계를 경험한 시니어의 실패담부터 전문성을 살려 사회적기업 디지털 서포터즈 리더로 활동 중인 성공 스토리까지, 시니어 고부가가치 공공일자리 발굴 전략을 다룹니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

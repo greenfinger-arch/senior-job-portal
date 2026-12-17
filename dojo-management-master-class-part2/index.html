@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[도장 창업 &amp; 경영 마스터 클래스] ② [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="체육학 석·박사 경력의 무도 마스터가 전하는 도장 창업 지침서입니다. 오후 초등부 수업 후 텅 빈 도장을 활용하여 저녁 성인 대상 다이어트 킥복싱·실전 주짓수 클래스를 연계하고 공간 가동률과 순이익을 200%로 극대화하는 듀얼 수익화 전략을 해부합니다.">
+  <link rel="canonical" href="https://rework5060.com/dojo-management-master-class-part2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[도장 창업 &amp; 경영 마스터 클래스] ② [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축 - 시니어내일포럼">
+  <meta property="og:description" content="체육학 석·박사 경력의 무도 마스터가 전하는 도장 창업 지침서입니다. 오후 초등부 수업 후 텅 빈 도장을 활용하여 저녁 성인 대상 다이어트 킥복싱·실전 주짓수 클래스를 연계하고 공간 가동률과 순이익을 200%로 극대화하는 듀얼 수익화 전략을 해부합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/dojo-management-master-class-part2.jpg">
+  <meta property="og:url" content="https://rework5060.com/dojo-management-master-class-part2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[도장 창업 &amp; 경영 마스터 클래스] ② [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축">
+  <meta name="twitter:description" content="체육학 석·박사 경력의 무도 마스터가 전하는 도장 창업 지침서입니다. 오후 초등부 수업 후 텅 빈 도장을 활용하여 저녁 성인 대상 다이어트 킥복싱·실전 주짓수 클래스를 연계하고 공간 가동률과 순이익을 200%로 극대화하는 듀얼 수익화 전략을 해부합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/dojo-management-master-class-part2.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[도장 창업 & 경영 마스터 클래스] ② [공간 가동률 200% 융합] \"낮에는 태권도, 밤에는 킥복싱·주짓수\": 야간 성인부 및 다이어트 클래스 파이프라인 구축","description":"체육학 석·박사 경력의 무도 마스터가 전하는 도장 창업 지침서입니다. 오후 초등부 수업 후 텅 빈 도장을 활용하여 저녁 성인 대상 다이어트 킥복싱·실전 주짓수 클래스를 연계하고 공간 가동률과 순이익을 200%로 극대화하는 듀얼 수익화 전략을 해부합니다.","image":["https://rework5060.com/images/uploads/dojo-management-master-class-part2.jpg"],"datePublished":"2027-04-25","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/dojo-management-master-class-part2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[도장 창업 & 경영 마스터 클래스] ② [공간 가동률 200% 융합] \"낮에는 태권도, 밤에는 킥복싱·주짓수\": 야간 성인부 및 다이어트 클래스 파이프라인 구축","item":"https://rework5060.com/dojo-management-master-class-part2"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[도장 창업 &amp; 경영 마스터 클래스] ② [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-04-25</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 35분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/dojo-management-master-class-part2.jpg" class="article-thumb" alt="[도장 창업 &amp; 경영 마스터 클래스] ② [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 저녁 8시 이후 텅 빈 도장의 임대료가 아깝지 않은가: 공간 가동률 200%의 비밀</a></li>
+<li><a href="#dual-positioning">[듀얼 운영 포지셔닝] 낮(오후 초등부) vs 밤(야간 성인부): 분위기 전환 조명 &amp; 위생·냄새 제로 세팅 SOP</a></li>
+<li><a href="#senior-curriculum">[성인부 커리큘럼] 직장인 스트레스 해소 다이어트 킥복싱 &amp; 실전 호신술 주짓수 클래스 설계</a></li>
+<li><a href="#senior-marketing">[성인 모객 퍼널] 퇴근길 직장인을 사로잡는 지역 기반 SNS 타깃 마케팅 &amp; 체험 결제 퍼널</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 융합 도장을 컨설팅하며 깨달은 야간 성인부의 절대 법칙&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 공간 가동률 200% 달성을 위한 3대 필수 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 저녁 8시 이후 텅 빈 도장의 임대료가 아깝지 않은가: 공간 가동률 200%의 비밀</h2>
+<p>&quot;오후 2시부터 7시까지 초등부 수련이 끝나고 나면, 저녁 8시 이후 전등이 꺼진 도장을 볼 때마다 매달 들어가는 비싼 임대료와 고정비 생각에 밤잠을 설치게 됩니다.&quot;<br>&quot;아이들 위주의 도장이라는 고정관념을 깨고, 퇴근 후 운동할 곳을 찾는 2040 직장인과 성인층을 사로잡아 야간 시간대 고액 멤버십 매출을 만들어내는 비결은 무엇입니까?&quot;</p>
+<p>대한민국 무도장 현장을 진단하며 확인한 확실한 명제는 <strong>&#39;대부분의 도장이 오후 5시간 남짓만 공간을 활용하다 보니 고정비 부담을 이기지 못하지만, 오후 유아·초등부 수련 후 저녁 시간대를 성인 킥복싱·주짓수 클래스로 전환한 융합 도장은 공간 가동률과 순이익을 동시에 200% 끌어올린다&#39;</strong>는 사실입니다.</p>
+<p>이번 [도장 창업 &amp; 경영 마스터 클래스] 제2부에서는 텅 빈 야간 도장을 고부가가치 성인 웰니스 공간으로 대변신시키는 듀얼 포지셔닝과 성인부 모객 퍼널 구축 노하우를 해부합니다.</p>
+<hr>
+<h2><a id="dual-positioning"></a>2. [듀얼 운영 포지셔닝] 낮(오후 초등부) vs 밤(야간 성인부): 분위기 전환 조명 &amp; 위생·냄새 제로 세팅 SOP</h2>
+<p>동일한 도장 공간이지만 낮과 밤의 고객이 느끼는 감성과 위생 환경을 완벽히 다르게 연출해야 합니다.</p>
+<blockquote>
+<h4>🏆 낮(초등부) vs 밤(성인부) 듀얼 공간 운영 비교 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">낮 시간대 (오후 1:00 ~ 7:30)</th>
+<th align="left">밤 시간대 (저녁 8:00 ~ 10:30)</th>
+<th align="left">마스터의 공간 세팅 가이드</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>타깃 고객</strong></td>
+<td align="left">유아 및 초등학생 (학부모 관여)</td>
+<td align="left">2040 남녀 직장인, 대학생</td>
+<td align="left">타깃별 기대치에 맞춘 <strong>맞춤 경험 제공</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>도장 조명/음악</strong></td>
+<td align="left">주광색 밝은 조명, 동요·음악줄넘기 음원</td>
+<td align="left"><strong>간접 등 및 웜톤 조명, 비트감 있는 BGM</strong></td>
+<td align="left">조명 스위치 및 음향 채널 원터치 전환</td>
+</tr>
+<tr>
+<td align="left"><strong>위생/공기 관리</strong></td>
+<td align="left">안전 매트 위생, 캐릭터 소품 배치</td>
+<td align="left"><strong>피톤치드 매트 소독, 땀 냄새 제거 환기</strong></td>
+<td align="left">오후 7시 30분 <strong>30분간 브레이크 룸 케어</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="senior-curriculum"></a>3. [성인부 커리큘럼] 직장인 스트레스 해소 다이어트 킥복싱 &amp; 실전 호신술 주짓수 클래스 설계</h2>
+<p>성인 수련생들이 지루하지 않게 땀을 흘리고 실전 호신 능력까지 겸비할 수 있는 흥미 중심의 시퀀스입니다.</p>
+<blockquote>
+<h4>💡 성인부 락인(Lock-in)을 위한 3대 핵심 커리큘럼</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[50분 폭발적 칼로리 소모: 미트 타격 다이어트 킥복싱]</strong>  <ul>
+<li>복잡한 기술 동작을 지양하고, 음악에 맞춰 미트와 샌드백을 신나게 타격하며 하루 스트레스를 날려버리는 고강도 인터벌 루틴을 배치하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[부상 없는 안전한 실전 호신술: 호신 주짓수 &amp; 탈출 기법]</strong>  <ul>
+<li>여성 및 성인 초보자도 안심하고 배울 수 있도록 매트 위 관절 부상 위험을 차단한 그랩 탈출 및 체중 이용 제압 기술 중심의 기초 주짓수를 지도하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[수련 후 자율 웨이트 &amp; 쿨다운 스트레칭 존 제공]</strong>  <ul>
+<li>수련 전후 덤벨, 랙, 케틀벨을 활용할 수 있는 소형 웨이트 존을 구획하여 헬스장에 가지 않고도 도장에서 몸을 만들 수 있게 하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="senior-marketing"></a>4. [성인 모객 퍼널] 퇴근길 직장인을 사로잡는 지역 기반 SNS 타깃 마케팅 &amp; 체험 결제 퍼널</h2>
+<p>아이들 학부모 입소문과 전혀 다른 성인 맞춤형 디지털 모객 시스템을 가동해야 합니다.</p>
+<blockquote>
+<h4>⚙️ 야간 성인부 관원 폭발을 위한 3대 마케팅 SOP</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><strong>[반경 3km 인근 직장인 타깃 당근마켓 &amp; 인스타그램 숏폼 광고]</strong>  <ul>
+<li>&quot;퇴근 후 50분, 스트레스 제로 다이어트 킥복싱&quot; 메시지를 담은 미트 타격 영상으로 퇴근길 직장인들의 시선을 사로잡으세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="2">
+<li><strong>[부담을 낮추는 &#39;1회 원데이 무료 체험권&#39; 네이버 예약 가동]</strong>  <ul>
+<li>당장 3개월 등록을 강요하기보다, 글러브를 대여해 주는 1회 체험권을 네이버 지도 예약과 연동하여 진입 장벽을 대폭 낮추세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<blockquote>
+<ol start="3">
+<li><strong>[체험 직후 100% 등록으로 이끄는 현장 당일 결제 혜택 SOP]</strong>  <ul>
+<li>체험 수련 직후 관장과의 1:1 바디 컨설팅을 진행하고, 당일 등록 시 개인 글러브 증정 혜택을 제공하여 결제 전환율을 끌어올리세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 융합 도장을 컨설팅하며 깨달은 야간 성인부의 절대 법칙&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 공간 융합 도장 창업 현장에서 뼈저리게 느낀 실전 지혜</h4>
+<ul>
+<li><p><strong>첫 번째 지혜: &quot;성인부 수련생은 아이들의 땀 냄새와 유아용 소품이 굴러다니는 공간을 싫어한다&quot;</strong><br>➔ 오후 7시 30분 초등부 퇴하원 후 30분 동안은 환기와 피톤치드 소독, 조명 교체가 일어나는 거룩한 &#39;공간 전환 시간&#39;이어야 합니다. 분위기가 바뀌어야 성인이 등록합니다.</p>
+</li>
+<li><p><strong>두 번째 지혜: &quot;격투기 도장이라고 해서 링 위에서 피 터지게 스파링을 시키면 성인 관원은 다 달아난다&quot;</strong><br>➔ 직장인에게 가장 중요한 것은 &#39;내일 출근에 지장이 없는 안전&#39;입니다. 안전한 타격과 미트 훈련 위주로 다이어트와 재미를 선물해야 장기 재등록이 이어집니다.</p>
+</li>
+<li><p><strong>세 번째 지혜: &quot;초등부 학부모님들 중에도 야간 다이어트 클래스의 잠재 고객이 숨어 있다&quot;</strong><br>➔ 아이를 등원시키는 3040 학부모에게 &quot;어머니, 저녁 8시 20분 타임은 주부·직장인 여성 전용 다이어트 킥복싱 클래스입니다&quot;라고 안내하면 최고의 연계 매출이 완성됩니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 공간 가동률 200% 달성을 위한 3대 필수 수칙</h2>
+<ol>
+<li><strong>오후 초등부와 야간 성인부의 조명·음악·위생 환경을 완벽하게 이원화하는 듀얼 SOP 가동</strong><br>동일한 공간이지만 저녁 시간대에는 세련된 성인 전용 웰니스 스튜디오로 대변신시키세요.</li>
+<li><strong>칼로리 소모 중심 다이어트 킥복싱 &amp; 부상 없는 실전 호신 주짓수 커리큘럼 세팅</strong><br>직장인들의 스트레스 해소와 안전한 다이어트 니즈를 완벽하게 충족시키세요.</li>
+<li><strong>퇴근길 인근 반경 3km 직장인 타깃 숏폼 광고 및 원데이 체험 퍼널 구축</strong><br>네이버 예약 체험권과 당일 결제 글러브 증정 프로모션으로 성인 수련생 고정 파이프라인을 완성하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[도장 마스터 클래스 1편] [학령인구 돌파 포지셔닝] &quot;놀이 체육의 한계를 넘다&quot;: 초등부 학교체육 마스터 &amp; 3040 학부모 입소문 락인(Lock-in) 전략</strong><br>➔ <a href="https://rework5060.com/dojo-management-master-class-part1">학령인구 감소 대책, 학교체육 마스터 커리큘럼, 모바일 리포트 맘카페 마케팅</a></li>
+<li><strong>[도장 마스터 클래스 2편] [공간 가동률 200% 융합] &quot;낮에는 태권도, 밤에는 킥복싱·주짓수&quot;: 야간 성인부 및 다이어트 클래스 파이프라인 구축</strong><br>➔ <a href="https://rework5060.com/dojo-management-master-class-part2">공간 가동률 극대화, 듀얼 공간 SOP, 다이어트 킥복싱 &amp; 성인 모객 퍼널</a></li>
+<li><strong>[도장 마스터 클래스 3편] [심사 &amp; 커리큘럼 SOP] 국기원 및 협회 승품·단 심사 합격률 100% 보장 시스템 &amp; 심사 이벤트 마케팅</strong><br>➔ <a href="https://rework5060.com/dojo-management-master-class-part3">3단계 비디오 교정 SOP, 학부모 공개 심사데이, 빛나는 단증 수여식 마케팅</a></li>
+<li><strong>[도장 마스터 클래스 4편] [도장 경영 리스크 완전 방어] 사범 이탈 방지 인센티브 시스템, 차량 안전 사고 제로 &amp; 자동 결제(CMS) 정착</strong><br>➔ <a href="https://rework5060.com/dojo-management-master-class-part4">동업자형 사범 인센티브, 셔틀버스 안심 알림 톡, 원비 자동 결제 시스템</a></li>
+<li><strong>[도장 마스터 클래스 5편] [위기 극복 &amp; 경영 리버스] 관원 감소로 문 닫기 직전의 도장을 90일 만에 대기 순번 도장으로 만드는 심폐소생 SOP</strong><br>➔ <a href="https://rework5060.com/dojo-management-master-class-part5">적자 도장 정밀 진단, 3D 체형 &amp; 성장 체험 퍼널, 90일 경영 반전 체크리스트</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 관장 혼자서 오후 초등부 수업과 야간 성인부 수업을 모두 진행하면 체력적으로 너무 힘들지 않나요?</strong><br>A1. 혼자서 모든 타임을 전담하면 체력적 과부하가 옵니다. 따라서 초등부는 메인 관장과 사범 시스템으로 운영하고, 야간 성인부는 관장이 직접 지도하거나 파트타임 전문 격투기 강사(킥복싱/주짓수 코치)를 섭취하여 수익을 분배하는 형태가 이상적입니다. 수련 타임 역시 야간 1-2타임(예: 8:00, 9:15)으로 밀도 있게 배치하면 체력 부담을 최소화하면서 고수익을 올릴 수 있습니다.</p>
+<p><strong>Q2. 성인부 킥복싱이나 주짓수 수련을 진행할 때 회원의 관절 부상이나 안전사고 리스크는 어떻게 방지하나요?</strong><br>A2. 성인부 수련의 철칙은 <strong>&#39;스파링 강도 통제와 완벽한 보호장구 착용&#39;</strong>입니다. 실전 스파링보다는 패드 타격 및 조건부 둔화 기술 연습을 위주로 진행하고, 글러브, 정강이 보호대, 마우스피스 착용을 의무화해야 합니다. 또한 수련 전 15분간 관절 가동성(ROM) 워밍업 스트레칭을 필수적으로 배치하여 부상 리스크를 제로화해야 장기 재등록이 유지됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/dojo-management-master-class-part2#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[도장 창업 & 경영 마스터 클래스] ② [공간 가동률 200% 융합] \"낮에는 태권도, 밤에는 킥복싱·주짓수\"",
+          "item": "https://rework5060.com/dojo-management-master-class-part2"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[도장 창업 & 경영 마스터 클래스] ② [공간 가동률 200% 융합] \"낮에는 태권도, 밤에는 킥복싱·주짓수\": 야간 성인부 및 다이어트 클래스 파이프라인 구축",
+      "image": [
+        "https://rework5060.com/images/uploads/dojo-management-master-class-part2.jpg"
+      ],
+      "datePublished": "2027-04-25T12:00:00+09:00",
+      "dateModified": "2027-04-25T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "체육학 석·박사 마스터가 전하는 도장 창업 가이드. 공간 가동률 200% 듀얼 운영 SOP, 야간 성인 다이어트 킥복싱·주짓수 커리큘럼 및 모객 퍼널."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

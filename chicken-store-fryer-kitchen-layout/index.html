@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="수유식·일반·전기·가스 튀김기 방식별 비교부터 피크타임 초보자도 10분 만에 조리하는 파우더링·스케줄링 노하우, 일자형·ㄷ자형 주방 조리 동선 최적화 수칙을 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/chicken-store-fryer-kitchen-layout">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법 - 시니어내일포럼">
+  <meta property="og:description" content="수유식·일반·전기·가스 튀김기 방식별 비교부터 피크타임 초보자도 10분 만에 조리하는 파우더링·스케줄링 노하우, 일자형·ㄷ자형 주방 조리 동선 최적화 수칙을 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/chicken-store-fryer-kitchen-layout.jpg">
+  <meta property="og:url" content="https://rework5060.com/chicken-store-fryer-kitchen-layout">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법">
+  <meta name="twitter:description" content="수유식·일반·전기·가스 튀김기 방식별 비교부터 피크타임 초보자도 10분 만에 조리하는 파우더링·스케줄링 노하우, 일자형·ㄷ자형 주방 조리 동선 최적화 수칙을 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/chicken-store-fryer-kitchen-layout.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법","description":"수유식·일반·전기·가스 튀김기 방식별 비교부터 피크타임 초보자도 10분 만에 조리하는 파우더링·스케줄링 노하우, 일자형·ㄷ자형 주방 조리 동선 최적화 수칙을 공개합니다.","image":["https://rework5060.com/images/uploads/chicken-store-fryer-kitchen-layout.jpg"],"datePublished":"2027-01-02","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/chicken-store-fryer-kitchen-layout#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/business.html"},{"@type":"ListItem","position":3,"name":"[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법","item":"https://rework5060.com/chicken-store-fryer-kitchen-layout"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 재취업</span>
+      <h1 class="article-title">[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-01-02</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 27분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/chicken-store-fryer-kitchen-layout.jpg" class="article-thumb" alt="[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 피크타임 주방이 꼬이면 매출도 꼬인다</a></li>
+<li><a href="#fryer-comparison">1단계: 튀김기 세부 비교 (수유식 vs 일반 / 전기 vs 가스)</a></li>
+<li><a href="#cooking-scheduling">2단계: 초보자도 10분 만에 튀겨내는 조리 스케줄링 &amp; 파우더링 노하우</a></li>
+<li><a href="#kitchen-layout">3단계: 주방 조리 동선 최적화 수칙 (일자형 vs ㄷ자형)</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 주방 화재 방지 및 안전 관리 수칙 3가지</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 피크타임 주방이 꼬이면 매출도 꼬인다</h2>
+<p>치킨집 운영에서 가장 바쁜 시간은 <strong>금·토·일 저녁 6시부터 10시까지</strong>의 피크타임입니다.</p>
+<p>이 4시간 동안 밀려드는 배달 주문과 포장 고객을 차질 없이 소화해 내지 못하면, 조리 시간이 30-40분 이상 지연되어 배달 앱 취소 통보와 악성 리뷰 폭탄을 맞게 됩니다. 피크타임의 승패는 <strong>‘어떤 튀김기를 사용하는가’</strong>와 <strong>‘주방 동선이 얼마나 단절 없이 흘러가는가’</strong>에 달려 있습니다. 3편에서는 초보 점주도 10분 만에 치킨을 완성할 수 있는 설비 세팅과 주방 시스템 구축법을 상세히 정리합니다.</p>
+<hr>
+<h2><a id="fryer-comparison"></a>2. 1단계: 튀김기 세부 비교 (수유식 vs 일반 / 전기 vs 가스)</h2>
+<p>튀김기는 치킨집 주방의 가장 핵심적인 장비입니다. 방식에 따라 식용유 소모량, 화력, 유지비가 크게 달라집니다.</p>
+<blockquote>
+<h4>📊 튀김기 방식별 특성 및 장단점 비교</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">수유식(Water-Oil) 튀김기</th>
+<th align="left">일반 가스 튀김기</th>
+<th align="left">일반 전기 튀김기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>구조적 특징</strong></td>
+<td align="left">상층은 기름, 하층은 물로 구성되어 찌꺼기가 아래로 침전</td>
+<td align="left">하단 버너 직접 가열 방식</td>
+<td align="left">히터 봉을 기름에 집어넣어 가열</td>
+</tr>
+<tr>
+<td align="left"><strong>식용유 절감 효과</strong></td>
+<td align="left"><strong>매우 높음</strong> (기름 수명 1.5~2배 연장)</td>
+<td align="left">보통 (찌꺼기가 타면서 기름 가열)</td>
+<td align="left">보통 (히터 청소 관리 필요)</td>
+</tr>
+<tr>
+<td align="left"><strong>화력 및 복원력</strong></td>
+<td align="left">보통 (초기 가열 시간 다소 소요)</td>
+<td align="left"><strong>최상</strong> (연속 조리 시 온도 복원 빠름)</td>
+<td align="left">우수 (온도 제어 정교함)</td>
+</tr>
+<tr>
+<td align="left"><strong>초기 구매 비용</strong></td>
+<td align="left">높음 (대당 250만-400만 원)</td>
+<td align="left">저렴 (대당 100만-180만 원)</td>
+<td align="left">보통 (대당 150만-250만 원)</td>
+</tr>
+<tr>
+<td align="left"><strong>추천 유형</strong></td>
+<td align="left">기름값 절감이 절실한 <strong>배달 전문점</strong></td>
+<td align="left">빠른 조리가 중요한 <strong>대형/피크 매장</strong></td>
+<td align="left">주방 열기를 줄이고 싶은 <strong>중소형 매장</strong></td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="cooking-scheduling"></a>3. 2단계: 초보자도 10분 만에 튀겨내는 조리 스케줄링 &amp; 파우더링 노하우</h2>
+<p>주문 접수부터 포장 완료까지 <strong>10~12분 안에</strong> 끝내는 조리 프로세스의 핵심은 &#39;사전 준비(Pre-Cooking)&#39;와 &#39;파우더링 작업의 표준화&#39;입니다.</p>
+<ol>
+<li><strong>사전 염지 계육 1차 밑작업 (배치 조리 준비)</strong><ul>
+<li>해동이 완료된 계육은 피크타임 1시간 전에 1회 튀김 분량(예: 1-2마리 단위)씩 쟁반이나 소쿠리에 소분해 둡니다. 냉장고에서 바로 꺼낸 차가운 계육을 튀김기에 넣으면 기름 온도가 급격히 떨어져 바삭함이 사라집니다.</li>
+</ul>
+</li>
+<li><strong>파우더링(튀김옷 입히기) 시간 단축 노하우</strong><ul>
+<li><strong>물반죽(배터) + 물결 파우더 방식</strong>: 1차 물반죽 딥핑 후 2차 전분 파우더 볼에서 털어내는 동작을 3회 이내로 매뉴얼화합니다.</li>
+<li><strong>버킷 파우더링 기법</strong>: 대량 주문 시 큰 볼이나 버킷에 파우더와 원육을 넣고 흔드는 방식을 사용하여 1마리당 파우더링 시간을 30초 이내로 단축합니다.</li>
+</ul>
+</li>
+<li><strong>165℃ ~ 175℃ 튀김 타이머 세팅</strong><ul>
+<li>뼈 있는 치킨 기준 <strong>168℃-170℃에서 9분 30초-10분</strong> 조리가 표준입니다. 튀김 중간(약 5분 경과 시점)에 튀김 바스켓을 들어 올려 서로 붙은 조각을 떼어주는 &#39;터는 작업&#39;을 1회 진행해야 균일하게 익습니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="kitchen-layout"></a>4. 3단계: 주방 조리 동선 최적화 수칙 (일자형 vs ㄷ자형)</h2>
+<p>작업자가 주방 안에서 몇 걸음만 덜 움직여도 피크타임 조리 속도는 1.5배 빨라집니다.</p>
+<blockquote>
+<h4>📐 매장 구조별 주방 동선 레이아웃 가이드</h4>
+<table>
+<thead>
+<tr>
+<th align="left">동선 형태</th>
+<th align="left">추천 매장 구조</th>
+<th align="left">작업 순서 레이아웃</th>
+<th align="left">동선 장점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>일자형 (I-Line)</strong></td>
+<td align="left">폭이 좁고 깊은 <strong>소형 배달 매장 (8~12평)</strong></td>
+<td align="left"><code>냉장고</code> ➔ <code>파우더 대</code> ➔ <code>튀김기</code> ➔ <code>양념/소싱대</code> ➔ <code>포장/POS</code></td>
+<td align="left">동선이 한 방향으로만 흘러 동선 꼬임 없음</td>
+</tr>
+<tr>
+<td align="left"><strong>ㄷ자형 (U-Shape)</strong></td>
+<td align="left">폭이 넓은 <strong>중대형/홀 겸용 매장 (15평 이상)</strong></td>
+<td align="left">좌 측: <code>재료/냉장고</code> <br> 중앙: <code>파우더/튀김기</code> <br> 우 측: <code>소싱/포장/배출</code></td>
+<td align="left">작업자가 제자리에서 회전하며 조리 가능 (1인 조리 최적화)</td>
+</tr>
+</tbody></table>
+</blockquote>
+<ul>
+<li><strong>절대 수칙</strong>: &#39;재료 반입&#39;과 &#39;완성품 배출&#39; 라인은 절대로 교차해서는 안 됩니다. 기름이 튀는 튀김기 바로 옆에 포장대를 두면 이물질유입 및 화상 위험이 커지므로 최소 1m 이상의 거리를 이격하세요.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 주방 화재 방지 및 안전 관리 수칙 3가지</h2>
+<ol>
+<li><strong>K급 화재 전용 소화기 필수 비치</strong><br>식용유 화재는 일반 소화기로 꺼지지 않으며 물을 부으면 폭발합니다. 유증기 유발 화재를 제압하는 <strong>K급 소화기</strong>를 튀김기 바로 옆에 비치하세요.</li>
+<li><strong>덕트 및 유증기 필터 주기적 청소</strong><br>치킨집 화재의 80%는 덕트에 쌓인 기름찌꺼기(유증기)에 불꽃이 튀어 발생합니다. 주 1회 필터 세척, 월 1회 덕트 내부 청소를 스케줄화하세요.</li>
+<li><strong>주방 바닥 미끄럼 방지 타일 및 정장화 착용</strong><br>바닥에 떨어진 유증기로 인한 슬립(미끄러짐) 사고를 방지하기 위해 내유성 안전화 착용을 의무화해야 합니다.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 프랜차이즈 vs 전수창업 vs 양도양수 선택 기준</strong><br>➔ <a href="https://rework5060.com/chicken-store-startup-franchise-vs-independent-transfer">초기 창업비용 현실 비교부터 필수 시설 조건까지</a></li>
+<li><strong>[2편] 2만 원짜리 치킨 한 마리 팔면 내 손에 얼마 남을까?</strong><br>➔ <a href="https://rework5060.com/chicken-store-margin-delivery-app-cost">원가율, 배달 수수료 가두리 탈출법, 형태별 마진 구조</a></li>
+<li><strong>[3편] 튀김기 선택부터 조리 동선 최적화까지</strong><br>➔ [수유식 vs 일반 튀김기 비교, 10분 조리 스케줄링 및 주방 동선]</li>
+<li><strong>[4편] 튀김유 관리와 육계 로스 방지 노하우</strong><br>➔ <a href="https://rework5060.com/chicken-store-oil-meat-loss-management">산가 측정지 활용 식용유 교체 기법, 해동/염지 보관과 폐기율 1% 관리</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 튀김기는 몇 대를 설치하는 것이 적정한가요?</strong><br>A1. 일 매출 100만 원(약 50마리) 기준, 최소 <strong>2구(2대)</strong> 이상의 튀김기가 필요합니다. 1대는 후라이드 전용, 1대는 양념/사이드(감자, 똥집 등) 전용으로 나누어 운영해야 맛과 기름 깔끔함이 유지됩니다.</p>
+<p><strong>Q2. 초보자인데 튀김 로봇(조리 로봇) 도입은 어떨까요?</strong><br>A2. 튀김 로봇은 1인 운영 시 노동 강도를 획기적으로 줄여주지만, 초기 도입 비용(1,500만~3,000만 원)이 큽니다. 피크타임 물량이 확정된 고매출 매장이 아니라면 초기에는 일반 튀김기로 시작한 후 검토하는 것을 권장합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "치킨집 창업·운영의 모든 것 ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법",
+          "item": "https://rework5060.com/chicken-store-fryer-kitchen-layout"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[치킨집 창업·운영의 모든 것] ③ 튀김기 선택부터 조리 동선 최적화까지: 10분 조리 시스템 구축법",
+      "image": [
+        "https://rework5060.com/images/uploads/chicken-store-fryer-kitchen-layout.jpg"
+      ],
+      "datePublished": "2027-01-02T12:00:00+09:00",
+      "dateModified": "2027-01-02T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "수유식 및 일반 튀김기 비교, 10분 단축 조리 파우더링 매뉴얼, 일자형·ㄷ자형 주방 동선 레이아웃 완벽 가이드입니다."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>

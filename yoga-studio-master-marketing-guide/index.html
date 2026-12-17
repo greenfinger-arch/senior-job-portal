@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략 - 시니어내일포럼</title>
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #0f172a;
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    .article-container { 
+      max-width: 820px; 
+      margin: 40px auto; 
+      padding: 50px 40px; 
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #cbd5e1;
+    }
+    
+    .article-header { 
+      border-bottom: 2px solid #0f172a; 
+      padding-bottom: 25px; 
+      margin-bottom: 35px; 
+    }
+
+    .article-category { 
+      display: inline-block; 
+      padding: 4px 12px; 
+      border-radius: 3px; 
+      font-size: 14px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      background-color: #0369a1;
+      margin-bottom: 16px; 
+    }
+
+    .article-title { 
+      font-size: 2.2rem; 
+      line-height: 1.4; 
+      margin: 0 0 20px 0; 
+      color: #0f172a; 
+      font-weight: 800;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+    }
+
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .article-thumb { 
+      width: 100%; 
+      max-height: 460px; 
+      object-fit: cover; 
+      border-radius: 4px; 
+      margin-bottom: 40px; 
+      border: 1px solid #cbd5e1;
+    }
+
+    .article-body { 
+      font-size: 1.15rem; 
+      line-height: 1.9; 
+      color: #334155; 
+      word-break: keep-all;
+    }
+
+    .article-body h2 { 
+      font-size: 1.55rem; 
+      color: #0f172a;
+      border-left: 4px solid #0f172a; 
+      padding-left: 14px; 
+      margin: 45px 0 20px; 
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .article-body h3 { 
+      font-size: 1.3rem; 
+      color: #1e293b;
+      margin: 32px 0 16px; 
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+
+    .article-body p { margin-bottom: 22px; }
+    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
+
+    .article-body blockquote { 
+      background-color: #f8fafc; 
+      border-left: 4px solid #0f172a; 
+      padding: 20px 24px; 
+      margin: 30px 0; 
+      border-radius: 0 6px 6px 0; 
+      color: #1e293b;
+      font-size: 1.08rem;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 32px 0; 
+      border: 1px solid #cbd5e1;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
+    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
+    .article-body tr:nth-child(even) { background-color: #f8fafc; }
+
+    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
+    .article-body hr {
+      margin: 48px 0;
+      border: none;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
+    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .back-btn:hover { background: #0369a1; }
+
+    @media (max-width: 768px) {
+      .article-container { padding: 28px 20px; margin: 15px auto; }
+      .article-title { font-size: 1.75rem; }
+    }
+  </style>
+<meta name="description" content="수십 년 경력의 요가 마스터가 전하는 요가원 하이엔드 마케팅 &amp; 회원 관리 지침서입니다. 감성 거울 포토존 연출, 10초 동작 릴스, 당근마켓 1회 체험권, 네이버 예약 연동 및 수강권 만료 D-14 맞춤 리포트를 통한 재등록률 90% 비법을 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/yoga-studio-master-marketing-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략 - 시니어내일포럼">
+  <meta property="og:description" content="수십 년 경력의 요가 마스터가 전하는 요가원 하이엔드 마케팅 &amp; 회원 관리 지침서입니다. 감성 거울 포토존 연출, 10초 동작 릴스, 당근마켓 1회 체험권, 네이버 예약 연동 및 수강권 만료 D-14 맞춤 리포트를 통한 재등록률 90% 비법을 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/yoga-studio-master-marketing-guide.jpg">
+  <meta property="og:url" content="https://rework5060.com/yoga-studio-master-marketing-guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략">
+  <meta name="twitter:description" content="수십 년 경력의 요가 마스터가 전하는 요가원 하이엔드 마케팅 &amp; 회원 관리 지침서입니다. 감성 거울 포토존 연출, 10초 동작 릴스, 당근마켓 1회 체험권, 네이버 예약 연동 및 수강권 만료 D-14 맞춤 리포트를 통한 재등록률 90% 비법을 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/yoga-studio-master-marketing-guide.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 & 재등록률 90% 리텐션 전략","description":"수십 년 경력의 요가 마스터가 전하는 요가원 하이엔드 마케팅 & 회원 관리 지침서입니다. 감성 거울 포토존 연출, 10초 동작 릴스, 당근마켓 1회 체험권, 네이버 예약 연동 및 수강권 만료 D-14 맞춤 리포트를 통한 재등록률 90% 비법을 공개합니다.","image":["https://rework5060.com/images/uploads/yoga-studio-master-marketing-guide.jpg"],"datePublished":"2027-03-18","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/yoga-studio-master-marketing-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 & 재등록률 90% 리텐션 전략","item":"https://rework5060.com/yoga-studio-master-marketing-guide"}]}]}</script>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 📌 이미지 로고 적용 -->
+      <a href="/" class="brand-logo">
+        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+      </a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="/">전체보기</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div id="articleContent">
+<article class="article-header">
+      <span class="article-category">시니어 창업</span>
+      <h1 class="article-title">[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략</h1>
+      <div class="article-meta-info">
+        <span>발행일: 2027-03-18</span>
+        <span>•</span>
+        <span>시니어내일포럼 편집국</span>
+        <span>•</span>
+        <span>소요 시간 약 34분</span>
+      </div>
+    </article>
+    <img src="https://rework5060.com/images/uploads/yoga-studio-master-marketing-guide.jpg" class="article-thumb" alt="[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략">
+    <div class="article-body">
+      <h2>목차</h2>
+<ol>
+<li><a href="#master-insight">[마스터의 화두] 비싼 대행사 광고 없이 동네 입소문으로 정원을 채우는 비결</a></li>
+<li><a href="#visual-marketing">[비주얼 마케팅] 오운완 자극! 거울 포토존 연출 &amp; 10초 동작 릴스(Reels) 바이럴 노하우</a></li>
+<li><a href="#local-marketing">[지역 밀착 모객] 당근마켓 비즈프로필 &#39;첫 방문 1회 체험권&#39; &amp; 네이버 스마트플레이스 연동</a></li>
+<li><a href="#retention-strategy">[재등록률 90% 리텐션] 수강권 만료 D-14 체형 변화 리포트 &amp; 얼리버드 혜택 시스템</a></li>
+<li><a href="#master-note">[마스터의 현장 노트] &quot;신규 회원을 모으는 마케팅과 기존 회원을 지키는 리텐션의 황금 비율&quot;</a></li>
+<li><a href="#solution">[실전 실행 가이드] 만석 요가원을 만드는 3대 골임 수칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="master-insight"></a>1. [마스터의 화두] 비싼 대행사 광고 없이 동네 입소문으로 정원을 채우는 비결</h2>
+<p>&quot;인스타그램 전단지 광고에 매달 수십만 원을 쓰는데 수강 문의는 왜 가뭄에 콩 나듯 할까요?&quot;<br>&quot;무료 체험으로 들어온 회원이 일회성 체험에 그치지 않고 정기 수강권 결제로 이어지게 하려면 어떤 장치가 필요할까요?&quot;</p>
+<p>수십 년 동안 요가원을 운영하며 확인한 핵심은 <strong>&#39;요가원은 반경 2~3km 이내의 동네 밀착형 오프라인 비즈니스&#39;</strong>라는 점입니다. 불특정 다수에게 뿌려지는 비싼 온라인 파워링크 광고보다, 스튜디오를 다녀간 수강생이 스스로 인스타그램에 자랑하게 만드는 <strong>포토존 환경</strong>, 동네 주민들이 부담 없이 문을 두드리는 <strong>당근마켓 체험권</strong>, 그리고 한 번 인연을 맺은 수강생이 1년 이상 머무르게 만드는 <strong>체형 변화 리포트</strong>가 매출의 핵심 기둥입니다.</p>
+<p>5부에서는 최소 비용으로 최대의 자발적 바이럴을 일으키는 비주얼 마케팅과 재등록률 90%를 완성하는 리텐션 시스템을 전격 공개합니다.</p>
+<hr>
+<h2><a id="visual-marketing"></a>2. [비주얼 마케팅] 오운완 자극! 거울 포토존 연출 &amp; 10초 동작 릴스(Reels) 바이럴 노하우</h2>
+<p>수강생이 수련 전후 스스로 스마트폰을 들고 전신 거울 앞으로 걸어가게 만드는 감성적인 <strong>&#39;인스타그래머블(Instagrammable) 스팟&#39;</strong>을 조성해야 합니다.</p>
+<blockquote>
+<h4>🧘‍♂️ 비주얼 바이럴 구도 &amp; 릴스 제작 매트릭스</h4>
+<table>
+<thead>
+<tr>
+<th align="left">연출 및 기획 항목</th>
+<th align="left">핵심 연출 스펙 &amp; 촬영 노하우</th>
+<th align="left">마스터의 바이럴 세팅 팁</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>원내 로고 거울 포토존</strong></td>
+<td align="left"><strong>3,000K 주백색 아크릴 후광 간접등 + 대형 무왜곡 은경 거울</strong></td>
+<td align="left">스튜디오 로고 위치를 거울 상단 1/3 지점에 배치하여 셀카 촬영 시 자연스럽게 노출</td>
+</tr>
+<tr>
+<td align="left"><strong>10초 동작 릴스 (Reels)</strong></td>
+<td align="left"><strong>&#39;아사나 비포 &amp; 애프터(Before &amp; After)&#39; 10초 숏폼</strong></td>
+<td align="left">뻣뻣했던 몸이 4주 만에 유연해지는 변화 과정을 타임랩스로 편집하여 업로드</td>
+</tr>
+<tr>
+<td align="left"><strong>삼각대 &amp; 거치대 비치</strong></td>
+<td align="left"><strong>원내 무소음 링라이트 삼각대 상시 비치</strong></td>
+<td align="left">수강생이 혼자서도 수련 모습을 타임랩스로 담을 수 있도록 자율 거치 공간 마련</td>
+</tr>
+</tbody></table>
+</blockquote>
+<hr>
+<h2><a id="local-marketing"></a>3. [지역 밀착 모객] 당근마켓 비즈프로필 &#39;첫 방문 1회 체험권&#39; &amp; 네이버 스마트플레이스 연동</h2>
+<p>동네 주민들의 심리적 장벽을 낮추는 최고의 도구는 당근마켓 비즈프로필과 네이버 예약 창구의 연동입니다.</p>
+<blockquote>
+<h4>💡 지역 밀착 2대 채널 세팅 수칙</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>당근마켓 비즈프로필 &#39;첫 방문 1:1 체형 진단 &amp; 그룹 요가 1회 무료 체험 쿠폰&#39; 발행</strong></p>
+<ul>
+<li>인근 아파트 단지 주민을 타깃으로 &quot;당근 단골 맺기 시 1회 체험 0원&quot; 쿠폰을 발급하고, 방문 시 따뜻한 웰컴 차와 체형 상담을 제공하세요.</li>
+</ul>
+</li>
+<li><p><strong>네이버 스마트플레이스 &#39;100% 예약제 네이버 지도 예약&#39; 연동</strong></p>
+<ul>
+<li>지도 검색 상단 노출을 위해 &#39;네이버 예약&#39; 기능을 활성화하고, 체험 후 영수증 리뷰 작성 시 친환경 요가 스트랩을 증정하는 선순환 구조를 만드세요.</li>
+</ul>
+</li>
+<li><p><strong>지역 여성 커뮤니티 &amp; 아파트 관리사무소 제휴 오프라인 쿠폰 비치</strong></p>
+<ul>
+<li>인근 상가나 입주민 카페에 &#39;건강 파트너십 무료 체험권&#39;을 비치하여 오프라인 동선에서의 유입을 병행하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="retention-strategy"></a>4. [재등록률 90% 리텐션] 수강권 만료 D-14 체형 변화 리포트 &amp; 얼리버드 혜택 시스템</h2>
+<p>새로운 회원을 유치하는 비용은 기존 회원을 유지하는 비용의 5배 이상 들어갑니다. 재등록률을 90%로 끌어올리는 비밀은 <strong>&#39;눈으로 확인시켜 주는 성취감&#39;</strong>에 있습니다.</p>
+<blockquote>
+<h4>⚙️ 재등록률 90% 달성을 위한 3단계 리텐션(Retention) 프로세스</h4>
+<p style="margin-bottom: 24px;"></p>
+
+<ol>
+<li><p><strong>[수강권 만료 D-14] &#39;맞춤형 체형 변화 및 출석 데이터 리포트&#39; 모바일 전송</strong>  </p>
+<ul>
+<li>등록 초기 촬영한 동작 비포 사진과 현재의 애프터 사진, 출석률 수치를 모바일 카카오톡 리포트로 전달하여 성취감을 자극하세요.</li>
+</ul>
+</li>
+<li><p><strong>[수강권 만료 D-7] 원장 1:1 프라이빗 웰니스 차담회 진행</strong>  </p>
+<ul>
+<li>수련 후 10분간 따뜻한 차를 나누며 몸의 불편했던 점이 어떻게 개선되었는지 들으시고, 다음 시즌 수련 목표(예: 하타 깊은 후굴반)를 제시하세요.</li>
+</ul>
+</li>
+<li><p><strong>[재등록 시] 얼리버드 멤버십 추가 수강권 증정</strong>  </p>
+<ul>
+<li>만료일 이전에 재결제 시 &#39;추가 2회 수강권&#39; 또는 &#39;가족/지인 동반 20% 할인 쿠폰&#39;을 즉시 지급하여 결제를 자연스럽게 유도하세요.</li>
+</ul>
+</li>
+</ol>
+</blockquote>
+<hr>
+<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;신규 회원을 모으는 마케팅과 기존 회원을 지키는 리텐션의 황금 비율&quot;</h2>
+<blockquote>
+<h4>📝 [마스터 노트] 수십 개 요가원을 운영하며 정리한 마케팅 현장 메모</h4>
+<ul>
+<li><p><strong>첫 번째 진실: &quot;광고로 들어온 고객보다 수강생 인스타 태그로 들어온 고객의 결제율이 3배 높다&quot;</strong><br>➔ 돈을 주고 뿌리는 상업 광고는 의심을 품고 오지만, 지인이 올린 오운완 포토존 사진을 보고 온 고객은 이미 스튜디오에 대한 호감과 신뢰를 품고 방문합니다.</p>
+</li>
+<li><p><strong>두 번째 진실: &quot;체험 수업 후 결제로 이어지지 않는 이유는 &#39;다음 단계 제시&#39;가 없기 때문이다&quot;</strong><br>➔ 체험이 끝난 후 &quot;오늘 어떠셨어요?&quot;로 끝내지 말고, &quot;회원님의 굽은 어깨는 3개월 힐링 요가 시퀀스를 통해 바르게 교정될 수 있습니다&quot;라는 <strong>명확한 솔루션 가이드라인</strong>을 제시하셔야 합니다.</p>
+</li>
+<li><p><strong>세 번째 진실: &quot;장기 결속을 부르는 최고의 마케팅은 회원의 이름을 기억해 주는 것이다&quot;</strong><br>➔ 출석 시 원장과 강사가 회원의 이름을 따뜻하게 불러주고 이전 수련 시 불편했던 부위를 먼저 물어봐 주는 진정성이 최고의 리텐션 전략입니다.</p>
+</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="solution"></a>6. [실전 실행 가이드] 만석 요가원을 만드는 3대 골임 수칙</h2>
+<ol>
+<li><strong>포토존 거울 옆 &#39;스마트폰 조명 삼각대 &amp; 스튜디오 거치대&#39; 비치</strong><br>수강생들이 혼자서도 예쁜 각도로 오운완 사진을 찍을 수 있도록 삼각대와 링라이트를 항시 정돈해 두세요.</li>
+<li><strong>모든 인스타 프로필 및 블로그 하단에 &#39;네이버 예약 바로가기 링크&#39; 삽입</strong><br>숏폼이나 글을 본 잠재 고객이 망설임 없이 한 번의 클릭으로 예약을 완료할 수 있도록 동선을 단순화하세요.</li>
+<li><strong>2회 이상 연속 결석 회원 발생 시 &#39;따뜻한 안부 톡&#39; 케어</strong><br>바쁜 일상으로 출석을 못 하는 회원에게 &quot;몸은 좀 어떠신가요? 기다리고 있겠습니다&quot;라는 메시지를 보내 이탈을 방지하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 수십 개 요가원을 성공시킨 정체성 수립 &amp; 현장 상권 분석법</strong><br>➔ <a href="https://rework5060.com/yoga-studio-master-concept-and-location-guide">정통 vs 힐링 콘셉트 선택, 대단지·오피스·골목 상권 분석, 네이밍 전략</a></li>
+<li><strong>[2편] 회원들이 찾아오고 싶어 하는 공간 연출 &amp; 아로마·조명·동선 인테리어 가이드</strong><br>➔ <a href="https://rework5060.com/yoga-studio-master-interior-guide">3000K 간접 조명, 친환경 원목 바닥 시공, 아로마 디퓨저 &amp; 음향 세팅</a></li>
+<li><strong>[3편] 예산을 절반으로 줄이는 요가 매트·블록·해먹·싱잉볼 스마트 수급 가이드</strong><br>➔ <a href="https://rework5060.com/yoga-studio-master-props-guide">친환경 TPE 매트 도매 직거래, 싱잉볼 및 명상 소품 선택 가이드</a></li>
+<li><strong>[4편] 이탈률 제로! 요가 강사 면접 노하우 &amp; 요일별/시간대별 힐링 시퀀스 설계</strong><br>➔ <a href="https://rework5060.com/yoga-studio-master-instructor-guide">15분 시범 수업 검증, 시간대별 커리큘럼, 3.3% 위탁 정산</a></li>
+<li><strong>[5편] 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 &amp; 재등록률 90% 리텐션 전략</strong><br>➔ 포토존 인스타 릴스, 당근마켓 1회 무료 체험, 회원 체형 리포트</li>
+<li><strong>[6편] 요가원 운영 중 겪는 강사 갈등, 환불 분쟁 &amp; 안전사고 완벽 대처법</strong><br>➔ <a href="https://rework5060.com/yoga-studio-master-risk-guide">자유업 세무 정산, 영업배상책임보험, 안전 동의서 및 환불 규정</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 당근마켓 1회 무료 체험을 노리고 &#39;체험만 하고 등록은 안 하는 체리피커&#39;들은 어떻게 스크리닝하나요?</strong><br>A1. 단순히 무료 수업만 제공하기보다 수업 전후 1:1 체형 측정 및 차담 상담(약 10-15분)을 필수 코스로 묶어두면 단순 체험 목적의 손님은 자연스럽게 걸러지고, 진짜 체형 교정과 힐링이 필요한 진성 고객들만 방문하게 됩니다.</p>
+<p><strong>Q2. SNS를 전혀 할 줄 모르는 시니어 예비 원장도 인스타 마케팅을 적용할 수 있나요?</strong><br>A2. 원장님이 직접 고난도 편집을 하지 않으셔도 됩니다. 스튜디오 내 포토존 환경을 완벽하게 꾸며두고 젊은 강진과 수강생들이 스스로 태그하도록 인센티브(예: 인스타 인증 시 음료/소도구 증정)를 제공하는 시스템을 구축하는 것만으로도 충분한 효과를 얻을 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rework5060.com/yoga-studio-master-marketing-guide#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 창업",
+          "item": "https://rework5060.com/senior-startup.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 & 재등록률 90% 리텐션 전략",
+          "item": "https://rework5060.com/yoga-studio-master-marketing-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[요가원 창업 마스터 클래스] ⑤ 광고비 없이 만석을 만드는 네이버 예약, 인스타 릴스 & 재등록률 90% 리텐션 전략",
+      "image": [
+        "https://rework5060.com/images/uploads/yoga-studio-master-marketing-guide.jpg"
+      ],
+      "datePublished": "2027-03-18T12:00:00+09:00",
+      "dateModified": "2027-03-18T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "시니어내일포럼",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "수십 년 경력의 요가 마스터가 전하는 요가원 마케팅 & 회원 관리 가이드. 포토존 릴스 바이럴, 당근마켓 무료 체험, 네이버 예약 및 재등록률 90% 리텐션 시스템."
+    }
+  ]
+}
+</script>
+    </div>
+</p>
+    </div>
+    
+    <div class="back-btn-wrapper">
+      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
+    const GITHUB_BRANCH = "main";
+
+    const CATEGORY_URL_MAP = {
+      "시니어 재취업": "https://rework5060.com/jobs.html",
+      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
+      "교육/자격증": "https://rework5060.com/education.html",
+      "정부 지원금": "https://rework5060.com/welfare.html",
+      "시니어 창업": "https://rework5060.com/senior-startup.html"
+    };
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    function getSlugFromUrl() {
+      const pathSegments = window.location.pathname.split('/').filter(Boolean);
+      let rawSlug = "";
+      
+      if (pathSegments.length > 0) {
+        const firstSegment = pathSegments[0];
+        
+        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
+        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
+          return ""; 
+        }
+
+        rawSlug = firstSegment;
+      }
+      
+      if (!rawSlug) {
+        const urlParams = new URLSearchParams(window.location.search);
+        rawSlug = urlParams.get("slug") || "";
+      }
+
+      try {
+        return decodeURIComponent(rawSlug).trim();
+      } catch (e) {
+        return rawSlug.trim();
+      }
+    }
+
+    function cleanMarkdownFormatting(text) {
+      if (!text) return "";
+      return text
+        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function updateMetaTags(frontmatter, articleUrl) {
+      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
+      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
+
+      const metaList = [
+        { name: "description", content: description },
+        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
+        { property: "og:description", content: description },
+        { property: "og:image", content: image },
+        { property: "og:url", content: articleUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: frontmatter.title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image }
+      ];
+
+      metaList.forEach(data => {
+        let el = data.name 
+          ? document.querySelector(`meta[name="${data.name}"]`)
+          : document.querySelector(`meta[property="${data.property}"]`);
+
+        if (!el) {
+          el = document.createElement("meta");
+          if (data.name) el.setAttribute("name", data.name);
+          if (data.property) el.setAttribute("property", data.property);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", data.content);
+      });
+
+      let canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', articleUrl);
+    }
+
+    function calculateReadingTime(text) {
+      const wordsPerMinute = 200;
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
+      return minutes < 1 ? 1 : minutes;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const targetSlug = getSlugFromUrl();
+      const contentDiv = document.getElementById("articleContent");
+
+      if (!targetSlug) {
+        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
+        return;
+      }
+
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
+        const listRes = await fetch(listUrl);
+        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
+        const files = await listRes.json();
+        const mdFiles = files.filter(f => f.name.endsWith('.md'));
+
+        let matchedMetadata = null;
+        let matchedBody = '';
+
+        for (const file of mdFiles) {
+          const rawRes = await fetch(file.download_url);
+          const fileText = await rawRes.text();
+          const parts = fileText.split(/^---$/m);
+          
+          let meta = {};
+          if (parts.length >= 3) {
+            meta = jsyaml.load(parts[1]) || {};
+          }
+
+          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+          fileSlug = String(fileSlug).trim();
+
+          if (fileSlug === targetSlug) {
+            matchedMetadata = meta;
+            matchedBody = parts.slice(2).join('---').trim();
+            break;
+          }
+        }
+
+        if (!matchedMetadata) {
+          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
+          return;
+        }
+
+        if (matchedMetadata.date) {
+          const publishDate = new Date(matchedMetadata.date);
+          if (publishDate > new Date()) {
+            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            contentDiv.innerHTML = `
+              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
+                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
+                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
+                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
+                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
+                </p>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
+        htmlBody = cleanMarkdownFormatting(htmlBody);
+        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+
+        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
+        if (matchedMetadata.title) {
+          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
+        }
+        updateMetaTags(matchedMetadata, canonicalUrl);
+
+        const readingTime = calculateReadingTime(matchedBody);
+
+        contentDiv.innerHTML = `
+          <article class="article-header">
+            <span class="article-category">${matchedMetadata.category || '기타'}</span>
+            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
+            <div class="article-meta-info">
+              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
+              <span>•</span>
+              <span>시니어내일포럼 편집국</span>
+              <span>•</span>
+              <span>소요 시간 약 ${readingTime}분</span>
+            </div>
+          </article>
+          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
+          <div class="article-body">
+            ${htmlBody}
+          </div>
+        `;
+
+        const categoryName = matchedMetadata.category || "카테고리";
+        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+
+        const jsonLdData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": matchedMetadata.title || '',
+              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
+              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
+              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
+              "author": {
+                "@type": "Organization",
+                "name": "시니어내일포럼",
+                "url": "https://rework5060.com"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "https://rework5060.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": categoryName,
+                  "item": categoryUrl
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": matchedMetadata.title || "기사 상세",
+                  "item": canonicalUrl
+                }
+              ]
+            }
+          ]
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        scriptTag.text = JSON.stringify(jsonLdData);
+        document.head.appendChild(scriptTag);
+
+      } catch (err) {
+        console.error(err);
+        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById("progress-bar");
+      if (progressBar) {
+        progressBar.style.width = scrolled + "%";
+      }
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        if (document.referrer && document.referrer.includes(window.location.host)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>
