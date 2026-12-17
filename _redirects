@@ -1,12 +1,19 @@
-# 기사 파일(/post/슬러그.html) 리라이트 지원
-/post/*      /post/:splat.html      200
+# 기사 파일(/posts/슬러그.html) 리라이트 지원
+/posts/*         /posts/:splat.html         200
 
-# 주요 섹션 및 정적 페이지 매핑
-/about       /about.html          200
-/contact     /contact.html        200
-/privacy     /privacy.html        200
-/terms       /terms.html          200
-/article     /article.html        200
+# 주요 카테고리 페이지 매핑
+/education       /education.html            200
+/jobs            /jobs.html                 200
+/senior-startup  /senior-startup.html       200
+/side-hustle     /side-hustle.html          200
+/welfare         /welfare.html              200
+
+# 정책 및 고정 페이지 매핑
+/about           /about.html                200
+/contact         /contact.html              200
+/privacy         /privacy.html              200
+/terms           /terms.html                200
+/article         /article.html              200
 
 # 동적/미매칭 경로 최종 404 폴백
-/*           /404.html            404
+/*               /404.html                  404
