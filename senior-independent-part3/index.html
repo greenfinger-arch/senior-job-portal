@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 &amp; 직업 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] &quot;손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 &amp; 감성 팝업 마켓&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="독거노인의 외로움과 무료함을 넘어 1인 어르신들이 손끝의 정교함과 세월의 예술성으로 당당히 경제 자립을 이루는 시니어 독립 창업 7선 3부 가이드입니다. 비싼 상가 매장 없이 집 안 작업실에서 전통 실버 수공예 소품 제작, 감성 팝업 마켓 출품, 수공예 굿즈 D2C로 높은 순수익을 달성하는 실전 SOP를 해부합니다.">
@@ -175,530 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 & 직업 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] \"손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 & 감성 팝업 마켓\"","description":"독거노인의 외로움과 무료함을 넘어 1인 어르신들이 손끝의 정교함과 세월의 예술성으로 당당히 경제 자립을 이루는 시니어 독립 창업 7선 3부 가이드입니다. 비싼 상가 매장 없이 집 안 작업실에서 전통 실버 수공예 소품 제작, 감성 팝업 마켓 출품, 수공예 굿즈 D2C로 높은 순수익을 달성하는 실전 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/senior-independent-part3.jpg"],"datePublished":"2027-08-13","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/senior-independent-part3#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 & 직업 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] \"손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 & 감성 팝업 마켓\"","item":"https://rework5060.com/senior-independent-part3"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 &amp; 직업 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] &quot;손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 &amp; 감성 팝업 마켓&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-08-13</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 42분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/senior-independent-part3.jpg" class="article-thumb" alt="[홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 &amp; 직업 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] &quot;손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 &amp; 감성 팝업 마켓&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;비싼 공방 임대료와 대량 생산 빚을 던져라: 집 안 서재에서 엮어내는 &#39;전통 실버 수공예 아카이브 숍&#39;은 쓸쓸한 시간을 고귀한 작품으로 바꾸는 최고의 실버 시간주도형 직업이다&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 혼자 사는 적막함과 소외감을 딛고 전통 실버 수공예 소품 &amp; 감성 팝업 마스터로 전환해 고정 수입을 달성한 70대 P 어르신 마스터</a></li>
-<li><a href="#pivoting-sop">[무자본 &amp; 서비스 3대 전략] 100% 손수 제작 전통 수공예 소품 &amp; 주말 팝업 마켓(주중/주말)·젊은 층 대상 전통 매듭 &amp; 공예 원데이 클래스(상시)·맞춤 주문제작 감성 소품 D2C(온라인) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[공예 큐레이션 &amp; 웰니스 프로토콜] 세월의 스토리를 담는 한지·매듭 조합 매뉴얼과 친환경 패키징 템플릿 및 모바일 작품 전시 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 독거노인 자립 창업을 컨설팅하며 깨달은 전통 수공예 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 나만의 추억을 엮어내는 실버 수공예 아카이브 숍 비즈니스를 성공적으로 오픈하기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;비싼 공방 임대료와 대량 생산 빚을 던져라: 집 안 서재에서 엮어내는 &#39;전통 실버 수공예 아카이브 숍&#39;은 쓸쓸한 시간을 고귀한 작품으로 바꾸는 최고의 실버 시간주도형 직업이다&quot;</h2>
-<p>&quot;자식들과 떨어져 혼자 사는 조용한 집 안에서 오갈 데 없는 적막함과 무료함 때문에 우울해하고 계십니까?&quot;<br>&quot;거창한 오프라인 공방 상가를 열겠다고 보증금과 가맹비 빚을 지지 않고, 오랜 세월 손끝에 익은 뜨개질, 전통 매듭, 한지 공예 기술을 살려 감성 인테리어 소품과 노리개, 에코백 소품을 완성하여 유통하는 &#39;추억을 엮어내는 실버 수공예 아카이브 숍&#39; 창업의 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 무점포 기술 창업 및 실버 자립 비즈니스를 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;혼자 사는 어르신들이 손끝으로 실과 종이를 엮어내는 정교한 노동은 단순한 소품 제작을 넘어 지나온 삶의 깊은 지혜와 예술성을 세상과 나누는 치유의 과정이며, 매장에 갇히지 않고 작업 시간을 스스로 조율하는 1인 수공예 아카이브는 고정비 지출 제로로 소득과 정서적 안정, 자아실현을 한 번에 이루는 가장 고귀한 독립 직업이다&#39;</strong>는 사실입니다.</p>
-<p>이번 [홀로 서는 삶의 품격: 독거노인 외로움·무료함·소외감을 넘어선 시니어 독립 창업 &amp; 직업 7선] 시리즈 제3부에서는 공방 임대료 리스크에서 벗어나 정성 어린 손끝 기술로 세월의 가치를 작품으로 승화시키며 당당히 경제 자립을 이루는 실버 수공예 마스터 실전 창업 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 혼자 사는 적막함과 소외감을 딛고 전통 실버 수공예 소품 &amp; 감성 팝업 마스터로 전환해 고정 수입을 달성한 70대 P 어르신 마스터</h2>
-<p>홀로 지내는 시간이 길어지며 극심한 외로움을 느끼던 70대 어르신이, 전통 매듭 및 손뜨개 공예 과정을 재이수한 뒤 집 안 서재를 작업실로 삼아 &#39;전통 매듭 노리개 &amp; 감성 손뜨개 에코백 팝업 마켓&#39;을 가동하여 월 순수익 490만 원을 달성한 P 어르신 마스터의 실제 사례입니다.</p>
-<blockquote>
-<h4>🏆 대형 오프라인 공방/상가 매장 대 1인 실버 전통 수공예 아카이브 숍 창업 전후 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">오프라인 공방 상가 (고임대료·재고부담)</th>
-<th align="left">마스터 1인 수공예 아카이브 솔루션 (P 어르신 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>초기 자본</strong></td>
-<td align="left">상가 보증금 + 인테리어 수천만 원 지출</td>
-<td align="left"><strong>상가 임대료·인테리어 빚 제로 (집 안 서재/기초 실·부자재만 보유)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>작업 환경</strong></td>
-<td align="left">상가 상주 대기, 비수기 월세 독촉 스트레스</td>
-<td align="left"><strong>어르신 체력에 맞춘 유연한 제작, 플리마켓/온라인 유통</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 파이프라인</strong></td>
-<td align="left">단순 단품 소품 판매 (저마진 경쟁)</td>
-<td align="left"><strong>수공예 작품 판매 + 원데이 클래스 수수료 + 맞춤 주문 D2C</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [무자본 &amp; 서비스 3대 전략] 100% 손수 제작 전통 수공예 소품 &amp; 주말 팝업 마켓(주중/주말)·젊은 층 대상 전통 매듭 &amp; 공예 원데이 클래스(상시)·맞춤 주문제작 감성 소품 D2C(온라인) 3중 파이프라인 SOP</h2>
-<p>비싼 오프라인 공방을 임대하는 대신 집 안 서재를 이동형 공예 본부로 삼고, 어르신 특유의 정교한 손끝과 세월의 감성을 바탕으로 지속 가능한 3중 수익 파이프라인을 구축해야 합니다.</p>
-<blockquote>
-<h4>💡 추억을 엮어내는 실버 수공예 아카이브 숍 창업 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[주중/주말 주력 전략: 100% 핸드메이드 &#39;전통 매듭 &amp; 감성 소품 제작 및 팝업 출품&#39;]</strong>  <ul>
-<li>주중에는 집에서 수제 노리개, 키링, 뜨개 소품을 완성하고 주말에는 지역 감성 플리마켓 및 팝업 스토어에 출품해 고마진 판매를 달성하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[상시 고단가 전략: MZ세대 &amp; 주부 대상 &#39;1:1 및 소수 정예 전통 공예 원데이 클래스&#39;]</strong>  <ul>
-<li>&quot;할머니의 손끝 기술을 배우는 감성 시간&quot; 콘셉트로 지역 주민센터나 공유공간에서 오프라인 원데이 클래스를 열어 정당한 강사료를 수취하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[온라인 연계 전략: 세월의 스토리를 더한 &#39;맞춤 주문제작 한지·매듭 소품&#39; D2C]</strong>  <ul>
-<li>고객이 원하는 문구나 컬러를 반영한 맞춤형 예단 노리개, 한지 인테리어 조명을 제작하여 스마트스토어를 통해 전국으로 배송하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [공예 큐레이션 &amp; 웰니스 프로토콜] 세월의 스토리를 담는 한지·매듭 조합 매뉴얼과 친환경 패키징 템플릿 및 모바일 작품 전시 루틴</h2>
-<p>공장제 공산품과 차별화되는 어르신의 정성과 핸드메이드의 고귀함, 정갈한 포장을 갖추는 차별화된 운영 매뉴얼을 갖추어야 합니다.</p>
-<blockquote>
-<h4>⚙️ 수공예 아카이브 운영 &amp; 시니어 시간 관리 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[전통 고유의 멋과 현대적 감각을 결합하는 &#39;오색 전통 매듭 &amp; 천연염색 조합&#39; 매뉴얼]</strong>  <ul>
-<li>과하게 화려한 전통 색상 대신 파스텔 톤 오방색 매듭실과 천연 모시·한지를 결합해 현대적 인테리어에 어울리는 감성 디자인을 유지하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[작품의 가치를 높이는 &#39;친환경 크라프트 포장 &amp; 시니어 작가 손글씨 카드&#39; 세팅]</strong>  <ul>
-<li>친환경 종이 박스와 마끈 포장을 적용하고 어르신이 직접 쓴 &quot;한 땀 한 땀 건강을 기원하며 엮었습니다&quot;라는 손글씨 카드를 동봉하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[작품 완성 직후 전송하는 &#39;모바일 1분 제작 과정 숏폼 &amp; 감성 리포트&#39; 루틴]</strong>  <ul>
-<li>소품이 제작되는 손끝 과정을 스마트폰 사진으로 찍어 모바일로 전달함으로써 핸드메이드의 희소 가치와 깊은 감동을 증대시키세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 독거노인 자립 창업을 컨설팅하며 깨달은 전통 수공예 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 실버 전통 수공예 아카이브 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;저렴한 대량 공산품과 가격으로 경쟁하려 하지 마라. 고객이 구매하는 것은 &#39;어르신의 세월이 담긴 정성과 희소성&#39;이다&quot;</strong><br>➔ 박리다매를 피하세요. 한 땀 한 땀 정성을 다한 핸드메이드 작품으로서 제값을 받고 프리미엄 감성 브랜딩을 구축해야 지속 가능합니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;공방 임대료와 부자재 빚이 없으므로 하루 2시간만 집중 작업해도 버는 판매금의 90%가 순수익으로 누적된다&quot;</strong><br>➔ 고정비 리스크가 0%입니다. 어르신의 눈 체력과 손가락 건강에 맞춰 작업 분량을 자유롭게 조율하며 정직한 노동 소득을 사수할 수 있습니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;혼자만의 시간을 &#39;외로운 멈춤&#39;이 아닌 &#39;작품을 엮어내는 창작의 시간&#39;으로 다르게 정의하라&quot;</strong><br>➔ 실을 엮고 종이를 다듬는 동안 외로움은 사라집니다. 내 작품을 들고 팝업 마켓에서 만나는 사람들과의 소통이 활기찬 삶의 원동력이 됩니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 나만의 추억을 엮어내는 실버 수공예 아카이브 숍 비즈니스를 성공적으로 오픈하기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>비싼 오프라인 공방 매장 창업 미련을 완전히 버리고 집 안 서재 중심 무점포 1인 아카이브로 창업</strong><br>고정비 리스크와 재고 부담을 제로로 만들고 어르신 고유의 손끝 기술과 시간 주도권으로 무자본 고수익 창업의 자유를 누리세요.</li>
-<li><strong>주말 감성 팝업 마켓 출품 수입과 상시 전통 공예 원데이 클래스 강사료 2중 파이프라인 구축</strong><br>안정적인 현장 소품 판매 수입과 건당 높은 공예 지도 강사 수수료를 결합해 탄탄한 현금 흐름을 사수하세요.</li>
-<li><strong>친환경 크라프트 패키징 프로토콜과 손글씨 감성 카드 &amp; 모바일 제작 리포트로 프리미엄 브랜딩 구축</strong><br>정성 어린 위생 포장과 세심한 스토리텔링을 통해 감성 소품을 찾는 젊은 세대 및 플리마켓 방문객의 단골 추천을 이끌어내세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 1편] [실버 세대 감성 반려식물 메디컬 &amp; 분갈이 닥터 듀오] &quot;초록빛 생명과 대화하며 외로움을 지우다: 아파트 단지를 순회하는 친환경 반려식물 돌봄: 실버 메디컬 닥터 &amp; 대형 화분 방문 분갈이 마스터 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part1">방문 화분 분갈이, 상가 식물 구독, 수제 영양제 D2C</a></li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 2편] [시니어 손맛 전통 수제 장아찌·반찬 소상공인 마켓] &quot;세월의 깊은 손맛으로 세상의 입맛을 사로잡다: 혼자만의 주방에서 피워내는 정성 어린 온기: 전통 수제 장아찌 &amp; 시니어 힐링 반찬 1인 마켓 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part2">수제 장아찌 구독, 명절 반찬 패키지, 직거래 장터</a></li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 3편] [추억을 엮어내는 실버 수공예 아카이브 숍] &quot;손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 &amp; 감성 팝업 마켓 창업&quot;</strong><br>➔ 수공예 소품 판매, 원데이 클래스, 맞춤 제작 주문</li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 4편] [시니어 스토리 텔러 &amp; 우리 동네 로컬 문화 해설사] &quot;지역의 살아있는 역사와 이야기를 전하는 목소리: 골목길 구석구석의 기억을 되살리는: 골목 로컬 문화 해설사 &amp; 실버 스토리 텔링 마스터 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part4">도보 투어 가이드, 지자체 해설 위탁, 골목 스토어 큐레이션</a></li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 5편] [스마트 은빛 도우미 &amp; 디지털 복지 서포터] &quot;디지털 고립을 깨고 세상과 스마트하게 연결되다: 스마트폰과 키오스크 사용법을 안내하는: 실버 디지털 복지 서포터 &amp; 동네 길잡이 마스터 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part5">1:1 디지털 코칭, 경로당 스마트 교실, 동네 상점 안내서</a></li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 6편] [실버 하모니 시니어 말벗 &amp; 정서 웰니스 카운슬러] &quot;깊은 연륜의 따뜻한 공감으로 마음의 응어리를 풀다: 외로움에 지친 이웃의 손을 잡아주는: 1인 실버 말벗 카운슬러 &amp; 정서 웰니스 멘토 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part6">방문 말벗 카운슬링, 복지 바우처 연계, 힐링 편지 구독</a></li>
-<li><strong>[홀로 서는 삶의 품격: 독거노인 독립 창업 &amp; 일자리 7선 7편] [자연과 흙을 벗 삼는 실버 오가닉 텃밭 가이드] &quot;흙을 만지며 건강을 지키고 결실의 기쁨을 나누다: 도시 농업과 주말농장을 코칭하는: 실버 오가닉 텃밭 가이드 &amp; 천연 작물 플래너 창업&quot;</strong><br>➔ <a href="https://rework5060.com/senior-independent-part7">텃밭 가이드 컨설팅, 유기농 채소 꾸러미, 친환경 퇴비</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 공예 전공자가 아닌 일반 70대 독거 어르신도 전통 수공예 소품 창업이 가능한가요?</strong><br>A1. <strong>&#39;지자체 주민센터 및 노인복지관 수공예 강좌(약 1~2개월) 이수 및 기초 매듭·뜨개 실습&#39;</strong>을 거치면 누구나 가능합니다. 어르신들이 지닌 평생의 손재주에 현대적 감성의 부자재와 디자인 템플릿만 접목하면 초보 어르신도 당장 감성 작품을 만들 수 있습니다.</p>
-<p><strong>Q2. 무점포 상태에서 주말 팝업 마켓에 참여하고 첫 소품 판매를 이루어내는 노하우는 무엇인가요?</strong><br>A2. <strong>&#39;지역 주말 플리마켓 입점 신청 및 인스타그램에 &quot;어르신의 한 땀 한 땀 손끝 이야기&quot; 포트폴리오 게재&#39;</strong>가 가장 효과적입니다. 소상공인 창업 지원 정책 관련 정보는 <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">중소벤처기업부 소상공인마당</a>에서 확인하시고, &quot;70대 어르신이 직접 엮은 천연 매듭 노리개&quot;라는 안심 스토리를 전하면 플리마켓 방문객들의 열렬한 구매 반응이 이어집니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/senior-independent-part3#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[홀로 서는 삶의 품격: 독거노인 독립 창업 & 일자리 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍]",
-          "item": "https://rework5060.com/senior-independent-part3"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[홀로 서는 삶의 품격: 독거노인 독립 창업 & 일자리 7선] 시리즈 1. ③ [추억을 엮어내는 실버 수공예 아카이브 숍] \"손끝의 정교함으로 세월의 흔적을 작품으로 만들다: 쓸쓸한 시간을 아름다운 예술로 승화하는: 전통 실버 수공예 소품 제작 & 감성 팝업 마켓\"",
-      "image": [
-        "https://rework5060.com/images/uploads/senior-independent-part3.jpg"
-      ],
-      "datePublished": "2027-08-13T12:00:00+09:00",
-      "dateModified": "2027-08-13T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "독거노인 독립 창업 3부 지침서. 1인 전통 수공예 소품 제작, 주말 감성 팝업 마켓 출품, 원데이 클래스 및 맞춤 소품 D2C 구축."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

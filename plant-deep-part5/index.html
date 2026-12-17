@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 &amp; 오브제 공방 카페] &quot;식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화 5부 대피날레 가이드입니다. 디자이너 마스터의 감성적 미감과 플랜테리어(Planterium) 기술을 결합해 수제 토분 갤러리 숍인숍 및 상업·주거 공간 식물 스타일링 시공 컨설팅 수수료를 수취하여 높은 순수익을 달성하는 실전 SOP를 해부합니다.">
@@ -175,528 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[식물 치유 & 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 & 오브제 공방 카페] \"식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업\"","description":"식물 치유 & 오가닉 플랜트 테라피 카페 심화 5부 대피날레 가이드입니다. 디자이너 마스터의 감성적 미감과 플랜테리어(Planterium) 기술을 결합해 수제 토분 갤러리 숍인숍 및 상업·주거 공간 식물 스타일링 시공 컨설팅 수수료를 수취하여 높은 순수익을 달성하는 실전 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/plant-deep-part5.jpg"],"datePublished":"2027-08-27","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/plant-deep-part5#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[식물 치유 & 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 & 오브제 공방 카페] \"식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업\"","item":"https://rework5060.com/plant-deep-part5"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 &amp; 오브제 공방 카페] &quot;식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-08-27</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 41분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/plant-deep-part5.jpg" class="article-thumb" alt="[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 &amp; 오브제 공방 카페] &quot;식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;단순한 화분 배치를 넘어 공간에 예술적 생명력을 입혀라: 수공예 토분과 공간 스타일링을 결합한 &#39;디자이너 플랜테리어 스튜디오 카페&#39;는 미감과 B2B 시공 수수료를 극대화하는 최상위 독립 컨셉이다&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 디자인 감각을 살려 감성 공방 카페와 상업 공간 플랜테리어 컨설팅으로 전면 전환해 고수익을 달성한 E 마스터의 성공 사례</a></li>
-<li><a href="#pivoting-sop">[공간 혁신 &amp; 서비스 3대 전략] 오가닉 시그니처 티 &amp; 수공예 토분 오브제 갤러리(주간/상시)·주말 커스텀 토분 가드닝 &amp; 플랜테리어 B2B 컨설팅(주말/시공)·한정판 공예 굿즈 &amp; 플랜테리어 가이드 D2C(온라인) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[공간 큐레이션 &amp; 웰니스 프로토콜] 스튜디오 갤러리 스포트라이트 조명 매뉴얼과 3D 공간 플랜테리어 견적서 템플릿 및 모바일 시공 포트폴리오 소통 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 플랜테리어 스튜디오를 컨설팅하며 깨달은 디자이너 공방 카페 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 나만의 매장을 인테리어 플랜테리어 컨설팅 &amp; 오브제 공방 디자이너 카페로 완벽히 탈바꿈하기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;단순한 화분 배치를 넘어 공간에 예술적 생명력을 입혀라: 수공예 토분과 공간 스타일링을 결합한 &#39;디자이너 플랜테리어 스튜디오 카페&#39;는 미감과 B2B 시공 수수료를 극대화하는 최상위 독립 컨셉이다&quot;</h2>
-<p>&quot;매장 안 식물들이 흔한 플라스틱 화분에 담겨 가치를 인정받지 못하거나, 음료 마진만으로는 마스터의 세련된 디자인 감각을 모두 펼치지 못해 아쉬워하고 계십니까?&quot;<br>&quot;작가들의 핸드메이드 수공예 토분과 감성 오브제를 전시하는 갤러리 무드 속에서, 인근 상업 공간(식당, 병원, 오피스, 카페)과 주거지의 식물 인테리어를 디자인하고 시공하는 &#39;디자이너 플랜테리어(Planterium) 스튜디오 &amp; 오브제 공방 카페&#39; 창업의 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 소상공인 공간 비즈니스와 플랜테리어 컨설팅을 진행하며 확신한 절대적인 명제는 <strong>&#39;식물 비즈니스의 최상위 영역은 식물 자체를 파는 것이 아니라 공간과 식물의 미학적 조화를 디자인하는 것이며, 매장을 감성 갤러리 숍인숍으로 활용해 B2B 플랜테리어 시공 계약을 이끌어내는 스튜디오 모델은 객단가 수백만 원대의 고수익을 올리는 가장 우아한 창업 전략이다&#39;</strong>는 사실입니다.</p>
-<p>이번 [식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편] 시리즈 제5부 대피날레에서는 예술적 감각을 무기로 공간 스타일링과 수제 토분 갤러리를 융합해 독보적인 성지를 구축한 E 마스터의 실전 리브랜딩 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 디자인 감각을 살려 감성 공방 카페와 상업 공간 플랜테리어 컨설팅으로 전면 전환해 고수익을 달성한 E 마스터의 성공 사례</h2>
-<p>문화예술 상권 건물 1층 15평에서 단순 음료 판매로 고전하던 30대 디자이너 출신 마스터가, 매장 전체를 &#39;수공예 토분 갤러리 &amp; 플랜테리어 쇼룸&#39;으로 개조하여 상업 공간 식물 디스플레이 시공을 유치해 월 순수익 1,180만 원을 달성한 E 마스터의 실제 사례입니다.</p>
-<blockquote>
-<h4>🏆 흔한 일반 감성 카페 대 디자이너 플랜테리어 스튜디오 카페 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">흔한 일반 감성 카페 (음료 단일 판매)</th>
-<th align="left">마스터 디자이너 플랜테리어 스튜디오 솔루션 (E 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>평당 매출</strong></td>
-<td align="left">음료 테이블 회전율에 의존하여 제한적</td>
-<td align="left"><strong>평당 매출 5배 이상 (B2B 공간 플랜테리어 디자인 시공 수수료)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>객단가</strong></td>
-<td align="left">5,000원 대 (단품 음료 구매 위주)</td>
-<td align="left"><strong>85,000원 대 (시그니처 오가닉 칵테일/티 + 수공예 작가 토분)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 파이프라인</strong></td>
-<td align="left">단순 음료 및 디저트 판매 수입</td>
-<td align="left"><strong>음료 마진 + 수공예 토분 입점 수수료 + 플랜테리어 컨설팅 시공비</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [공간 혁신 &amp; 서비스 3대 전략] 오가닉 시그니처 티 &amp; 수공예 토분 오브제 갤러리(주간/상시)·주말 커스텀 토분 가드닝 &amp; 플랜테리어 B2B 컨설팅(주말/시공)·한정판 공예 굿즈 &amp; 플랜테리어 가이드 D2C(온라인) 3중 파이프라인 SOP</h2>
-<p>단순히 커피를 마시는 카페를 넘어, 공간 디자인 아이디어를 얻고 작가의 토분 작품을 수집하는 3중 파이프라인을 구축해야 합니다.</p>
-<blockquote>
-<h4>💡 디자이너 플랜테리어(Planterium) 컨설팅 &amp; 오브제 공방 카페 창업 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[주간/상시 주력 전략: 아티스틱한 무드 속 &#39;오가닉 시그니처 티 &amp; 수공예 작가 토분 갤러리&#39;]</strong>  <ul>
-<li>국내외 저명 수공예 도예 작가들의 토분 및 식물 오브제를 미술관처럼 전시하고 위탁 판매 수수료(30~40%)를 취득하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[주말/시공 고단가 전략: 공간의 가치를 바꾸는 &#39;주말 커스텀 토분 클래스 &amp; B2B 공간 플랜테리어 컨설팅&#39;]</strong>  <ul>
-<li>매장을 방문한 카페, 레스토랑, 병원 대표들에게 매장 맞춤 식물 스타일링 3D 시안을 제시하고 현장 출장 플랜테리어 시공을 수주하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[온라인 연계 전략: 브랜드 미감을 유통하는 &#39;한정판 작가 토분 굿즈 &amp; E-북 가이드&#39; D2C]</strong>  <ul>
-<li>마스터가 직접 기획한 한정판 에디션 수제 토분과 &#39;셀프 공간 플랜테리어 가이드 북&#39;을 온라인 자사몰을 통해 판매하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [공간 큐레이션 &amp; 웰니스 프로토콜] 스튜디오 갤러리 스포트라이트 조명 매뉴얼과 3D 공간 플랜테리어 견적서 템플릿 및 모바일 시공 포트폴리오 소통 루틴</h2>
-<p>갤러리의 고급스러움을 유지하면서 B2B 시공 계약으로 매끄럽게 연결되는 운영 매뉴얼이 필수적입니다.</p>
-<blockquote>
-<h4>⚙️ 플랜테리어 스튜디오 카페 운영 &amp; 공간 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[식물과 토분을 작품으로 승화시키는 &#39;갤러리 트랙 핀 조명 &amp; 레벨 디스플레이&#39; 매뉴얼]</strong>  <ul>
-<li>매장 벽면과 진열 스탠드마다 CRI 95 이상의 고연색성 핀 조명을 배치해 수공예 토분의 질감과 식물의 색감을 선명히 연출하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[B2B 계약률을 끌어올리는 &#39;3D 식물 공간 스타일링 수량·견적서&#39; 세팅]</strong>  <ul>
-<li>공간 면적, 일조량, 배수 환경을 반영한 식물 큐레이션 및 관수 자동화 시스템을 한눈에 보여주는 맞춤 견적서 템플릿을 구비하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[시공 고객 단골을 케어하는 &#39;모바일 시공 포트폴리오 &amp; 매월 식물 유지보수 알림&#39; 루틴]</strong>  <ul>
-<li>카카오톡 채널을 통해 &quot;00 레스토랑 플랜테리어 시공 포트폴리오&quot;를 정기 발행하고, 시공 고객에게 정기 유지관리 출장 서비스를 연동하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 플랜테리어 스튜디오를 컨설팅하며 깨달은 디자이너 공방 카페 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 디자이너 플랜테리어 스튜디오 카페 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;커피를 파는 카페로 보이지 않게 하라. &#39;식물 인테리어 작품을 감상하러 들르는 갤러리&#39;로 느껴져야 한다&quot;</strong><br>➔ 단순 카페 문법을 버려야 합니다. 공간 전체가 세련된 플랜테리어 쇼룸으로 보일 때 고객은 수백만 원 상당의 공간 시공 컨설팅을 의뢰합니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;기성 화물 토분을 피하고 오직 핸드메이드 수공예 작가 토분으로 독점 큐레이션하라&quot;</strong><br>➔ 시중에서 쉽게 구하는 일반 토분은 차별성이 없습니다. 도예 작가와의 독점 계약을 통해 오직 이 공간에서만 살 수 있는 오브제를 선보여야 합니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;상업 공간 플랜테리어 시공의 핵심은 &#39;설치 후 유지 관리의 용이성&#39;이다&quot;</strong><br>➔ 화려함만 강조하고 관리가 힘든 식물을 배치하면 시들어서 컴플레인이 들어옵니다. 조명과 자동 관수 인프라를 고려한 실용적 큐레이션이 생명입니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 나만의 매장을 인테리어 플랜테리어 컨설팅 &amp; 오브제 공방 디자이너 카페로 완벽히 탈바꿈하기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>획일적인 카페 인테리어를 벗어나 갤러리 핀 조명 무드의 수공예 작가 토분 &amp; 식물 오브제 쇼룸 구축</strong><br>예술적 미감이 돋보이는 갤러리 스튜디오 환경을 연출해 고감도 손님들이 스스로 찾아오는 디자이너 성지를 만드세요.</li>
-<li><strong>시그니처 오가닉 티 라인업과 상업·주거 공간 B2B 플랜테리어 컨설팅 시공 연동으로 3중 파이프라인 구축</strong><br>음료 및 토분 위탁 수수료 수입에 수백만 원대 플랜테리어 공간 스타일링 시공비를 더해 높은 순수익을 달성하세요.</li>
-<li><strong>3D 디자인 견적 시스템과 모바일 포트폴리오 케어 루틴으로 B2B 클라이언트 팬덤 구축</strong><br>체계적인 3D 수량 견적서와 지속 가능한 출장 유지보수 서비스를 제공해 지역 상업 공간 대표들의 대체 불가능한 파트너로 도약하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편 1편] [골목길 10평 소형 매장: 희귀 관엽 &amp; 무늬종 맞춤 분양 갤러리 숍] &quot;좁은 골목길 10평의 기적, 마니아층이 찾아오는 성지: 임대료 부담을 줄이고 핀 조명과 희귀 무늬종 식물에 집중하는: 소형 골목 숍인숍 플랜트 갤러리 창업&quot;</strong><br>➔ <a href="https://rework5060.com/plant-deep-part1">희귀 관엽 분양, 핀 조명 갤러리, 식물 족보 보증서</a></li>
-<li><strong>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편 2편] [도심 오피스 상권: 직장인 데스크 테라피 &amp; 수경 재배 오아시스] &quot;빌딩 숲 지친 직장인들의 회복 공간: 번아웃을 치유하는 한 컵 수경 식물과 미니 이끼 테라리움: 도심 오피스형 플랜트 테라피 카페 창업&quot;</strong><br>➔ <a href="https://rework5060.com/plant-deep-part2">데스크 테라피, 수경 재배, 미니 이끼 테라리움</a></li>
-<li><strong>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편 3편] [외곽 100평 대형 공간: 대형 실내 정원 &amp; 주말 가족 가드닝 아카데미] &quot;주말마다 외곽에서 찾아오는 도심 근교 힐링 거점: 온실 카페와 체험형 텃밭 아카데미를 결합한: 교외형 플랜트 테라피 대형 보타닉 카페 창업&quot;</strong><br>➔ <a href="https://rework5060.com/plant-deep-part3">대형 온실 카페, 주말 가드닝 아카데미, 가족 체험</a></li>
-<li><strong>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편 4편] [시니어 닥터 튜닝형: 세월의 깊이를 담은 1:1 출장 분갈이 &amp; 수제 천연 영양제 숍] &quot;세월의 농사 지혜로 병든 식물을 살리다: 방문 분갈이 서비스와 수제 껍질 발효 영양제를 결합한: 시니어 플랜트 닥터 전문 테라피 카페 창업&quot;</strong><br>➔ <a href="https://rework5060.com/plant-deep-part4">출장 방문 분갈이, 수제 발효 영양제, 시니어 웰니스</a></li>
-<li><strong>[식물 치유 &amp; 오가닉 플랜트 테라피 카페 심화편 5편] [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 &amp; 오브제 공방 카페] &quot;식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업&quot;</strong><br>➔ 플랜테리어 컨설팅, 수공예 토분, 디자이너 갤러리</li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 일반 카페 마스터가 B2B 상업 공간(식당, 오피스 등) 플랜테리어 컨설팅 시공 수주를 진행할 때 필요한 업종 등록 절차는 어떻게 되나요?</strong><br>A1. <strong>&#39;사업자등록증에 기존 휴게음식점/일반음식점 외에 &quot;인테리어 소품 소매업&quot; 및 &quot;실내 조경 서비스업 / 공간 컨설팅업&quot; 종목을 추가 등록&#39;</strong>하시면 법적으로 완벽하게 시공 견적서 발급 및 계산서 발행을 진행할 수 있습니다. 국세청 홈택스에서 무료로 업종 추가가 가능합니다. 행정 관련 안내는 <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">중소벤처기업부 소상공인마당</a>에서 확인하실 수 있습니다.</p>
-<p><strong>Q2. 첫 플랜테리어 시공 포트폴리오가 없는 초기 창업 마스터가 첫 B2B 고객을 유치하는 마케팅 노하우는 무엇인가요?</strong><br>A2. <strong>&#39;자신의 카페 공간 자체를 최고의 3D 시공 포트폴리오 쇼룸으로 만들고, 인근 신규 오픈 식당·카페 대표들에게 &quot;무료 식물 스타일링 3D 시안 제시 및 첫 구매 시 1개월 무상 점검&quot; 제안서&#39;</strong>를 전달하는 것입니다. 눈으로 볼 수 있는 카페 실물 조경이 확보되어 있으므로 신규 매장 대표들의 시공 계약 성공률이 매우 높습니다. 매장 위생 및 시설 규격은 <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener noreferrer">식품안전나라(FoodSafetyKorea)</a>를 참조하시기 바랍니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/plant-deep-part5#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[식물 치유 & 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 & 오브제 공방 카페]",
-          "item": "https://rework5060.com/plant-deep-part5"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[식물 치유 & 오가닉 플랜트 테라피 카페 심화편] 시리즈 1. ⑤ [디자이너 예술가형: 인테리어 플랜테리어(Planterium) 컨설팅 & 오브제 공방 카페] \"식물과 감성 오브제가 만난 예술적 공간: 상업 공간 스타일링과 수제 수공예 토분 갤러리를 겸하는: 디자이너 플랜테리어 스튜디오 카페 창업\"",
-      "image": [
-        "https://rework5060.com/images/uploads/plant-deep-part5.jpg"
-      ],
-      "datePublished": "2027-08-27T12:00:00+09:00",
-      "dateModified": "2027-08-27T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "식물 치유 플랜트 카페 심화편 5부 대피날레 지침서. 디자이너 수공예 토분 갤러리 숍인숍, B2B 상업 공간 플랜테리어 컨설팅 시공 D2C 구축."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

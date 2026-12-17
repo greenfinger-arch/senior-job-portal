@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 &amp; 시니어·아동 힐링 센터] &quot;삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="단순 원예 소품 상점을 넘어 공공 복지 사업을 수주하는 피보팅 가이드입니다. 시니어 인지 케어 원예 치료, 아동·청소년 생태 미술 힐링 프로그램, 지자체 및 복지관 바우처 수주 전략을 해부합니다.">
@@ -175,528 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 & 시니어·아동 힐링 센터] \"삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장\"","description":"단순 원예 소품 상점을 넘어 공공 복지 사업을 수주하는 피보팅 가이드입니다. 시니어 인지 케어 원예 치료, 아동·청소년 생태 미술 힐링 프로그램, 지자체 및 복지관 바우처 수주 전략을 해부합니다.","image":["https://rework5060.com/images/uploads/green-wave-part4.jpg"],"datePublished":"2027-07-07","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/green-wave-part4#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/plant-business.html"},{"@type":"ListItem","position":3,"name":"[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 & 시니어·아동 힐링 센터] \"삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장\"","item":"https://rework5060.com/green-wave-part4"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 &amp; 시니어·아동 힐링 센터] &quot;삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-07-07</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 37분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/green-wave-part4.jpg" class="article-thumb" alt="[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 &amp; 시니어·아동 힐링 센터] &quot;삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;물건을 파는 가게는 경기를 타지만, 마음을 치유하는 센터는 지자체와 공공기관이 먼저 예산을 들고 찾아온다&quot;</a></li>
-<li><a href="#success-case">[성공 피보팅 해부] 먼지 쌓인 화훼 농원에서 시니어·아동 원예 테라피 센터로 변신해 공공 바우처 수주로 연 매출 6배를 달성한 H 치유 가든</a></li>
-<li><a href="#pivoting-sop">[공공 연계 피보팅 3대 전략] 실버 인지 테라피(시니어)·위클래스 생태 힐링(아동)·지자체 바우처 사업(공공) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[프로그램 설계 &amp; 커리큘럼 프로토콜] 정서 안정 원예 치료 커리큘럼 구성과 공공기관 보조금 정산 관리 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 원예 치유 센터를 구축하며 깨달은 원예 치료 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 낡은 원예 상점을 전문 원예 테라피 &amp; 치유 센터로 탈바꿈시키기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;물건을 파는 가게는 경기를 타지만, 마음을 치유하는 센터는 지자체와 공공기관이 먼저 예산을 들고 찾아온다&quot;</h2>
-<p>&quot;화분이나 모종, 씨앗 같은 원예 소품을 가게에 늘어놓고 손님이 오기만을 기다리다가 소비 위축과 불경기에 한숨짓고 계십니까?&quot;<br>&quot;식물을 만지고 흙을 도포하는 원예 활동의 심리 치유 효과를 사업화하여, 지자체, 치매안심센터, 교육청, 종합사회복지관의 공공 복지 예산을 수주하고 안정적인 연간 교육 수수료를 수확하는 전문 &#39;원예 테라피 센터&#39;로 진화하는 피보팅의 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 원예 치료 비즈니스와 사회적 농업 피보팅(Pivoting)을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;원예 숍의 매출 불안정은 개인의 자발적 지출에만 의존하는 상업 구조 때문이며, 사업의 본질을 &#39;도심 속 초록빛 정서 치유 기관&#39;으로 재정의할 때 국가 복지 예산과 공공 바우처 기반의 탄탄한 매출 요새가 구축된다&#39;</strong>는 사실입니다.</p>
-<p>이번 [녹색 물결은 영원히 흐른다] 시리즈 제4부에서는 단순 소품 상점을 탈피하여 지자체 및 복지 기관의 핵심 파트너로 거듭난 원예 테라피 센터의 실전 피보팅 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 피보팅 해부] 먼지 쌓인 화훼 농원에서 시니어·아동 원예 테라피 센터로 변신해 공공 바우처 수주로 연 매출 6배를 달성한 H 치유 가든</h2>
-<p>골목 상권 끝자락에서 모종과 분재 소품을 팔며 적자에 허덕이던 낡은 농원 상점을 인수해, 매장 내부를 &#39;원예 치료 가드닝 스튜디오&#39;로 개조하고 지역 치매안심센터 및 초등학교와 연계한 원예 테라피 커리큘럼을 도입하여 연 매출 6배를 달성한 H 치유 가든의 실제 사례입니다.</p>
-<blockquote>
-<h4>🏆 원예 소품 상점 대 원예 테라피 센터 피보팅 전후 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">과거 전통 원예 소품 상점 (사양세)</th>
-<th align="left">마스터 피보팅 솔루션 (H 치유 가든 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>주요 고객</strong></td>
-<td align="left">개인 일반 손님 (불확실한 방문)</td>
-<td align="left"><strong>지자체, 치매안심센터, 초·중·고교, 복지관</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>핵심 상품</strong></td>
-<td align="left">모종, 흙, 화분, 영양제 등 단품 소매</td>
-<td align="left"><strong>원예 치료 클래스 + 치유 가드닝 키트 + 바우처 수주</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>매출 안정성</strong></td>
-<td align="left">소매 경기와 계절에 매우 민감</td>
-<td align="left"><strong>공공 복지 예산 및 교육청 사업 연계로 연간 고정 매출</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [공공 연계 피보팅 3대 전략] 실버 인지 테라피(시니어)·위클래스 생태 힐링(아동)·지자체 바우처 사업(공공) 3중 파이프라인 SOP</h2>
-<p>단순히 화분에 꽃을 심는 일회성 체험에 그치지 않고, 수강생의 정서적 회복과 인지 능력 향상을 이끌어내는 3중 공공 연계 파이프라인을 가동해야 합니다.</p>
-<blockquote>
-<h4>💡 원예 테라피 센터 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[시니어 대상 피보팅: 5060/7080 &#39;인지 건강 &amp; 우울증 예방 실버 원예 클래스&#39;]</strong>  <ul>
-<li>치매 예방과 고독사 방지를 위해 흙의 촉감, 꽃의 향기, 식물 가꾸기를 결합한 오감 자극형 실버 테라피 프로그램을 설계하고 지역 주간보호센터에 제안하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[아동·청소년 피보팅: 학교 연계 &#39;위클래스(Wee Class) 생태 미술 힐링 강좌&#39;]</strong>  <ul>
-<li>학업 스트레스와 정서적 불안을 겪는 아동·청소년을 위해 토분 꾸미기, 테라리움 생태계 조성, 필사 식물 일기 쓰기가 결합된 학교 방과 후 및 힐링 강좌를 가동하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[공공 연계 피보팅: 지자체 문화·복지 공모 &#39;바우처 연계형 교육 사업&#39;]</strong>  <ul>
-<li>보건복지부 및 지자체의 &#39;지역사회서비스 투자사업(바우처)&#39; 제공기관으로 공식 등록하여, 대상자들에게 정부 지원금 기반의 원예 치유 서비스를 정기 제공하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [프로그램 설계 &amp; 커리큘럼 프로토콜] 정서 안정 원예 치료 커리큘럼 구성과 공공기관 보조금 정산 관리 루틴</h2>
-<p>공공기관과 지자체의 투자를 이끌어내기 위해서는 검증된 치료 평가지표와 깔끔한 보조금 행정 정산 능력을 갖추어야 합니다.</p>
-<blockquote>
-<h4>⚙️ 테라피 커리큘럼 &amp; 공공 행정 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[원예치료사 자격 자산화 및 사전·사후 정서 척도 평가지표 도입]</strong>  <ul>
-<li>원예치료사(원예심리상담사) 자격을 확보하고, 수강생의 우울감·불안도 지수를 수업 전후로 측정하는 데이터 시트를 제안서에 첨부하여 효과성을 입증하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[대상자별 맞춤형 &#39;DIY 치유 가드닝 힐링 키트&#39; 패키지 개발]</strong>  <ul>
-<li>거동이 불편한 어르신이나 가정 방문 학습용으로 사용할 수 있는 식물, 토분, 흙, 스쿠프, 안내서가 일체화된 가드닝 힐링 키트를 자체 제작해 추가 매출을 올려야 합니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[공공기관 제출용 e나라도움 및 지방보조금관리시스템 정산 행정 완비]</strong>  <ul>
-<li>보조금 집행 품의서, 카드 영수증, 출석부, 사진 증빙 바인더를 완벽하게 정돈하여 지자체 담당 공무원과의 지속 가능한 신뢰 관계를 유지하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 원예 치유 센터를 구축하며 깨달은 원예 치료 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 원예 테라피 센터 피보팅 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;화분을 파는 화원은 손님의 주머니 사정에 울고 웃지만, 마음을 고치는 치유 센터는 국가 복지 예산을 사용한다&quot;</strong><br>➔ 개인 소매의 한계를 넘어서려면 지자체 복지과, 교육청, 치매안심센터라는 든든한 B2G 공공 시장으로 진입해야 합니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;원예 치료의 본질은 근사한 작품을 만드는 것이 아니라, 흙을 만지며 자신의 가치를 되찾게 돕는 것이다&quot;</strong><br>➔ 어르신과 아이들이 식물 생명을 보살피며 얻는 정서적 효능감을 부각시킬 때 제안서 승인율이 100%에 수렴합니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;공공기관 담당자는 서류 정산이 깔끔하고 결과 보고서를 제출해 주는 기관과 평생 일한다&quot;</strong><br>➔ 수업 퀄리티는 기본이며, 사진 증빙과 정산 바인더를 정갈하게 편제해 제출하는 행정력이 장기 계약을 보장합니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 낡은 원예 상점을 전문 원예 테라피 &amp; 치유 센터로 탈바꿈시키기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>단순 소품 판매 구조를 버리고 시니어·아동 원예 치료 및 치유 센터로 피보팅</strong><br>매장을 오감 자극 가드닝 스튜디오로 리모델링하여 정서 안정 프로그램을 도입하세요.</li>
-<li><strong>지자체 지역사회서비스 투자사업(바우처) 제공기관 등록 및 복지관 연계</strong><br>정부 복지 예산과 연계된 정기 강좌 수주로 경기를 타지 않는 고정 매출 구조를 확립하세요.</li>
-<li><strong>자체 치유 가드닝 키트 개발 및 데이터 기반 사전·사후 정서 평가지표 도입</strong><br>효과성이 입증된 치료 데이터와 가드닝 키트로 공공기관 및 교육청 공모 사업을 사수하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[녹색 물결은 영원히 흐른다 1권 1편] [동네 꽃집의 공간화] &quot;반짝 특수에서 365일 체류형 쉼터로: 졸업식·기념일 특수에만 매달리던 동네 꽃집의 변신: 플라워 카페 &amp; 식물 취향 큐레이션 라운지로의 도약&quot;</strong><br>➔ <a href="https://rework5060.com/green-wave-part1">플라워 카페 피보팅, 프리저브드 갤러리, 오피스 정기 구독</a></li>
-<li><strong>[녹색 물결은 영원히 흐른다 1권 2편] [반려식물 클리닉 &amp; 메디컬 숍] &quot;시들어가는 반려식물의 응급실: 판매하고 끝이던 화훼 숍의 진화: 식물 병원(Plant Hospital) &amp; 홈가드닝 메디컬 케어 서비스로의 루트 개척&quot;</strong><br>➔ <a href="https://rework5060.com/green-wave-part2">식물 응급 클리닉, 방문 가드닝 홈케어, 희귀종 조직배양 옥션</a></li>
-<li><strong>[녹색 물결은 영원히 흐른다 1권 3편] [플랜테리어 B2B 전문 컨설팅] &quot;소매 소품 판매에서 대형 공간 디렉팅으로: 개인 손님 의존 탈피: 오피스·상업 공간 전문 플랜테리어 컨설팅 &amp; 조경 디자인 스튜디오로의 전환&quot;</strong><br>➔ <a href="https://rework5060.com/green-wave-part3">3D 보태니컬 조경 설계, 정기 식물 수목 렌탈, 그린 오피스 턴키</a></li>
-<li><strong>[녹색 물결은 영원히 흐른다 1권 4편] [원예 테라피 &amp; 시니어·아동 힐링 센터] &quot;삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장&quot;</strong><br>➔ 실버 원예 테라피, 생태 미술 힐링 강좌, 공공기관 바우처 수주</li>
-<li><strong>[녹색 물결은 영원히 흐른다 1권 5편] [식물 굿즈 PB 개발 &amp; 온라인 라이브 커머스] &quot;오프라인 매장의 한계를 부수는 디지털 확장: 동네 꽃집 사장의 브랜드화: 자체 브랜드(PB) 가드닝 용품 개발 &amp; 라이브 커머스 판매 루트 개척&quot;</strong><br>➔ <a href="https://rework5060.com/green-wave-part5">PB 가드닝 용품 기획, 희귀 식물 라이브 커머스, 온라인 집사 커뮤니티</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 원예 치료 관련 전문 자격증이 없는 일반 화훼 상점 업주도 지자체나 복지관의 원예 테라피 사업에 응모하여 수주할 수 있나요?</strong><br>A1. <strong>&#39;전문 원예치료사 강사 계약 파트너십 및 점주의 원예심리상담사 자격 취득&#39;</strong>으로 완벽히 해결할 수 있습니다. 대표자가 직접 가르치지 않더라도 자격증을 소유한 원예치료사를 수당제로 채용하여 수업을 위탁 진행하고, 매장은 시설 제공기관으로 참여하는 협업 모델을 구축하면 공공기관 제안서 통과가 가능합니다.</p>
-<p><strong>Q2. 지자체나 초등학교에 제출할 원예 테라피 제안서를 작성할 때 채택률을 획기적으로 높이는 핵심 작성 팁은 무엇인가요?</strong><br>A2. <strong>&#39;구체적인 차시별 커리큘럼 시안, 식물 인지 자극 수치 및 회당 완성품 사진 증빙 포함&#39;</strong>이 핵심입니다. 단순히 &quot;꽃을 심습니다&quot;가 아닌, &quot;1차시: 토분 페인팅을 통한 소근육 자극, 2차시: 허브 향기 체험을 통한 우울감 완화&quot;처럼 회차별 정서적 목표를 명확히 제시하고, 완품 사진과 정산 인프라를 포함하면 채택률이 비약적으로 상승합니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/green-wave-part4#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "플랜트 비즈니스",
-          "item": "https://rework5060.com/plant-business.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 & 시니어·아동 힐링 센터]",
-          "item": "https://rework5060.com/green-wave-part4"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[녹색 물결은 영원히 흐른다] 시리즈 1. ④ [원예 테라피 & 시니어·아동 힐링 센터] \"삭막한 도심 속 초록빛 치유의 기술: 단순 원예 소품 상점을 넘어: 지자체·복지관 연계 원예 테라피(Horticultural Therapy) 전문 센터로의 확장\"",
-      "image": [
-        "https://rework5060.com/images/uploads/green-wave-part4.jpg"
-      ],
-      "datePublished": "2027-07-07T12:00:00+09:00",
-      "dateModified": "2027-07-07T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/uploads/logo.png"
-        }
-      },
-      "description": "단순 상점을 넘어 공공 복지 사업을 수주하는 피보팅 지침서. 시니어 인지 케어 원예 치료, 아동·청소년 힐링 클래스 및 지자체 바우처 연계 전략."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

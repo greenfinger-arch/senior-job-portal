@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] &quot;활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="대한민국 장애인 복지 사업 창업을 준비하는 경영자를 위한 실전 인프라 설계 가이드입니다. 장애인 활동지원기관, 발달장애인 주간활동센터, 직업재활시설 보호작업장, 공동생활가정(그룹홈) 등 4대 핵심 사업 영역별 수익 구조, 법정 인력 기준, 초기 투자 비용 및 무장애(Barrier-Free) 인프라 설계 SOP를 해부합니다.">
@@ -175,543 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] \"활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드\"","description":"대한민국 장애인 복지 사업 창업을 준비하는 경영자를 위한 실전 인프라 설계 가이드입니다. 장애인 활동지원기관, 발달장애인 주간활동센터, 직업재활시설 보호작업장, 공동생활가정(그룹홈) 등 4대 핵심 사업 영역별 수익 구조, 법정 인력 기준, 초기 투자 비용 및 무장애(Barrier-Free) 인프라 설계 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/disability-welfare-master-class-part1.jpg"],"datePublished":"2027-06-22","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/disability-welfare-master-class-part1#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] \"활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드\"","item":"https://rework5060.com/disability-welfare-master-class-part1"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] &quot;활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-06-22</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 38분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/disability-welfare-master-class-part1.jpg" class="article-thumb" alt="[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] &quot;활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;장애인 복지 사업 성공의 첫걸음은 자본금 규모와 센터장의 경영 철학에 맞는 최적의 업종 선택에 있다&quot;</a></li>
-<li><a href="#business-types">[4대 핵심 영역 해부] 활동지원기관부터 그룹홈까지: 영역별 수익 구조, 바우처 지원 방식 및 초기 투자 비용 비교 분석</a></li>
-<li><a href="#infrastructure-sop">[인프라 설계 SOP] 무장애(Barrier-Free) 유니버설 디자인 인테리어 및 법정 면적·시설 기준 구축 전략</a></li>
-<li><a href="#staffing-protocol">[법정 인력 배치 매트릭스] 시설장, 사회복지사, 직업훈련교사 의무 채용 요건 및 인력 구성 프로토콜</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 장애인 복지 시설 설립 현장을 컨설팅하며 깨달은 인프라 설계의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 최적의 업종 선정 및 규격에 맞는 시설 인프라 완공을 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;장애인 복지 사업 성공의 첫걸음은 자본금 규모와 센터장의 경영 철학에 맞는 최적의 업종 선택에 있다&quot;</h2>
-<p>&quot;대한민국 장애인 복지 사업에 뜻을 품고 시설 창업을 준비하고 계십니까? 하지만 막상 지자체 지정 기준과 보건복지부 지침을 살펴보면 활동지원기관, 주간활동센터, 보호작업장, 그룹홈 등 종류가 너무 다양해 어디서부터 손을 대야 할지 막막하시지 않습니까?&quot;<br>&quot;초기 자본금과 보유하고 있는 사회복지 인력, 그리고 지역 사회의 복지 수요를 정확히 분석하여 우리 센터에 가장 적합한 업종을 선택하고 법정 기준에 완벽히 부합하는 인프라를 설계하는 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 국내 복지 시설 설립 및 운영 현장에서 수백 곳의 장애인 거주시설과 이용시설을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;장애인 복지 사업의 성패는 인허가 신청 전 단계인 사업 영역 선택과 법정 면적·유니버설 디자인 인프라 설계에서 결정되며, 자금력과 운영 모델 간의 미스매치를 사전에 차단할 때 비로소 시행착오 없는 안정적 개소가 가능하다&#39;</strong>는 사실입니다.</p>
-<p>이번 [대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] 제1부에서는 장애인 복지 사업의 4대 핵심 축을 완벽히 비교 분석하고, 최적의 업종 선택과 무장애(Barrier-Free) 인프라를 설계하는 실전 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="business-types"></a>2. [4대 핵심 영역 해부] 활동지원기관부터 그룹홈까지: 영역별 수익 구조, 바우처 지원 방식 및 초기 투자 비용 비교 분석</h2>
-<p>대한민국 장애인 복지 사업의 4대 주요 영역은 정부 지원금(바우처) 구조와 시설 인프라 요구 조건에서 큰 차이를 보입니다. 경영자의 자본 규모와 운영 역량에 맞는 업종을 선택해야 합니다.</p>
-<blockquote>
-<h4>🏆 장애인 복지 사업 4대 핵심 영역 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">① 장애인 활동지원기관</th>
-<th align="left">② 발달장애인 주간/방과후센터</th>
-<th align="left">③ 장애인 직업재활시설(보호작업장)</th>
-<th align="left">④ 장애인 공동생활가정(그룹홈)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>주요 서비스</strong></td>
-<td align="left">신체활동, 가사, 이동지원 바우처</td>
-<td align="left">낮 시간 돌봄, 자립생활 프로그램</td>
-<td align="left">임가공 작업, 직업 훈련 및 생산</td>
-<td align="left">지역사회 내 소규모 가정형 거주</td>
-</tr>
-<tr>
-<td align="left"><strong>초기 투자비</strong></td>
-<td align="left"><strong>소 (사무실 위주로 비교적 소액)</strong></td>
-<td align="left"><strong>중 (전용 면적 및 프로그램실 필요)</strong></td>
-<td align="left"><strong>고 (작업장 장비 및 넓은 부지 필요)</strong></td>
-<td align="left"><strong>중·고 (주택 매입 또는 임차 필요)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 구조</strong></td>
-<td align="left">사회서비스 전자바우처 시간당 수가</td>
-<td align="left">보건복지부/지자체 바우처 및 보조금</td>
-<td align="left">정부 보조금 + 제품 판매/임가공 수익</td>
-<td align="left">입소자 수급비 + 지자체 운영 보조금</td>
-</tr>
-<tr>
-<td align="left"><strong>핵심 운영 과제</strong></td>
-<td align="left">활동지원사 구인 및 노무 관리</td>
-<td align="left">프로그램 전문성 및 보호자 소통</td>
-<td align="left">작업 물량 확보 및 장애인 근로자 안전</td>
-<td align="left">24시간 거주 관리 및 안전사고 방지</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="infrastructure-sop"></a>3. [인프라 설계 SOP] 무장애(Barrier-Free) 유니버설 디자인 인테리어 및 법정 면적·시설 기준 구축 전략</h2>
-<p>장애인 복지 시설은 일반 건축물과 달리 지자체 현장 실사 시 법정 면적 기준과 장애인 편의시설(경사로, 승강기, 장애인 화장실) 설치 여부를 엄격하게 심사받습니다.</p>
-<blockquote>
-<h4>💡 장애인 복지 시설 인프라 설계 3대 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[건축물 용도 및 법정 면적 사전 검증]</strong>  <ul>
-<li>건축물대장상 용도가 &#39;제1·2종 근린생활시설&#39; 또는 &#39;노유자시설&#39;이어야 하며, 업종별 법정 전용 면적(예: 주간활동센터의 경우 정원 기준 제곱미터 산정)을 건축사무소와 계약 전 반드시 확인하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[무장애(Barrier-Free) 유니버설 디자인 인테리어 시공]</strong>  <ul>
-<li>주출입구 휠체어 경사로(기울기 1/12 이하), 복도 폭(1.2m 이상), 손잡이(핸드레일) 설치, 문턱 제거 및 미끄럼 방지 바닥재를 시공하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[장애인 전용 화장실 및 비상 안전 설비 완비]</strong>  <ul>
-<li>남·녀 구분 장애인용 대변기(활동공간 확보), 비상벨, 화재 연동 감지기, 스프링클러 또는 피난기구를 완비하여 소방 및 편의시설 사전 검증을 통과하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="staffing-protocol"></a>4. [법정 인력 배치 매트릭스] 시설장, 사회복지사, 직업훈련교사 의무 채용 요건 및 인력 구성 프로토콜</h2>
-<p>장애인 복지 시설 지정 신청 시 가장 중요한 심사 항목 중 하나는 정해진 법정 종사자 자격 기준과 정원 대 종사자 비율을 충족했는가입니다.</p>
-<blockquote>
-<h4>⚙️ 법정 인력 채용 &amp; 배치 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[시설장 및 사회복지사 자격 요건 검증]</strong>  <ul>
-<li>사회복지사 1급 또는 2급 자격증 소지자로서 장애인 복지 관련 실무 경력 요건(업종별 상이)을 충족하는 시설장을 선임하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[업종별 법정 종사자 배치 기준 준수]</strong>  <ul>
-<li>주간활동센터의 경우 이용자 대 종사자 비율(예: 1:3 또는 1:4 등 지자체 지침)에 맞춰 정규직 사회복지사 및 활동보조 인력을 필수 배치하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[인사 및 자격 서류 바인더 사전 편제]</strong>  <ul>
-<li>종사자 자격증 사본, 경력증명서, 채용 신체검사서, 성범죄 및 아동학대 전력 조회 동의서를 지자체 제출용 바인더로 정갈하게 편제하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 장애인 복지 시설 설립 현장을 컨설팅하며 깨달은 인프라 설계의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 장애인 복지 인프라 설계 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;임대차 계약을 체결하기 전에 반드시 해당 건물의 건축물 용도와 장애인 편의시설 설치 가능 여부를 지자체 주무관에게 사전 문의하라&quot;</strong><br>➔ 계약을 먼저 하고 인테리어를 마친 뒤 용도 변경 불가나 주차장 면수 부족으로 허가가 반려되는 경우가 비일비재합니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;장애인 복지 시설의 인테리어는 미적 감각보다 휠체어 동선과 안전사고 방지가 1순위다&quot;</strong><br>➔ 문턱 제거, 모서리 보호대, 화장실 회전 반경 등 이용자의 신체 특성을 고려한 유니버설 디자인이 현장 실사의 핵심입니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;초기 자본금 규모에 맞는 업종을 선택해야 개소 후 바우처 정산 전까지의 현금 흐름을 버틸 수 있다&quot;</strong><br>➔ 대규모 작업장이나 거주시설 무리한 진입보다, 소액으로 시작 가능한 활동지원기관이나 소규모 주간활동센터부터 내실을 다지는 것이 안전합니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 최적의 업종 선정 및 규격에 맞는 시설 인프라 완공을 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>보유 자본금, 인력 역량, 지역 복지 수요에 부합하는 최적의 장애인 복지 업종 확정</strong><br>활동지원, 주간활동, 보호작업장, 그룹홈 중 우리 센터가 가장 잘 수행할 수 있는 전문 영역을 선택하세요.</li>
-<li><strong>건축물 용도 검토 및 무장애(Barrier-Free) 유니버설 디자인 인테리어 시공</strong><br>법정 면적, 경사로, 장애인 화장실 규격을 엄수하여 지자체 현장 실사를 단번에 통과하세요.</li>
-<li><strong>법정 의무 채용 인력(시설장·사회복지사) 선임 및 인사 서류 바인더 완비</strong><br>자격 요건을 완벽히 충족하는 종사자를 배치하고 지정 신청 서류를 정갈하게 세팅하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[장애인 복지 사업 마스터 1권 1편] [사업 영역별 인프라 설계 SOP] &quot;활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드&quot;</strong><br>➔ 4대 복지 사업 비교, 무장애 인프라 설계, 법정 인력 배치</li>
-<li><strong>[장애인 복지 사업 마스터 1권 2편] [설립 인허가 및 지정 심사 돌파 프로토콜] &quot;지자체 서류 심사 한 번에 통과하기: 사업계획서 작성법부터 장애인복지과 주무관 대면 심사 및 현장 실사 완벽 대비 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/disability-welfare-master-class-part2">사업계획서 작성, 주무관 대면 소통, 현장 실사 체크리스트</a></li>
-<li><strong>[장애인 복지 사업 마스터 1권 3편] [활동지원사 및 종사자 노무 리스크 제로화 관리 SOP] &quot;구인난 극복과 노동청 진정 방지: 장애인 복지 시설 전용 표준 근로계약서 세팅, 바우처 시급 산정 및 장기근속 유도 노무 매뉴얼&quot;</strong><br>➔ <a href="https://rework5060.com/disability-welfare-master-class-part3">바우처 시급제 노무, 부정수급 방지 교육, 장기근속 인센티브</a></li>
-<li><strong>[장애인 복지 사업 마스터 1권 4편] [사회보장정보원 전자바우처 정산 및 투명 재무 구조 설계] &quot;바우처 청구 오류 및 환수 100% 방어: 사회보장정보원 시스템 결제 정산 실무와 세무·회계 투명성 확보 전략&quot;</strong><br>➔ <a href="https://rework5060.com/disability-welfare-master-class-part4">전자바우처 정산, 보조금 분리 회계, 비상 예치금 적립</a></li>
-<li><strong>[장애인 복지 사업 마스터 1권 5편] [지자체 지도점검 및 보건복지부 평가 완벽 대응 협업 노하우] &quot;공공기관 파트너십의 기술: 지자체 정기 지도점검 수검 노하우와 장애인복지과 주무관과의 투명하고 지속 가능한 협업 관계 구축&quot;</strong><br>➔ <a href="https://rework5060.com/disability-welfare-master-class-part5">지도점검 바인더 편제, 주무관 소통 프로세스, 지역 네트워크 구축</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 장애인 복지 시설을 창업할 때 비영리 법인 설립이 반드시 필요한가요, 아니면 개인 사업자로도 지정이 가능한가요?</strong><br>A1. <strong>&#39;업종별 법정 지정 기준에 따라 개인 사업자 또는 비영리 법인 설립 여부가 결정&#39;</strong>됩니다. 장애인 활동지원기관이나 주간활동센터 등은 지자체 지침에 따라 개인 사업자 명의로도 지정 신청이 가능한 경우가 많으나, 장애인 직업재활시설(보호작업장)이나 장애인 거주시설(그룹홈) 등은 법인 명의(사회복지법인 또는 비영리 사단·재단법인) 설립을 필수로 요구하는 경우가 대부분이므로 관할 지자체 장애인복지과에 사전 확인이 필수입니다.</p>
-<p><strong>Q2. 상가를 임차하여 발달장애인 주간활동센터를 개소하려 할 때 지자체 현장 실사에서 가장 자주 지적받고 반려되는 인프라 요인은 무엇인가요?</strong><br>A2. <strong>&#39;장애인 전용 화장실의 법정 면적 미달 및 주출입구 휠체어 경사로 설치 불가&#39;</strong>가 가장 흔한 지적 사항입니다. 기존 상가 건물의 화장실이 남녀 공용이거나 휠체어가 회전할 수 없는 협소한 구조일 경우 대수선 허가가 필요하며, 건물 주출입구에 단차가 있어 경사로를 설치할 공간이 나오지 않으면 인허가가 반려되므로 임차 계약 전 건축사 검토가 반드시 선행되어야 합니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/disability-welfare-master-class-part1#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP]",
-          "item": "https://rework5060.com/disability-welfare-master-class-part1"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[대한민국 장애인 복지 사업 창업 및 운영 마스터 클래스] ① [사업 영역별 인프라 설계 SOP] \"활동지원기관·발달장애인 주간활동센터·보호작업장·주거시설 중 우리 센터에 맞는 최적의 업종 선택 및 인프라 설계 가이드\"",
-      "image": [
-        "https://rework5060.com/images/uploads/disability-welfare-master-class-part1.jpg"
-      ],
-      "datePublished": "2027-06-22T12:00:00+09:00",
-      "dateModified": "2027-06-22T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "대한민국 장애인 복지 사업 창업 지침서. 활동지원기관, 주간활동센터, 보호작업장, 그룹홈 4대 업종 비교, 무장애(Barrier-Free) 유니버설 디자인 인프라 설계 및 법정 인력 배치."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

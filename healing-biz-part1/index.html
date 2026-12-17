@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[인생 창업 &amp; 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 &amp; 턴테이블 미디어 라운지] &quot;소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지 창업&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="단순한 일자리, 돈벌이를 넘어 창업자의 삶과 고객의 마음을 치유하는 인생 창업 10선 1부 가이드입니다. 자극적인 디지털 음원에서 벗어나 프라이빗 LP 청음실, 하이엔드 클래식 오디오 라운지, 웰니스 음원 큐레이션으로 지속 가능한 치유 비즈니스를 세우는 실전 SOP를 해부합니다.">
@@ -175,533 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[인생 창업 & 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 & 턴테이블 미디어 라운지] \"소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 & 클래식 오디오 라운지 창업\"","description":"단순한 일자리, 돈벌이를 넘어 창업자의 삶과 고객의 마음을 치유하는 인생 창업 10선 1부 가이드입니다. 자극적인 디지털 음원에서 벗어나 프라이빗 LP 청음실, 하이엔드 클래식 오디오 라운지, 웰니스 음원 큐레이션으로 지속 가능한 치유 비즈니스를 세우는 실전 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/healing-biz-part1.jpg"],"datePublished":"2027-07-09","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/healing-biz-part1#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/healing-biz.html"},{"@type":"ListItem","position":3,"name":"[인생 창업 & 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 & 턴테이블 미디어 라운지] \"소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 & 클래식 오디오 라운지 창업\"","item":"https://rework5060.com/healing-biz-part1"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[인생 창업 &amp; 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 &amp; 턴테이블 미디어 라운지] &quot;소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지 창업&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-07-09</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 42분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/healing-biz-part1.jpg" class="article-thumb" alt="[인생 창업 &amp; 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 &amp; 턴테이블 미디어 라운지] &quot;소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지 창업&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;디지털 스트리밍의 파도 속에서 왜 사람들은 묵직한 LP판의 바늘 소리와 하이파이 스피커의 울림에 마음을 맡기는가&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 번아웃된 대기업 직장인에서 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지로 내면의 평온과 안정적 수익을 얻은 A 소리 라운지</a></li>
-<li><a href="#pivoting-sop">[공간 &amp; 서비스 3대 전략] 프라이빗 청음 부스(낮)·하이엔드 오디오 라운지(저녁)·아날로그 청음 커뮤니티(주말) 3중 수익 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[아날로그 음원 큐레이션 &amp; 웰니스 프로토콜] 희귀 LP/카세트 라이브러리 구축과 고마진 웰니스 음료 패키지 세팅 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 힐링 공간 창업을 컨설팅하며 깨달은 소리 치유 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 나만의 아날로그 청음실을 성공적으로 오픈하기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;디지털 스트리밍의 파도 속에서 왜 사람들은 묵직한 LP판의 바늘 소리와 하이파이 스피커의 울림에 마음을 맡기는가&quot;</h2>
-<p>&quot;매일같이 반복되는 매출 출혈 경쟁과 자극적인 무한 노동에 지쳐, 창업자 스스로의 삶도 피폐해지고 손님들과의 관계도 소모적으로 느껴지지 않으십니까?&quot;<br>&quot;스마트폰 숏폼과 이어폰 노이즈 캔슬링 속에 갇혀 살아가던 현대인들이 온전히 자신만의 고요를 찾고, 턴테이블 바늘이 LP판의 미세한 홈을 긁으며 내는 묵직한 질감의 소리에 마음을 쓸어내리는 &#39;아날로그 청음실&#39; 창업의 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 소상공인의 인생 2막 창업과 웰니스 공간 비즈니스를 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;참된 인생 창업은 단순한 재화의 판매가 아니라, 창업자 자신의 취향과 삶의 고요함이 고객의 상처받은 감정과 정서적으로 깊이 교감하는 치유 경험을 파는 데 있다&#39;</strong>는 사실입니다.</p>
-<p>이번 [인생 창업 &amp; 힐링 비즈니스 10선] 시리즈 제1부에서는 디지털 피로감을 씻어내고 온전한 소리의 온기를 전하며 창업자와 방문객 모두의 삶을 이롭게 만드는 아날로그 LP 청음실 &amp; 오디오 라운지의 실전 창업 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 번아웃된 대기업 직장인에서 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지로 내면의 평온과 안정적 수익을 얻은 A 소리 라운지</h2>
-<p>20년간 대기업 마케터로 일하다 극심한 번아웃과 건강 악화로 퇴직한 후, 자신이 평생 모아온 희귀 LP 레코드판과 클래식 진공관 앰프를 기반으로 도심 외곽에 100% 예약제 &#39;프라이빗 LP 청음실&#39;을 오픈해 창업자 본인의 마음을 치유함과 동시에 월 고정 매출 1,500만 원 이상을 달성한 A 소리 라운지의 실제 사례입니다.</p>
-<blockquote>
-<h4>🏆 일반 카페 대 아날로그 청음실 인생 창업 전후 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">일반 저단가 음료 카페 (경쟁 과열)</th>
-<th align="left">마스터 인생 창업 솔루션 (A 소리 라운지 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>비즈니스 본질</strong></td>
-<td align="left">저단가 음료 판매 및 자리 회전율 경쟁</td>
-<td align="left"><strong>오롯한 소리의 몰입 공간 대여 &amp; 정서적 리셋 치유</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>작업 환경</strong></td>
-<td align="left">소음, 대량 조리 노동, 창업자 피로 누적</td>
-<td align="left"><strong>정숙하고 고요한 우드 스페이스, 창업자 정서적 안정</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 구조</strong></td>
-<td align="left">회전율 의존 저단가 (객단가 4,000원)</td>
-<td align="left"><strong>시간당 2~3만 원 예약 대관료 + 프리미엄 웰니스 차</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [공간 &amp; 서비스 3대 전략] 프라이빗 청음 부스(낮)·하이엔드 오디오 라운지(저녁)·아날로그 청음 커뮤니티(주말) 3중 수익 파이프라인 SOP</h2>
-<p>소음이 차단된 방음 구조와 하이파이 음향 시스템을 기반으로, 방문객이 타인의 시선에서 벗어나 오롯이 음악에 몰입할 수 있는 3중 공간 파이프라인을 구축해야 합니다.</p>
-<blockquote>
-<h4>💡 아날로그 청음실 창업 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[낮 시간대: 100% 사전 예약제 &#39;1인/커플 독립형 프라이빗 LP 청음 부스&#39;]</strong>  <ul>
-<li>외부 소음이 차단된 독립된 청음 룸에 턴테이블과 프리미엄 헤드폰, 편안한 리클라이너 소파를 배치하여 시간제 대관료 수입을 창출하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[저녁 시간대: 대형 진공관 앰프 중심 &#39;하이파이 아날로그 오디오 라운지&#39;]</strong>  <ul>
-<li>저녁 시간에는 빈티지 대형 스피커(알텍, 탄노이 등)를 가동하여 공용 공간 전체에 풍부한 울림을 제공하고, 무기질 웰니스 허브티와 함께 깊은 휴식을 선물하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[주말 시간대: 취향 깊은 사람들의 모임 &#39;아날로그 음악 감상 &amp; LP 청음회&#39;]</strong>  <ul>
-<li>매주 주말 오전이나 야간을 활용해 특정 아티스트나 장르(재즈, 클래식, 7080 가요)의 음반 서사를 나누는 유료 멤버십 청음회를 운영하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [아날로그 음원 큐레이션 &amp; 웰니스 프로토콜] 희귀 LP/카세트 라이브러리 구축과 고마진 웰니스 음료 패키지 세팅 루틴</h2>
-<p>창업자의 취향이 반영된 음반 큐레이션과 마음의 긴장을 풀어주는 웰니스 음료를 결합하여 높은 만족도와 객단가를 사수해야 합니다.</p>
-<blockquote>
-<h4>⚙️ 음원 아카이브 &amp; 웰니스 음료 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[테마별 LP/카세트테이프 라이브러리 및 QR 서사 카드 세팅]</strong>  <ul>
-<li>&#39;지친 하루 끝에 들어보면 좋은 재즈&#39;, &#39;마음이 정돈되는 클래식 소나타&#39; 등 테마별로 음반을 분류하고, 음반마다 아티스트의 이야기가 담긴 카드를 비치하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[청음 전 체온을 올려주는 &#39;수제 블렌딩 허브티 &amp; 아로마 오일 패키지&#39;]</strong>  <ul>
-<li>커피 대신 긴장을 완화해 주는 카모마일·라벤더 기반의 수제 허브차와 한 방울의 천연 아로마 오일을 함께 제공하여 오감 치유를 완성하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[턴테이블 매뉴얼 가이드 및 1:1 아날로그 도슨트 서비스]</strong>  <ul>
-<li>LP판을 만지고 턴테이블 바늘을 올리는 법을 생소해하는 MZ 손님들에게 친절한 도슨트 안내를 제공하여 감성적 교감을 나누세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 힐링 공간 창업을 컨설팅하며 깨달은 소리 치유 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 아날로그 청음실 창업 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;공간을 파는 것이 아니라 손님이 잊고 살았던 &#39;자기 자신과의 조용한 대화 시간&#39;을 파는 것이다&quot;</strong><br>➔ 시끄러운 음악과 대화 소리로 가득한 일반 카페와 달리, 적막 속에서 울려 퍼지는 아날로그 소리의 기적을 선물하세요.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;창업자 자신이 그 공간을 사랑하고 소리 속에서 행복해야 방문하는 손님도 치유받는다&quot;</strong><br>➔ 돈만 보고 덤비는 창업은 금방 지칩니다. 내가 사랑하는 음악과 음반을 정갈하게 가꾸는 삶의 기쁨이 최우선이어야 합니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;예약제를 통해 손님 수를 제한할 때 비로소 하이엔드 공간의 품격과 고마진이 완성된다&quot;</strong><br>➔ 손님을 많이 받아 복잡해지는 순간 힐링의 가치는 사라집니다. 소수 정예 예약제로 공간의 희소성을 사수하세요.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 나만의 아날로그 청음실을 성공적으로 오픈하기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>저단가 음료 소매업의 틀을 깨고 100% 예약제 프라이빗 청음 스페이스로 창업</strong><br>창업자의 노동 강도를 대폭 낮추고 고단가 예약 대관 시스템으로 고정 순수익을 세우세요.</li>
-<li><strong>주간 1인 청음 룸·야간 하이파이 라운지·주말 멤버십 청음회 3중 구조 세팅</strong><br>공간 가동률을 극대화하고 취향이 같은 단골 팬덤 커뮤니티를 육성하세요.</li>
-<li><strong>아날로그 음반 서사 큐레이션과 마음을 안정시키는 웰니스 음료 패키지 결합</strong><br>오감 만족 치유 경험을 완성하여 재방문율과 브랜드 가치를 극대화하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 1편] [아날로그 청음실 &amp; 턴테이블 미디어 라운지] &quot;소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 &amp; 클래식 오디오 라운지 창업&quot;</strong><br>➔ 프라이빗 LP 청음실, 진공관 오디오 라운지, 아날로그 도슨트</li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 2편] [도심 속 명상 &amp; 티 테라피 라운지] &quot;복잡한 번뇌를 비우는 한 잔의 차: 차(Tea)와 호흡이 만드는 고요의 성지: 1:1 맞춤형 웰니스 티 테라피 &amp; 싱잉볼 명상원 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part2">맞춤 티 블렌딩, 싱잉볼 사운드 배스, 마인드풀니스 라운지</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 3편] [목공 &amp; 가죽 아날로그 손수(手) 공방] &quot;손끝의 몰입이 가져오는 정신적 치유: 나무 향과 가죽 질감에 몰입하는 시간: 나만의 속도로 가꾸는 아날로그 힐링 공방 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part3">몰입형 공예 클래스, 프라이빗 공방 대여, 수제 굿즈 D2C</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 4편] [독립서점 &amp; 밤의 필사 라이브러리] &quot;문장 속에서 나를 만나는 조용한 밤: 텍스트가 주는 단단한 위로: 취향 큐레이션 독립서점 &amp; 필사·심야 독서 스튜디오 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part4">인생 문장 큐레이션, 유료 필사 북클럽, 심야 독서 서재</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 5편] [시골 한옥 스테이 &amp; 리트릿 공간] &quot;도심을 벗어난 완전한 휴식과 재충전: 툇마루에 앉아 바람 소리를 듣는 시간: 시골 한옥 촌집 개조 힐링 리트릿 스테이 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part5">한옥 독채 리트릿, 디지털 디톡스, 장기 체류 웰니스 프로그램</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 6편] [수제 천연 향수 &amp; 아로마테라피 스튜디오] &quot;후각으로 기억하는 마음의 안식처: 감정을 어루만지는 나만의 향기: 맞춤형 천연 조향 &amp; 아로마 감정 치유 스튜디오 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part6">천연 에센셜 오일, 감정 진단 조향, 맞춤 디퓨저 굿즈</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 7편] [자연주의 세라믹 &amp; 도예 힐링 스튜디오] &quot;흙을 만지며 빚어내는 삶의 균형: 흙의 따스함으로 마음의 상처를 매만지다: 자연주의 세라믹 도예 &amp; 흙 테라피 공방 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part7">도예 흙 테라피, 나만의 식기 제작, 소모임 프라이빗 대관</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 8편] [원예 치유 &amp; 치유 농장(Care Farming)] &quot;씨앗을 심고 기다리는 삶의 지혜: 초록빛 생명이 전하는 정직한 위로: 도심형 치유 가든 &amp; 농촌 체험 케어 팜 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part8">치유 가드닝 클래스, 텃밭 구좌 분양, 공공 치유 농업 수주</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 9편] [슬로 푸드 &amp; 마이크로 비건 브런치 키친] &quot;내 몸과 지구를 살리는 정갈한 한 끼: 몸의 독소를 빼고 마음을 채우는 음식: 슬로 푸드 &amp; 힐링 비건 브런치 테이블 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part9">제철 힐링 코스, 수제 발효 식품, 쿠킹 클래스 대관</a></li>
-<li><strong>[인생 창업 &amp; 힐링 비즈니스 10선 10편] [컬러 아트 &amp; 미술 치료 힐링 아틀리에] &quot;붓 끝으로 털어놓는 내면의 고백: 그림을 그리며 나를 치유하다: 컬러 테라피 &amp; 누구나 작가가 되는 감성 미술 아틀리에 창업&quot;</strong><br>➔ <a href="https://rework5060.com/healing-biz-part10">컬러 테라피 미술, 감성 아크릴 페인팅, 개인 작품 전시</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 음향 전문 지식이나 비싼 명품 오디오 시스템(수천만 원대)이 없어도 아날로그 LP 청음실을 소자본으로 성공적으로 창업할 수 있나요?</strong><br>A1. <strong>&#39;초고가 장비보다 중요한 것은 매장의 정갈한 방음 인테리어와 음반 큐레이션의 깊이&#39;</strong>입니다. 수천만 원대 빈티지 오디오 대신 입문용 하이파이 턴테이블과 가성비 뛰어난 진공관 앰프, 그리고 성능 좋은 보급형 입체 헤드폰을 조합하여 시작하더라도, 매장의 차분한 우드 분위기와 따뜻한 웰니스 차 큐레이션이 갖춰진다면 충분히 손님들에게 깊은 만족감을 선사할 수 있습니다.</p>
-<p><strong>Q2. 오래된 LP 판이나 카세트테이프의 잦은 튀김, 기스, 재생 기기 고장 문제와 관리 부담은 어떻게 해결해야 하나요?</strong><br>A2. <strong>&#39;음반 세척기 도입 및 초보자용 전동 턴테이블 세팅&#39;</strong>으로 해결할 수 있습니다. 손님들이 수동 톤암 조작 미숙으로 바늘을 부러뜨리지 않도록 자동 턴테이블 시스템을 세팅하고, 매일 저녁 초음파 LP 세척기로 먼지를 정돈하는 케어 루틴을 정례화하면 음반 및 기기 손상 리스크를 최소화할 수 있습니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/healing-biz-part1#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "인생 창업",
-          "item": "https://rework5060.com/healing-biz.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[인생 창업 & 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 & 턴테이블 미디어 라운지]",
-          "item": "https://rework5060.com/healing-biz-part1"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[인생 창업 & 힐링 비즈니스 10선] 시리즈 1. ① [아날로그 청음실 & 턴테이블 미디어 라운지] \"소리의 온기가 주는 일상의 리셋: 음악으로 마음을 쓸어내리는 시간: 프라이빗 LP 청음실 & 클래식 오디오 라운지 창업\"",
-      "image": [
-        "https://rework5060.com/images/uploads/healing-biz-part1.jpg"
-      ],
-      "datePublished": "2027-07-09T12:00:00+09:00",
-      "dateModified": "2027-07-09T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/uploads/logo.png"
-        }
-      },
-      "description": "단순한 돈벌이를 넘어 마음을 치유하는 인생 창업 1부 지침서. 프라이빗 LP 청음실, 진공관 하이파이 오디오 라운지 및 웰니스 차 큐레이션 구축."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

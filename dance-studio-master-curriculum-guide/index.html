@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 &amp; 연령별 맞춤 시퀀스 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 무용 해부학 커리큘럼 지침서입니다. 고관절 턴아웃(Turn-out)의 무릎·발목 안전성 원리, 연령별 맞춤 시퀀스, 금기 동작 및 3대 메디컬 티칭 노하우를 해부합니다.">
@@ -175,527 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 & 연령별 맞춤 시퀀스","description":"체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 무용 해부학 커리큘럼 지침서입니다. 고관절 턴아웃(Turn-out)의 무릎·발목 안전성 원리, 연령별 맞춤 시퀀스, 금기 동작 및 3대 메디컬 티칭 노하우를 해부합니다.","image":["https://rework5060.com/images/uploads/dance-studio-master-curriculum-guide.jpg"],"datePublished":"2027-04-05","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/dance-studio-master-curriculum-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 & 연령별 맞춤 시퀀스","item":"https://rework5060.com/dance-studio-master-curriculum-guide"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 &amp; 연령별 맞춤 시퀀스</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-04-05</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 36분</span>
-      </div>
-    </article>
-    <img src="https://rework5060.com/images/uploads/dance-studio-master-curriculum-guide.jpg" class="article-thumb" alt="[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 &amp; 연령별 맞춤 시퀀스">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] 무용 테크닉과 해부학의 결합: 부상 없는 우아함을 완성하는 &#39;댄스 아나토미&#39;</a></li>
-<li><a href="#turnout-anatomy">[고관절 턴아웃 해부학] 무릎·발목 비틀림 부상을 방지하는 안전한 턴아웃(Turn-out) 원리</a></li>
-<li><a href="#prescriptive-matrix">[연령별·목적별 커리큘럼] 3040 직장인, 유아·초등, 시니어 &amp; 성인 현대무용 4대 처방 매트릭스</a></li>
-<li><a href="#contraindications">[금기 동작 &amp; 티칭 가이드] 족저굴곡(Point) 강요 차단, 허리 과신전 통제 &amp; 3대 메디컬 큐잉</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수십 년간 무용수와 회원들의 체형을 바로잡아 온 커리큘럼 설계 노하우&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 안전하고 효과적인 무용 시퀀스 완성을 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] 무용 테크닉과 해부학의 결합: 부상 없는 우아함을 완성하는 &#39;댄스 아나토미&#39;</h2>
-<p>&quot;발레 동작을 배운 뒤 무릎 안쪽이나 발목에 통증을 호소하는 회원이 늘어나는 이유는 무엇일까요?&quot;<br>&quot;성인 취미 수강생과 유아 원생의 성장 단계에 맞춰 부상 없이 바른 척추 정렬을 만들어주는 무용 해부학(Dance Anatomy) 커리큘럼은 어떻게 설계해야 합니까?&quot;</p>
-<p>수십 년간 체육학 학술 연구와 무용 교육 현장을 아우르며 확립한 마스터의 결론은 명확합니다. <strong>&#39;아름다운 외형적 동작만을 강요하는 고전적 방식에서 벗어나, 고관절과 척추의 해부학적 구조에 맞춰 가동 범위를 단계적으로 확장하는 과학적 시퀀스만이 수강생의 관절 건강과 장기 재등록을 보장한다&#39;</strong>는 사실입니다.</p>
-<p>특히 무용의 기본이 되는 턴아웃(Turn-out)을 무리하게 무릎이나 발목 회전으로 보상(Compensation)하려 할 때 심각한 상해가 발생합니다. 하이엔드 메디컬 댄스 랩은 연령과 골격 상태를 고려한 <strong>4대 맞춤 처방 시퀀스</strong>와 <strong>금기 동작 통제 기준</strong>을 엄격히 적용해야 합니다. 이번 3부에서는 댄스 아나토미 커리큘럼의 모든 것을 해부합니다.</p>
-<hr>
-<h2><a id="turnout-anatomy"></a>2. [고관절 턴아웃 해부학] 무릎·발목 비틀림 부상을 방지하는 안전한 턴아웃(Turn-out) 원리</h2>
-<p>무용의 모든 외회전 동작은 무릎 아래가 아닌 고관절(Hip Joint)의 외회전근(Deep 외회전 6개 근육)에서 시작되어야 합니다.</p>
-<blockquote>
-<h4>🏆 턴아웃(Turn-out) 안전성 해부학 메트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구문 및 관절</th>
-<th align="left">잘못된 보상 패턴 (Compensation)</th>
-<th align="left">해부학적 정석 (Anatomical Alignment)</th>
-<th align="left">마스터의 검증 팁</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>고관절 (Hip Joint)</strong></td>
-<td align="left">대퇴골 회전 없이 골반이 후방 경사됨</td>
-<td align="left">대둔근 하부 및 이상근 등 <strong>외회전근 인지</strong></td>
-<td align="left">중립 골반(Neutral Pelvis) 상태 유지 확인</td>
-</tr>
-<tr>
-<td align="left"><strong>무릎 (Knee Joint)</strong></td>
-<td align="left">고관절이 닫힌 상태에서 무릎만 꺾음</td>
-<td align="left"><strong>대퇴골과 척추 축이 2번째 발가락과 일직선</strong></td>
-<td align="left">플리에(Pliée) 시 무릎이 발가락 방향을 향하는지 점검</td>
-</tr>
-<tr>
-<td align="left"><strong>발목 &amp; 족부 (Ankle &amp; Foot)</strong></td>
-<td align="left">1번 자세 시 발바닥 아치(Arch) 무너짐</td>
-<td align="left"><strong>발바닥 3점(대두골, 소두골, 종골) 균등 접지</strong></td>
-<td align="left">발가락을 웅크리지 않고 지면에 펼치는 훈련</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="prescriptive-matrix"></a>3. [연령별·목적별 커리큘럼] 3040 직장인, 유아·초등, 시니어 &amp; 성인 현대무용 4대 처방 매트릭스</h2>
-<p>수강생의 연령과 근골격계 특성에 따라 최적화된 처방 시퀀스를 제공해야 합니다.</p>
-<blockquote>
-<h4>💡 4대 메디컬 댄스 맞춤 처방 시퀀스</h4>
-<ol>
-<li><p><strong>3040 직장인 척추·골반 리셋 발레 (Posture Reset)</strong>  </p>
-<ul>
-<li>거북목, 흉추 후만, 출산 후 둔근 약화를 개선하기 위한 <strong>바(Barre) 활용 전거근·중둔근 강화 &amp; 흉추 회전 워밍업</strong></li>
-</ul>
-</li>
-<li><p><strong>유아·초등 척추 성장 &amp; 바른 자세 발레 (Growth Spine)</strong>  </p>
-<ul>
-<li>스마트폰 자세 교정을 위한 <strong>성장판 자극 점프 루틴 &amp; 척추 신전 앙오(En haut) 정렬 훈련</strong></li>
-</ul>
-</li>
-<li><p><strong>시니어 관절 유연성 &amp; 밸런스 무용 (Senior Joint Balance)</strong>  </p>
-<ul>
-<li>낙상 예방과 고관절 가동성 유지를 위한 <strong>의자(Chair) 기반 소그룹 저경력 매트 스트레칭</strong></li>
-</ul>
-</li>
-<li><p><strong>성인 현대무용 코어 릴리즈 (Modern Dance Core Release)</strong>  </p>
-<ul>
-<li>만성 스트레스 완화를 위한 <strong>호흡 연계 릴리즈 테크닉 &amp; 바닥(Floor work) 척추 분절 운동</strong></li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="contraindications"></a>4. [금기 동작 &amp; 티칭 가이드] 족저굴곡(Point) 강요 차단, 허리 과신전 통제 &amp; 3대 메디컬 큐잉</h2>
-<p>성인 취미 수강생에게 과도한 발레 고전 테크닉을 무리하게 강요하는 티칭은 금물입니다.</p>
-<blockquote>
-<h4>⚙️ 메디컬 댄스 3대 금기 동작 및 대체 큐잉</h4>
-<p style="margin-bottom: 24px;"></p>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
 
-<ol>
-<li><p><strong>준비되지 않은 상태에서의 180도 턴아웃 강요 금지</strong>  </p>
-<ul>
-<li>➔ <strong>대체 큐잉</strong>: &quot;발끝을 무리하게 벌리지 마시고, 양쪽 고관절 윗부분이 바깥쪽으로 부드럽게 열리는 각도까지만 1번 자세를 잡으세요.&quot;</li>
-</ul>
-</li>
-<li><p><strong>아라베스크(Arabesque) 시 허리 과신전(Hyper-extension) 통제</strong>  </p>
-<ul>
-<li>➔ <strong>대체 큐잉</strong>: &quot;다리를 높이 올리는 것보다 복부 횡격막을 잠그고 흉추 상부를 끌어올려 척추 마디 사이를 늘려주세요.&quot;</li>
-</ul>
-</li>
-<li><p><strong>초급자의 강제 족저굴곡(Point) 및 포인트 슈즈 조기 착용 금지</strong>  </p>
-<ul>
-<li>➔ <strong>대체 큐잉</strong>: &quot;발가락을 구부려 포인을 만들지 말고, 발등 선을 부드럽게 길게 뻗어낸다는 느낌으로 아치를 살리세요.&quot;</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수십 년간 무용수와 회원들의 체형을 바로잡아 온 커리큘럼 설계 노하우&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 현장에서 수업을 주도하고 강사진을 지도하며 터득한 핵심 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;수업 전 10분의 &#39;매트 해부학 워밍업&#39;이 50분의 무용 본 수업 퀄리티를 결정한다&quot;</strong><br>➔ 바로 바(Barre)에 서서 수련을 시작하면 단단하게 굳은 코어 근육 때문에 부상 위험이 큽니다. 매트에서 폼롤러나 소도구로 흉요근막과 고관절을 충분히 풀어준 뒤 수련을 시작하세요.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;유아 클래스는 &#39;재미있는 율동&#39;이 아닌 &#39;바른 척추 인지 놀이&#39;로 승부하라&quot;</strong><br>➔ 단순히 캐릭터 옷을 입고 춤추는 수업은 오래가지 못합니다. &quot;키가 1cm 커지는 척추 탑 쌓기 놀이&quot;처럼 아이들이 스스로 바른 자세를 인지하게 만드는 스토리텔링 큐잉을 도입하세요.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;수강생 개개인의 통증 기록을 교안에 매일 업데이트하라&quot;</strong><br>➔ 회원의 우측 어깨 충돌 증후군이나 좌측 골반 들림을 기억하고 수업 중 개인별 보정 자세를 짚어줄 때 수강생은 깊은 감동과 신뢰를 느낍니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 안전하고 효과적인 무용 시퀀스 완성을 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>고관절 외회전 범위에 기반한 개인별 턴아웃(Turn-out) 각도 설정</strong><br>무릎과 발목의 보상 회전을 차단하고 대퇴골 회전 중심의 안전한 자세를 지시하세요.</li>
-<li><strong>연령별 4대 처방 매트릭스 기반 프로그레시브(Progressive) 교안 단계화</strong><br>3040, 유아, 시니어, 현대무용 타깃에 맞춘 해부학적 단계를 성문화하여 수업에 적용하세요.</li>
-<li><strong>금기 동작(허리 과신전, 과도한 포인) 차단 및 메디컬 큐잉 표준화</strong><br>부상을 유발하는 고전 동작 강요를 피하고 척추 중립 및 코어 활성화를 돕는 언어적 큐잉을 사용하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[1편] 일반 취미 무용학원 vs 메디컬 댄스 체형 교정 랩: 브랜딩 &amp; 입지 분석</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-branding-guide">메디컬 포지셔닝, 3040·유아 타깃팅, 신도시 초품아 및 오피스 상권 분석</a></li>
-<li><strong>[2편] 부상 방지 댄스 플로어, 탄성 바닥 &amp; 아치형 방음 인테리어</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-interior-guide">하부 3단 댐퍼 충격 흡수 바닥, 댄스 매트, 발레 바 및 프라이빗 룸 구획</a></li>
-<li><strong>[3편] 턴아웃·Turn-in 안전성 &amp; 연령별 맞춤 시퀀스</strong><br>➔ 고관절 턴아웃 해부학, 4대 질환별/연령별 맞춤 무용 처방, 금기 동작</li>
-<li><strong>[4편] 무용 전공자 실기 구술 평가 &amp; 학부모·회원 소통 프로토콜</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-instructor-guide">15분 해부학 구술 시험, 유아 3분 성장 리포트 브리핑, 노무 계약</a></li>
-<li><strong>[5편] 발레 동작 비포&amp;애프터 모바일 리포트 &amp; 재등록률 90% 리텐션 시스템</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-marketing-guide">체형 진단 체험권 퍼널, 모바일 자세 리포트, 만료 3주 전 락인 전략</a></li>
-<li><strong>[6편] 학원/교습소/신고업 구분, 환불 약관 &amp; 무용 상해 보험</strong><br>➔ <a href="https://rework5060.com/dance-studio-master-risk-guide">인허가 가이드, 공정위 표준 환불 위약금 산식, 영업배상책임보험</a></li>
-<li><strong>[스페셜] 오프라인을 넘어서는 수익 다각화: 댄스웨어 굿즈, 기업 출강 &amp; 온라인 발레 코스</strong><br>➔ <a href="https://rework5060.com/dance-studio-business-expansion-and-collaboration">B2B 오피스 웰니스 출강, 자체 브랜드 발레웨어, VOD 홈 턴아웃 클래스</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 유아 원생들에게 턴아웃 자세를 가르칠 때 몇 세부터 적용하는 것이 안전한가요?</strong><br>A1. 유아(5-7세)는 아직 골관절 형성이 완성되지 않은 시기입니다. 이 시기에는 강한 턴아웃 동작을 시키기보다 1번 자세의 각도를 90도 미만으로 가볍게 열어주고, 척추 정렬과 유연성, 리듬감을 길러주는 데 집중해야 합니다. 본격적인 고관절 외회전 훈련은 골격 성장이 안정되는 초등 고학년 이후부터 적용하는 것이 해부학적으로 안전합니다.</p>
-<p><strong>Q2. 성인 취미 발레 수강생이 아라베스크 자세를 할 때 허리가 아프다고 하는데 어떻게 수정해 주어야 하나요?</strong><br>A2. 다리를 들 때 골반을 지나치게 가린 상태에서 허리 유연성만으로 높이를 올리려 하면 요추 4-5번에 핀치(Pinch) 통증이 생깁니다. 다리의 높이를 낮추더라도 복부 내압을 먼저 잡고, 상체를 약간 앞 사선으로 길게 늘려 흉추 상부를 확장하는 &#39;Long Spine&#39; 인지를 시켜주어야 허리 통증을 방지할 수 있습니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/dance-studio-master-curriculum-guide#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 & 연령별 맞춤 시퀀스",
-          "item": "https://rework5060.com/dance-studio-master-curriculum-guide"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[성인·유아 무용 스튜디오 창업 마스터 클래스] ③ 턴아웃·Turn-in 안전성 & 연령별 맞춤 시퀀스",
-      "image": [
-        "https://rework5060.com/images/uploads/dance-studio-master-curriculum-guide.jpg"
-      ],
-      "datePublished": "2027-04-05T12:00:00+09:00",
-      "dateModified": "2026-04-05T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "체육학 석·박사 경력의 무용 마스터가 전하는 하이엔드 무용 커리큘럼 가이드. 고관절 턴아웃 해부학, 4대 맞춤 처방 시퀀스, 금기 동작 및 메디컬 큐잉."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
+    </article>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

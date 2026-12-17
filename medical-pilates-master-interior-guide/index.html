@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 인테리어 지침서입니다. 프라이빗 1:1 및 1:4 룸 구획, 기구간 안전 동선 확보, 방음 유리 파티션, 친환경 무독성 소재와 3D 분석존 레이아웃을 해부합니다.">
@@ -175,535 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 & 친환경 감성 마감 공간 설계","description":"체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 인테리어 지침서입니다. 프라이빗 1:1 및 1:4 룸 구획, 기구간 안전 동선 확보, 방음 유리 파티션, 친환경 무독성 소재와 3D 분석존 레이아웃을 해부합니다.","image":["https://rework5060.com/images/uploads/medical-pilates-master-interior-guide.jpg"],"datePublished":"2027-03-28","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/medical-pilates-master-interior-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 & 친환경 감성 마감 공간 설계","item":"https://rework5060.com/medical-pilates-master-interior-guide"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 재취업</span>
-      <h1 class="article-title">[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-03-28</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 35분</span>
-      </div>
-    </article>
-    <img src="https://rework5060.com/images/uploads/medical-pilates-master-interior-guide.jpg" class="article-thumb" alt="[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] 인테리어는 단순한 디자인이 아니다: 치유와 전문성을 완성하는 공간 의학</a></li>
-<li><a href="#room-layout">[룸 구획 &amp; 레이아웃] 프라이빗 1:1 룸, 1:4 소그룹 룸 &amp; 3D 체형 분석존 최적 평면 설계</a></li>
-<li><a href="#equipment-spacing">[기구 동선 &amp; 안전 스펙] 캐딜락·리포머·바렐·체어 간격 및 안전 충돌 방지 동선</a></li>
-<li><a href="#eco-interior">[친환경 감성 마감 &amp; 환경] E0 등급 원목, 저소음 방음 유리 파티션, 환기·조명 시스템</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;하이엔드 스튜디오 시공 시 초보 원장이 놓치기 쉬운 3가지 공간 디테일&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 실패 없는 메디컬 인테리어 시공 3대 골임 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] 인테리어는 단순한 디자인이 아니다: 치유와 전문성을 완성하는 공간 의학</h2>
-<p>&quot;스튜디오 인테리어 공사를 마쳤는데, 기구 간 간격이 너무 좁아 강사의 동선이 꼬이고 회원의 사생활이 보호되지 않나요?&quot;<br>&quot;하이엔드 체형 교정 센터로서 부드럽고 따뜻하면서도 메디컬의 신뢰감을 줄 수 있는 시공 소재와 조명 배치는 어떻게 해야 합니까?&quot;</p>
-<p>수십 년간 수많은 체육관과 필라테스 센터를 기획해 오며 확인한 확실한 원칙은 <strong>&#39;스튜디오의 공간 설계가 곧 서비스의 단가와 회원의 치유 몰입도를 결정짓는다&#39;</strong>는 사실입니다.</p>
-<p>저가형 대그룹 센터처럼 빽빽하게 기구를 밀어 넣는 구조는 프라이버시 침해와 소음 간섭을 유발합니다. 반면 1:1 및 1:4 소그룹 중심의 메디컬 스튜디오는 <strong>프라이빗한 룸 구획, 정밀 체형 측정존의 동선 배치, 친환경 무독성 자재, 차분한 아치형 유리 방음</strong>이 완벽한 조화를 이루어야 학부모와 회원에게 압도적인 신뢰를 줍니다. 이번 2부에서는 하이엔드 메디컬 필라테스 공간 설계의 정수를 공개합니다.</p>
-<hr>
-<h2><a id="room-layout"></a>2. [룸 구획 &amp; 레이아웃] 프라이빗 1:1 룸, 1:4 소그룹 룸 &amp; 3D 체형 분석존 최적 평면 설계</h2>
-<p>메디컬 필라테스 스튜디오의 레이아웃은 상담-측정-수련으로 이어지는 회원 동선의 흐름을 직관적으로 만들어야 합니다.</p>
-<blockquote>
-<h4>🏆 룸 구획별 권장 면적 및 레이아웃 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">공간 구획</th>
-<th align="left">권장 최소 면적</th>
-<th align="left">주요 세팅 기구 &amp; 인프라</th>
-<th align="left">마스터의 설계 노하우</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>3D 체형 분석존</strong></td>
-<td align="left"><strong>2.5평 ~ 3평</strong></td>
-<td align="left">3D 바디 스캐너, 족압 측정기, 척추 모형</td>
-<td align="left">상담 데스크 직후 배치하여 <strong>등록 전 첫 진단 과정의 시각적 극대화</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>1:1 프라이빗 룸</strong></td>
-<td align="left"><strong>4.5평 ~ 6평 (룸당)</strong></td>
-<td align="left">타워 캐딜락(콤비 리포머), 체어, 바렐, 소도구</td>
-<td align="left">1인 회원이 타인의 시선 없이 <strong>완전한 치유와 교정에 집중할 공간</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>1:4 소그룹 룸</strong></td>
-<td align="left"><strong>10평 ~ 12평</strong></td>
-<td align="left">콤비 리포머 4대, 콤비 체어 4대, 폼롤러 랙</td>
-<td align="left">강사의 360도 티칭 동선 확보 및 <strong>기구 간 간격 최소 1.2m 유지</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>학부모/회원 라운지</strong></td>
-<td align="left"><strong>3평 ~ 4평</strong></td>
-<td align="left">원목 미팅 테이블, 웰컴 티 바, 와이파이</td>
-<td align="left">관람 및 대기 시 <strong>차분함과 편안함을 선사하는 감성 간접 조명</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="equipment-spacing"></a>3. [기구 동선 &amp; 안전 스펙] 캐딜락·리포머·바렐·체어 간격 및 안전 충돌 방지 동선</h2>
-<p>기구 배치는 단순히 들어가는 대수가 아니라, <strong>지도 강사의 티칭 동선과 회원의 동작 가동 범위(ROM)</strong>를 고려한 안전 구역 설정이 핵심입니다.</p>
-<blockquote>
-<h4>💡 주요 필라테스 대기구 안전 배치 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
 
-<ol>
-<li><p><strong>캐딜락 &amp; 콤비 리포머 상부 스프링 동작 가동 영역 1.5m 확보</strong>  </p>
-<ul>
-<li>회원이 팔다리를 완전히 확장하거나 푸시스루바(Push Through Bar) 훈련을 진행할 때 벽면이나 타 기구와 충돌하지 않도록 벽면 이격 거리를 준수하세요.</li>
-</ul>
-</li>
-<li><p><strong>강사의 360도 서포트 핸즈온(Hands-on) 통로 너비 1.2m 유지</strong>  </p>
-<ul>
-<li>강사가 회원의 척추 정렬을 측면과 후면에서 손으로 교정할 수 있는 여유 통로가 확보되어야 명품 관리가 가능해집니다.</li>
-</ul>
-</li>
-<li><p><strong>바렐 &amp; 체어 연계 동선 상 미끄럼 방지 패드 및 보관 랙 일체화</strong>  </p>
-<ul>
-<li>소도구(써클링, 폼롤러, 미니볼)가 바닥에 굴러다녀 발을 삐끗하는 사고를 막기 위해 기구 벽면에 일체형 원목 보관 랙을 시공하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="eco-interior"></a>4. [친환경 감성 마감 &amp; 환경] E0 등급 원목, 저소음 방음 유리 파티션, 환기·조명 시스템</h2>
-<p>하이엔드 센터의 인상적인 분위기는 피부에 닿는 소재와 시각적 조명, 쾌적한 공기 순환에서 완성됩니다.</p>
-<blockquote>
-<h4>⚙️ 메디컬 안심 인테리어 3대 자재 &amp; 환경 스펙</h4>
-<table>
-<thead>
-<tr>
-<th align="left">환경 요수</th>
-<th align="left">권장 시공 스펙 및 기술 표준</th>
-<th align="left">기대 효과</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>친환경 소재</strong></td>
-<td align="left"><strong>E0 등급 자작나무/오크 원목 + 친환경 수성 페인트</strong></td>
-<td align="left">유해 물질(포름알데히드) 차단으로 호흡기·피부 자극 예방</td>
-</tr>
-<tr>
-<td align="left"><strong>소음 통제</strong></td>
-<td align="left"><strong>이중 겹유리 아치 파티션 + 흠음 천장재</strong></td>
-<td align="left">그룹 룸과 프라이빗 룸 간 음향 간섭을 완벽히 차단하여 집중도 향상</td>
-</tr>
-<tr>
-<td align="left"><strong>조명 &amp; 환기</strong></td>
-<td align="left"><strong>4000K 주백색 간접 조명 + 전열교환기(환기)</strong></td>
-<td align="left">누워서 운동할 때 눈 부심 방지 및 실내 미세먼지·CO2 상시 배출</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;하이엔드 스튜디오 시공 시 초보 원장이 놓치기 쉬운 3가지 공간 디테일&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 수십 개 필라테스 매장 시공을 감독하며 도출한 현장 실전 수칙</h4>
-<ul>
-<li><p><strong>첫 번째 디테일: &quot;천장 펜던트 조명을 기구 바바로 위에 직접 달지 마라&quot;</strong><br>➔ 리포머나 캐딜락에 누워 천장을 바라볼 때 다운라이트 조명이 눈에 직접 쏘이면 회원은 심각한 피로감을 느낍니다. 모든 조명은 벽면 반사 간접등이나 기구 외곽 라인으로 배치하세요.</p>
-</li>
-<li><p><strong>두 번째 디테일: &quot;체형 측정존 뒤 배경 벽면은 반사가 없는 무광 모노톤으로 처리하라&quot;</strong><br>➔ 3D 바디 스캐너나 카메라로 비포&amp;애프터 사진을 찍을 때 배경 벽면에 광택이 있거나 조명이 반사되면 자세 측정 오차가 생깁니다. 무광 단색 벽체로 시공하세요.</p>
-</li>
-<li><p><strong>세 번째 디테일: &quot;탈의실과 상담실 사이의 음향 방음에 투자하라&quot;</strong><br>➔ 탈의실에서 옷을 갈아입거나 탈의실 밖 상담 공간에서 통증/비만 상담을 진행할 때 소리가 밖으로 새어 나가면 고관여 회원의 프라이버시가 침해당합니다. 문틀 차음 가스켓을 필수로 적용하세요.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 실패 없는 메디컬 인테리어 시공 3대 골임 수칙</h2>
-<ol>
-<li><strong>도면 설계 단계에서 &#39;기구 실물 가스켓 레이아웃&#39; 마킹 진행</strong><br>도면 상에 캐딜락, 리포머 등 대기구의 실제 크기와 동작 가동 범위를 표시하여 동선 병목 현상을 사전에 방지하세요.</li>
-<li><strong>시공 자재 계약 시 친환경 E0 등급 성적서 수급 및 명시</strong><br>스튜디오 내부 가구와 벽체 원목 자재가 유해 물질 방출 기준을 통과한 친환경 제품인지 성적서로 확인하세요.</li>
-<li><strong>전열교환기 환기 덕트 및 공기 청정 시스템 설비 일체화</strong><br>창문을 열지 않고도 실내 공기가 24시간 미세먼지 없이 순환되도록 환기 덕트를 천장 공사 시 함께 세팅하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[1편] 가격 경쟁을 넘어서는 메디컬 체형 교정 필라테스 브랜딩 &amp; 입지 분석법</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-branding-guide">메디컬 포지셔닝, 3040·시니어·주니어 타깃팅, 오피스·아파트 상권 분석</a></li>
-<li><strong>[2편] 기구 배치 동선, 1:1/1:4 룸 구획 &amp; 친환경 감성 마감 공간 설계</strong><br>➔ 프라이빗 룸 구획, 3D 측정존, 기구 간격 안전 동선, E0 원목·간접 조명</li>
-<li><strong>[3편] 척추측만·거북목·산전산후·골프 필라테스: 질환별 메디컬 운동 처방 시퀀스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-curriculum-guide">메디컬 시퀀스 구성, 연령별/질환별 맞춤형 프로그램 설계법</a></li>
-<li><strong>[4편] 실기 해부학 테스트 &amp; 학부모·회원 브리핑 훈련: 하이엔드 강사 채용 프로토콜</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-instructor-guide">해부학 구슬 시험, 3분 브리핑 롤플레잉, 프리랜서 노무 계약</a></li>
-<li><strong>[5편] 체형 측정 체험권, 모바일 자세 분석 리포트 &amp; 재등록률 90% 리텐션 시스템</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-marketing-guide">당근마켓/네이버 연계, 비포&amp;애프터 모바일 리포트, 얼리버드 결제</a></li>
-<li><strong>[6편] 인허가 완벽 가이드, 환불 약관 &amp; 메디컬 영업배상책임보험 방어망</strong><br>➔ <a href="https://rework5060.com/medical-pilates-master-risk-guide">체육시설업 신고, 소비자분쟁해결기준 환불 산식, 단체 배상보험</a></li>
-<li><strong>[스페셜] 오프라인을 넘어서는 수익 다각화: 기업 출강, 홈트 소도구 굿즈 &amp; 온라인 클래스</strong><br>➔ <a href="https://rework5060.com/medical-pilates-business-expansion-and-collaboration">B2B 오피스 출강, 메디컬 소도구 유통, 온라인 자세 교정 코스</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 30평 남짓한 소형 평수에서도 1:1 룸과 1:4 소그룹 룸, 측정존을 모두 구획할 수 있나요?</strong><br>A1. 네, 충분히 가능합니다. 30평 기준 3D 체형 측정존(2.5평), 1:1 프라이빗 룸 1개(5평), 1:4 콤비 리포머/체어 겸용 룸 1개(10평), 탈의실 및 라운지(5평), 동선 공간(7.5평)으로 효율적으로 나눌 수 있습니다. 핵심은 가벽 대신 투명/아치형 유리 파티션을 사용하여 공간이 답답해 보이지 않도록 시각적 개방감을 주는 것입니다.</p>
-<p><strong>Q2. 인테리어 시공업체를 선정할 때 필라테스 전문 시공 경험이 왜 중요한가요?</strong><br>A2. 필라테스 대기구는 타워 캐딜락 스탠딩 동작이나 리포머 스프링 반동 시 천장과 바닥에 전달되는 하중과 유격이 매우 큽니다. 일반 상가 인테리어 업체는 기구 가동 범위와 바닥 수평 렌즈 오차, 천장 보강 시공을 이해하지 못해 재시공 비용이 발생하는 경우가 많으므로 반드시 스포츠/필라테스 스튜디오 시공 포트폴리오를 확인해야 합니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/medical-pilates-master-interior-guide#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 & 친환경 감성 마감 공간 설계",
-          "item": "https://rework5060.com/medical-pilates-master-interior-guide"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[메디컬 필라테스 창업 마스터 클래스] ② 기구 배치 동선, 1:1/1:4 룸 구획 & 친환경 감성 마감 공간 설계",
-      "image": [
-        "https://rework5060.com/images/uploads/medical-pilates-master-interior-guide.jpg"
-      ],
-      "datePublished": "2027-03-28T12:00:00+09:00",
-      "dateModified": "2027-03-28T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "체육학 석·박사 경력의 필라테스 마스터가 전하는 하이엔드 인테리어 가이드. 1:1 및 1:4 룸 구획, 기구 안전 동선, E0 원목 자재 및 간접 조명 세팅법."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
+    </article>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

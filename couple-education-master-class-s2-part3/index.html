@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 &amp; 설명회 마케팅 SOP] &quot;일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="수십 년간 수많은 중·고등 입시 학원 및 관리형 학원 경영을 컨설팅해 온 전문가가 전하는 실전 교육 마케팅 지침서입니다. 인근 고교별 내신 기출 분석 리포트와 부부 원장 공동 주관 입시 설명회, 합격 장학 수여식을 활용해 단 한 번의 설명회로 대기자를 마감시키는 하이엔드 로컬 마케팅 SOP를 해부합니다.">
@@ -175,528 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 & 설명회 마케팅 SOP] \"일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅\"","description":"수십 년간 수많은 중·고등 입시 학원 및 관리형 학원 경영을 컨설팅해 온 전문가가 전하는 실전 교육 마케팅 지침서입니다. 인근 고교별 내신 기출 분석 리포트와 부부 원장 공동 주관 입시 설명회, 합격 장학 수여식을 활용해 단 한 번의 설명회로 대기자를 마감시키는 하이엔드 로컬 마케팅 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/couple-education-master-class-s2-part3.jpg"],"datePublished":"2027-06-04","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/couple-education-master-class-s2-part3#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 & 설명회 마케팅 SOP] \"일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅\"","item":"https://rework5060.com/couple-education-master-class-s2-part3"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 &amp; 설명회 마케팅 SOP] &quot;일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-06-04</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 36분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/couple-education-master-class-s2-part3.jpg" class="article-thumb" alt="[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 &amp; 설명회 마케팅 SOP] &quot;일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;화려한 대형 학원 현수막보다 지역 고교 기출을 꿰뚫는 부부 원장의 분석서가 학부모를 움직인다&quot;</a></li>
-<li><a href="#success-case">[성공 모델 해부] 설명회 사전 예약 3일 만에 마감 후 대기 명단을 세운 S 입시학원</a></li>
-<li><a href="#content-sop">[입시 정보 자산화 SOP] &#39;인근 고교별 내신 기출 분석(남편)&#39;과 &#39;대입 수시/정시 합격 가이드(아내)&#39; 블로그 연재</a></li>
-<li><a href="#seminar-protocol">[부부 공동 입시 설명회 &amp; 바이럴 프로토콜] 학부모 락인과 자발적 소문을 끌어내는 3단계 마케팅 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 입시 학원 마케팅 현장을 컨설팅하며 깨달은 로컬 브랜딩의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 부부 학원 입시 설명회 완판 및 로컬 브랜딩 구축을 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;화려한 대형 학원 현수막보다 지역 고교 기출을 꿰뚫는 부부 원장의 분석서가 학부모를 움직인다&quot;</h2>
-<p>&quot;수억 원을 들여 대형 아파트 단지 입구에 대형 현수막을 걸고 전단지를 뿌려도, 고등부 학부모들은 &#39;과연 우리 아이 학교 시험 문제를 정확히 알고 가르치는가?&#39;라는 의구심을 쉽게 거두지 않습니다.&quot;<br>&quot;대형 입시 브랜드의 공격적인 마케팅 속에서도 인근 고등학교 내신 기출 데이터를 완벽히 분석한 부부 원장님의 입시 설명회 한 번으로 학부모들의 탄성을 자아내고 예약 마감을 이루어내는 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 교육 현장에서 수백 곳의 중·고등 입시 학원 마케팅을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;고등부 입시 마케팅의 본질은 자본력이 아니라 데이터의 정밀도에 있으며, 남편 원장의 고교별 내신 출제 경향 분석과 아내 원장의 치밀한 대입 합격 로드맵 발표가 결합할 때 지역 상권 독보적 1위 입시 브랜드가 완성된다&#39;</strong>는 사실입니다.</p>
-<p>이번 [부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2의 제3부에서는 전단지 없이 설명회 한 번으로 대기자를 마감시키는 부부 중·고등 학원의 하이엔드 입시 마케팅 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 모델 해부] 설명회 사전 예약 3일 만에 마감 후 대기 명단을 세운 S 입시학원</h2>
-<p>수도권의 경쟁이 치열한 학원가에서 &#39;인근 3개 고교 전공 분석 설명회&#39;를 개최하여 매회 대기자 명단을 형성하고 있는 S 부부 입시학원의 실제 성공 사례입니다.</p>
-<blockquote>
-<h4>🏆 S 입시학원의 일반 홍보 vs 부부 하이엔드 입시 설명회 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">일반 고등부 학원 홍보</th>
-<th align="left">S 부부 하이엔드 입시 마케팅 SOP</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>홍보 수단</strong></td>
-<td align="left">전단지 살포, 거리 현수막 (효율 저하)</td>
-<td align="left"><strong>고교별 기출 분석 리포트 블로그 공개 &amp; 설명회</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>설명회 구성</strong></td>
-<td align="left">외부 강사 초빙 일반론 대입 강연</td>
-<td align="left"><strong>남편(내신 기출 분석) + 아내(대입 전형 맞춤 전략)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>마케팅 성과</strong></td>
-<td align="left">문의 전화 단발성 종료</td>
-<td align="left"><strong>사전 예약 3일 만에 마감 &amp; 대기자 명단 즉시 형성</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="content-sop"></a>3. [입시 정보 자산화 SOP] &#39;인근 고교별 내신 기출 분석(남편)&#39;과 &#39;대입 수시/정시 합격 가이드(아내)&#39; 블로그 연재</h2>
-<p>인근 주요 고등학교의 시험이 끝날 때마다 시험지 분석 데이터를 온라인 정보 자산으로 축적해야 학부모가 스스로 찾아옵니다.</p>
-<blockquote>
-<h4>💡 로컬 입시 정보 자산화 3대 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[시험 직후 &#39;인근 고교별 내신 기출 정밀 분석 리포트&#39; 작성]</strong>  <ul>
-<li>중간·기말고사 종료 후 3일 이내에 남편 원장이 직접 작성한 서술형 난이도 및 킬러 문항 분석글을 공식 블로그에 업로드하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[아내 원장의 &#39;대입 수시/정시 합격 로드맵 피드&#39; 연재]</strong>  <ul>
-<li>&quot;일반고 내신 2.1등급 수험생이 서울 주요 대학교 학생부종합전형에 합격한 진짜 이유&quot;와 같은 치밀한 합격 사례 분석을 공개하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[네이버 스마트 플레이스 &#39;고등부 입시 전문 부부 원장&#39; 키워드 최적화]</strong>  <ul>
-<li>지역명과 인근 고교 이름을 결합한 키워드로 플레이스를 상단 노출시키고, 부부 원장의 프라이빗 입시 상담 이력을 명시하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="seminar-protocol"></a>4. [부부 공동 입시 설명회 &amp; 바이럴 프로토콜] 학부모 락인과 자발적 소문을 끌어내는 3단계 마케팅 루틴</h2>
-<p>설명회 현장에서 부부 원장의 환상적인 호흡을 보여주고 참석 학부모 전체를 회원으로 락인시키는 실전 루틴입니다.</p>
-<blockquote>
-<h4>⚙️ 부부 입시 설명회 &amp; 바이럴 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[&#39;부부 원장 듀얼 입시 전략 설명회&#39; 2부제 진행]</strong>  <ul>
-<li>1부에서 남편 원장이 &#39;지역 고교 내신 1등급 사수법&#39;을 발표하고, 2부에서 아내 원장이 &#39;맞춤형 대입 합격 수시 캘린더&#39;를 발표하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[설명회 참석자 전원 &#39;1:1 프라이빗 입시 진단권&#39; 현장 증정]</strong>  <ul>
-<li>설명회 종료 후 퇴장하는 학부모들에게 아내 원장이 직접 &#39;1:1 고등부 성적 진단 및 대입 상담 예약권&#39;을 전달해 대기 등록을 유도하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[합격생 및 수강생 전용 &#39;부부 원장배 합격 장학 수여식&#39; 연출]</strong>  <ul>
-<li>대입 수시/정시 합격자 발표 시즌에 성대한 장학금 수여식을 개최하고, 인쇄 사진과 인터뷰 영상을 SNS에 게재해 맘카페 바이럴을 유도하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 입시 학원 마케팅 현장을 컨설팅하며 깨달은 로컬 브랜딩의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 부부 중·고등 입시 학원 마케팅 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;대입 정보의 일반론을 말하는 설명회는 지루하지만, 우리 아이 학교 기출을 찌르는 설명회는 열광한다&quot;</strong><br>➔ 입시 설명회에서 전국 단위 대입 정책만 늘어놓지 마세요. 인근 OOG등 학교의 작년 출제 패턴과 1등급 컷을 구체적으로 보여주는 부부 원장의 분석이 학부모의 신뢰를 잡습니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;설명회 단상의 남편 카리스마와 로비 상담실의 아내 세심함이 최고의 브랜드 마케팅이다&quot;</strong><br>➔ 단상 위에서 남편 프로가 보여주는 명쾌한 내신 정복 전략과, 단상 아래에서 학부모의 손을 잡고 공감해 주는 아내 원장의 환대가 만날 때 수강생 완판이 이루어집니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;실제 합격생의 성장 스토리가 그 어떤 비싼 광고보다 100배 강력하다&quot;</strong><br>➔ 성적이 부진했던 아이가 부부 원장을 만나 전교 1등으로 올라서고 목표 대학에 합격한 과정 하나를 정성껏 기록하는 것이 가장 위대한 바이럴입니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 부부 학원 입시 설명회 완판 및 로컬 브랜딩 구축을 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>인근 고교별 내신 기출 분석서 및 대입 합격 리포트의 지속적 블로그 자산화</strong><br>일회성 마케팅을 지양하고 온라인상에 압도적인 로컬 입시 데이터베이스를 쌓아 학부모의 검색 유입을 이끌어내세요.</li>
-<li><strong>&#39;남편(내신 기출 분석) + 아내(대입 수시/정시 전략)&#39; 부부 2부제 입시 설명회 정례화</strong><br>분기별 설명회를 통해 부부 원장 지도자만의 압도적 입시 전문성을 각인시키고 현장 대기자 예약을 완료하세요.</li>
-<li><strong>합격 장학 수여식 개최 및 1:1 성적 진단권 증정을 통한 자발적 맘카페 바이럴 구축</strong><br>성공 사례를 학원 포트폴리오로 시각화하여 지역 상권 1위 명문 대입 학원의 브랜드 입지를 확고히 하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[부부 교육 사업 2권 1편] [중·고등 입시 듀얼 분업 SOP] &quot;강의는 남편, 입시 전략은 아내: 입시 성과와 학부모 신뢰를 동시에 잡는 부부 원장의 중·고등 학원 듀얼 시스템&quot;</strong><br>➔ <a href="https://rework5060.com/couple-education-master-class-s2-part1">고등부 강단-입시 전략 권한 분리, 무선 리시버 소통, 입시 듀얼 SOP</a></li>
-<li><strong>[부부 교육 사업 2권 2편] [고단가 입시 락인 &amp; 수능·내신 콤보 프로토콜] &quot;재등록률 95%의 고등 입시: 단과반을 종합 입시반으로 격상시키는 부부 2인 밀착 내신·수능 락인 시스템&quot;</strong><br>➔ <a href="https://rework5060.com/couple-education-master-class-s2-part2">모의고사 진단 세션, 수험생 멘탈 케어, 연간 수강료 패키지</a></li>
-<li><strong>[부부 교육 사업 2권 3편] [입시 실적 바이럴 &amp; 설명회 마케팅 SOP] &quot;일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅&quot;</strong><br>➔ 고교별 기출 분석 리포트, 입시 설명회 개최, 합격 장학 수여식</li>
-<li><strong>[부부 교육 사업 2권 4편] [고등부 재무 설계 &amp; 고마진 관리형 학원 파트] &quot;매출 1억, 순수익 45%의 철옹성: 강사 인건비 리스크를 없애고 독학재수·관리형 독서실로 고수익을 완성하는 재무 구조&quot;</strong><br>➔ <a href="https://rework5060.com/couple-education-master-class-s2-part4">고등부 인건비 제로화, 독서실 좌석제 부가 수익, 통장 분리</a></li>
-<li><strong>[부부 교육 사업 2권 5편] [10년 지속 명문 입시 학원의 전설] &quot;대입 명문 학원으로 대를 잇는 전설: 지역 상권 수석 합격자를 배출하는 부부 원장의 중·고등 입시 10대 계율&quot;</strong><br>➔ <a href="https://rework5060.com/couple-education-master-class-s2-part5">명문 입시 학원 품격 유지, 입시 시즌 리프레시 휴가, 브랜드 확장 백업 플랜</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 입시 설명회를 열고 싶어도 참석 학부모 인원이 적을까 봐 걱정인데, 부부 학원에서 초기 모객을 확실히 하는 노하우는 무엇인가요?</strong><br>A1. <strong>&#39;사전 100% 예약제 및 인근 고교별 내신 기출 분석집 책자 선착순 증정&#39;</strong> 이벤트를 제시해야 합니다. 아내 원장이 블로그와 모바일 알림 톡으로 &quot;인근 OO고, OO고 최근 3개년 내신 기출 정밀 분석 책자를 설명회 참석 학부모 30분께만 선착순 증정합니다&quot;라고 고지하면, 학부모들 사이에서 긴장감이 형성되며 사전 예약이 당일 마감됩니다.</p>
-<p><strong>Q2. 설명회가 끝난 후 현장에서 바로 수강 등록이나 상담 예약으로 이어지게 만드는 아내 원장님의 상담 노하우는 무엇인가요?</strong><br>A2. 설명회 마무리에 <strong>&#39;현장 한정 1:1 대입 진단 예약권&#39;</strong>을 제시하는 것입니다. 설명회가 끝난 직후 아내 원장이 단상 앞으로 나와 &quot;오늘 참석하신 학부모님에 한해 부부 원장이 직접 학생의 성적표와 생기부를 1:1로 40분간 진단해 드리는 프라이빗 상담권을 선착순 접수받습니다&quot;라고 안내하면 학부모들이 상담 신청서에 즉시 줄을 서게 됩니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/couple-education-master-class-s2-part3#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 & 설명회 마케팅 SOP]",
-          "item": "https://rework5060.com/couple-education-master-class-s2-part3"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[부부/커플 교육 사업 경영 마스터 클래스] 시리즈 2. ③ [입시 실적 바이럴 & 설명회 마케팅 SOP] \"일반고 전교 1등 배출의 신화: 설명회 한 번으로 대기자 마감시키는 부부 학원의 하이엔드 입시 마케팅\"",
-      "image": [
-        "https://rework5060.com/images/uploads/couple-education-master-class-s2-part3.jpg"
-      ],
-      "datePublished": "2027-06-04T12:00:00+09:00",
-      "dateModified": "2027-06-04T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "수십 년 경력의 전문가가 전하는 부부 중·고등 입시 학원 마케팅 지침서. 인근 고교별 내신 기출 분석 자산화, 부부 공동 대입 설명회 SOP 및 합격 장학 수여식 바이럴 전략."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

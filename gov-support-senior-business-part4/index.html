@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 &amp; 독거노인 스마트 안전·생활지원 코디네이터] &quot;지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저 커리어 SOP&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 4부 가이드입니다. 보건복지부와 지자체가 인건비와 운영비를 전액 지원하는 노인맞춤돌봄서비스 및 응급안전안심서비스(IoT·AI 스마트 돌봄) 위탁 수행기관에 전담사회복지사·스마트 돌봄 매니저로 취업하여 안정적인 공공 급여와 보람을 동시에 거머쥐는 커리어 SOP를 공개합니다.">
@@ -175,527 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 & 독거노인 스마트 안전·생활지원 코디네이터] \"지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 & AI 스마트 돌봄 매니저 커리어 SOP\"","description":"정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 4부 가이드입니다. 보건복지부와 지자체가 인건비와 운영비를 전액 지원하는 노인맞춤돌봄서비스 및 응급안전안심서비스(IoT·AI 스마트 돌봄) 위탁 수행기관에 전담사회복지사·스마트 돌봄 매니저로 취업하여 안정적인 공공 급여와 보람을 동시에 거머쥐는 커리어 SOP를 공개합니다.","image":["https://rework5060.com/images/uploads/gov-support-senior-business-part4.jpg"],"datePublished":"2027-10-14","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/gov-support-senior-business-part4#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"정부 지원금","item":"https://rework5060.com/welfare.html"},{"@type":"ListItem","position":3,"name":"[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 & 독거노인 스마트 안전·생활지원 코디네이터] \"지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 & AI 스마트 돌봄 매니저 커리어 SOP\"","item":"https://rework5060.com/gov-support-senior-business-part4"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">정부 지원금</span>
-      <h1 class="article-title">[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 &amp; 독거노인 스마트 안전·생활지원 코디네이터] &quot;지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저 커리어 SOP&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-10-14</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 47분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/gov-support-senior-business-part4.jpg" class="article-thumb" alt="[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 &amp; 독거노인 스마트 안전·생활지원 코디네이터] &quot;지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저 커리어 SOP&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;국가와 지자체가 인건비 전액을 책임지는 공공 돌봄의 최전선: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저가 5060 공공 커리어의 정답인 이유&quot;</a></li>
-<li><a href="#success-case">[성공 취업 해부] 퇴직 후 사회복지사 2급과 디지털 돌봄 실무 교육을 이수하여 구립 노인복지관 노인맞춤돌봄 전담사회복지사로 채용되고, 안정적 공공 급여와 팀장급 대우를 누리는 E 마스터의 성공 사례</a></li>
-<li><a href="#pivoting-sop">[자격·스마트 &amp; 채용 3대 전략] 사회복지사 2급 + 운전면허 필수 스펙(자격 모델)·IoT 응급안전안심장비 &amp; AI 돌봄 스피커 관제 역량(기술 모델)·지자체 위탁 수행기관(복지관·재가센터) 상시 공채 공략 퍼널(진출 경로) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[사전 준비 &amp; 실행 프로토콜] 독거노인 사례관리 및 생활지원사 코칭 매뉴얼과 복지관 면접 고득점 직무수행계획서 템플릿 및 지역 보건소·주민센터 연계 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;노인맞춤돌봄과 스마트 안전 관제 현장에서 어르신들의 생명을 지키며 깨달은 공공 돌봄 커리어의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 국가 복지 예산이 뒷받침하는 공공 돌봄 직무를 확실한 평생 현역 커리어로 치환하여 지역사회 스마트 돌봄 마스터로 우뚝 서기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;국가와 지자체가 인건비 전액을 책임지는 공공 돌봄의 최전선: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저가 5060 공공 커리어의 정답인 이유&quot;</h2>
-<p>&quot;은퇴 후 내 자본을 투자해 창업하는 것은 리스크가 커서 망설여지고, 그렇다고 민간 기업의 계약직이나 단순 경비·노무직으로 가기에는 고용 불안과 낮은 처우 때문에 자존심이 허락하지 않으십니까?&quot;<br>&quot;초고령화 사회의 급증하는 독거노인 고독사와 응급 사고를 막기 위해 보건복지부와 전국 지자체가 매년 수천억 원의 국고·지방비 예산을 투입해 인건비와 운영비를 전액 지원하는 &#39;정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선: 지역사회 노인맞춤돌봄 &amp; 독거노인 스마트 안전·생활지원 코디네이터&#39;의 진실은 무엇입니까?&quot;</p>
-<p>수십 년간 공공 복지 일자리 및 시니어 전직 시스템을 연구하며 확신한 절대적인 명제는 <strong>&#39;지자체와 복지관이 위탁 운영하는 노인맞춤돌봄 및 스마트 안전 관제 사업은 민간 경기와 무관하게 국가 예산으로 안정적인 급여와 4대 보험·퇴직금이 보장되며, 어르신과 깊이 교감하고 생활지원사들을 조율할 수 있는 5060 중장년 인재를 최우선으로 채용한다&#39;</strong>는 사실입니다.</p>
-<p>이번 [정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선] 시리즈 제4부에서는 자본 투자 0원으로 공공기관급 고용 안정성과 보람을 동시에 거머쥐는 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저 커리어 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 취업 해부] 퇴직 후 사회복지사 2급과 디지털 돌봄 실무 교육을 이수하여 구립 노인복지관 노인맞춤돌봄 전담사회복지사로 채용되고, 안정적 공공 급여와 팀장급 대우를 누리는 E 마스터의 성공 사례</h2>
-<p>유통기업 지역본부 지점장으로 정년 퇴직을 맞이한 50대 후반 E 마스터의 실제 성공 사례입니다. E 마스터는 무리한 창업 대신 국가 예산이 투입되는 공공 돌봄 관리직을 목표로 삼았습니다. 퇴직 전 미리 취득해 둔 &#39;사회복지사 2급&#39; 자격증에 더해, 국민내일배움카드를 활용해 &#39;시니어 스마트 돌봄 및 사례관리 실무&#39; 과정을 수료하고 1종 보통 운전면허(실제 운전 가능)를 정비했습니다. 이후 거주지 구립 노인복지관의 &#39;노인맞춤돌봄서비스 전담사회복지사&#39; 공개 채용에 지원해, 수십 년간 조직에서 20~30명의 팀원을 관리했던 리더십과 어르신 상담 역량을 어필하여 당당히 합격했습니다. 현재 생활지원사 16명을 총괄 관리하고 독거노인 IoT 안전장비를 모니터링하는 핵심 전담 인력으로 근무하며 안정적인 공공 급여와 깊은 보람을 누리고 있습니다.</p>
-<blockquote>
-<h4>🏆 민간 기업 단순 계약직 취업 대 마스터 지자체 위탁 노인맞춤돌봄 전담사회복지사 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">민간 기업 단순 계약직·시설 보조 취업</th>
-<th align="left">마스터 지자체 위탁 노인맞춤돌봄 전담사회복지사 (E 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>재원 및 안정성</strong></td>
-<td align="left">민간 기업 사정에 따른 수시 구조조정 및 계약 해지 위험</td>
-<td align="left"><strong>보건복지부·지자체 매칭 국고 보조금 사업 (인건비·수당 100% 보장)</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>직무 성격</strong></td>
-<td align="left">육체적 피로도가 높은 단순 현장 노무 위주</td>
-<td align="left"><strong>어르신 사례관리, 생활지원사 코칭, IoT 스마트 기기 관제 등 관리직</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>연령 및 우대</strong></td>
-<td align="left">나이가 많을수록 채용 서류 탈락 빈번</td>
-<td align="left"><strong>5060 중장년의 조직 관리 경험과 어르신 공감 능력을 핵심 역량으로 우대</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [자격·스마트 &amp; 채용 3대 전략] 사회복지사 2급 + 운전면허 필수 스펙(자격 모델)·IoT 응급안전안심장비 &amp; AI 돌봄 스피커 관제 역량(기술 모델)·지자체 위탁 수행기관(복지관·재가센터) 상시 공채 공략 퍼널(진출 경로) 3중 파이프라인 SOP</h2>
-<p>단순히 구인 사이트에 이력서만 넣는 것이 아니라, 공공 돌봄 수행기관이 가장 절실하게 찾는 핵심 자격 요건, 스마트 기기 활용 능력, 그리고 지자체 위탁기관 채용 루트를 결합한 3중 파이프라인 SOP를 가동해야 합니다.</p>
-<blockquote>
-<h4>💡 정부·지자체 지원 유망 업종 4부 핵심 3대 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[자격 모델 전략: 전담사회복지사 채용의 필수 티켓인 &#39;사회복지사 2급 + 실제 운전 가능 면허&#39; 세팅]</strong>  <ul>
-<li>노인맞춤돌봄서비스는 현장 실무를 뛰는 &#39;생활지원사(자격 무관, 만 60세 이상 다수)&#39;와, 이들을 총괄 관리하고 어르신 초기 상담 및 서비스 계획을 수립하는 <strong>&#39;전담사회복지사&#39;</strong>로 나뉩니다. 전담사회복지사로 채용되기 위해서는 <strong>사회복지사 2급 자격증</strong>과 어르신 가정 방문 및 응급 출동을 위한 <strong>자동차 운전면허(실제 운전 가능)</strong>를 반드시 구비하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[기술 모델 전략: 젊은 지원자보다 앞서가는 차별화 무기 &#39;IoT 응급안전안심장비 &amp; AI 돌봄 관제 역량&#39;]</strong>  <ul>
-<li>최근 지자체 돌봄 사업은 단순 방문을 넘어 독거노인 댁에 설치된 <strong>활동량 감지기, 화재·가스 센서, 응급호출기(게이트웨이), AI 돌봄 스피커</strong>의 데이터를 실시간 관제하는 스마트 돌봄으로 빠르게 전환되고 있습니다. 스마트폰 앱과 PC 엑셀(문서 작성·데이터 정리) 활용 능력을 갖추고 있음을 이력서에 명확히 기재하여 디지털 친화적 시니어 인재임을 증명하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[진출 경로 전략: 매년 11~12월 대규모 정기 채용과 수시 결원 공고를 노리는 &#39;복지관·수행기관 집중 공략&#39;]</strong>  <ul>
-<li>지자체 위탁 수행기관(종합사회복지관, 노인복지관, 시니어클럽, 재가노인지원서비스센터)은 매년 사업 개시 전인 <strong>11월~12월에 대규모 정기 채용</strong>을 진행하며, 연중 결원 발생 시 수시 채용을 냅니다. 거주지 시·군·구청 홈페이지의 &#39;채용공고&#39; 게시판과 <strong>복지넷(한국사회복지협의회), 워크넷</strong>에 알림을 설정해 두고 집중 지원하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [사전 준비 &amp; 실행 프로토콜] 독거노인 사례관리 및 생활지원사 코칭 매뉴얼과 복지관 면접 고득점 직무수행계획서 템플릿 및 지역 보건소·주민센터 연계 루틴</h2>
-<p>복지관 면접관(관장 및 부장)에게 &#39;우리 기관에 꼭 필요한 준비된 중간 관리자&#39;라는 확신을 심어주고, 입사 후 현장을 매끄럽게 장악하는 실전 운영 매뉴얼이 필수적입니다.</p>
-<blockquote>
-<h4>⚙️ 노인맞춤돌봄 전담사회복지사 &amp; 스마트 돌봄 매니저 운영 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[현장 혼선을 막고 어르신 안전을 100% 지키는 &#39;생활지원사 코칭 &amp; IoT 이상 신호 대응&#39; 매뉴얼]</strong>  <ul>
-<li>전담사회복지사 1명이 통상 15-20명의 생활지원사와 약 250-300명의 어르신 권역을 담당합니다. 매주 1회 생활지원사들과 30분 팀 미팅을 열어 ① 고위험군 어르신(우울증·치매 의심·중증 질환) 집중 모니터링 공유 ➔ ② IoT 활동감지기 미감지 알람 발생 시 15분 내 유선 확인 및 현장 출동 프로토콜을 철저히 가동하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[복지관 공개 채용 서류·면접을 프리패스하는 &#39;맞춤형 직무수행계획서&#39; 템플릿]</strong>  <ul>
-<li>이력서 외에 A4 2페이지 분량의 직무수행계획서를 자발적으로 첨부하세요. ① 이전 직장에서 다수의 팀원·협력사를 조율했던 갈등 관리 및 리더십 경험 ➔ ② 홀로 계신 어르신의 마음을 여는 공감 대화법 ➔ ③ 엑셀·한글 문서 작업 및 스마트 돌봄 관제 시스템 운영 역량을 구체적 사례로 정리하면 면접관의 압도적 호평을 이끌어낼 수 있습니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[지역 복지 자원을 끌어모으는 &#39;동 행정복지센터·보건소·민간 후원처&#39; 연계 루틴]</strong>  <ul>
-<li>지자체 예산으로 제공되는 기본 돌봄 외에, 어르신들에게 필요한 식료품, 방한용품, 주거 수리 지원을 이끌어내기 위해 담당 권역 내 <strong>동 주민센터 맞춤형복지팀 주무관, 보건소 방문간호사, 지역 로터리클럽·봉사단체</strong>와 정기적으로 소통하며 외부 후원 자원을 연계하는 유능한 코디네이터로 자리매김하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;노인맞춤돌봄과 스마트 안전 관제 현장에서 어르신들의 생명을 지키며 깨달은 공공 돌봄 커리어의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 복지관과 독거노인 돌봄 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;전담사회복지사 자리는 20대 신입보다 &#39;조직 생활을 해본 5060&#39;이 훨씬 잘 해내는 직무다&quot;</strong><br>➔ 현장에서 활동하는 생활지원사 선생님들의 평균 연령이 50-60대입니다. 20대 사회복지사가 60대 생활지원사들을 지휘·관리하기는 쉽지 않지만, 연륜과 배려심을 갖춘 5060 전담사회복지사는 어머니·언니·동생처럼 따뜻하게 소통하며 최고의 팀워크를 만들어냅니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;IoT 스마트 돌봄 기기가 아무리 발전해도, 마지막 생명을 살리는 것은 &#39;사람의 발걸음&#39;이다&quot;</strong><br>➔ AI 스피커가 &quot;살려줘&quot;라는 음성을 인식하고 활동감지기가 움직임 없음을 알려주더라도, 즉시 전화를 걸어 안부를 묻고 문을 두드려 119와 연결하는 것은 결국 현장 매니저의 사명감입니다. 이 일은 단순한 직업을 넘어 사람을 살리는 숭고한 소명입니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;지자체 위탁 돌봄 일자리는 경력을 쌓을수록 &#39;수행기관 팀장·부장&#39; 및 &#39;타 복지기관 중간관리자&#39;로 승급할 수 있다&quot;</strong><br>➔ 초기에는 계약직 형태로 시작하더라도 보건복지부 지침에 따라 매년 호봉 및 처우 개선비가 반영되며, 성실히 근무해 실력을 인정받으면 복지관 내 정규직 팀장이나 재가노인지원센터 관리자급으로 안정적인 커리어를 이어갈 수 있습니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 국가 복지 예산이 뒷받침하는 공공 돌봄 직무를 확실한 평생 현역 커리어로 치환하여 지역사회 스마트 돌봄 마스터로 우뚝 서기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>사회복지사 2급 자격증 취득 및 실제 운전 능력·PC 문서 작성 역량 완비</strong><br>지자체 위탁 수행기관이 전담사회복지사 채용 시 가장 먼저 확인하는 3대 핵심 자격 요건을 빈틈없이 갖추세요.</li>
-<li><strong>복지넷·워크넷·지자체 홈페이지 채용 공고 상시 모니터링 및 맞춤형 직무수행계획서 제출</strong><br>조직 관리 리더십과 어르신 공감 역량을 강조한 직무수행계획서로 공개 채용 면접을 단번에 통과하세요.</li>
-<li><strong>생활지원사 코칭 루틴과 IoT 스마트 관제 프로토콜 정착을 통한 지역사회 핵심 돌봄 전문가 도약</strong><br>자본 투자 0원으로 국가 재정이 보장하는 안정적 급여를 받으며 이웃 어르신들의 안전을 지키는 스마트 돌봄 마스터로 당당히 우뚝 서세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1편] [노인장기요양·재가돌봄 서비스업] &quot;보건복지부·건보공단 수가 지원형: 국가 재정이 매달 급여의 85~100%를 보장한다: 소자본 재가방문요양센터 &amp; 주야간보호센터 설립 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/gov-support-senior-business-part1">재가방문요양센터 창업, 장기요양기관 지정심사, 건보공단 수가 지원 SOP</a></li>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 2편] [시니어 치유농업 &amp; 스마트팜 영농창업] &quot;농림축산식품부·농진청 저금리 융자·보조금형: 연 1.5% 파격 정책 자금과 보조금으로 내 농장을 세운다: 도심 근교 치유농장 &amp; 스마트팜 창업 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/gov-support-senior-business-part2">시니어 치유농장 창업, 귀농 저금리 융자 1.5%, 치유농업사 2급 및 스마트팜 SOP</a></li>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 3편] [중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트] &quot;중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 &amp; 기업 전직·경영 컨설턴트 창업 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/gov-support-senior-business-part3">중장년 기술창업센터 입주, 사업화 자금, 소진공·중장년내일센터 컨설턴트 창업 SOP</a></li>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 4편] [지역사회 노인맞춤돌봄 &amp; 독거노인 스마트 안전·생활지원 코디네이터] &quot;지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 &amp; AI 스마트 돌봄 매니저 커리어 SOP&quot;</strong><br>➔ 노인맞춤돌봄서비스 전담사회복지사, 응급안전안심서비스 AI 스마트 돌봄 취업 SOP</li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 사회복지사 2급 자격증은 있지만 사회복지기관 근무 경력이 전혀 없는 50대 후반~60대 초반 은퇴자도 전담사회복지사로 채용될 수 있나요?</strong><br>A1. <strong>&#39;네, 충분히 채용됩니다. 노인맞춤돌봄 전담사회복지사 직무는 복지 행정 실무뿐만 아니라 다수의 생활지원사 인력을 조율하고 어르신 보호자와 상담하는 소통·관리 역량이 매우 중요하므로, 일반 기업이나 공공기관에서 팀장·관리자로 근무한 경력을 사회복지 현장 경험만큼 높게 평가합니다&#39;</strong>. 전국 사회복지기관 및 노인맞춤돌봄 수행기관 채용 공고는 <a href="https://www.bokji.net" target="_blank" rel="noopener noreferrer">복지넷(한국사회복지협의회)</a>에서 실시간으로 확인하실 수 있습니다.</p>
-<p><strong>Q2. 노인맞춤돌봄 전담사회복지사와 생활지원사의 급여 및 근무 시간 차이는 어떻게 되나요?</strong><br>A2. <strong>&#39;생활지원사는 보통 하루 5시간(주 25시간) 근무하며 직접 어르신 댁을 방문해 안부 확인과 가사 지원을 수행하고, 전담사회복지사는 주 40시간(오전 9시~오후 6시) 전일제 근무를 하며 보건복지부 노인맞춤돌봄서비스 사업안내 지침에 따른 기본급과 명절휴가비, 퇴직금, 4대 보험을 100% 보장받습니다&#39;</strong>. 노인맞춤돌봄서비스 및 응급안전안심서비스 정책 안내는 <a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">보건복지부</a>를 참고하시기 바랍니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/gov-support-senior-business-part4#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "정부 지원금",
-          "item": "https://rework5060.com/welfare.html"
-        },
-        {
-          "@type": "ListItem",
-          "name": "[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 & 독거노인 스마트 안전·생활지원 코디네이터]",
-          "position": 3,
-          "item": "https://rework5060.com/gov-support-senior-business-part4"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ④] [지역사회 노인맞춤돌봄 & 독거노인 스마트 안전·생활지원 코디네이터] \"지자체·복지관 위탁 운영형: 지자체가 인건비와 운영비를 전액 지원한다: 노인맞춤돌봄 전담사회복지사 & AI 스마트 돌봄 매니저 커리어 SOP\"",
-      "image": [
-        "https://rework5060.com/images/uploads/gov-support-senior-business-part4.jpg"
-      ],
-      "datePublished": "2027-10-14T12:00:00+09:00",
-      "dateModified": "2027-10-14T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 4부 지침서. 지자체·복지관 위탁 노인맞춤돌봄 전담사회복지사 및 AI 스마트 돌봄 매니저 취업 SOP."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

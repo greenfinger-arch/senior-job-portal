@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트] &quot;중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 &amp; 기업 전직·경영 컨설턴트 창업 SOP&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 3부 가이드입니다. 중소벤처기업부 중장년 기술창업센터 무상 입주 및 사업화 자금 지원 제도를 활용해 임대료와 고정비 리스크를 제로화하고, 고용노동부 신중년 경력형 일자리 및 소상공인·스타트업 컨설팅 바우처 수익을 창출하는 창업 SOP를 공개합니다.">
@@ -175,526 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 & 신중년 경력형 일자리 컨설턴트] \"중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 & 기업 전직·경영 컨설턴트 창업 SOP\"","description":"정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 3부 가이드입니다. 중소벤처기업부 중장년 기술창업센터 무상 입주 및 사업화 자금 지원 제도를 활용해 임대료와 고정비 리스크를 제로화하고, 고용노동부 신중년 경력형 일자리 및 소상공인·스타트업 컨설팅 바우처 수익을 창출하는 창업 SOP를 공개합니다.","image":["https://rework5060.com/images/uploads/gov-support-senior-business-part3.jpg"],"datePublished":"2027-10-13","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/gov-support-senior-business-part3#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"정부 지원금","item":"https://rework5060.com/welfare.html"},{"@type":"ListItem","position":3,"name":"[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 & 신중년 경력형 일자리 컨설턴트] \"중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 & 기업 전직·경영 컨설턴트 창업 SOP\"","item":"https://rework5060.com/gov-support-senior-business-part3"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">정부 지원금</span>
-      <h1 class="article-title">[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트] &quot;중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 &amp; 기업 전직·경영 컨설턴트 창업 SOP&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-10-13</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 47분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/gov-support-senior-business-part3.jpg" class="article-thumb" alt="[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트] &quot;중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 &amp; 기업 전직·경영 컨설턴트 창업 SOP&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;내 돈 들여 사무실 얻고 비싼 권리금 내지 마라: 중장년 기술창업센터 무상 입주와 정부 컨설팅 바우처가 5060 지식 창업의 판도를 바꾸는 이유&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 퇴직 후 중장년 기술창업센터 무상 입주와 정부 컨설팅 전문가 풀(Pool) 등록을 연계하여, 고정비 0원으로 월 순수익 1,120만 원을 달성한 D 마스터의 성공 사례</a></li>
-<li><a href="#pivoting-sop">[무상입주·사업화 &amp; 바우처 3대 전략] 중장년 기술창업센터 무상 사무공간 + 선택형 사업화 자금 확보(인프라 모델)·소진공·중장년내일센터·창업진흥원 전문 컨설팅 바우처 수주(수익 모델)·경력기술서 패키징 &amp; B2G 멘토단 위촉 퍼널(유입 경로) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[사전 준비 &amp; 실행 프로토콜] 중장년 기술창업센터 입주 심사 사업계획서 통과 매뉴얼과 정부 바우처 컨설팅 진단 보고서 템플릿 및 공공기관 멘토 네트워크 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;중장년 기술창업센터와 공공 컨설팅 현장에서 퇴직자들과 함께 뛰며 깨달은 무자본 지식 창업의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 정부의 무상 인프라와 컨설팅 바우처 예산을 확실한 고단가 자문 수익으로 치환하여 시니어 경영·전직 마스터로 우뚝 서기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;내 돈 들여 사무실 얻고 비싼 권리금 내지 마라: 중장년 기술창업센터 무상 입주와 정부 컨설팅 바우처가 5060 지식 창업의 판도를 바꾸는 이유&quot;</h2>
-<p>&quot;수십 년간 대기업과 중소기업에서 영업·기획·생산·재무·인사 전문가로 일해 온 귀중한 경력을 은퇴 후 어떻게 수익화해야 할지 몰라, 무턱대고 보증금과 인테리어 비용이 드는 점포 창업에 퇴직금을 쏟아부으려 하십니까?&quot;<br>&quot;중소벤처기업부가 전국 26개 거점에 구축한 &#39;중장년 기술창업센터&#39;에 무상으로 입주해 사무실 임대료와 관리비를 0원으로 줄이고, 시제품 제작·마케팅 사업화 자금 지원과 더불어 고용노동부·지자체·공공기관의 컨설팅 바우처 예산을 수주하는 &#39;정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선: 중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트&#39;의 진실은 무엇입니까?&quot;</p>
-<p>수십 년간 시니어 지식 창업 및 공공 컨설팅 비즈니스 모델을 연구하며 확신한 절대적인 명제는 <strong>&#39;5060 퇴직자가 가진 최고의 무기는 자본이 아니라 수십 년간 현장에서 검증된 문제 해결 노하우이며, 정부의 무상 창업 인프라와 바우처 제도를 결합하면 초기 자본 0원으로 가장 고상하고 수익성 높은 1인 컨설팅 기업을 세울 수 있다&#39;</strong>는 사실입니다.</p>
-<p>이번 [정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선] 시리즈 제3부에서는 사무실 임대료 걱정 없이 정부 바우처 예산을 내 매출로 연결하는 중장년 기술창업센터 입주 및 컨설턴트 창업 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 퇴직 후 중장년 기술창업센터 무상 입주와 정부 컨설팅 전문가 풀(Pool) 등록을 연계하여, 고정비 0원으로 월 순수익 1,120만 원을 달성한 D 마스터의 성공 사례</h2>
-<p>중견 제조기업에서 경영기획 및 영업 총괄 상무로 정년 퇴직을 맞이한 50대 후반 D 마스터의 실제 성공 사례입니다. D 마스터는 퇴직 직후 일반 사무실을 임차하는 대신, 거주지 인근 &#39;중장년 기술창업센터&#39; 입주 모집 공고에 지원해 서류와 발표 심사를 통과, 1인 지정 좌석 및 독립 사무공간을 보증금과 임대료 없이 무상으로 배정받았습니다. 이어 센터에서 지원하는 선택형 사업화 자금(500만 원)으로 기업 진단 매뉴얼과 홍보 브로슈어를 제작한 뒤, 소상공인시장진흥공단 역량강화 컨설턴트, 노사발전재단 중장년내일센터 전직 코치, 그리고 지자체 창업보육센터 전담 멘토 위촉을 연달아 성사시켰습니다. 고정비 0원 구조에서 정부 바우처 자문료와 기업 고문료를 수취하며 월 순수익 1,120만 원을 달성했습니다.</p>
-<blockquote>
-<h4>🏆 일반 자기자본 사무실 임차 창업 대 마스터 중장년 기술창업센터 + 정부 바우처 창업 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">일반 자기자본 사무실 임차 창업 (고정비 발생형)</th>
-<th align="left">마스터 중장년 기술창업센터 + 정부 바우처 창업 (D 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>공간 및 고정비</strong></td>
-<td align="left">보증금·월세·관리비·복합기 등 매월 수백만 원 고정 지출</td>
-<td align="left"><strong>중기부 중장년 기술창업센터 입주로 임대료·관리비·회의실 0원</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>초기 사업화 자금</strong></td>
-<td align="left">홈페이지·홍보물·시제품 제작비 전액 자기 부담</td>
-<td align="left"><strong>센터 내 선택형 사업화 지원금 및 네트워킹·특강 무료 지원</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>주요 매출원</strong></td>
-<td align="left">불특정 민간 기업 영업 (수금 지연 및 영업 난항)</td>
-<td align="left"><strong>소진공·중기부·고용부 바우처 예산 정산 (100% 국고 지급 보장)</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [무상입주·사업화 &amp; 바우처 3대 전략] 중장년 기술창업센터 무상 사무공간 + 선택형 사업화 자금 확보(인프라 모델)·소진공·중장년내일센터·창업진흥원 전문 컨설팅 바우처 수주(수익 모델)·경력기술서 패키징 &amp; B2G 멘토단 위촉 퍼널(유입 경로) 3중 파이프라인 SOP</h2>
-<p>단순히 1인 기업 사업자등록증만 내는 것이 아니라, 정부의 무상 창업 보육 인프라 선점, 공공 컨설팅 바우처 풀(Pool) 진입, 그리고 전문 경력 브랜딩을 결합한 3중 파이프라인 SOP를 가동해야 합니다.</p>
-<blockquote>
-<h4>💡 정부·지자체 지원 유망 업종 3부 핵심 3대 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[인프라 모델 전략: 초기 고정비를 0원으로 만드는 &#39;중장년 기술창업센터 무상 입주 &amp; 사업화 자금 선점&#39;]</strong>  <ul>
-<li>만 40세 이상 예비 창업자 또는 창업 3년 이내 기업이라면 중소벤처기업부 산하 창업진흥원(K-Startup)이 운영하는 전국 26개 <strong>중장년 기술창업센터</strong>에 지원하세요. 사무공간, 공용 회의실, OA 기기 무상 제공은 물론, 입주 기업 평가를 통해 수백만 원 규모의 <strong>선택형 사업화 자금(마케팅·특허·시제품 제작비)</strong>과 세무·법무 무료 자문까지 원스톱으로 지원받을 수 있습니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[수익 모델 전략: 국가 예산을 컨설팅 수수료로 수취하는 &#39;소진공·창진원·중장년내일센터 바우처 풀(Pool) 진입&#39;]</strong>  <ul>
-<li>개인 기업을 찾아다니며 영업하는 대신, 정부와 공공기관이 소상공인·스타트업·퇴직자에게 컨설팅 비용의 80-100%를 바우처로 대납해 주는 제도를 공략하세요. <strong>① 소상공인시장진흥공단(소상공인 역량강화 컨설팅 전문가)</strong>, <strong>② 창업진흥원(예비·초기창업패키지 멘토단)</strong>, <strong>③ 노사발전재단 중장년내일센터(신중년 경력형 일자리 및 전직 코치)</strong> 전문가 풀에 등록하여 건당 30만~100만 원 단위의 안정적인 자문료 수익을 창출하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[유입 경로 전략: 수십 년 경력을 고단가 상품으로 바꾸는 &#39;원페이지 경력기술서 패키징 &amp; 지역 유관기관 네트워킹&#39;]</strong>  <ul>
-<li>자신의 과거 직급(부장, 상무, 팀장 등)을 나열하는 이력서를 버리고, <strong>&quot;중소기업 매출 30% 신장 B2B 영업 세팅&quot;, &quot;소상공인 원가 절감 및 재무구조 개선&quot;, &quot;5060 퇴직자 맞춤형 재취업 이력서·면접 코칭&quot;</strong>처럼 고객이 즉시 돈을 지불할 수 있는 구체적 해결책(Solution) 중심의 경력기술서를 제작해 지역 상공회의소, 테크노파크, 지자체 일자리센터에 배포하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [사전 준비 &amp; 실행 프로토콜] 중장년 기술창업센터 입주 심사 사업계획서 통과 매뉴얼과 정부 바우처 컨설팅 진단 보고서 템플릿 및 공공기관 멘토 네트워크 루틴</h2>
-<p>치열한 중장년 기술창업센터 입주 경쟁을 뚫고, 위촉된 공공기관에서 재의뢰율 100%를 기록하며 고액 자문 계약을 이어가는 실전 운영 매뉴얼이 필수적입니다.</p>
-<blockquote>
-<h4>⚙️ 중장년 기술창업센터 입주 및 컨설팅 창업 운영 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[서류와 10분 발표 심사를 한 번에 통과하는 &#39;중장년 기술창업센터 입주 사업계획서&#39; 매뉴얼]</strong>  <ul>
-<li>센터 입주 심사위원단이 가장 중요하게 평가하는 지표는 <strong>&#39;대표자의 관련 경력 전문성&#39;과 &#39;매출 및 고용 창출 가능성&#39;</strong>입니다. 사업계획서에 ① 지난 20~30년간 축적한 핵심 직무 역량과 성공 레퍼런스 ➔ ② 1인 지식·컨설팅 창업 아이템의 구체적 수익 모델(정부 바우처 + 민간 자문 비율) ➔ ③ 입주 기간(최대 2년) 내 분기별 매출 목표 및 센터 내 다른 입주 기업과의 협업 시너지 계획을 명확한 도표로 제시하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[수진 기업과 공공기관 담당자를 감동시키는 &#39;표준 기업·커리어 진단 리포트&#39; 템플릿]</strong>  <ul>
-<li>정부 바우처 컨설팅을 수행할 때는 말로만 조언하지 말고, 반드시 ① 사전 체크리스트 기반 현황 진단(AS-IS) ➔ ② 핵심 병목 구간 및 리스크 도출 ➔ ③ 3개월 내 실행 가능한 단계별 개선 로드맵(TO-BE) ➔ ④ 연계 가능한 추가 정부 지원사업 추천 리스트로 구성된 10페이지 분량의 표준 진단 리포트를 작성해 전달하세요. 결과물의 완성도가 높으면 해당 기관의 &#39;최우수 컨설턴트&#39;로 지정되어 배정 물량이 폭발적으로 늘어납니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[일감이 일감을 부르는 &#39;입주 기업 협업 &amp; 지역 유관기관 정기 세미나&#39; 소통 루틴]</strong>  <ul>
-<li>중장년 기술창업센터에는 제조, IT, 유통, 디자인 등 다양한 분야의 베테랑 시니어 대표들이 함께 입주해 있습니다. 센터 내 네트워킹 데이와 월간 간담회에 적극 참여해 입주 동료들의 경영 애로를 무료로 30분씩 코칭해 주면, 이들이 자신의 거래처와 협회에 당신을 최고의 컨설턴트로 추천해 주는 강력한 소개 파이프라인이 가동됩니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;중장년 기술창업센터와 공공 컨설팅 현장에서 퇴직자들과 함께 뛰며 깨달은 무자본 지식 창업의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 중장년 창업센터와 바우처 자문 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;은퇴 후 창업에서 가장 무서운 적은 &#39;매달 숨만 쉬어도 나가는 고정 임대료&#39;다&quot;</strong><br>➔ 아무리 훌륭한 지식과 인맥을 가졌어도 초기 6개월-1년간은 거래처가 쌓이는 시간이 필요합니다. 중장년 기술창업센터의 무상 공간을 활용해 고정비를 0원으로 묶어두면, 조급함에 쫓기지 않고 탄탄한 실력을 발휘할 수 있습니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;현장의 소상공인과 초기 창업자들은 책상물림 학자보다 &#39;산전수전 다 겪은 5060 선배&#39;의 현실적인 조언에 목말라 있다&quot;</strong><br>➔ 자금 압박, 거래처 납품 지연, 직원 관리 갈등처럼 교과서에 나오지 않는 생생한 현장 문제를 해결해 줄 수 있는 사람은 오직 수십 년간 조직의 야전에서 살아남은 5060 마스터뿐입니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;정부 컨설팅 바우처 시장은 &#39;경력증명서&#39;와 &#39;관련 자격증(경영지도사·직업상담사 등)&#39;이 결합할 때 문이 활짝 열린다&quot;</strong><br>➔ 풍부한 실무 경력에 더해 국민내일배움카드 등을 활용해 <strong>경영지도사, 직업상담사 2급, 창업보육전문매니저</strong> 중 하나를 추가로 장착하면 공공기관 전문가 풀 서류 심사를 프리패스할 수 있습니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 정부의 무상 인프라와 컨설팅 바우처 예산을 확실한 고단가 자문 수익으로 치환하여 시니어 경영·전직 마스터로 우뚝 서기 위한 3대 골임 수칙</h2>
-<ol>
-<li><strong>전국 26개 중장년 기술창업센터 입주 신청을 통한 사무공간 무상 확보 및 사업화 자금 수혜</strong><br>보증금과 월세 부담 없는 쾌적한 비즈니스 거점을 마련하여 초기 창업 리스크를 완벽히 제거하세요.</li>
-<li><strong>소상공인시장진흥공단·창업진흥원·중장년내일센터 컨설팅 전문가 풀(Pool) 다중 등록</strong><br>국가가 컨설팅 비용을 지급하는 B2G 바우처 시장을 선점하여 매달 안정적인 자문료 파이프라인을 구축하세요.</li>
-<li><strong>표준 기업·커리어 진단 리포트 템플릿 정착 및 입주 기업·지역 유관기관 협업 네트워크 확장</strong><br>평생 쌓아온 직무 전문성과 인생의 지혜를 후배 기업인과 퇴직자들에게 전수하며 존경과 고수익을 동시에 거머쥐는 시니어 컨설팅 마스터로 당당히 우뚝 서세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1편] [노인장기요양·재가돌봄 서비스업] &quot;보건복지부·건보공단 수가 지원형: 국가 재정이 매달 급여의 85~100%를 보장한다: 소자본 재가방문요양센터 &amp; 주야간보호센터 설립 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/gov-support-senior-business-part1">재가방문요양센터 창업, 장기요양기관 지정심사, 건보공단 수가 지원 SOP</a></li>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 2편] [시니어 치유농업 &amp; 스마트팜 영농창업] &quot;농림축산식품부·농진청 저금리 융자·보조금형: 연 1.5% 파격 정책 자금과 보조금으로 내 농장을 세운다: 도심 근교 치유농장 &amp; 스마트팜 창업 SOP&quot;</strong><br>➔ <a href="https://rework5060.com/gov-support-senior-business-part2">시니어 치유농장 창업, 귀농 저금리 융자 1.5%, 치유농업사 2급 및 스마트팜 SOP</a></li>
-<li><strong>[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 3편] [중장년 기술창업센터 &amp; 신중년 경력형 일자리 컨설턴트] &quot;중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 &amp; 기업 전직·경영 컨설턴트 창업 SOP&quot;</strong><br>➔ 중장년 기술창업센터 입주, 사업화 자금, 정부 바우처 컨설턴트 창업 SOP</li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 기술이나 특허를 보유한 IT·제조업 출신이 아닌 일반 사무·영업·관리직 출신 5060 퇴직자도 &#39;중장년 기술창업센터&#39;에 입주할 수 있나요?</strong><br>A1. <strong>&#39;네, 충분히 입주할 수 있습니다. 중장년 기술창업센터의 &quot;기술&quot;은 첨단 공학 기술만을 의미하는 것이 아니라, 경영·마케팅·유통·교육·콘텐츠·컨설팅 등 창업자의 전문 지식과 노하우를 기반으로 한 모든 지식서비스 창업을 폭넓게 포함합니다. 자신의 직무 전문성을 살린 컨설팅·교육·플랫폼 사업계획서를 제출하면 높은 점수를 받을 수 있습니다&#39;</strong>. 전국 중장년 기술창업센터 위치 및 입주 모집 공고는 <a href="https://www.k-startup.go.kr" target="_blank" rel="noopener noreferrer">K-Startup(창업지원포털)</a>에서 상세히 확인하실 수 있습니다.</p>
-<p><strong>Q2. 소상공인시장진흥공단이나 중장년내일센터의 컨설팅 전문가 풀(Pool)에 등록하려면 어떤 자격 요건이 필요한가요?</strong><br>A2. <strong>&#39;기관별로 세부 기준은 조금씩 다르지만, 통상적으로 ① 관련 분야 석·박사 학위 보유자, ② 경영지도사·기술지도사·직업상담사·공인노무사 등 관련 국가자격증 소지자, 또는 ③ 기업체 임원 및 해당 직무 10년 이상 실무 경력자라면 누구나 전문가 풀 등록 신청이 가능합니다. 특히 오랜 실무 경력에 직업상담사나 창업보육전문매니저 자격을 하나 더 보태면 위촉 확률이 극대화됩니다&#39;</strong>. 소상공인 컨설팅 전문가 모집 및 지원 사업은 <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단</a>을 참고하시기 바랍니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/gov-support-senior-business-part3#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "정부 지원금",
-          "item": "https://rework5060.com/welfare.html"
-        },
-        {
-          "@type": "ListItem",
-          "name": "[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 & 신중년 경력형 일자리 컨설턴트]",
-          "position": 3,
-          "item": "https://rework5060.com/gov-support-senior-business-part3"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 시리즈 1. ③] [중장년 기술창업센터 & 신중년 경력형 일자리 컨설턴트] \"중소벤처기업부·고용노동부 바우처형: 사무실 임대료 0원에 사업화 자금까지 받는다: 중장년 기술창업센터 입주 & 기업 전직·경영 컨설턴트 창업 SOP\"",
-      "image": [
-        "https://rework5060.com/images/uploads/gov-support-senior-business-part3.jpg"
-      ],
-      "datePublished": "2027-10-13T12:00:00+09:00",
-      "dateModified": "2027-10-13T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "정부·지자체 예산이 쏟아지는 시니어 적극 지원 유망 업종 7선 3부 지침서. 중장년 기술창업센터 무상 입주, 사업화 자금, 소진공·중장년내일센터 컨설팅 바우처 창업 SOP."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

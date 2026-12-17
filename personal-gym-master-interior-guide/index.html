@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="체육학 석·박사 경력의 피트니스 마스터가 전하는 하이엔드 퍼스널짐 인테리어 지침서입니다. 하부 고고무 방진 블록과 네오프렌 댐퍼 시공, 파워렉·프리웨이트 동선 설계, 프라이빗 샤워존 구획 노하우를 해부합니다.">
@@ -175,524 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어","description":"체육학 석·박사 경력의 피트니스 마스터가 전하는 하이엔드 퍼스널짐 인테리어 지침서입니다. 하부 고고무 방진 블록과 네오프렌 댐퍼 시공, 파워렉·프리웨이트 동선 설계, 프라이빗 샤워존 구획 노하우를 해부합니다.","image":["https://rework5060.com/images/uploads/personal-gym-master-interior-guide.jpg"],"datePublished":"2027-04-11","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/personal-gym-master-interior-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어","item":"https://rework5060.com/personal-gym-master-interior-guide"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-04-11</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 35분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/personal-gym-master-interior-guide.jpg" class="article-thumb" alt="[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] 진동과 민원을 완벽히 잡는 공간 공학: 메디컬 피트니스 랩 인테리어의 본질</a></li>
-<li><a href="#vibration-isolation">[방진·방음 공학] 하부 3단 방진 구조: 네오프렌 댐퍼, 고밀도 고무 블록 &amp; 데드디프팅 패드 시공</a></li>
-<li><a href="#layout-planning">[동선 &amp; 기구 배치] 파워렉·케이블 머신 안전 동선 및 3D 체형 평가 독립룸 공간 구획</a></li>
-<li><a href="#shower-ventilation">[하이엔드 샤워존 &amp; 공조] 1인 프라이빗 개별 샤워실, 호텔식 파우더룸 &amp; 양압 환기 시스템</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수십 년간 피트니스 공간을 직접 시공하고 운영하며 터득한 공사 노하우&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 성공적인 퍼스널짐 공간 완성을 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] 진동과 민원을 완벽히 잡는 공간 공학: 메디컬 피트니스 랩 인테리어의 본질</h2>
-<p>&quot;개원하자마자 아래층이나 건물 관리사무소에서 덤벨 낙하 소음과 바벨 진동 민원이 폭주해 영업 정지 위기에 처했습니다.&quot;<br>&quot;고소득 3050 직장인과 시니어 회원이 타인의 시선 없이 편안하게 운동하고 샤워할 수 있는 하이엔드 프라이빗 공간은 어떻게 설계해야 합니까?&quot;</p>
-<p>수십 년간 다양한 피트니스 스튜디오의 인테리어 시공 및 리모델링을 주도하며 확립한 마스터의 결론은 명확합니다. <strong>&#39;퍼스널짐 인테리어의 핵심은 눈에 보이는 화려한 조명이 아니라, 바닥 하부에 감춰진 방진 공학(Vibration Isolation)과 수강생의 동선을 고려한 세심한 공간 구획에 달려있다&#39;</strong>는 사실입니다.</p>
-<p>특히 무거운 바벨을 다루는 프리웨이트 존의 충격 진동은 건물 구조체를 타고 아래층과 인접 상가로 전달되어 치명적인 분쟁을 야기합니다. 하이엔드 메디컬 퍼스널짐은 <strong>3단 하부 방진 구조 시공, 1:1 개별 프라이빗 샤워룸 세팅, 3D 체형 진단 전용룸</strong>을 완벽하게 갖추어야 합니다. 이번 2부에서는 스튜디오 인테리어 공학의 모든 것을 해부합니다.</p>
-<hr>
-<h2><a id="vibration-isolation"></a>2. [방진·방음 공학] 하부 3단 방진 구조: 네오프렌 댐퍼, 고밀도 고무 블록 &amp; 데드디프팅 패드 시공</h2>
-<p>바벨 충격과 덤벨 낙하 진동을 근본적으로 흡수하기 위해서는 일반 헬스장용 25mm 매트만으로는 턱없이 부족합니다.</p>
-<blockquote>
-<h4>🏆 하부 3단 방진 바닥 시공 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">레이어 구분</th>
-<th align="left">주요 시공 자재 및 두께</th>
-<th align="left">방진 및 방음 역할</th>
-<th align="left">마스터의 감리 조언</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>1차 하부층 (기초)</strong></td>
-<td align="left"><strong>50mm 네오프렌 방진 고무 댐퍼 + 방진 마운트</strong></td>
-<td align="left">슬래브 바닥으로 전달되는 충격파 진동 분산</td>
-<td align="left">건물 콘크리트 바닥 수평 작업 후 직시공</td>
-</tr>
-<tr>
-<td align="left"><strong>2차 중간층 (완충)</strong></td>
-<td align="left"><strong>50mm 고밀도 압축 고무 블록 (EPDM)</strong></td>
-<td align="left">중저음역대 바벨 낙하 진동 흡수</td>
-<td align="left">블록 간 간격 없이 촘촘히 락킹 시공</td>
-</tr>
-<tr>
-<td align="left"><strong>3차 마감층 (표면)</strong></td>
-<td align="left"><strong>25mm 고무 블록 + 프리웨이트존 드롭 패드</strong></td>
-<td align="left">미끄럼 방지 및 고중량 기구 스크래치 방지</td>
-<td align="left">친환경 인증 고무재 사용으로 냄새 최소화</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="layout-planning"></a>3. [동선 &amp; 기구 배치] 파워렉·케이블 머신 안전 동선 및 3D 체형 평가 독립룸 공간 구획</h2>
-<p>1:1 맞춤 수업의 집중도를 높이고 기구 간 간섭 및 안전사고를 예방하는 동선 배치 전략입니다.</p>
-<blockquote>
-<h4>💡 3대 공간 구획 및 동선 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><p><strong>[파워렉 &amp; 케이블 머신 안심 거릿값 확보 (최소 1.5m 간격)]</strong>  </p>
-<ul>
-<li>트레이너가 회원의 자세를 측면과 후면에서 밀착 보조할 수 있도록 기구 간 측면 1.5m 이상의 반경을 확보하세요.</li>
-</ul>
-</li>
-<li><p><strong>[3D 체형 평가 &amp; FMS 전용 프라이빗 체형 진단룸 (독립 구획)]</strong>  </p>
-<ul>
-<li>외부 시선이 차단되고 정밀 조명이 설치된 4-5평 규모의 체형 측정존을 구획하여 초기 상담 신뢰도를 높이세요.</li>
-</ul>
-</li>
-<li><p><strong>[컨디셔닝 &amp; 베드 스트레칭 존 (매트/수동 케어 구역)]</strong>  </p>
-<ul>
-<li>운동 전후 굳은 근막을 풀고 체형 교정 세션을 진행할 수 있는 전용 마사지 베드 및 소도구 구역을 별도 세팅하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="shower-ventilation"></a>4. [하이엔드 샤워존 &amp; 공조] 1인 프라이빗 개별 샤워실, 호텔식 파우더룸 &amp; 양압 환기 시스템</h2>
-<p>공용 샤워실의 불편함을 없애고 최고급 호텔 수준의 프라이버시를 제공하여 대형 헬스장과의 차별화를 완성합니다.</p>
-<blockquote>
-<h4>⚙️ 샤워존 및 공조 시스템 3대 세팅 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><p><strong>[1인 완전 밀폐형 개별 샤워룸 (Private Shower Cubicle)]</strong>  </p>
-<ul>
-<li>타인과의 접촉이 전혀 없는 탈의실 결합형 1인 샤워 부스를 2-3개 세팅하여 회원 만족도를 극대화하세요.</li>
-</ul>
-</li>
-<li><p><strong>[호텔식 드라이·파우더존 &amp; 대형 아치형 거울 세팅]</strong>  </p>
-<ul>
-<li>고급 다이슨 드라이기와 내장형 파우더 수납장, 아쿠아 톤 조명을 배치하여 운동 후 깔끔한 정돈을 도우세요.</li>
-</ul>
-</li>
-<li><p><strong>[덕트 분리형 양압 환기 및 공기 청정 공조]</strong>  </p>
-<ul>
-<li>땀 냄새와 습기가 갇히지 않도록 강제 급·배기 공조 덕트를 샤워실과 웨이트존에 각각 분리 설치하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수십 년간 피트니스 공간을 직접 시공하고 운영하며 터득한 공사 노하우&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 시공 계약 및 인테리어 현장에서 터득한 핵심 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;방진 바닥 시공 비용을 아끼려다 건물주와 아랫집 민원으로 수천만 원을 물어낼 수 있다&quot;</strong><br>➔ 인테리어 예산 중 방진 바닥 시공에는 절대 타협하지 마세요. 처음부터 방진 고무 댐퍼와 압축 블록 레이어링을 시공하는 것이 최고의 리스크 방어입니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;기구 배치는 무조건 많이 집어넣는 것이 아니라 &#39;동선의 여백&#39;을 살려야 고급스러워진다&quot;</strong><br>➔ 40평 공간에 파워렉을 5대씩 밀어 넣으면 답답한 헬스장이 됩니다. 3대 정도로 제한하고 체형 평가룸과 컨디셔닝 베드 구역을 넓혀야 프리미엄 단가를 받을 수 있습니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;샤워실 방수 공사는 3차 방수까지 진행하고 24시간 누수 테스트를 거쳐야 한다&quot;</strong><br>➔ 샤워존 하부 누수는 밑의 층 상가 영업에 직접적인 피해를 줍니다. 우레탄 3차 방수 후 물을 가두어 두는 24시간 담수 테스트를 반드시 시공업체에 요구하세요.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 성공적인 퍼스널짐 공간 완성을 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>데드리프트 &amp; 프리웨이트 존 하부 3단 방진 구조(댐퍼+고무블록) 필수 시공</strong><br>건물 진동 전달을 차단하여 층간 소음 및 민원 발생을 원천 봉쇄하세요.</li>
-<li><strong>기구 간 1.5m 안전 동선 확보 및 3D 체형 진단룸 독립 구획</strong><br>수강생의 안전과 1:1 맞춤 세션의 밀도를 극대화하는 레이아웃을 세팅하세요.</li>
-<li><strong>1인 완전 밀폐형 개별 샤워 부스 및 강력한 독립 급·배기 공조 시스템 세팅</strong><br>호텔급 프라이버시와 쾌적한 실내 공기질을 제공하여 하이엔드 서비스를 완성하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[1편] 일반 PT 샵 vs 메디컬 피트니스 랩: 브랜딩 &amp; 상권 입지 분석</strong><br>➔ <a href="https://rework5060.com/personal-gym-master-branding-guide">메디컬 포지셔닝, 3050 직장인 및 대단지 아파트 상권 입지 전략</a></li>
-<li><strong>[2편] 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어</strong><br>➔ 프리미엄 헬스케어 인테리어, 3단 방음, 1:1 프라이빗 룸 구획</li>
-<li><strong>[3편] FMS 기반 운동 처방, 질환별(디스크·무릎) 금기 운동 &amp; 연령별 12주 시퀀스</strong><br>➔ <a href="https://rework5060.com/personal-gym-master-curriculum-guide">기능적 움직임 검사, 척추·관절 재활 운동 처방, 맞춤 시퀀스</a></li>
-<li><strong>[4편] 물리치료사·체육학 출신 트레이너 채용 검증 &amp; 15분 해부학 구술 면접</strong><br>➔ <a href="https://rework5060.com/personal-gym-master-instructor-guide">3단계 채용 프로토콜, 핸즈온 티칭 검증, 노무 관리 SOP</a></li>
-<li><strong>[5편] 3D 바디 스캐너 체험권 퍼널 &amp; 근육·체형 변화 모바일 리포트 락인 시스템</strong><br>➔ <a href="https://rework5060.com/personal-gym-master-marketing-guide">모객 퍼널 마케팅, 비포&amp;애프터 모바일 리포트, 재등록률 90% 전략</a></li>
-<li><strong>[6편] 체육시설업 신고/자유업 구분, 공정위 환불 약관 &amp; 영업배상책임보험</strong><br>➔ <a href="https://rework5060.com/personal-gym-master-risk-guide">인허가 가이드, 표준 위약금 산식, 회원 상해 보험 및 면책 동의서</a></li>
-<li><strong>[스페셜] B2B 임직원 건강증진 출강, 단백질 음료/스트레칭 굿즈 PB 및 VOD 구독</strong><br>➔ <a href="https://rework5060.com/personal-gym-business-expansion-and-collaboration">오피스 웰니스 출강, 자체 PB 굿즈 유통, 홈트 VOD 확장 전략</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 건물 구조가 오래되었거나 슬래브 두께가 얇은 편인데 방진 바닥만으로 진동을 잡을 수 있나요?</strong><br>A1. 슬래브가 얇은 노후 건물의 경우 충격 진동이 벽체를 타고 쉽게 전달됩니다. 이럴 때는 단순히 고무 매트만 두껍게 깔지 말고, 바닥 슬래브와 상부 바닥을 완전히 분리하는 &#39;플로팅 바닥 공법(Floating Floor System)&#39;이나 네오프렌 방진 댐퍼 마운트를 추가 설치해야 진동 민원을 확실히 차단할 수 있습니다.</p>
-<p><strong>Q2. 전용 면적 35평 공간인데 1인 프라이빗 샤워실을 몇 개나 세팅하는 것이 적당한가요?</strong><br>A2. 35평 규모 퍼스널짐이라면 동시에 세션을 진행하는 트레이너 수가 최대 2-3명 수준입니다. 따라서 남녀 구분 또는 성별 겸용 1인 완전 밀폐형 샤워 부스 2개(최대 3개)면 충분합니다. 샤워실 수량을 무리하게 늘려 웨이트 존 공간을 침범하기보다, 샤워 부스의 수전과 타일 타일링, 드라이존의 인테리어 퀄리티를 높이는 것이 훨씬 효과적입니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/personal-gym-master-interior-guide#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어",
-          "item": "https://rework5060.com/personal-gym-master-interior-guide"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[프리미엄 메디컬 퍼스널짐 창업 마스터 클래스] ② 소음·진동 차단 방진 바닥 시공, 파워렉 동선 및 프라이빗 샤워존 인테리어",
-      "image": [
-        "https://rework5060.com/images/uploads/personal-gym-master-interior-guide.jpg"
-      ],
-      "datePublished": "2027-04-11T12:00:00+09:00",
-      "dateModified": "2027-04-11T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "체육학 석·박사 경력의 피트니스 마스터가 전하는 하이엔드 퍼스널짐 인테리어 가이드. 하부 3단 방진 바닥 시공, 파워렉 동선 설계 및 프라이빗 샤워존 세팅."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

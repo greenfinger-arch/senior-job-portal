@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] &quot;머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 &amp; 공유 공간 카페 변신&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="우후죽순 생겨나는 대형 프랜차이즈와 저가 커피의 공세 속에서 살아남기 위한 동네 카페 리브랜딩 4부 가이드입니다. 회전율 스트레스를 유발하던 카공족과 소모임을 시간제 공간 대여 멤버십 및 로컬 모임 베이스캠프로 포지셔닝하여 평일 낮 가동률과 예측 가능한 고정 매출을 올리는 실전 SOP를 해부합니다.">
@@ -175,528 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] \"머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 & 공유 공간 카페 변신\"","description":"우후죽순 생겨나는 대형 프랜차이즈와 저가 커피의 공세 속에서 살아남기 위한 동네 카페 리브랜딩 4부 가이드입니다. 회전율 스트레스를 유발하던 카공족과 소모임을 시간제 공간 대여 멤버십 및 로컬 모임 베이스캠프로 포지셔닝하여 평일 낮 가동률과 예측 가능한 고정 매출을 올리는 실전 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/cafe-survival-part4.jpg"],"datePublished":"2027-08-21","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/cafe-survival-part4#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] \"머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 & 공유 공간 카페 변신\"","item":"https://rework5060.com/cafe-survival-part4"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] &quot;머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 &amp; 공유 공간 카페 변신&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-08-21</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 38분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/cafe-survival-part4.jpg" class="article-thumb" alt="[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] &quot;머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 &amp; 공유 공간 카페 변신&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;회전율과 카공족 눈치 싸움을 멈춰라: 머무는 시간 자체를 판매하는 &#39;로컬 스터디·모임 베이스캠프 카페&#39;는 버려지던 평일 낮 가동률을 극대화하는 최고의 공간 리브랜딩 전략이다&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 회전율 저하와 임대료 부담으로 위기를 겪던 골목 카페에서 시간제 로컬 모임 베이스캠프로 전환해 고정 수입을 달성한 H 마스터의 성공 사례</a></li>
-<li><a href="#pivoting-sop">[공간 혁신 &amp; 서비스 3대 전략] 시간제 공간 사용료 &amp; 셀프 음료 패키지(주중)·소모임 &amp; 워크숍 미팅룸 전대 대관(주말)·로컬 소모임 패스 &amp; 대관 예약 D2C(온라인) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[공간 큐레이션 &amp; 웰니스 프로토콜] 집중과 소통이 공존하는 파티션 세팅 매뉴얼과 시간제 무인 키오스크 정산 템플릿 및 모바일 예약 소통 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 동네 카페 리브랜딩을 컨설팅하며 깨달은 모임 베이스캠프 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 나만의 동네 카페를 공간 대여와 로컬 스터디·모임 베이스캠프 카페로 완벽히 탈바꿈하기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;회전율과 카공족 눈치 싸움을 멈춰라: 머무는 시간 자체를 판매하는 &#39;로컬 스터디·모임 베이스캠프 카페&#39;는 버려지던 평일 낮 가동률을 극대화하는 최고의 공간 리브랜딩 전략이다&quot;</h2>
-<p>&quot;아메리카노 한 잔 시켜놓고 4-5시간씩 노트북을 켜둔 손님 때문에 속이 타고, 쫓아내지도 못해 텅 빈 매출 장부를 보며 한숨 쉬고 계십니까?&quot;<br>&quot;카공족과 지역 소모임을 적대시하는 소모적 눈치 싸움을 끝내고, 콘센트·독립 미팅룸·초고속 Wi-Fi를 완비해 &#39;1시간당 사용료&#39;나 &#39;시간제 음료 패키지&#39;로 판매하는 &#39;공간 대여 &amp; 로컬 스터디·모임 베이스캠프 카페&#39; 리브랜딩의 비결은 무엇입니까?&quot;</p>
-<p>수십 년간 소상공인 공간 비즈니스와 카페 리브랜딩을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;동네 카페가 회전율의 굴레에서 벗어나는 유일한 방법은 음료 판매업에서 공간 서비스업으로 체질을 개선하는 것이며, 손님이 오래 머물수록 매장 수익이 올라가는 시간제 기반 리브랜딩은 평일 공실률을 제로로 만드는 가장 안정적인 생존 전략이다&#39;</strong>는 사실입니다.</p>
-<p>이번 [동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 제4부에서는 손님과의 갈등을 기회로 바꾸어 지역 소모임과 프리랜서들의 거점이 된 H 마스터의 실전 리브랜딩 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 회전율 저하와 임대료 부담으로 위기를 겪던 골목 카페에서 시간제 로컬 모임 베이스캠프로 전환해 고정 수입을 달성한 H 마스터의 성공 사례</h2>
-<p>대학가와 주거지 경계에 위치해 낮 시간대 장시간 체류 손님으로 인해 좌석 순환이 막히고 매출이 둔화되던 30대 카페 대표가, 매장을 &#39;공유 미팅룸 + 시간제 라운지&#39;로 전환하여 월 순수익 810만 원을 달성한 H 마스터의 실제 사례입니다.</p>
-<blockquote>
-<h4>🏆 흔한 일반 동네 카페 대 시간제 로컬 모임 베이스캠프 공유 카페 리브랜딩 전후 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">흔한 저가/일반 동네 카페 (회전율 저하 리스크)</th>
-<th align="left">마스터 로컬 모임 베이스캠프 솔루션 (H 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>수익 구조</strong></td>
-<td align="left">단품 음료 가격만 수취 (오래 머물수록 적자)</td>
-<td align="left"><strong>시간제 이용료 (1시간 3,500원/음료 포함) + 미팅룸 대관료</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>평일 가동률</strong></td>
-<td align="left">평일 오전/오후 텅 빈 테이블 및 회전율 마찰</td>
-<td align="left"><strong>프리랜서·지역 소모임 정기 예약으로 평일 낮 가동률 85% 사수</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 파이프라인</strong></td>
-<td align="left">단순 음료 및 디저트 판매</td>
-<td align="left"><strong>시간제 이용료 + 대관 수수료 + 소모임 패스 정기 멤버십</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [공간 혁신 &amp; 서비스 3대 전략] 시간제 공간 사용료 &amp; 셀프 음료 패키지(주중)·소모임 &amp; 워크숍 미팅룸 전대 대관(주말)·로컬 소모임 패스 &amp; 대관 예약 D2C(온라인) 3중 파이프라인 SOP</h2>
-<p>단순히 테이블을 비워두는 카페가 아닌, 지역 커뮤니티와 일하는 사람들의 필수 생산성 거점으로 공간 가치를 바꿔야 합니다.</p>
-<blockquote>
-<h4>💡 공간 대여와 로컬 스터디·모임 베이스캠프 카페 창업 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[주중 주력 전략: 시간당 매출을 사수하는 &#39;시간제 이용료 &amp; 셀프 음료 무제한 라운지&#39;]</strong>  <ul>
-<li>기본 2시간 7,000원(셀프 드립 커피·음료 포함) 요금제를 도입하여 손님이 오래 머물수록 매장 매출이 비례해서 증가하게 하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[주말 고단가 전략: 지역 소모임을 위한 &#39;유리 파티션 독립 미팅룸 전대 대관&#39;]</strong>  <ul>
-<li>4-8인용 독립 방음 미팅룸을 구축하고 빔프로젝터와 화이트보드를 제공하여 주말 독서모임, 독서 토론, 강의 대관료를 수취하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[온라인 연계 전략: 지역 프리랜서용 &#39;로컬 먼슬리 패스 &amp; 네이버 대관&#39; D2C]</strong>  <ul>
-<li>&quot;월 15만 원 자유 이용 패스&quot; 및 네이버 예약을 연동해 지역 재택근무자와 모임 리더들의 정기 결제를 유도하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [공간 큐레이션 &amp; 웰니스 프로토콜] 집중과 소통이 공존하는 파티션 세팅 매뉴얼과 시간제 무인 키오스크 정산 템플릿 및 모바일 예약 소통 루틴</h2>
-<p>개인 집중 공간과 단체 소통 공간이 서로 방해받지 않는 명확한 매장 동선 가이드라인이 필요합니다.</p>
-<blockquote>
-<h4>⚙️ 모임 베이스캠프 카페 운영 &amp; 매장 관리 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[집중 존과 소통 존을 명확히 가르는 &#39;2구역 소음 차단 레이아웃&#39; 매뉴얼]</strong>  <ul>
-<li>1인 몰입 좌석(독서등/전원 콘센트 완비)과 단체 모임 미팅룸을 유리 방음문으로 완벽히 분리해 소음 마찰을 차단하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[시간 관리를 자동화하는 &#39;입·출실 키오스크 &amp; QR 타임 스탬프&#39; 세팅]</strong>  <ul>
-<li>입장 시 QR코드를 찍고 퇴실 시 자동으로 시간을 정산하는 인프라를 구축해 어르신이나 마스터가 직접 시간을 계산하는 피로를 없애세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[모임 리더를 단골로 만드는 &#39;모임 지원 물품 렌털 &amp; 알림 메시지&#39; 루틴]</strong>  <ul>
-<li>포인터, 포스트잇, 필기구 세트를 무상 대여하고 모임 하루 전 예약 확인 및 동선 안내 문자를 자동으로 발송하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 동네 카페 리브랜딩을 컨설팅하며 깨달은 모임 베이스캠프 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 시간제 공간 대여 카페 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;장시간 체류 손님을 적으로 만들지 마라. 요금 체계를 바꾸면 가장 고마운 정기 매출 고객이 된다&quot;</strong><br>➔ 아메리카노 한 잔 값으로 5시간을 버티던 손님도 시간당 요금제를 도입하면 &quot;당당하게 전원과 Wi-Fi를 쓰는 만족스러운 고객&quot;으로 바뀝니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;음료 제조 노동력을 줄이고 공간 청결 관리에 집중하라&quot;</strong><br>➔ 핑거푸드와 셀프 음료 바 위주로 개편하면 음료 제조 시간이 대폭 감소하여 마스터 혼자서도 대형 매장을 효율적으로 운영할 수 있습니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;동네 소모임의 &#39;베이스캠프&#39;로 자리 잡으면 불경기에도 흔들리지 않는다&quot;</strong><br>➔ 독서모임, 영어 스터디, 지역 입주자 모임이 매주 고정으로 대관을 예약하면 매월 정해진 고정 현금 흐름이 확보됩니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 나만의 동네 카페를 공간 대여와 로컬 스터디·모임 베이스캠프 카페로 완벽히 탈바꿈하기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>회전율 압박의 단품 음료 메뉴판을 폐지하고 시간제 입장 요금제 &amp; 독립 미팅룸 대관 시스템 도입</strong><br>머무는 시간 자체가 수익이 되도록 요금 체계를 개편해 장시간 체류 손님과의 소모적 마찰을 없애세요.</li>
-<li><strong>몰입형 1인 좌석과 방음 소모임룸을 분리한 2구역 인프라 세팅으로 가동률 극대화</strong><br>1인 프리랜서와 그룹 소모임을 모두 수용하는 레이아웃을 통해 평일 낮과 주말 공실률을 제로에 가깝게 유지하세요.</li>
-<li><strong>네이버 예약 연동과 정기 먼슬리 멤버십 결제 시스템으로 예측 가능한 고정 매출 사수</strong><br>지역 커뮤니티 모임 리더들과 재택근무자들을 락인(Lock-in)시켜 불황에도 튼튼한 안정적 라운지 카페를 완성하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[동네 카페 생존 리포트: 로컬 독립 컨셉 5선 1편] [책과 위로가 머무는 심야 북바(Book Bar)형 큐레이션 카페] &quot;낮에는 커피, 밤에는 영혼을 채우는 아지트: 흔한 감성 카페를 넘어 심야 독서와 와인 바를 결합한: 큐레이션 북바(Book Bar)형 독립 카페로의 변신&quot;</strong><br>➔ <a href="https://rework5060.com/cafe-survival-part1">심야 북바, 독립 출판물 큐레이션, 야간 와인클럽</a></li>
-<li><strong>[동네 카페 생존 리포트: 로컬 독립 컨셉 5선 2편] [반려동물과 집사 모두가 행복한 펫티켓 스테이션 카페] &quot;반려견 1,500만 시대, 동네 산책의 참새방앗간이 되다: 일반 손님과 반려견이 완벽히 공존하는: 오가닉 펫티켓 스테이션 &amp; 커뮤니티 카페 변신&quot;</strong><br>➔ <a href="https://rework5060.com/cafe-survival-part2">수제 펫 간식 바, 펫티켓 클래스, 유기농 펫 용품숍</a></li>
-<li><strong>[동네 카페 생존 리포트: 로컬 독립 컨셉 5선 3편] [취향을 수집하는 로컬 크래프트 숍인숍(Shop-in-Shop) 카페] &quot;커피만 팔아서는 살아남을 수 없다: 지역 작가와 핸드메이드 소품을 융합하는: 로컬 크래프트 숍인숍(Shop-in-Shop) &amp; 전시 갤러리 카페 변신&quot;</strong><br>➔ <a href="https://rework5060.com/cafe-survival-part3">로컬 작가 공예품 위탁, 갤러리 전시, 원데이 클래스</a></li>
-<li><strong>[동네 카페 생존 리포트: 로컬 독립 컨셉 5선 4편] [공간 대여와 로컬 스터디·모임 베이스캠프 카페] &quot;머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 &amp; 공유 공간 카페 변신&quot;</strong><br>➔ 시간제 공간 대여 멤버십, 평일 모임 패키지, 미팅룸</li>
-<li><strong>[동네 카페 생존 리포트: 로컬 독립 컨셉 5선 5편] [식물 치유와 오가닉 가드닝 플랜트(Plant) 카페] &quot;도심 속 지친 마음을 위로하는 초록빛 오아시스: 실내 정원과 가드닝 클래스를 결합한: 오가닉 플랜트(Plant) 테라피 카페로의 완벽한 탈피&quot;</strong><br>➔ <a href="https://rework5060.com/cafe-survival-part5">플랜트 테라피, 반려식물 분양, 가드닝 원데이 클래스</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 기존 일반 카페에서 시간제 대관 및 스터디 모임 공간으로 전환할 때 사업자등록증 변경이 필요한가요?</strong><br>A1. <strong>&#39;기존 휴게음식점/일반음식점 종목을 유지하면서 &quot;공간 대여업&quot; 또는 &quot;비상주 사무실/공유 공간 운영업&quot;을 추가&#39;</strong>하시면 문제없이 운영할 수 있습니다. 국세청 홈택스나 세무서에서 간편히 업종 추가 등록이 가능합니다. 관련 행정 지침은 <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">중소벤처기업부 소상공인마당</a>에서 확인하실 수 있습니다.</p>
-<p><strong>Q2. 시간제 공간 대여 요금제를 적용할 때 첫 손님들의 거부감을 줄이는 노하우는 무엇인가요?</strong><br>A2. <strong>&#39;단순 시간 판매가 아닌 &quot;고급 스페셜티 셀프 바 무제한 이용 + 2시간 프리미엄 좌석 패키지&quot; 프레임으로 전환&#39;</strong>하는 것이 핵심입니다. 음료 가치를 포함한 패키지 형태의 요금제를 안내하면 손님들이 거부감 없이 합리적인 가격으로 수용하게 됩니다. 식품위생 및 매장 안전 관련 법령 기준은 <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener noreferrer">식품안전나라(FoodSafetyKorea)</a>를 참고하시기 바랍니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/cafe-survival-part4#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[동네 카페 생존 리포트: 로컬 독립 컨셉 5선] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페]",
-          "item": "https://rework5060.com/cafe-survival-part4"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[동네 카페 생존 리포트: 어중간한 체인점을 탈피하고 로컬의 성지가 되는 5가지 독립 컨셉 패턴] 시리즈 1. ④ [공간 대여와 로컬 스터디·모임 베이스캠프 카페] \"머무는 시간을 가치로 바꾸는 공간 비즈니스: 조용한 회전율의 압박을 해방시키는: 시간제 로컬 스터디·모임 베이스캠프 & 공유 공간 카페 변신\"",
-      "image": [
-        "https://rework5060.com/images/uploads/cafe-survival-part4.jpg"
-      ],
-      "datePublished": "2027-08-21T12:00:00+09:00",
-      "dateModified": "2027-08-21T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "동네 카페 생존 리포트 4부 지침서. 시간제 공간 대여 요금제, 소모임 및 워크숍 독립 미팅룸 전대 대관, 정기 먼슬리 패스 D2C 구축."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

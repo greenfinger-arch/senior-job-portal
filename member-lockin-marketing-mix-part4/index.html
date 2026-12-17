@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] &quot;안 오기 시작한 회원을 다시 붙잡다&quot;: 수련 결석 감지 및 자동 출결 3-Step 케어 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="체육학 석·박사 경력의 무도 마스터가 전하는 회원 잔존율(Retention) 극대화 지침서입니다. 회원이 도장을 떠나기 전 보내는 결석 신호를 사전에 감지하고, 이탈 위험군을 자동으로 분류하여 다시 수련장으로 불러들이는 3단계 출결 밀착 케어 SOP를 해부합니다.">
@@ -175,536 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] \"안 오기 시작한 회원을 다시 붙잡다\": 수련 결석 감지 및 자동 출결 3-Step 케어","description":"체육학 석·박사 경력의 무도 마스터가 전하는 회원 잔존율(Retention) 극대화 지침서입니다. 회원이 도장을 떠나기 전 보내는 결석 신호를 사전에 감지하고, 이탈 위험군을 자동으로 분류하여 다시 수련장으로 불러들이는 3단계 출결 밀착 케어 SOP를 해부합니다.","image":["https://rework5060.com/images/uploads/member-lockin-marketing-mix-part4.jpg"],"datePublished":"2027-05-02","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/member-lockin-marketing-mix-part4#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] \"안 오기 시작한 회원을 다시 붙잡다\": 수련 결석 감지 및 자동 출결 3-Step 케어","item":"https://rework5060.com/member-lockin-marketing-mix-part4"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] &quot;안 오기 시작한 회원을 다시 붙잡다&quot;: 수련 결석 감지 및 자동 출결 3-Step 케어</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-05-02</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 34분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/member-lockin-marketing-mix-part4.jpg" class="article-thumb" alt="[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] &quot;안 오기 시작한 회원을 다시 붙잡다&quot;: 수련 결석 감지 및 자동 출결 3-Step 케어">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] 조용한 이탈은 없다: 회원은 떠나기 직전 반드시 &#39;출석률 감소&#39; 신호를 보낸다</a></li>
-<li><a href="#attendance-sop">[3단계 출결 감지 SOP] 결석 1회·2회·3회차별 이탈 위험군 자동 분류 및 밀착 케어 프로토콜</a></li>
-<li><a href="#care-message">[부담 없는 안부 메시지] 독촉처럼 느껴지지 않는 1:1 맞춤형 컨디션 케어 카톡 템플릿 설계</a></li>
-<li><a href="#re-entry-funnel">[이탈 골든타임 복귀 퍼널] 슬럼프에 빠진 회원의 마음을 돌리는 &#39;원포인트 웰니스 재도전 수련&#39; 제안</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 체육관의 출결 시스템을 구축하며 깨달은 이탈 차단의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 결석 감지 및 회원 잔존율 95% 유지를 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] 조용한 이탈은 없다: 회원은 떠나기 직전 반드시 &#39;출석률 감소&#39; 신호를 보낸다</h2>
-<p>&quot;잘 나오던 관원이 특별한 불만 없이 갑자기 &#39;개인 사정&#39;이라며 퇴원 통보를 해옵니다. 사전에 이탈을 미리 눈치채고 다독일 수는 없었을까요?&quot;<br>&quot;주 3-4회 출석하던 회원이 주 1회로 줄어들고 결석이 잦아질 때, 어떤 안부 메시지와 상담으로 부담 없이 다시 도장에 나오게 만들어야 합니까?&quot;</p>
-<p>대한민국 무도장 및 피트니스 센터의 회원 출결 데이터 10만 건을 분석하며 확인한 확실한 명제는 <strong>&#39;어느 날 갑자기 일어나는 조용한 이탈은 없으며, 모든 회원은 떠나기 2~3주 전부터 반드시 결석 주기가 짧아지는 명확한 경고 신호를 보낸다&#39;</strong>는 사실입니다. 이 골든타임을 놓치면 회원의 마음은 완전히 떠나게 됩니다.</p>
-<p>이번 [무도장 &amp; 피트니스 회원 락인 마케팅 믹스 30선] 제4부에서는 결석을 자동 감지하여 이탈 위험군을 추출하고, 3단계 밀착 케어로 회원을 다시 수련장으로 불러들이는 차단 SOP를 해부합니다.</p>
-<hr>
-<h2><a id="attendance-sop"></a>2. [3단계 출결 감지 SOP] 결석 1회·2회·3회차별 이탈 위험군 자동 분류 및 밀착 케어 프로토콜</h2>
-<p>출결 관리 프로그램 및 태블릿 터치 시스템과 연동하여 결석 횟수별로 자동화된 케어 프로세스를 작동시켜야 합니다.</p>
-<blockquote>
-<h4>🏆 3단계 이탈 징후 사전 차단 출결 케어 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">위험 단계</th>
-<th align="left">결석 징후 조건</th>
-<th align="left">관장 &amp; 지도진 밀착 케어 SOP</th>
-<th align="left">회원 복귀 목표</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>1단계</strong></td>
-<td align="left"><strong>주의 (Yellow)</strong></td>
-<td align="left">주 수련 횟수 대비 2회 연속 무단 결석</td>
-<td align="left"><strong>&#39;신체 컨디션 &amp; 가벼운 안부&#39;</strong> 1:1 메시지 발송</td>
-<td align="left">금주 내 1회 복귀 수련</td>
-</tr>
-<tr>
-<td align="left"><strong>2단계</strong></td>
-<td align="left"><strong>경고 (Orange)</strong></td>
-<td align="left">1주일(7일) 이상 장기 미출석</td>
-<td align="left"><strong>사범 전화 해피콜 &amp; &#39;1:1 맞춤 교정 수련&#39;</strong> 제안</td>
-<td align="left">차주 수련 재개 확정</td>
-</tr>
-<tr>
-<td align="left"><strong>3단계</strong></td>
-<td align="left"><strong>위험 (Red)</strong></td>
-<td align="left">2주일(14일) 이상 연속 결석</td>
-<td align="left"><strong>&#39;관장 친필 서한문 &amp; 웰컴백 무료 원포인트 레슨&#39;</strong></td>
-<td align="left">이탈 원인 해결 및 복귀</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="care-message"></a>3. [부담 없는 안부 메시지] 독촉처럼 느껴지지 않는 1:1 맞춤형 컨디션 케어 카톡 템플릿 설계</h2>
-<p>결석한 회원에게 &quot;왜 안 나오시나요?&quot;라는 질문은 부담감만 가중시킵니다. 회원의 건강과 상황을 걱정하는 웰니스 케어 프레임으로 접근해야 합니다.</p>
-<blockquote>
-<h4>💡 이탈 방지 3대 안부 메시지 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[초등부 학부모용: &#39;자녀 신체 건강 &amp; 환절기 안부&#39; 케어 메시지]</strong>  <ul>
-<li>&quot;어머니, OO이가 이틀 연속 수련에 오지 않아 혹시 독감이나 몸살은 아닌지 걱정되어 연락드립니다. 건강 회복되면 천천히 보내주세요.&quot;</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[성인부 직장인용: &#39;야근 스트레스 &amp; 가벼운 스트레칭 수련&#39; 제안]</strong>  <ul>
-<li>&quot;OO 회계사님, 최근 분기 결산으로 야근이 많으시죠? 무거운 훈련 대신 15분 스트레칭과 미트 수련만 가볍게 하고 가셔도 좋으니 편하게 오세요.&quot;</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[수련 슬럼프 수련생용: &#39;성장 동기부여 &amp; 1:1 칭찬&#39; 리마인드]</strong>  <ul>
-<li>&quot;OO아, 지난주 품새 수련할 때 발차기 높이가 정말 좋아졌는데 요즘 안 보여서 사범님이 많이 보고 싶네! 내일 꼭 얼굴 보자!&quot;</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="re-entry-funnel"></a>4. [이탈 골든타임 복귀 퍼널] 슬럼프에 빠진 회원의 마음을 돌리는 &#39;원포인트 웰니스 재도전 수련&#39; 제안</h2>
-<p>결석이 길어지면 회원은 도장에 오기 어색해집니다. 이 어색함의 문턱을 낮춰주는 전용 복귀 퍼널이 필수적입니다.</p>
-<blockquote>
-<h4>⚙️ 이탈 골든타임 회원 복귀 3대 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[&#39;복귀 수련 부담 제로&#39; 30분 미니 수련 세션 제공]</strong>  <ul>
-<li>장기 결석 후 복귀 시 본 수업 전 15분 일찍 오게 하여 관장이 직접 1:1로 가볍게 신체 풀기와 마음의 어색함을 풀어주세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[결석 기간 수강료 이월 및 &#39;웰컴 케어 보상&#39; 안내]</strong>  <ul>
-<li>아파서 쉬거나 바쁜 일정으로 결석한 기간에 대해 정중히 수강 기간 연장 및 수련 이월 혜택을 제공하여 도장의 정직함을 각인시키세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[도장 짝꿍(버디) 수련생을 활용한 &#39;우정 소통&#39; 연계]</strong>  <ul>
-<li>도장에서 가장 친한 수련생 친구를 통해 &quot;사범님이랑 친구들이 너 기다린다&quot;라는 인사를 전하게 하여 감성적 복귀 명분을 만드세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 체육관의 출결 시스템을 구축하며 깨달은 이탈 차단의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 이탈 징후 차단 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;결석 2회차까지는 안부지만, 결석 3회차가 넘어가면 퇴원 수순이다&quot;</strong><br>➔ 회원이 도장에 안 나오기 시작할 때 1주일 내로 손을 쓰지 않으면 회원의 마음속에서 도장의 우선순위는 영구히 뒤로 밀려납니다. 골든타임 7일을 사수하세요.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;출석을 독촉하지 말고, 회원의 신체와 마음의 고충을 들어라&quot;</strong><br>➔ &quot;왜 안 오세요?&quot;는 재촉이지만, &quot;요즘 피로가 많이 쌓이셨죠?&quot;는 케어입니다. 관장의 세심한 한마디가 회원의 미안함과 어색함을 말끔히 씻어냅니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;복귀한 회원을 맞아줄 때는 아무 일도 없었다는 듯 더 밝게 환영하라&quot;</strong><br>➔ 오래 쉰 회원이 도장 문을 열고 들어올 때 &quot;왜 이제 왔어?&quot;라는 타박 대신 &quot;오시느라 고생하셨습니다! 오늘 오신 것만으로도 대단합니다&quot;라고 격려할 때 회원은 평생 관장의 충성 팬이 됩니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 결석 감지 및 회원 잔존율 95% 유지를 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>자동 출결 시스템 연동 1회·2회·3회차 결석 위험군 자동 추출 및 모니터링</strong><br>회원의 출석률 감소 신호를 사전에 포착하여 이탈 골든타임을 절대 놓치지 마세요.</li>
-<li><strong>부담감을 낮추고 온기를 전하는 1:1 맞춤형 웰니스 케어 카톡 메시지 발송</strong><br>출석 독촉이 아닌 회원의 컨디션과 일상을 걱정하는 세심한 안부로 마음의 문을 열어주세요.</li>
-<li><strong>복귀 시 어색함을 해소하는 1:1 미니 수련 세션 및 이월 연장 혜택 부여</strong><br>장기 결석 회원의 복귀 문턱을 낮춰주고 압도적인 환대로 장기 수련 락인을 완성하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[회원 락인 마케팅 1편] [등록 첫 30일 온보딩] &quot;첫 달 이탈을 제로로 만들다&quot;: 신규 회원의 빠른 적응과 학부모·회원 신뢰 락인 프로토콜</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part1">등록 5단계 온보딩 SOP, 첫 수련 칭찬 모바일 리포트, 3단계 해피콜 소통법</a></li>
-<li><strong>[회원 락인 마케팅 2편] [맘카페 &amp; 로컬 바이럴] &quot;돈 안 드는 입소문 마케팅&quot;: 지역 커뮤니티를 사로잡는 시각적 수련 리포트 &amp; 레퍼럴 유도법</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part2">지역 커뮤니티 바이럴, 3D 성장 데이터 리포트, 자연스러운 맘카페 후기 유도</a></li>
-<li><strong>[회원 락인 마케팅 3편] [지인 추천 폭발 시스템] &quot;관원이 알아서 친구를 데려오다&quot;: 친구 초대 보상 및 동반 수련 락인 프로토콜</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part3">지인 추천 레퍼럴 시스템, 원데이 특별 초대장, 동반 등록 마일리지 보상</a></li>
-<li><strong>[회원 락인 마케팅 4편] [이탈 징후 사전 차단] &quot;안 오기 시작한 회원을 다시 붙잡다&quot;: 수련 결석 감지 및 자동 출결 3-Step 케어</strong><br>➔ 결석 감지 사전 경보, 결석 주기별 안부 케어, 이탈 위험군 1:1 상담 SOP</li>
-<li><strong>[회원 락인 마케팅 5편] [휴면 회원 살리기 &amp; 재등록 마감] &quot;두 달간 안 나오던 회원의 복귀&quot;: 휴면 회원 웰컴백 캠페인 &amp; 정원제 조기 마감</strong><br>➔ <a href="https://rework5060.com/member-lockin-marketing-mix-part5">휴면 회원 웰컴백 3단계 캠페인, 복귀 혜택 쿠폰, 정원제 조기 마감 고지</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 회원이 결석했을 때 카톡 메시지를 보내도 읽고 답장이 없으면(읽씹) 계속 연락을 해야 하나요?</strong><br>A1. 답장이 없다고 해서 바로 전화하거나 반복해서 문자를 남기면 회원은 거부감을 느끼고 완전히 이탈합니다. 이럴 때는 3일 정도 여유를 두고 <strong>&#39;소통의 프레임&#39;</strong>을 바꿔야 합니다. 텍스트 대신 &quot;어머니, OO이가 수련할 때 제일 좋아하던 훈련 하이라이트 짧은 영상 보내드립니다. 보시고 미소 지으셨으면 좋겠습니다&quot;와 같이 부담 없는 시각 자료를 전송하면 마음이 열리고 답장이 오게 됩니다.</p>
-<p><strong>Q2. 학원이나 다른 운동 일정 때문에 결석이 누적되는 학생 관원은 어떻게 설득해야 하나요?</strong><br>A2. 학업으로 바쁜 초등 고학년이나 중등부의 경우 수련 시간 전체 참여를 강요하면 결국 퇴원으로 이어집니다. 이럴 때는 <strong>&#39;주 1~2회 숏타임 수련 요일 지정제&#39;</strong>를 제안해야 합니다. &quot;학원 일정이 바쁘니 주 2회, 30분만 와서 스트레칭과 체력 단련만 하고 가도 수강 자격을 유지해 줄게&quot;라고 조정해 주면 퇴원 없이 장기 회원으로 락인됩니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/member-lockin-marketing-mix-part4#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단]",
-          "item": "https://rework5060.com/member-lockin-marketing-mix-part4"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[회원 락인 마케팅 믹스 30선] ④ [이탈 징후 사전 차단] \"안 오기 시작한 회원을 다시 붙잡다\": 수련 결석 감지 및 자동 출결 3-Step 케어",
-      "image": [
-        "https://rework5060.com/images/uploads/member-lockin-marketing-mix-part4.jpg"
-      ],
-      "datePublished": "2027-05-02T12:00:00+09:00",
-      "dateModified": "2027-05-02T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "체육학 석·박사 마스터가 전하는 회원 락인 마케팅 가이드. 결석 감지 사전 경보, 결석 주기별 안부 케어 카톡 템플릿 및 이탈 골든타임 복귀 퍼널 SOP."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

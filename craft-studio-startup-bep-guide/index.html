@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션">
@@ -175,553 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션","description":"[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션","image":["https://rework5060.com/images/uploads/craft-studio-startup-bep-guide.jpg"],"datePublished":"2027-02-19","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/craft-studio-startup-bep-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션","item":"https://rework5060.com/craft-studio-startup-bep-guide"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-02-19</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 35분</span>
-      </div>
-    </article>
-    <img src="https://rework5060.com/images/uploads/craft-studio-startup-bep-guide.jpg" class="article-thumb" alt="[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#prologue">프롤로그: 은퇴 후 제2의 커리어, 취미가 알짜 수익이 되는 감성 공방의 매력</a></li>
-<li><a href="#craft-item-analysis">1단계: 5060 시니어 맞춤형 유망 공예 아이템 TOP 5 비교 분석</a></li>
-<li><a href="#revenue-streams">2단계: 공방 수익성을 결정지을 3대 수익 구조(클래스·판매·출강) 구축법</a></li>
-<li><a href="#bep-simulation">3단계: 5~10평 소형 공방 초기 투자금 정밀 산출 및 손익분기점(BEP) 시뮬레이션</a></li>
-<li><a href="#real-case">현장 실전 사례: &quot;소품 판매만 고집하다 적자 보던 공방이 출강·클래스로 대박 난 이야기&quot;</a></li>
-<li><a href="#solution">전문가 한 끗 솔루션: 자본 손실 없는 공예 공방 창업을 위한 3대 실전 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="prologue"></a>1. 프롤로그: 은퇴 후 제2의 커리어, 취미가 알짜 수익이 되는 감성 공방의 매력</h2>
-<p>&quot;그동안 집에서 취미로 만들던 자수나 캔들, 비누로 나만의 작고 이쁜 작업실을 차릴 수 있을까?&quot;</p>
-<p>자녀를 다 키워내고 인생의 2막을 준비하는 5060 시니어 여성들에게 <strong>공예 스튜디오(공방) 창업</strong>은 단순한 일자리를 넘어, 나만의 취향을 공간에 담아내고 성취감과 고수익을 동시에 잡을 수 있는 최적의 창업 모델입니다.</p>
-<p>하지만 무작정 예쁜 소품만 만들어서 팔겠다는 생각으로 창업했다가는 비싼 임대료와 원자재 비용을 감당하지 못해 고전하기 쉽습니다. 1부에서는 <strong>시니어 체력에 적합한 유망 공예 아이템 선정부터 3대 수익 모델 구조화, 그리고 5~10평 기준의 손익분기점(BEP) 시뮬레이션</strong>을 철저히 다룹니다.</p>
-<hr>
-<h2><a id="craft-item-analysis"></a>2. 1단계: 5060 시니어 맞춤형 유망 공예 아이템 TOP 5 비교 분석</h2>
-<p>공방 창업 시 가장 중요한 것은 <strong>&#39;체력적 소모가 적으면서 회당 체험 단가 및 재료 마진율이 높은 아이템&#39;</strong>을 선택하는 것입니다.</p>
-<blockquote>
-<h4>📐 시니어 여성 추천 공예 종목 5종 특징 및 마진율 비교</h4>
-<table>
-<thead>
-<tr>
-<th align="left">공예 종목</th>
-<th align="left">특징 및 추천 대상</th>
-<th align="left">마진율 및 수강 단가</th>
-<th align="left">창업 시 유의 사항</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>1. 캔들 &amp; 조향 (Perfume)</strong></td>
-<td align="left">진입 장벽이 낮고 감성적인 인테리어 연출 용이, 커플 원데이 인기</td>
-<td align="left"><strong>마진율 70~80%</strong> (회당 4-6만 원)</td>
-<td align="left">KC 안전확인대상 생활화학제품 신고 필수</td>
-</tr>
-<tr>
-<td align="left"><strong>2. 천연비누 &amp; 화장품</strong></td>
-<td align="left">주부·시니어 친화적, 선물용 답례품 수요 풍부</td>
-<td align="left"><strong>마진율 65~75%</strong> (회당 5-7만 원)</td>
-<td align="left">화장품 제조업 및 제조판매업 등록 필요</td>
-</tr>
-<tr>
-<td align="left"><strong>3. 가죽공예 (Leather)</strong></td>
-<td align="left">단가가 높고 프리미엄 고급 이미지 구축 가능</td>
-<td align="left"><strong>마진율 50~60%</strong> (회당 8-15만 원)</td>
-<td align="left">가죽 재단 시 손목/어깨 체력 안배 필요</td>
-</tr>
-<tr>
-<td align="left"><strong>4. 레진아트 &amp; 터프팅</strong></td>
-<td align="left">트렌디한 MZ 및 키즈 수강생 유입에 유리</td>
-<td align="left"><strong>마진율 60~70%</strong> (회당 5-8만 원)</td>
-<td align="left">레진 환기 시설 및 터프팅 소음 차단 필수</td>
-</tr>
-<tr>
-<td align="left"><strong>5. 자수 / 라탄 / 족자</strong></td>
-<td align="left">초기 장비비가 거의 들지 않는 스몰 스타트 최적</td>
-<td align="left"><strong>마진율 70~80%</strong> (회당 4-5만 원)</td>
-<td align="left">제작 시간이 길어 원데이 커리큘럼 간소화 필수</td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="revenue-streams"></a>3. 2단계: 공방 수익성을 결정지을 3대 수익 구조(클래스·판매·출강) 구축법</h2>
-<p>공예 공방이 월 순이익 300만 원 이상을 안정적으로 내기 위해서는 어느 한쪽에 치우치지 않는 <strong>&#39;3대 수익 축&#39;</strong>을 완벽하게 세워야 합니다.</p>
-<blockquote>
-<h4>💡 공방 성공을 이끄는 3대 수익 파이프라인</h4>
-<p style="margin-bottom: 24px;"></p>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
 
-<ol>
-<li><p><strong>[수익 축 1] 원데이 &amp; 정규 자격증 클래스 운영 (고정 수강료)</strong>  </p>
-<ul>
-<li>주말 및 저녁 타깃 원데이 클래스(커플, 키즈, 힐링반)와 평일 오전 주부/시니어 대상 정규반 및 자격증반을 결합해 매월 안정적인 고정 수강료 수입을 확보합니다.</li>
-</ul>
-</li>
-<li><p><strong>[수익 축 2] 핸드메이드 소품 온·오프라인 판매 (부가 마진)</strong>  </p>
-<ul>
-<li>네이버 스마트스토어, 아이디어스(idus) 입점 및 공방 매장 내 윈도우 디스플레이를 활용해 답례품(기업/결혼/돌잔치) 및 시즌 선물용 제품을 판매합니다.</li>
-</ul>
-</li>
-<li><p><strong>[수익 축 3] 외부 기업·학교·복지관 단체 출강 (고단가 단체 수입)</strong>  </p>
-<ul>
-<li>초·중·고등학교 자유학기제, 관공서 및 기업 문화의 날 행사에 &#39;키트 활용 출강&#39;을 나가 1회당 30만 원-100만 원 이상의 고수익 출강 수입을 올립니다.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="bep-simulation"></a>4. 3단계: 5~10평 소형 공방 초기 투자금 정밀 산출 및 손익분기점(BEP) 시뮬레이션</h2>
-<p>공방 창업의 가장 큰 장점은 큰 매장이 필요 없다는 점입니다. 골목길 상가나 2층 5-10평 소형 스튜디오 기준의 <strong>정밀 손익분기점(BEP)</strong>을 분석합니다.</p>
-<blockquote>
-<h4>⚙️ 7평 소형 공방(캔들/비누/가죽 기준) 초기 투자금 및 월 손익분기점(BEP)</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분 항목</th>
-<th align="left">소형 공방 (골목 상가 7평)</th>
-<th align="left">비고 및 절감 노하우</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>상가 임대 보증금</strong></td>
-<td align="left">1,000만 원-1,500만 원</td>
-<td align="left">골목길 1층 또는 2층 상가 기준</td>
-</tr>
-<tr>
-<td align="left"><strong>셀프/반셀프 인테리어</strong></td>
-<td align="left">500만 원-700만 원</td>
-<td align="left">벽면 페인팅, 원목 작업대, 레일 조명 집중</td>
-</tr>
-<tr>
-<td align="left"><strong>초기 원자재 및 장비</strong></td>
-<td align="left">300만 원-500만 원</td>
-<td align="left">몰드, 재단기, 조향 다이, 초기 재료 일괄 구매</td>
-</tr>
-<tr>
-<td align="left"><strong>초기 총 창업 비용</strong></td>
-<td align="left"><strong>약 1,800만 원~2,700만 원</strong></td>
-<td align="left">권리금 없는 소형 매장 기준 (보증금 포함)</td>
-</tr>
-<tr>
-<td align="left"><strong>월 고정비 (임대료+관리비+세금)</strong></td>
-<td align="left"><strong>약 80만 원~110만 원</strong></td>
-<td align="left">전기, 수도, 인터넷, 마케팅비 포함</td>
-</tr>
-<tr>
-<td align="left"><strong>손익분기점(BEP) 필요 매출</strong></td>
-<td align="left"><strong>월 약 130만 원~160만 원</strong></td>
-<td align="left"><strong>원데이 수강생 약 25명(인당 5만 원)이면 BEP 달성</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="real-case"></a>5. 현장 실전 사례: &quot;소품 판매만 고집하다 적자 보던 공방이 출강·클래스로 대박 난 이야기&quot;</h2>
-<blockquote>
-<h4>💬 [사례] 50대 중반 C원장(경기도 수원시, 캔들&amp;조향 공방 2년 차)의 진솔한 고백</h4>
-<p>&quot;예쁜 캔들을 만들어서 인터넷으로 팔면 대박이 날 줄 알고 8평 공방을 열었습니다. 하지만 현실은 냉혹했죠.&quot;</p>
-<ul>
-<li><strong>1. 소품 판매의 한계: &quot;재료비 떼고 택배 싸다 밤새기 일쑤&quot;</strong><br>&quot;스마트스토어에서 15,000원짜리 캔들을 팔면 포장재, 택배비, 수수료, 재료비를 빼고 손에 쥐는 건 4,000원 남짓이었습니다. 하루 종일 먼지 마시며 만들어도 임대료 내기도 벅찼습니다.&quot;</li>
-<li><strong>2. 방향 전환: &#39;원데이 클래스&#39;와 &#39;초등학교 출강&#39; 집중</strong><br>&quot;컨설팅을 받고 캔들 제작 판매 비율을 줄이는 대신, 주말 커플 원데이 클래스와 인근 초등학교 학부모 동아리 출강으로 방향을 틀었습니다.&quot;</li>
-<li><strong>3. 월 순이익 350만 원 달성과 삶의 여유</strong><br>&quot;회당 5만 원 받는 원데이 클래스 수강생이 한 달에 40명 이상 찾아오고, 월 2회 학교 출강을 나가면서 재료비를 빼고도 월 350만 원 이상의 순수익을 얻고 있습니다. 내 일을 한다는 자부심이 대단합니다.&quot;</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. 전문가 한 끗 솔루션: 자본 손실 없는 공예 공방 창업을 위한 3대 실전 수칙</h2>
-<ol>
-<li><strong>상가 구하기 전 &#39;홈클래스&#39;나 &#39;공유 공방&#39;에서 테스트 개설</strong><br>처음부터 상가 계약을 맺기 부담스럽다면 아파트 홈클래스나 기존 공방의 &#39;시간제 공간 대여(공유 공방)&#39;를 활용해 수강생 반응을 먼저 테스트해 보세요.</li>
-<li><strong>원데이 클래스 커리큘럼은 &#39;2시간 이내 완성&#39;으로 설계</strong><br>수강생이 지치지 않고 초보자도 근사한 작품을 완성해 돌아갈 수 있도록 복잡한 과정을 간소화한 2시간 타임셋 커리큘럼을 개발하세요.</li>
-<li><strong>&#39;출강 제안서&#39; 포트폴리오를 파일(PDF)로 사전 작성</strong><br>기업 및 관공서 담당자에게 이메일로 즉시 보낼 수 있는 출강 제안서(작품 사진, 소요 시간, 예산별 키트 구성)를 미리 준비하면 단체 출강을 선점할 수 있습니다.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[1편] 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션</strong><br>➔ 시니어 유망 공예 종목, 3대 수익 구조, 5~10평 소형 공방 BEP 정밀 산출</li>
-<li><strong>[2편] 상가 임대 vs 공유 공방 vs 홈클래스 비교 및 사업자 등록·행정 요건</strong><br>➔ <a href="https://rework5060.com/craft-studio-location-and-permit-guide">공간별 장단점, 간이과세 선택, KC 인증 및 화장품 제조업 법적 등록</a></li>
-<li><strong>[3편] 감성 아틀리에 인테리어 &amp; 필수 작업 집기 및 원자재 알뜰 세팅법</strong><br>➔ <a href="https://rework5060.com/craft-studio-interior-and-equipment-guide">셀프 인스타 감성 인테리어, 수도·환기 시설 체크, 동대문·방산시장 도매 수급</a></li>
-<li><strong>[4편] 네이버 스마트스토어 &amp; 아이디어스 연계 소품 판매 및 단체 출강 유치법</strong><br>➔ <a href="https://rework5060.com/craft-studio-sales-and-lecture-guide">아이디어스 입점 포트폴리오, 학교·기업 출강 제안서, 파손 없는 패키징</a></li>
-<li><strong>[5편] SNS 감성 마케팅(인스타그램·당근마켓) &amp; 모객 100% 원데이 클래스 운영 전략</strong><br>➔ <a href="https://rework5060.com/craft-studio-marketing-and-class-guide">당근마켓 동네소식 활용, 원데이 클래스 커리큘럼, 포토존 촬영 감성 소통</a></li>
-<li><strong>[6편] 공방 원장이 알아야 할 배상책임보험, 현금영수증 &amp; 세무·절세 가이드</strong><br>➔ <a href="https://rework5060.com/craft-studio-tax-and-insurance-guide">공방 영업배상책임보험, 현금영수증 의무발행, 적격증빙 보관 및 소득세 절세</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 공예 관련 민간 자격증이 없어도 공방을 차리고 수강생을 가르칠 수 있나요?</strong><br>A1. 네, 법적으로 공방 창업이나 원데이 클래스 운영 시 특정 자격증 소지가 의무는 아닙니다. 다만 수강생들에게 신뢰를 주고 자격증 발급반(정규반)을 운영하거나 학교/관공서 출강을 나갈 때는 관련 협회의 민간 자격증을 소지하고 있는 것이 훨씬 유리합니다.</p>
-<p><strong>Q2. 캔들이나 방향제를 만들어서 판매하려면 어떤 검사를 받아야 하나요?</strong><br>A2. 캔들, 디퓨저, 석고방향제 등은 화학제품안전법에 따라 <strong>&#39;KC 안전확인대상 생활화학제품&#39;</strong> 승인 및 신고를 받아야 정식 판매가 가능합니다. 신고 없이 판매할 경우 형사 처벌 대상이 되므로, 판매 전 전용 시험기관(KTR, KATRI 등)을 통한 성분 검사가 필수입니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/craft-studio-startup-bep-guide#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션",
-          "item": "https://rework5060.com/craft-studio-startup-bep-guide"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[시니어 여성 창업 완벽 가이드] ① 소자본 공예 공방의 현실과 아이템 선택 및 BEP 시뮬레이션",
-      "image": [
-        "https://rework5060.com/images/uploads/craft-studio-startup-bep-guide.jpg"
-      ],
-      "datePublished": "2027-02-19T12:00:00+09:00",
-      "dateModified": "2027-02-19T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "5060 시니어 여성의 취미 공예 공방 창업 가이드, 유망 공예 종목 분석, 클래스·판매·출강 3대 수익 구조 및 5~10평 BEP 시뮬레이션을 제공합니다."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
+    </article>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

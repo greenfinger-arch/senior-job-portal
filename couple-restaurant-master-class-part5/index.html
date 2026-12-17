@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] &quot;골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="수십 년간 수많은 부부 식당을 컨설팅해 온 전문가가 전하는 외식업 마스터 클래스 피날레입니다. 작은 골목식당에서 출발해 20년 한 자리를 지키며 연 매출 10억 노포 명옥헌을 만든 M 부부의 성공 실사례를 해부하고, 100년 노포 부부 동업 10대 계율과 1:1 스위칭 루틴을 전합니다.">
@@ -175,548 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] \"골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율\"","description":"수십 년간 수많은 부부 식당을 컨설팅해 온 전문가가 전하는 외식업 마스터 클래스 피날레입니다. 작은 골목식당에서 출발해 20년 한 자리를 지키며 연 매출 10억 노포 명옥헌을 만든 M 부부의 성공 실사례를 해부하고, 100년 노포 부부 동업 10대 계율과 1:1 스위칭 루틴을 전합니다.","image":["https://rework5060.com/images/uploads/couple-restaurant-master-class-part5.jpg"],"datePublished":"2027-05-13","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/couple-restaurant-master-class-part5#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] \"골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율\"","item":"https://rework5060.com/couple-restaurant-master-class-part5"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] &quot;골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-05-13</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 37분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/couple-restaurant-master-class-part5.jpg" class="article-thumb" alt="[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] &quot;골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;20년을 버티는 식당은 맛으로 시작하지만 부부의 호흡으로 완성된다&quot;</a></li>
-<li><a href="#success-case">[성공 실사례 해부] 22년 차 전주 콩나물국밥 노포 명옥헌 M 부부의 전설적인 성공 스토어</a></li>
-<li><a href="#ten-commandments">[100년 노포 부부 동업 10대 계율] 일터의 동업자와 집에서의 연인을 완벽히 가르는 비즈니스 십계명</a></li>
-<li><a href="#switching-routine">[일과 삶의 스위칭 루틴 &amp; 가업 승계 백업 플랜] 10년, 20년 지속 가능한 지속 가능한 외식업 웰빙</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;수많은 부부 노포를 지켜보며 깨달은 100년 식당의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 부부 식당 노포 완성 및 장기 생존을 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;20년을 버티는 식당은 맛으로 시작하지만 부부의 호흡으로 완성된다&quot;</h2>
-<p>&quot;주변 상권의 수많은 대형 프랜차이즈 식당들이 화려하게 오픈했다가 몇 년 만에 폐업해 나가는 동안, 15평 남짓한 작은 골목 식당이 20년 넘게 굳건히 제 자리를 지키며 줄 서는 맛집이 된 비결은 무엇일까요?&quot;<br>&quot;수많은 고난과 상권의 변화 속에서도 사업적 성과와 자녀 교육, 건물 매입, 그리고 부부 간의 변함없는 애정을 모두 일궈낸 20년 차 노포 부부의 절대 원칙은 무엇입합니까?&quot;</p>
-<p>수십 년간 대한민국 수많은 외식업 현장에서 대를 잇는 노포 부부들을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;유행을 타는 식당은 화려한 마케팅으로 번성하지만, 20년 이상 유효한 노포는 일터에서는 최고의 비즈니스 동업자로, 집에서는 서로를 품어주는 연인으로 완벽히 역할을 스위칭하는 부부의 묵직한 호흡으로 완성된다&#39;</strong>는 사실입니다.</p>
-<p>이번 [부부 식당 경영 실전 마스터 클래스] 대기획의 피날레인 제5부에서는 연 매출 10억 노포 명옥헌 M 부부의 실전 성공 노하우와 100년 노포 부부 동업 10대 계율을 전격 공개합니다.</p>
-<hr>
-<h2><a id="fail-case"></a>2. [성공 실사례 해부] 22년 차 전주 콩나물국밥 노포 명옥헌 M 부부의 전설적인 성공 스토어</h2>
-<p>전주의 오래된 골목에서 단 10개 테이블로 시작해 연 매출 10억 원의 지역 대표 노포 명옥헌을 만든 M 부부의 실제 성공 사례입니다.</p>
-<blockquote>
-<h4>🏆 20년 노포 명옥헌 M 부부의 성공 원동력 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">명옥헌 M 부부의 실전 경영 노하우</th>
-<th align="left">기대 효과 및 성과</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>품질 고집</strong></td>
-<td align="left">22년 동안 육수 원가율과 계량 포셔닝 SOP <strong>100% 엄수</strong></td>
-<td align="left">상권 변동에도 흔들리지 않는 <strong>독점 단골층 형성</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>역할 스위칭</strong></td>
-<td align="left">사업장 문을 나서는 순간 &#39;대표·매니저&#39;에서 &#39;여보&#39;로 <strong>완벽 전환</strong></td>
-<td align="left">20년 간 일터로 인한 <strong>부부 싸움 및 감정 이월 제로</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>자산 시스템</strong></td>
-<td align="left">정액 급여 + 매장 수익 30% <strong>건물 및 가계 자산 자동 적립</strong></td>
-<td align="left">자녀 유학 완성 및 <strong>자가 매장 건물 매입 성공</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="ten-commandments"></a>3. [100년 노포 부부 동업 10대 계율] 일터의 동업자와 집에서의 연인을 완벽히 가르는 비즈니스 십계명</h2>
-<p>20년 노포 부부가 피와 땀으로 완성한 부부 외식업의 비즈니스 십계명입니다.</p>
-<blockquote>
-<h4>💡 100년 노포 부부 동업 10대 계율</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[제1계율: 사업장 내에서 서로를 &#39;여보&#39;가 아닌 &#39;직함&#39;으로 부른다]</strong>  <ul>
-<li>공사 구분의 시작은 언어입니다. 손님과 직원 앞에서는 완벽한 오너와 매니저의 호칭을 유지하세요.</li>
-</ul>
-</li>
-<li><strong>[제2계율: 주방(조리)과 홀(서비스)의 절대 권한을 절대 침범하지 않는다]</strong>  <ul>
-<li>남편의 주방 영역과 아내의 홀 영역은 각자의 절대 주권 지대임을 인정하세요.</li>
-</ul>
-</li>
-<li><strong>[제3계율: 손님이 보는 앞에서 절대로 단 한 마디의 감정적 다툼도 보이지 않는다]</strong>  <ul>
-<li>손님 앞에서의 고성은 식당의 명율을 자르는 자해 행위입니다. 불만은 영업 종료 후 회의 시에만 말하세요.</li>
-</ul>
-</li>
-<li><strong>[제4계율: 태블릿 오더와 자동화 시스템으로 구두 전달의 오해 불씨를 지운다]</strong>  <ul>
-<li>바쁠 때의 말투 시비를 차단하기 위해 디지털 전달 도구를 100% 활용하세요.</li>
-</ul>
-</li>
-<li><strong>[제5계율: 식자재 원가율 33%와 g(그램) 정량 계량을 목숨처럼 지킨다]</strong>  <ul>
-<li>퍼주는 눈대중 장사를 버리고 저울을 통한 균일한 퀄리티로 고객 신뢰를 구축하세요.</li>
-</ul>
-</li>
-<li><strong>[제6계율: 하루 2시간 브레이크 타임과 주 1회 정기 휴무로 체력을 보존한다]</strong>  <ul>
-<li>부부의 건강이 무너지면 노포도 없습니다. 쉬는 시간을 온전히 확보하세요.</li>
-</ul>
-</li>
-<li><strong>[제7계율: 외부 악성 리뷰와 진상 고객의 컴플레인을 배우자의 탓으로 돌리지 않는다]</strong>  <ul>
-<li>외부의 소음은 사업의 비용일 뿐입니다. 서로를 감싸는 방화벽이 되세요.</li>
-</ul>
-</li>
-<li><strong>[제8계율: 사업 통장과 가계 통장을 완전 분리하고 정액 월급을 수령한다]</strong>  <ul>
-<li>정당한 노동 대가를 숫자로 보상받고, 가계 자산을 사업 채무로부터 보호하세요.</li>
-</ul>
-</li>
-<li><strong>[제9계율: 퇴근길 차에 타는 순간 오늘 식당 일 이야기는 100% 셧다운한다]</strong>  <ul>
-<li>일터의 피로를 침실로 들여놓지 않는 스위칭 오프 루틴을 매일 실행하세요.</li>
-</ul>
-</li>
-<li><strong>[제10계율: 매출의 일정 비율을 &#39;부부 포상 힐링 기금&#39;으로 적립해 함께 누린다]</strong>  <ul>
-<li>같이 고생해서 번 돈으로 부부만의 여행과 꿈을 이루며 동업의 보람을 극대화하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="switching-routine"></a>4. [일과 삶의 스위칭 루틴 &amp; 가업 승계 백업 플랜] 10년, 20년 지속 가능한 지속 가능한 외식업 웰빙</h2>
-<p>노포 식당의 피날레는 부부의 건강한 은퇴와 가업 승계, 혹은 아름다운 매각 백업 플랜으로 완성됩니다.</p>
-<blockquote>
-<h4>⚙️ 지속 가능한 노포 웰빙 3대 백업 플랜</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[현장 중심에서 &#39;시스템 관제 중심&#39;으로의 단계적 세대교체]</strong>  <ul>
-<li>창업 10년 차 이후부터는 메인 조리와 서빙을 매뉴얼화하여 스태프나 자녀에게 이양하고, 부부는 전체 퀄리티 관리와 고객 감사 응대에 집중하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[자녀 가업 승계 시 &#39;정식 매뉴얼 교재&#39; 구축 SOP]</strong>  <ul>
-<li>&quot;눈대중으로 배워라&quot;가 아닌, 육수 조리법, 원가 관리, 고객 응대 SOP가 정리된 &#39;명옥헌 경영 백서&#39;를 제작하여 시스템 승계를 완성하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[부부 은퇴 시 매장 권리금 및 건물 자산화 완성]</strong>  <ul>
-<li>20년간 구축한 노포의 브랜드 가치를 합당한 권리금으로 매각하거나 자가 건물 임대 수익으로 전환하여 안정적인 제3의 노후를 완성하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;수많은 부부 노포를 지켜보며 깨달은 100년 식당의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 부부 식당 노포 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;유행을 좇는 식당은 3년을 가고, 부부의 호흡이 정갈한 식당은 30년을 간다&quot;</strong><br>➔ 트렌디한 인테리어나 화려한 메뉴에 혹하지 마세요. 한결같은 맛과 정갈하게 맞이하는 부부의 미소가 손님이 20년 동안 찾아오는 진짜 이유입니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;일터에서 싸운 날도 집으로 돌아가는 길엔 손을 잡아주는 사이가 되어야 노포가 된다&quot;</strong><br>➔ 낮에 주방과 홀에서 의견이 달라 치열하게 논쟁했더라도, 영업을 마친 뒤 &quot;오늘 고생 많았어&quot;라며 따뜻한 차 한 잔을 건네는 온기가 식당을 살립니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;식당은 부부의 삶을 풍요롭게 하기 위한 수단이지, 삶의 목적 그 자체가 아니다&quot;</strong><br>➔ 식당 일에 영혼을 다 바치느라 서로의 얼굴을 바라볼 여유도 없이 늙어가지 마세요. 일과 휴식의 균형을 잡을 때 식당도, 부부의 삶도 아름답게 빛납니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 부부 식당 노포 완성 및 장기 생존을 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>&#39;100년 노포 부부 동업 10대 계율&#39; 수립 및 매장 내 공사 구분 엄수</strong><br>일터에서의 호칭 격상과 주방-홀 절대 권한 분리로 존중받는 비즈니스 콤비를 완성하세요.</li>
-<li><strong>원가율 33% 정량 계량화 준수 및 태블릿 오더 기반 감정 소모 제로화</strong><br>음식의 한결같은 퀄리티와 기계적 자동화 시스템으로 20년 단골 신뢰 기반을 다지세요.</li>
-<li><strong>퇴근 후 스위칭 오프 루틴 및 부부 포상 힐링 기금을 통한 장기 웰빙</strong><br>일터의 스트레스를 가정으로 이월하지 않고, 사업 성과를 부부의 삶의 기쁨으로 환원하세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[부부 식당 경영 1편] [주방 vs 홀 권한 충돌의 비극] &quot;손님 앞에서 고성 지르던 3년 차 부부 식당의 폐업 잔혹사&quot;</strong><br>➔ <a href="https://rework5060.com/couple-restaurant-master-class-part1">주방-홀 권한 분리, 구역 독재 SOP, 태블릿 오더 자동화</a></li>
-<li><strong>[부부 식당 경영 2편] [육체 노동 피로 &amp; 감정 폭발] &quot;하루 14시간 일하다 병원비로 다 날린 찌개집 부부의 반전 승리&quot;</strong><br>➔ <a href="https://rework5060.com/couple-restaurant-master-class-part2">반무인화 시스템, 메뉴 압축, 영업시간 단축 및 구조조정</a></li>
-<li><strong>[부부 식당 경영 3편] [식자재 원가 &amp; 재고 관리] &quot;매출은 월 4천인데 남는 게 없던 족발집 부부의 재무 대수술&quot;</strong><br>➔ <a href="https://rework5060.com/couple-restaurant-master-class-part3">그램 계량화, 원가율 33% 사수 매트릭스, 부부 정액 월급 시스템</a></li>
-<li><strong>[부부 식당 경영 4편] [진상 고객 &amp; 감정 노동 방화벽] &quot;악성 리뷰 하나에 밤새 싸우던 부부를 살린 CS 분업 프로토콜&quot;</strong><br>➔ <a href="https://rework5060.com/couple-restaurant-master-class-part4">대면-비대면 CS 분업, 악성 리뷰 노터치 힐링 수칙</a></li>
-<li><strong>[부부 식당 경영 5편] [20년 노포 부부의 전설] &quot;골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율&quot;</strong><br>➔ 100년 노포 부부의 동업 계율, 스위칭 루틴, 백업 플랜</li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 부부가 20년 이상 장기간 같이 식당을 운영하다 보면 타성에 젖거나 서로 지칠 때가 있는데, 어떻게 매너리즘을 극복해야 하나요?</strong><br>A1. <strong>&#39;연 1회 해외/국내 외식 상권 벤치마킹 여행&#39;</strong>을 의무화하세요. 매일 똑같은 주방과 홀을 벗어나, 다른 지역이나 국가의 유명 노포 식당들을 손님 입장에서 함께 경험하며 맛보고 대화할 때 새로운 아이디어와 함께 초심의 열정이 다시 살아납니다.</p>
-<p><strong>Q2. 자녀에게 식당을 물려주고 싶은데, 부부의 노하우를 자녀에게 갈등 없이 전수하는 노하우는 무엇인가요?</strong><br>A2. 말로 가르치려 들면 자녀와의 갈등이 생깁니다. 모든 레시피, 식자재 사입처, 고객 응대 팁, 매출 관리법을 문서화한 <strong>&#39;가업 승계 경영 매뉴얼&#39;</strong>을 먼저 완성하세요. 자녀를 일반 직원과 동일하게 단계별로 교육하고, 정당한 급여와 권한을 순차적으로 이양할 때 100년 노포로 성공적으로 승계됩니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/couple-restaurant-master-class-part5#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설]",
-          "item": "https://rework5060.com/couple-restaurant-master-class-part5"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[부부 식당 경영 실전 마스터 클래스] ⑤ [20년 노포 부부의 전설] \"골목식당에서 연 매출 10억 명옥헌을 만든 부부 동업 10대 계율\"",
-      "image": [
-        "https://rework5060.com/images/uploads/couple-restaurant-master-class-part5.jpg"
-      ],
-      "datePublished": "2027-05-13T12:00:00+09:00",
-      "dateModified": "2027-05-13T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "수십 년 경력의 전문가가 전하는 부부 식당 경영 대피날레. 연 매출 10억 노포 M 부부 성공 사례, 100년 노포 부부 동업 10대 계율 및 가업 승계 백업 플랜."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

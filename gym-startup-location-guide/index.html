@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="체육관 창업 성패를 좌우하는 입지 선정과 인허가 노하우를 해부합니다. 건축물대장 제2종 근린생활시설 용도 확인법, 1층과 고층의 장단점 및 층간소음·바닥 하중 문제, 계약 전 필수 체크리스트를 완벽 정리합니다.">
@@ -175,515 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것","description":"체육관 창업 성패를 좌우하는 입지 선정과 인허가 노하우를 해부합니다. 건축물대장 제2종 근린생활시설 용도 확인법, 1층과 고층의 장단점 및 층간소음·바닥 하중 문제, 계약 전 필수 체크리스트를 완벽 정리합니다.","image":["https://rework5060.com/images/uploads/gym-startup-location-guide.jpg"],"datePublished":"2027-02-08","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/gym-startup-location-guide#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것","item":"https://rework5060.com/gym-startup-location-guide"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-02-08</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 36분</span>
-      </div>
-    </article>
-    <img src="https://rework5060.com/images/uploads/gym-startup-location-guide.jpg" class="article-thumb" alt="[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#prologue">프롤로그: 감으로 고르면 망한다, 체육관 입지 선정과 건축물 용도의 진실</a></li>
-<li><a href="#building-purpose">1단계: 건축물대장 필수 확인: 체육도장·체력단련장업 등록이 가능한 제2종 근린생활시설 면적 기준</a></li>
-<li><a href="#floor-comparison">2단계: 1층 vs 고층(2~3층) 장단점 비교: 접근성부터 층간소음·바닥 하중까지</a></li>
-<li><a href="#contract-checklist">3단계: 계약 서명 전 반드시 확인해야 할 학교 정화구역 및 불법 건축물 체크리스트</a></li>
-<li><a href="#real-case">현장 실전 사례: &quot;용도 변경을 간과하고 계약했다가 수천만 원을 날릴 뻔했던 이야기&quot;</a></li>
-<li><a href="#solution">전문가 한 끗 솔루션: 발품으로 리스크를 0으로 만드는 상가 탐색 3대 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="prologue"></a>1. 프롤로그: 감으로 고르면 망한다, 체육관 입지 선정과 건축물 용도의 진실</h2>
-<p>&quot;유동 인구가 많고 눈에 잘 띄는 번화가 1층이면 체육관 장사는 무조건 성공할 것이다.&quot;</p>
-<p>많은 예비 창업자들이 지나치기 쉬운 함정입니다. 체육관은 일반 소매점이나 음식점과 달리 <strong>건축법상 용도 제한, 바닥 하중, 층간소음 민원, 학교 정화구역 등</strong> 수많은 행정적·구조적 제약을 통과해야만 허가를 받을 수 있는 특수 업종입니다.</p>
-<p>2부에서는 체육관 성패를 좌우하는 상가 건축물대장 분석법부터 층수별 실전 비교, 계약 전 체크리스트까지 철저하게 파헤칩니다.</p>
-<hr>
-<h2><a id="building-purpose"></a>2. 1단계: 건축물대장 필수 확인: 체육도장·체력단련장업 등록이 가능한 제2종 근린생활시설 면적 기준</h2>
-<p>부동산 중개인의 말만 믿고 계약했다가는 관할 구청에 체육시설업 신고를 할 때 반려되는 치명적인 상황을 맞이할 수 있습니다.</p>
-<blockquote>
-<h4>📐 체육시설 업종별 건축물대장 필수 용도 및 면적 기준</h4>
-<table>
-<thead>
-<tr>
-<th align="left">업종 구분</th>
-<th align="left">법적 허용 건축물 용도</th>
-<th align="left">바닥 면적 기준 및 유의 사항</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>체육도장</strong> (태권도, 복싱, 유도 등)</td>
-<td align="left"><strong>제2종 근린생활시설</strong> 또는 운동시설</td>
-<td align="left">바닥 면적 <strong>500㎡ 미만</strong>은 제2종 근생활, 이상은 운동시설</td>
-</tr>
-<tr>
-<td align="left"><strong>체력단련장</strong> (헬스장, PT샵 등)</td>
-<td align="left"><strong>제2종 근린생활시설</strong> 또는 운동시설</td>
-<td align="left">바닥 면적 <strong>500㎡ 미만</strong>은 제2종 근생활, 이상은 운동시설</td>
-</tr>
-<tr>
-<td align="left"><strong>당구장 / 골프연습장</strong></td>
-<td align="left"><strong>제2종 근린생활시설</strong></td>
-<td align="left">면적 기준 충족 및 교육환경 보호구역 저촉 여부 확인 필수</td>
-</tr>
-</tbody></table>
-</blockquote>
-<ul>
-<li><strong>용도 변경의 함정:</strong> 만약 마음에 드는 상가의 건축물대장 용도가 &#39;근린생활시설&#39;이 아니라 &#39;판매시설&#39;이나 &#39;업무시설&#39;로 되어 있다면, 임대차 계약 전 <strong>건물주(임대인)의 동의 하에 용도 변경 허가</strong>가 가능한지 반드시 지자체 주택과·건축과에 확인해야 합니다.</li>
-</ul>
-<hr>
-<h2><a id="floor-comparison"></a>3. 2단계: 1층 vs 고층(2~3층) 장단점 비교: 접근성부터 층간소음·바닥 하중까지</h2>
-<p>체육관을 1층에 차려야 할지, 아니면 임대료가 상대적으로 저렴한 2~3층 이상 고층에 차려야 할지는 창업자의 자금력과 종목에 따라 갈립니다.</p>
-<ol>
-<li><strong>1층 상가의 장단점</strong>  <ul>
-<li><strong>장점</strong>: 지나가는 유동 인구의 시선을 사로잡기 좋고(가시성 최고), 출입이 편해 초보 회원 유치에 유리합니다.</li>
-<li><strong>단점</strong>: 임대료와 보증금이 매우 비싸고, 전면 유리창으로 인해 외부 시선 노출 부담이 있으며, 평당 공간 효율이 떨어질 수 있습니다.</li>
-</ul>
-</li>
-<li><strong>고층(2~3층 이상) 상가의 장단점 (체육관의 주류)</strong>  <ul>
-<li><strong>장점</strong>: 임대료가 1층에 비해 저렴하여 넓은 평수(50평-100평 이상)를 확보하기 유리하고, 사생활 보호가 됩니다.</li>
-<li><strong>단점</strong>: 엘리베이터 이용 불편 시 회원 유입률이 떨어질 수 있으며, 가장 치명적인 <strong>&#39;층간소음&#39;과 &#39;바닥 하중&#39; 문제</strong>가 발생합니다.</li>
-</ul>
-</li>
-<li><strong>가장 중요한 &#39;층간소음 및 바닥 하중&#39; 방어 팁</strong>  <ul>
-<li>헬스장이나 크로스핏 등 바닥에 덤벨을 내려놓거나 점프 동작이 많은 체육관은 <strong>건물 구조가 슬래브(콘크리트 바닥) 하중을 견딜 수 있는지</strong> 구조 안전 진단을 거쳐야 합니다. (아래층 세입자가 학원이나 독서실인 경우 층간소음 민원으로 영업 정지 위기에 처할 수 있으므로 바로 아래층 업종 확인 필수)</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><a id="contract-checklist"></a>4. 3단계: 계약 서명 전 반드시 확인해야 할 학교 정화구역 및 불법 건축물 체크리스트</h2>
-<p>부동산 계약서에 도장을 찍기 전, 다음 3가지 항목을 최종적으로 크로스 체크해야 합니다.</p>
-<blockquote>
-<h4>⚙️ 상가 계약 전 필수 검토 3대 체크리스트</h4>
-<br>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
 
-<ol>
-<li><strong>학교 절대·상대정화구역 저촉 여부 확인</strong></li>
-</ol>
-<ul>
-<li>학교 경계선으로부터 일정 거리(보통 상대정화구역 200m 이내) 안에는 유해업소나 청소년에게 해로운 시설이 인접해 있으면 체육시설업 허가가 제한될 수 있습니다. 주변에 유흥업소가 없는지 교육청에 확인하세요.</li>
-</ul>
-<ol start="2">
-<li><strong>건축물대장 상 &#39;위반건축물(불법 증축)&#39; 딱지 확인</strong></li>
-</ol>
-<ul>
-<li>상가 베란다를 확장했거나 무단으로 면적을 넓혀 위반건축물로 등재된 곳은 관할 구청에서 체육시설업 인허가를 내주지 않습니다. 계약 전 건축물대장 상단에 노란색 위반 건축물 표시가 있는지 반드시 확인하세요.</li>
-</ul>
-<ol start="3">
-<li><strong>임대차 계약서 내 &#39;조건부 특약&#39; 문구 명시</strong></li>
-</ol>
-<ul>
-<li>&quot;본 계약은 관할 지자체의 체육시설업 인허가 및 용도 변경 불허 시 위약금 없이 무효로 하며, 기 지급한 계약금은 즉시 반환한다.&quot; 라는 특약을 반드시 공인중개사와 협의하여 기재하세요.</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="real-case"></a>5. 현장 실전 사례: &quot;용도 변경을 간과하고 계약했다가 수천만 원을 날릴 뻔했던 이야기&quot;</h2>
-<blockquote>
-<h4>💬 [사례] 50대 중반 H원장(서울 마포구, 복싱·피트니스 체육관 3년 차)의 생생한 고백</h4>
-<p>&quot;은퇴 후 자리를 알아보던 중, 위치와 임대료가 너무 마음에 드는 상가를 발견했습니다. 부동산에서도 &#39;전에 다른 운동시설이 있었던 곳이니 문제없다&#39;고 하기에 덜컥 계약금을 입금했죠.&quot;</p>
-<ul>
-<li><strong>1. 용도 변경의 무서움: &quot;전 세입자는 허가 없이 불법으로 운영했다&quot;</strong><br>&quot;인테리어를 절반쯤 진행했을 때 구청 담당 주무관이 현장 실사를 나왔고, 청천벽력 같은 소리를 들었습니다. 이전 세입자는 건축물 용도가 &#39;근린생활시설&#39;이 아님에도 무허가로 편법 영업을 하다가 적발된 곳이었고, 현재 건물 규정상 제2종 근린생활시설로 용도 변경을 하려면 주차장 면적이 부족해 인허가가 원천 불가능하다는 것이었습니다.&quot;</li>
-<li><strong>2. 계약금 반환 소송의 공포와 특약의 구원</strong><br>&quot;하마터면 인테리어 비용과 보증금 수천만 원을 날릴 뻔했습니다. 다행히 계약 당시 공인중개사 협조로 &#39;인허가 불허 시 계약 무효&#39; 특약을 넣어둔 덕분에 계약금을 전액 돌받고 위기를 모면했습니다. 그 뒤로는 절대 중개사 말만 믿지 않고 제가 직접 구청 민원실을 먼저 찾아갑니다.&quot;</li>
-<li><strong>3. 층간소음의 교훈: &quot;아래층 독서실 원장의 항의&quot;</strong><br>&quot;두 번째 구한 상가는 다행히 허가는 났지만, 바로 아래층이 고시원과 독서실이었습니다. 바닥에 고무 매트를 3중으로 깔았음에도 스티프나 바벨 떨어뜨리는 소리가 울려 퍼져 매일 아침 아래층 원장 눈치를 보느라 피가 마르는 줄 알았습니다. 체육관은 무조건 아래층 업종을 먼저 확인해야 합니다.&quot;</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. 전문가 한 끗 솔루션: 발품으로 리스크를 0으로 만드는 상가 탐색 3대 수칙</h2>
-<ol>
-<li><strong>가계약금 입금 전 &#39;지자체 체육과 및 건축과&#39; 동시 방문</strong><br>상가 평면도와 건축물대장을 들고 관할 구청 담당 주무관을 찾아가 &quot;이 장소에서 체육도장업(또는 체력단련장업) 신고가 바로 가능한지&quot; 서면 및 구두로 확답을 받으세요.</li>
-<li><strong>아래층 및 인접 호실 업종 파악 (소음·진동 방어)</strong><br>체육관은 소음과 진동이 동반됩니다. 아래층이 주거용이거나 조용한 독서실·사무실인 곳은 피하고, 가능하면 지하층이거나 상가 최하층, 또는 아래층에 상업성 소음이 어느 정도 상쇄되는 매장을 선택하세요.</li>
-<li><strong>주차 대수 및 정화조 용량 확인</strong><br>회원들이 몰리는 시간대에 주차 공간이 턱없이 부족하면 회원 이탈의 주원인이 됩니다. 또한 샤워실을 대거 설치할 경우 건물 정화조 용량에 문제가 없는지 건물 관리소에 반드시 확인해야 합니다.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[1편] 체육관 창업의 현실과 손익분기점(BEP) 시뮬레이션</strong><br>➔ <a href="https://rework5060.com/gym-startup-bep-simulation">초기 총비용 정밀 산출, 월 고정비 및 손익분기점 공식, 소형 vs 중대형 규모 결정 가이드</a></li>
-<li><strong>[2편] 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것</strong><br>➔ 제2종 근린생활시설 확인, 1층 vs 고층 장단점, 층간소음 및 바닥 하중 문제</li>
-<li><strong>[3편] 체육관 인테리어 &amp; 운동 기구 세팅의 정석 (비용 절감 노하우)</strong><br>➔ <a href="https://rework5060.com/gym-startup-interior-guide">바닥 충격 흡수 매트, 탈의실·샤워실 방수, 린 인테리어와 중고 장비 활용법</a></li>
-<li><strong>[4편] 관할 구청 체육시설업 신고 절차 및 소방·방염·위생 안전 기준</strong><br>➔ <a href="https://rework5060.com/gym-startup-license-guide">체육시설업 등록 구비 서류, 소방완비증명서, 공중위생관리법 위생 관리</a></li>
-<li><strong>[5편] 회원 모집 마케팅 &amp; 등록률을 높이는 상담·등록 시스템 구축</strong><br>➔ <a href="https://rework5060.com/gym-startup-marketing-guide">사전 등록(Pre-Sale) 이벤트, 당근마켓 활용법, 1:1 맞춤형 상담 화법</a></li>
-<li><strong>[6편] 체육관 원장이 반드시 알아야 할 체육시설업 배상책임보험 &amp; 세무 리스크</strong><br>➔ <a href="https://rework5060.com/gym-startup-tax-and-risk-management">체육시설업자 배상책임보험 의무 가입, 3.3% 프리랜서 노무 리스크, 면세·과세 기준</a></li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 상가 건축물대장에 &#39;제2종 근린생활시설&#39;이 아니면 체육관을 절대 차릴 수 없나요?</strong><br>A1. 아닙니다. 건축물대장 용도가 &#39;운동시설&#39;로 되어 있어도 당연히 가능하며, 만약 &#39;제1종 또는 제2종 근린생활시설&#39;이나 다른 용도로 되어 있다면 관할 구청에 건축물 용도변경 허가(또는 신고)를 신청하여 적법하게 변경한 뒤에 체육시설업 신고를 할 수 있습니다. 단, 건물의 구조적 기준(주차장, 정화조 등)을 충족해야만 용도 변경이 승인됩니다.</p>
-<p><strong>Q2. 고층 체육관의 바닥 하중(하중 한계)은 어떻게 사전에 확인할 수 있나요?</strong><br>A2. 건물의 설계 도면을 확보하여 건축사나 구조기술사 등 전문가에게 검토를 맡기는 것이 가장 정확합니다. 일반적으로 오래된 구축 건물의 고층은 무거운 웨이트 머신이나 덤벨 랙의 하중을 견디기 어려울 수 있으므로, 상가 계약 전 건물 관리사무소를 통해 적정 적재 하중을 반드시 문의해야 합니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/gym-startup-location-guide#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것",
-          "item": "https://rework5060.com/gym-startup-location-guide"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[체육관 창업 완벽 가이드] ② 실패 없는 체육관 입지 선정 및 건축물대장·용도 변경의 모든 것",
-      "image": [
-        "https://rework5060.com/images/uploads/gym-startup-location-guide.jpg"
-      ],
-      "datePublished": "2027-02-08T12:00:00+09:00",
-      "dateModified": "2027-02-08T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "체육관 창업 입지 선정과 건축물대장 제2종 근린생활시설 용도 확인법, 1층 vs 고층 장단점, 층간소음·바닥 하중 및 계약 전 체크리스트를 해부합니다."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
+    </article>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

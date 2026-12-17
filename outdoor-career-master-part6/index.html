@@ -1,163 +1,201 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] &quot;자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 &amp; 도시 숲·생태계 현장 관리원&quot; - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
 
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/style.css">
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta property="og:locale" content="ko_KR" />
 
-  <!-- 📌 파비콘 및 모바일 아이콘 추가 -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    #progress-bar {
+    .reading-progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
-      height: 4px;
-      background: #0f172a;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
       width: 0%;
-      z-index: 9999;
-      transition: width 0.1s ease-out;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
     }
 
-    .article-container { 
-      max-width: 820px; 
-      margin: 40px auto; 
-      padding: 50px 40px; 
-      background: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      border: 1px solid #cbd5e1;
-    }
-    
-    .article-header { 
-      border-bottom: 2px solid #0f172a; 
-      padding-bottom: 25px; 
-      margin-bottom: 35px; 
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .article-category { 
-      display: inline-block; 
-      padding: 4px 12px; 
-      border-radius: 3px; 
-      font-size: 14px; 
-      font-weight: 700; 
-      color: #ffffff; 
-      background-color: #0369a1;
-      margin-bottom: 16px; 
-    }
-
-    .article-title { 
-      font-size: 2.2rem; 
-      line-height: 1.4; 
-      margin: 0 0 20px 0; 
-      color: #0f172a; 
-      font-weight: 800;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-    }
-
-    .article-meta-info {
+    .post-breadcrumb {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .article-thumb { 
-      width: 100%; 
-      max-height: 460px; 
-      object-fit: cover; 
-      border-radius: 4px; 
-      margin-bottom: 40px; 
-      border: 1px solid #cbd5e1;
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
     }
 
-    .article-body { 
-      font-size: 1.15rem; 
-      line-height: 1.9; 
-      color: #334155; 
-      word-break: keep-all;
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .article-body h2 { 
-      font-size: 1.55rem; 
-      color: #0f172a;
-      border-left: 4px solid #0f172a; 
-      padding-left: 14px; 
-      margin: 45px 0 20px; 
+    .post-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
-    .article-body h3 { 
-      font-size: 1.3rem; 
-      color: #1e293b;
-      margin: 32px 0 16px; 
+    .post-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
       padding-bottom: 8px;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th {
+      background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .article-body p { margin-bottom: 22px; }
-    .article-body strong { color: #0f172a; font-weight: 700; background: linear-gradient(to top, #e2e8f0 50%, transparent 50%); }
-
-    .article-body blockquote { 
-      background-color: #f8fafc; 
-      border-left: 4px solid #0f172a; 
-      padding: 20px 24px; 
-      margin: 30px 0; 
-      border-radius: 0 6px 6px 0; 
-      color: #1e293b;
-      font-size: 1.08rem;
-      border-top: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
+    .post-content a {
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
-    .article-body table { 
-      width: 100%; 
-      border-collapse: collapse; 
-      margin: 32px 0; 
-      border: 1px solid #cbd5e1;
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
     }
 
-    .article-body th, .article-body td { border: 1px solid #cbd5e1; padding: 14px 16px; text-align: left; font-size: 1.02rem; }
-    .article-body th { background-color: #f8fafc; color: #0f172a; font-weight: 700; }
-    .article-body tr:nth-child(even) { background-color: #f8fafc; }
-
-    /* 📌 [추가] 구분선(hr) 위아래 여백 넓히기 */
-    .article-body hr {
-      margin: 48px 0;
-      border: none;
-      border-top: 1px solid #cbd5e1;
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    .back-btn-wrapper { margin-top: 50px; padding-top: 25px; border-top: 1px solid #cbd5e1; }
-    .back-btn { display: inline-block; padding: 12px 24px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .back-btn:hover { background: #0369a1; }
-
-    @media (max-width: 768px) {
-      .article-container { padding: 28px 20px; margin: 15px auto; }
-      .article-title { font-size: 1.75rem; }
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
     }
   </style>
 <meta name="description" content="현장 중심·아웃도어·액티브 직업 마스터 클래스 6부 가이드입니다. 사무실을 벗어나 자연과 호흡하며 지자체 및 환경 기관과 연계하여 도시 숲, 하천 생태계를 모니터링하고 관리하며 공공 사업 및 민간 환경 컨설팅 수익을 올리는 생태 현장 관리 창업 SOP를 공개합니다.">
@@ -175,529 +213,302 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] \"자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 & 도시 숲·생태계 현장 관리원\"","description":"현장 중심·아웃도어·액티브 직업 마스터 클래스 6부 가이드입니다. 사무실을 벗어나 자연과 호흡하며 지자체 및 환경 기관과 연계하여 도시 숲, 하천 생태계를 모니터링하고 관리하며 공공 사업 및 민간 환경 컨설팅 수익을 올리는 생태 현장 관리 창업 SOP를 공개합니다.","image":["https://rework5060.com/images/uploads/outdoor-career-master-part6.jpg"],"datePublished":"2027-09-17","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/outdoor-career-master-part6#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 창업","item":"https://rework5060.com/senior-startup.html"},{"@type":"ListItem","position":3,"name":"[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] \"자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 & 도시 숲·생태계 현장 관리원\"","item":"https://rework5060.com/outdoor-career-master-part6"}]}]}</script>
 </head>
 <body>
-
-  <div id="progress-bar"></div>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner">
-      <!-- 📌 이미지 로고 적용 -->
-      <a href="/" class="brand-logo">
-        <img src="/images/logo.png" alt="시니어내일포럼" class="logo-image">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
       </a>
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="/">전체보기</a></li>
-          <li><a href="/jobs.html">시니어 재취업</a></li>
-          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
-          <li><a href="/education.html">교육/자격증</a></li>
-          <li><a href="/welfare.html">정부 지원금</a></li>
-          <li><a href="/senior-startup.html">시니어 창업</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/">홈</a>
+        <a href="/jobs">일자리·자격증</a>
+        <a href="/finance">연금·재무</a>
+        <a href="/welfare">복지·정책</a>
+        <a href="/health">건강·생활</a>
+        <a href="/about">소개</a>
       </nav>
     </div>
   </header>
 
-  <main class="article-container">
-    <div id="articleContent">
-<article class="article-header">
-      <span class="article-category">시니어 창업</span>
-      <h1 class="article-title">[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] &quot;자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 &amp; 도시 숲·생태계 현장 관리원&quot;</h1>
-      <div class="article-meta-info">
-        <span>발행일: 2027-09-17</span>
-        <span>•</span>
-        <span>시니어내일포럼 편집국</span>
-        <span>•</span>
-        <span>소요 시간 약 39분</span>
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
       </div>
+      <div id="postContent" class="post-content" style="display: none;"></div>
     </article>
-    <img src="https://rework5060.com/images/uploads/outdoor-career-master-part6.jpg" class="article-thumb" alt="[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] &quot;자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 &amp; 도시 숲·생태계 현장 관리원&quot;">
-    <div class="article-body">
-      <h2>목차</h2>
-<ol>
-<li><a href="#master-insight">[마스터의 화두] &quot;콘크리트 도시를 벗어나 생태의 현장으로 걸어라: 자연을 호흡하며 공공과 민간의 가치를 창출하는 생태 모니터링 &amp; 도시 숲 관리원이 최고의 웰빙 천직이 되는 이유&quot;</a></li>
-<li><a href="#success-case">[성공 창업 해부] 은퇴 후 생태 교육 수료와 지자체 도시 숲·하천 생태계 모니터링 용역 계약을 체결하여 월 순수익 920만 원을 달성한 Q 마스터의 성공 사례</a></li>
-<li><a href="#pivoting-sop">[추천 &amp; 구축 3대 전략] 야외 조사 및 생태 관찰 장비(조사 모델)·지자체 환경 용역비 + 민간 생태체험 프로그램 운영(수익 모델)·지자체 환경과 &amp; 환경 단체 퍼널(유입 경로) 3중 파이프라인 SOP</a></li>
-<li><a href="#operation-sop">[사전 준비 &amp; 웰니스 프로토콜] 생태 조사 자격 취득 및 현장 모니터링 매뉴얼과 야외 생태 보고서 템플릿 및 웰니스 아웃도어 루틴</a></li>
-<li><a href="#master-note">[마스터의 현장 노트] &quot;자연과 호흡하며 현장을 지키며 깨달은 환경 비즈니스의 절대 법칙&quot;</a></li>
-<li><a href="#solution">[실전 실행 가이드] 자연에 대한 애정과 치밀한 관찰력을 무기로 생태 현장 관리 마스터로 거듭나기 위한 3대 필수 수칙</a></li>
-<li><a href="#series">관련 시리즈 모아보기</a></li>
-<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
-</ol>
-<hr>
-<h2><a id="master-insight"></a>1. [마스터의 화두] &quot;콘크리트 도시를 벗어나 생태의 현장으로 걸어라: 자연을 호흡하며 공공과 민간의 가치를 창출하는 생태 모니터링 &amp; 도시 숲 관리원이 최고의 웰빙 천직이 되는 이유&quot;</h2>
-<p>&quot;날마다 밀폐된 실내에서 미세먼지와 스트레스에 시달리며 지친 심신을 치유할 방법을 찾고 계십니까?&quot;<br>&quot;수십 년간 쌓아온 사회적 경륜과 책임감을 바탕으로, 지자체와 민간이 관리하는 도시 숲, 생태하천, 자연휴양림을 누비며 생태계를 관찰·기록하고 환경 보전 가치를 실현하는 &#39;현장 중심·아웃도어·액티브 직업·창업 마스터 클래스: 생태 모니터링 &amp; 도시 숲·생태계 현장 관리원&#39;의 진실은 무엇입니까?&quot;</p>
-<p>수십 년간 환경·생태 비즈니스와 시니어 아웃도어 프로그램을 컨설팅하며 확신한 절대적인 명제는 <strong>&#39;기후 위기와 탄소중립 시대에 자연을 직접 발로 뛰며 모니터링하고 관리하는 생태 현장 전문가는 공공과 민간 양쪽에서 가장 환영받는 고품격 블루오션 천직이다&#39;</strong>는 사실입니다.</p>
-<p>이번 [현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 제6부에서는 자연을 호흡하며 수익을 거두는 생태 현장 관리 비즈니스의 실체와 구축 SOP를 전격 공개합니다.</p>
-<hr>
-<h2><a id="success-case"></a>2. [성공 창업 해부] 은퇴 후 생태 교육 수료와 지자체 도시 숲·하천 생태계 모니터링 용역 계약을 체결하여 월 순수익 920만 원을 달성한 Q 마스터의 성공 사례</h2>
-<p>공공기관에서 장기 재직하다 퇴직한 50대 Q 마스터의 실제 성공 사례입니다. Q 마스터는 평소 환경과 등산을 좋아하던 성향을 살려 산림청 및 지자체의 숲해설가 및 생태지도사 과정을 수료했습니다. 이후 지자체 환경과와 도시 숲 관리 재단이 발주하는 &#39;지방하천 및 도시 생태계 건강성 조사 용역&#39;을 수주하고, 민간 아동·청소년 대상 주말 생태 체험 프로그램을 연계하여 안정적인 공공·민간 복합 매출을 구축한 결과 월 순수익 920만 원을 달성했습니다.</p>
-<blockquote>
-<h4>🏆 실내 사무직 대 마스터 생태 현장 관리 비즈니스 비교 매트릭스</h4>
-<table>
-<thead>
-<tr>
-<th align="left">구분</th>
-<th align="left">실내 사무직 및 단순 행정직 (실내 고립)</th>
-<th align="left">마스터 생태 현장 관리 비즈니스 (Q 마스터 모델)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>근무 환경</strong></td>
-<td align="left">밀폐된 사무실과 인공 조명 아래에서 장시간 근무</td>
-<td align="left"><strong>맑은 공기와 푸른 숲이 펼쳐진 야외 현장에서 활기찬 활동</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>수익 구조</strong></td>
-<td align="left">한정된 연봉 구조와 업무 스트레스</td>
-<td align="left"><strong>지자체 환경 용역 계약 + 민간 생태 프로그램 운영 수익</strong></td>
-</tr>
-<tr>
-<td align="left"><strong>삶의 보람</strong></td>
-<td align="left">반복되는 서류 처리와 소모적인 업무</td>
-<td align="left"><strong>환경 보전 기여와 시민들의 생태 교육을 돕는 높은 성취감</strong></td>
-</tr>
-</tbody></table>
-</blockquote>
-<hr>
-<h2><a id="pivoting-sop"></a>3. [추천 &amp; 구축 3대 전략] 야외 조사 및 생태 관찰 장비(조사 모델)·지자체 환경 용역비 + 민간 생태체험 프로그램 운영(수익 모델)·지자체 환경과 &amp; 환경 단체 퍼널(유입 경로) 3중 파이프라인 SOP</h2>
-<p>개인 자격증 취득에 머무르지 않고, 지자체와 공공기관의 실제 환경 사업 수주로 직결시키는 3중 파이프라인 SOP를 가동해야 합니다.</p>
-<blockquote>
-<h4>💡 현장 마스터 클래스 6부 추천 &amp; 구축 3대 핵심 전략 SOP</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[조사 모델 전략: 정확한 관찰과 기록을 위한 &#39;전문 생태 모니터링 장비 셋팅&#39;]</strong>  <ul>
-<li>고배율 조류 관찰용 쌍안경, 식생 도감, GPS 위치 측정기, 그리고 현장 조사 데이터를 즉시 입력하는 태블릿 PC 기반의 모바일 아카이빙 시스템을 구축하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[수익 모델 전략: 공공과 민간을 아우르는 &#39;지자체 환경 용역비 + 생태 교육 프로그램&#39;]</strong>  <ul>
-<li>지자체 및 환경재단의 생태계 정밀 조사·모니터링 용역 수수료와 주말 가족 단위 시민들을 위한 도심 속 &#39;도시 숲 생태 체험 클래스&#39; 수강료를 동시에 확보하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[유입 경로 전략: 공공 입찰 및 협업을 이끌어내는 &#39;지자체 환경과 &amp; 지역 환경 단체 퍼널&#39;]</strong>  <ul>
-<li>나라장터(G2B) 입찰 공고 모니터링 시스템을 세팅하고, 지역 환경 운동 연합 및 산림 조합과의 인적 네트워킹을 통해 수의계약 및 협력 사업 기회를 선점하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="operation-sop"></a>4. [사전 준비 &amp; 웰니스 프로토콜] 생태 조사 자격 취득 및 현장 모니터링 매뉴얼과 야외 생태 보고서 템플릿 및 웰니스 아웃도어 루틴</h2>
-<p>현장 조사의 전문성을 입증할 수 있는 공신력 있는 자격을 갖추고, 체계적인 보고서 산출과 야외 건강 관리를 병행하는 운영 매뉴얼이 필수적입니다.</p>
-<blockquote>
-<h4>⚙️ 생태 현장 관리원 운영 3대 수칙</h4>
-<p style="margin-bottom: 24px;"></p>
-
-<ol>
-<li><strong>[전문성을 확보하는 &#39;숲해설가, 유아숲지도사 및 생태기사 자격 취득&#39; 매뉴얼]</strong>  <ul>
-<li>산림청 인증 교육기관을 통해 숲해설가 또는 자연환경해설사 자격을 취득하여 공공 환경 용역 입찰 시 가점과 신뢰도를 확보하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="2">
-<li><strong>[발주처가 감동하는 &#39;월간 도시 숲 생태 건강성 정밀 보고서&#39; 템플릿]</strong>  <ul>
-<li>① 조사 구역 식생 변화 추이 ➔ ② 법정보호종 및 조류·곤충 출현 현황 ➔ ③ 하천 수질 및 토양 상태 ➔ ④ 생태계 교란 유해 식물 방제 제안으로 구성된 표준 리포트를 제출하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<blockquote>
-<ol start="3">
-<li><strong>[야외 장시간 활동 시 신체 리듬을 지키는 &#39;숲속 피톤치드 웰니스 스트레칭&#39; 루틴]</strong>  <ul>
-<li>현장 조사 중간마다 깊은 복식호흡과 가벼운 상체 스트레칭을 실천하여 자연의 에너지를 온전히 흡수하고 피로를 말끔히 해소하세요.</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<hr>
-<h2><a id="master-note"></a>5. [마스터의 현장 노트] &quot;자연과 호흡하며 현장을 지키며 깨달은 환경 비즈니스의 절대 법칙&quot;</h2>
-<blockquote>
-<h4>📝 [마스터 노트] 생태 현장에서 뼈저리게 느낀 실전 지혜</h4>
-<ul>
-<li><p><strong>첫 번째 지혜: &quot;자연은 거짓말을 하지 않는다. 매일 기록하는 습관이 최고의 전문가를 만든다&quot;</strong><br>➔ 대충 눈으로 보고 지나치지 마십시오. 작은 풀 한 포기의 변화, 새들의 울음소리 패턴을 꼼꼼히 기록하는 데이터가 지자체 담당자의 마음을 사로잡습니다.</p>
-</li>
-<li><p><strong>두 번째 지혜: &quot;환경 비즈니스의 진짜 고객은 자연이 아니라, 자연을 지키고 싶어 하는 시민과 지자체다&quot;</strong><br>➔ 우리가 하는 일은 단순히 풀을 뽑고 새를 세는 것이 아니라, 도시인들에게 자연의 소중함을 일깨워주고 지자체의 환경 정책을 조력하는 고귀한 파트너십입니다.</p>
-</li>
-<li><p><strong>세 번째 지혜: &quot;콘크리트 빌딩을 벗어나 숲과 하천을 출근길로 삼는 순간 삶의 질이 완전히 바뀐다&quot;</strong><br>➔ 매일 아침 싱그러운 숲속으로 출근하여 맑은 공기를 마시며 일하는 웰니스 라이프야말로 돈으로 바꿀 수 없는 중장년 최고의 복지입니다.</p>
-</li>
-</ul>
-</blockquote>
-<hr>
-<h2><a id="solution"></a>6. [실전 실행 가이드] 자연에 대한 애정과 치밀한 관찰력을 무기로 생태 현장 관리 마스터로 거듭나기 위한 3대 필수 수칙</h2>
-<ol>
-<li><strong>산림청 및 환경부 인증 생태·숲 관련 전문 자격 취득과 관찰 장비 인프라 확립</strong><br>철저한 전문 지식과 정밀 측정 장비를 갖추어 공공 환경 용역 시장에서 압도적인 경쟁력을 확보하세요.</li>
-<li><strong>지자체 환경 공공 용역 계약과 민간 생태 체험 클래스를 결합한 안정적 복합 수익 창출</strong><br>단발성 행사에 의존하지 않고 공공 예산과 민간 수요가 맞물리는 탄탄한 환경 비즈니스 모델을 완성하세요.</li>
-<li><strong>나라장터 입찰 모니터링 및 지역 환경 단체 네트워크를 활용한 지속적인 사업 수주</strong><br>푸른 도시 숲과 생태하천을 누비며 자연과 공존하는 대체 불가능한 생태 현장 관리 마스터로 우뚝 서세요.</li>
-</ol>
-<hr>
-<h2><a id="series"></a>7. 관련 시리즈 모아보기</h2>
-<ul>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 1편] [아웃도어·공간 관리형] &quot;자연 속에서 땀 흘리는 웰빙 고수익: 프리미엄 조경·정원 관리 &amp; 아웃도어 공간 케어 스페셜리스트&quot;</strong><br>➔ <a href="https://rework5060.com/outdoor-career-master-part1">조경 정원 관리, 구독형 아웃도어 케어, 무선 장비 SOP</a></li>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 2편] [현장 기술·출장 정비형] &quot;찾아가는 현장 솔루션: 특수 시설물·캠핑카 &amp; 쉐이드 출장 정비 및 현장 시공 마스터&quot;</strong><br>➔ <a href="https://rework5060.com/outdoor-career-master-part2">출장 정비 차량 개조, 캠핑카 어닝 시공, 모바일 테크니션 SOP</a></li>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 3편] [스포츠·레저 지도형] &quot;필드 위의 리더: 파크골프·아웃도어 액티브 스포츠 현장 지도자 &amp; 투어 코치&quot;</strong><br>➔ <a href="https://rework5060.com/outdoor-career-master-part3">파크골프 지도자, 필드 레슨, 액티브 스포츠 투어 코치 SOP</a></li>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 4편] [지역 감정·탐방형] &quot;현장의 숨은 가치를 찾는 발걸음: 지역 부동산 현장 분석가 &amp; 토지·임야 현장 조사원&quot;</strong><br>➔ <a href="https://rework5060.com/outdoor-career-master-part4">부동산 현장 분석가, 토지 임야 실측 조사, 현장 리포트 창업 SOP</a></li>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 5편] [이동식 물류·특수 운송형] &quot;도로 위를 달리는 이동식 비즈니스: 특수 화물·정밀 기기 전문 운송 &amp; 현장 세팅 마스터&quot;</strong><br>➔ <a href="https://rework5060.com/outdoor-career-master-part5">특수 화물 무진동 운송, 정밀 기기 현장 세팅, B2B 이동식 물류 SOP</a></li>
-<li><strong>[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스 6편] [환경·생태 현장 지킴이형] &quot;자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 &amp; 도시 숲·생태계 현장 관리원&quot;</strong><br>➔ 생태 모니터링, 도시 숲 관리, 지자체 환경 용역 창업 SOP</li>
-</ul>
-<hr>
-<h2><a id="faq"></a>8. 자주 묻는 질문 (FAQ)</h2>
-<p><strong>Q1. 환경이나 생물학 전공자가 아니거나 관련 경력이 전혀 없는 중장년도 생태 모니터링 및 도시 숲 관리원으로 활동할 수 있나요?</strong><br>A1. <strong>&#39;네, 전공과 무관하게 산림청이나 환경부 산하 지정 교육기관에서 숲해설가, 자연환경해설사, 유아숲지도사 등 전문 양성과정(약 130~200시간)을 수료하고 자격을 취득하면 누구나 지자체 용역 및 민간 전문가로 당당히 활동할 수 있습니다&#39;.</strong> 관련 환경 교육 및 자격 정보는 <a href="https://www.forest.go.kr" target="_blank" rel="noopener noreferrer">산림청 산림교육원</a>에서 상세히 확인하실 수 있습니다.</p>
-<p><strong>Q2. 생태 현장 관리 및 모니터링 업무로 창업하거나 고정 수익을 올리는 가장 현실적인 초기 판로는 무엇인가요?</strong><br>A2. <strong>&#39;지자체 환경과 및 푸른도시사업소에서 발주하는 도시 숲 및 하천 모니터링 소규모 용역 입찰에 참여하거나, 지역 생태환경 단체와 컨소시엄을 구성하여 실적을 쌓은 뒤 독립적인 환경 컨설팅 및 교육 사업으로 확장하는 것&#39;</strong>이 가장 확실합니다. 공공 조달 및 용역 정보는 <a href="https://www.g2b.go.kr" target="_blank" rel="noopener noreferrer">나라장터(G2B)</a>를 참고하시기 바랍니다.</p>
-<hr>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://rework5060.com/outdoor-career-master-part6#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "홈",
-          "item": "https://rework5060.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "시니어 창업",
-          "item": "https://rework5060.com/senior-startup.html"
-        },
-        {
-          "@type": "ListItem",
-          "name": "[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형]",
-          "position": 3,
-          "item": "https://rework5060.com/outdoor-career-master-part6"
-        }
-      ]
-    },
-    {
-      "@type": "NewsArticle",
-      "headline": "[현장 중심·아웃도어·액티브 직업·창업 마스터 클래스] 시리즈 1. ⑥ [환경·생태 현장 지킴이형] \"자연을 호흡하며 버는 환경 비즈니스: 생태 모니터링 & 도시 숲·생태계 현장 관리원\"",
-      "image": [
-        "https://rework5060.com/images/uploads/outdoor-career-master-part6.jpg"
-      ],
-      "datePublished": "2027-09-17T12:00:00+09:00",
-      "dateModified": "2027-09-17T12:00:00+09:00",
-      "author": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "url": "https://rework5060.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "시니어내일포럼",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://rework5060.com/images/logo.png"
-        }
-      },
-      "description": "현장 중심·아웃도어 마스터 클래스 6부 지침서. 생태 모니터링, 도시 숲 및 생태계 현장 관리원, 지자체 환경 용역 창업 SOP."
-    }
-  ]
-}
-</script>
-    </div>
-</p>
-    </div>
-    
-    <div class="back-btn-wrapper">
-      <a id="backBtn" href="/" class="back-btn">&larr; 목록으로 돌아가기</a>
-    </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">사이트 소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const GITHUB_REPO = "greenfinger-arch/senior-job-portal";
-    const GITHUB_BRANCH = "main";
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+      const GH_REPO = 'greenfinger-arch/senior-job-portal';
+      const GH_BRANCH = 'main';
+      const POSTS_DIR = 'posts';
 
-    const CATEGORY_URL_MAP = {
-      "시니어 재취업": "https://rework5060.com/jobs.html",
-      "중장년 부업/N잡": "https://rework5060.com/side-hustle.html",
-      "교육/자격증": "https://rework5060.com/education.html",
-      "정부 지원금": "https://rework5060.com/welfare.html",
-      "시니어 창업": "https://rework5060.com/senior-startup.html"
-    };
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('postContent');
 
-    marked.setOptions({ gfm: true, breaks: true });
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
 
-    function getSlugFromUrl() {
-      const pathSegments = window.location.pathname.split('/').filter(Boolean);
-      let rawSlug = "";
-      
-      if (pathSegments.length > 0) {
-        const firstSegment = pathSegments[0];
-        
-        const categoryList = ['jobs', 'jobs.html', 'side-hustle', 'side-hustle.html', 'education', 'education.html', 'welfare', 'welfare.html', 'senior-startup', 'senior-startup.html', 'index.html', 'article.html', '404.html'];
-        if (categoryList.includes(firstSegment) || firstSegment.endsWith('.html')) {
-          return ""; 
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (querySlug && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
-
-        rawSlug = firstSegment;
-      }
-      
-      if (!rawSlug) {
-        const urlParams = new URLSearchParams(window.location.search);
-        rawSlug = urlParams.get("slug") || "";
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
+        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.md$/i, '');
       }
 
-      try {
-        return decodeURIComponent(rawSlug).trim();
-      } catch (e) {
-        return rawSlug.trim();
-      }
-    }
-
-    function cleanMarkdownFormatting(text) {
-      if (!text) return "";
-      return text
-        .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-        .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-        .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    }
-
-    function updateMetaTags(frontmatter, articleUrl) {
-      const description = frontmatter.excerpt || frontmatter.summary || frontmatter.title || '5060 시니어 재취업 및 일자리 정보 포털 시니어내일포럼';
-      const image = frontmatter.thumbnail || `${window.location.origin}/images/default-og.png`;
-
-      const metaList = [
-        { name: "description", content: description },
-        { property: "og:title", content: `${frontmatter.title} - 시니어내일포럼` },
-        { property: "og:description", content: description },
-        { property: "og:image", content: image },
-        { property: "og:url", content: articleUrl },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: frontmatter.title },
-        { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image }
-      ];
-
-      metaList.forEach(data => {
-        let el = data.name 
-          ? document.querySelector(`meta[name="${data.name}"]`)
-          : document.querySelector(`meta[property="${data.property}"]`);
-
-        if (!el) {
-          el = document.createElement("meta");
-          if (data.name) el.setAttribute("name", data.name);
-          if (data.property) el.setAttribute("property", data.property);
-          document.head.appendChild(el);
+      function parseFrontmatter(rawText) {
+        const normalized = rawText.replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+        if (!match) {
+          return { data: {}, body: normalized };
         }
-        el.setAttribute("content", data.content);
-      });
-
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', articleUrl);
-    }
-
-    function calculateReadingTime(text) {
-      const wordsPerMinute = 200;
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const minutes = Math.ceil(cleanText.length / wordsPerMinute);
-      return minutes < 1 ? 1 : minutes;
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const targetSlug = getSlugFromUrl();
-      const contentDiv = document.getElementById("articleContent");
-
-      if (!targetSlug) {
-        contentDiv.innerHTML = "<p style='text-align:center; padding: 60px 0;'>존재하지 않는 페이지이거나 잘못된 경로입니다.</p>";
-        return;
-      }
-
-      try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/posts?ref=${GITHUB_BRANCH}`;
-        const listRes = await fetch(listUrl);
-        if (!listRes.ok) throw new Error("포스트 목록을 불러올 수 없습니다.");
-        const files = await listRes.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md'));
-
-        let matchedMetadata = null;
-        let matchedBody = '';
-
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const fileText = await rawRes.text();
-          const parts = fileText.split(/^---$/m);
-          
-          let meta = {};
-          if (parts.length >= 3) {
-            meta = jsyaml.load(parts[1]) || {};
+        let data = {};
+        try {
+          if (window.jsyaml && typeof window.jsyaml.load === 'function') {
+            data = window.jsyaml.load(match[1]) || {};
           }
-
-          let fileSlug = meta.slug || file.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-          fileSlug = String(fileSlug).trim();
-
-          if (fileSlug === targetSlug) {
-            matchedMetadata = meta;
-            matchedBody = parts.slice(2).join('---').trim();
-            break;
-          }
+        } catch (err) {
+          data = {};
         }
+        return { data, body: match[2] };
+      }
 
-        if (!matchedMetadata) {
-          contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 찾을 수 없습니다.</p>";
-          return;
-        }
+      function isFuturePost(dateValue) {
+        if (!dateValue) return false;
+        const parsed = new Date(dateValue);
+        if (Number.isNaN(parsed.getTime())) return false;
+        return parsed.getTime() > Date.now();
+      }
 
-        if (matchedMetadata.date) {
-          const publishDate = new Date(matchedMetadata.date);
-          if (publishDate > new Date()) {
-            const formattedPublishDate = publishDate.toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            });
+      function updateMetaAndSchema(meta, slug, fallbackTitle) {
+        const title = meta.title || fallbackTitle || '시니어내일포럼';
+        const description = meta.description || meta.summary || '5060 시니어 재취업·자격·연금·복지 정보를 전하는 시니어내일포럼 가이드입니다.';
+        const url = `${SITE_ORIGIN}/${encodeURIComponent(slug)}`;
+        const category = meta.category || '가이드';
+        const published = meta.date || new Date().toISOString().slice(0, 10);
 
-            contentDiv.innerHTML = `
-              <div style="text-align: center; padding: 80px 20px; background: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1;">
-                <p style="font-size: 2.5rem; margin-bottom: 10px;">⏳</p>
-                <h2 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 12px; font-weight: 700;">예약 발행 예정 기사입니다</h2>
-                <p style="color: #64748b; font-size: 1rem; margin-bottom: 0;">
-                  본 기사는 <strong>${formattedPublishDate}</strong>에 공개될 예정입니다.
-                </p>
-              </div>
-            `;
-            return;
-          }
-        }
+        document.title = `${title} | 시니어내일포럼`;
 
-        let htmlBody = typeof marked.parse === "function" ? marked.parse(matchedBody) : marked(matchedBody);
-        htmlBody = cleanMarkdownFormatting(htmlBody);
-        htmlBody = htmlBody.replace(/<img /g, `<img loading="lazy" alt="${matchedMetadata.title || '기사 이미지'}" `);
+        const descTag = document.querySelector('meta[name="description"]');
+        if (descTag) descTag.setAttribute('content', description);
 
-        const canonicalUrl = `https://rework5060.com/${targetSlug}`;
-        if (matchedMetadata.title) {
-          document.title = `${matchedMetadata.title} - 시니어내일포럼`;
-        }
-        updateMetaTags(matchedMetadata, canonicalUrl);
+        const canonicalTag = document.getElementById('canonicalLink');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
 
-        const readingTime = calculateReadingTime(matchedBody);
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogUrl = document.getElementById('ogUrl');
+        const twTitle = document.getElementById('twTitle');
+        const twDesc = document.getElementById('twDesc');
 
-        contentDiv.innerHTML = `
-          <article class="article-header">
-            <span class="article-category">${matchedMetadata.category || '기타'}</span>
-            <h1 class="article-title">${matchedMetadata.title || '제목 없음'}</h1>
-            <div class="article-meta-info">
-              <span>발행일: ${matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : ''}</span>
-              <span>•</span>
-              <span>시니어내일포럼 편집국</span>
-              <span>•</span>
-              <span>소요 시간 약 ${readingTime}분</span>
-            </div>
-          </article>
-          ${matchedMetadata.thumbnail ? `<img src="${matchedMetadata.thumbnail}" class="article-thumb" alt="${matchedMetadata.title || '대표 이미지'}">` : ''}
-          <div class="article-body">
-            ${htmlBody}
-          </div>
-        `;
+        if (ogTitle) ogTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (ogDesc) ogDesc.setAttribute('content', description);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+        if (twTitle) twTitle.setAttribute('content', `${title} | 시니어내일포럼`);
+        if (twDesc) twDesc.setAttribute('content', description);
 
-        const categoryName = matchedMetadata.category || "카테고리";
-        const categoryUrl = CATEGORY_URL_MAP[categoryName] || "https://rework5060.com/";
+        const existingLd = document.getElementById('articleJsonLd');
+        if (existingLd) existingLd.remove();
 
-        const jsonLdData = {
-          "@context": "https://schema.org",
-          "@graph": [
+        const ldScript = document.createElement('script');
+        ldScript.id = 'articleJsonLd';
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              "@type": "NewsArticle",
-              "headline": matchedMetadata.title || '',
-              "description": matchedMetadata.excerpt || matchedMetadata.summary || '',
-              "image": matchedMetadata.thumbnail ? [matchedMetadata.thumbnail] : [],
-              "datePublished": matchedMetadata.date ? String(matchedMetadata.date).substring(0, 10) : '',
-              "author": {
-                "@type": "Organization",
-                "name": "시니어내일포럼",
-                "url": "https://rework5060.com"
+              '@type': 'NewsArticle',
+              headline: title,
+              description,
+              datePublished: published,
+              articleSection: category,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': url
+              },
+              author: {
+                '@type': 'Organization',
+                name: meta.author || '시니어내일포럼',
+                url: SITE_ORIGIN
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: '시니어내일포럼',
+                url: SITE_ORIGIN
               }
             },
             {
-              "@type": "BreadcrumbList",
-              "@id": `${canonicalUrl}#breadcrumb`,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "홈",
-                  "item": "https://rework5060.com/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": categoryName,
-                  "item": categoryUrl
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": matchedMetadata.title || "기사 상세",
-                  "item": canonicalUrl
-                }
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: SITE_ORIGIN },
+                { '@type': 'ListItem', position: 2, name: category, item: `${SITE_ORIGIN}/jobs` },
+                { '@type': 'ListItem', position: 3, name: title, item: url }
               ]
             }
           ]
-        };
-
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.text = JSON.stringify(jsonLdData);
-        document.head.appendChild(scriptTag);
-
-      } catch (err) {
-        console.error(err);
-        contentDiv.innerHTML = "<p style='text-align:center; padding:60px 0;'>기사를 로딩하는 중 오류가 발생했습니다.</p>";
+        });
+        document.head.appendChild(ldScript);
       }
-    });
 
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressBar = document.getElementById("progress-bar");
-      if (progressBar) {
-        progressBar.style.width = scrolled + "%";
-      }
-    });
+      async function fetchMarkdownBySlug(slug) {
+        const cacheKey = `snf_post_v1_${slug}`;
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) return cached;
+        } catch (e) {}
 
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', (e) => {
-        if (document.referrer && document.referrer.includes(window.location.host)) {
-          e.preventDefault();
-          window.history.back();
+        // 1. 직접 raw 파일 경로 우선 조회
+        const directCandidates = [
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
+          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
+        ];
+
+        for (const rawUrl of directCandidates) {
+          try {
+            const res = await fetch(rawUrl);
+            if (res.ok) {
+              const text = await res.text();
+              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+              return text;
+            }
+          } catch (err) {}
         }
-      });
-    }
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    }
+        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
+        const listRes = await fetch(apiUrl);
+        if (!listRes.ok) {
+          throw new Error('게시글 목록을 불러오지 못했습니다.');
+        }
+        const items = await listRes.json();
+        if (!Array.isArray(items)) {
+          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
+        }
+
+        const target = items.find((item) => {
+          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
+          const baseName = item.name.replace(/\.md$/i, '');
+          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
+        });
+
+        if (!target || !target.download_url) {
+          throw new Error('요청하신 기사를 찾을 수 없습니다.');
+        }
+
+        const fileRes = await fetch(target.download_url);
+        if (!fileRes.ok) {
+          throw new Error('기사 본문을 불러오지 못했습니다.');
+        }
+        const text = await fileRes.text();
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      }
+
+      function renderNotFound(message) {
+        headerEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `
+          <p>${message}</p>
+          <a href="/jobs">일자리·자격증 목록으로 이동</a>
+        `;
+      }
+
+      async function init() {
+        const slug = extractSlug();
+        if (!slug) {
+          renderNotFound('표시할 기사 슬러그가 지정되지 않았습니다.');
+          return;
+        }
+
+        try {
+          const rawMarkdown = await fetchMarkdownBySlug(slug);
+          const { data: meta, body } = parseFrontmatter(rawMarkdown);
+
+          if (isFuturePost(meta.date)) {
+            renderNotFound('예약 발행 대기 중인 기사입니다.');
+            return;
+          }
+
+          const title = meta.title || slug;
+          const category = meta.category || '가이드';
+          const dateText = meta.date ? String(meta.date).slice(0, 10) : '';
+          const authorText = meta.author || '시니어내일포럼 편집부';
+
+          updateMetaAndSchema(meta, slug, title);
+
+          document.getElementById('postCategory').textContent = category;
+          document.getElementById('postTitle').textContent = title;
+          document.getElementById('postDate').textContent = dateText;
+          document.getElementById('postAuthor').textContent = authorText;
+          document.getElementById('crumbTitle').textContent = title;
+
+          const renderedHtml = window.marked && typeof window.marked.parse === 'function'
+            ? window.marked.parse(body)
+            : body.replace(/\n/g, '<br>');
+
+          contentEl.innerHTML = renderedHtml;
+          statusEl.style.display = 'none';
+          headerEl.style.display = 'block';
+          contentEl.style.display = 'block';
+          updateProgress();
+        } catch (err) {
+          renderNotFound(err && err.message ? err.message : '기사를 불러오는 중 오류가 발생했습니다.');
+        }
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>
