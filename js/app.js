@@ -73,15 +73,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div class="card-image">
           <span class="badge badge-blue">${article.category}</span>
           <img src="${article.thumbnail}" alt="${article.title}" loading="lazy">
-        </div>
+</div>
         <div class="card-body">
           <h3 class="card-title">
-            <a href="/${article.slug}">${article.title}</a>
+            <a href="${buildArticleUrl(article.slug)}">${article.title}</a>
           </h3>
           <p class="card-text">${article.summary}</p>
           <div class="card-meta">
             <span>${article.date}</span>
-            <a href="/${article.slug}" class="read-more">자세히 보기 &rarr;</a>
+            <a href="${buildArticleUrl(article.slug)}" class="read-more">자세히 보기 &rarr;</a>
           </div>
         </div>
       </article>
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pillarArticle = filteredArticles.find(item => item.isPillar === true);
     const regularArticles = filteredArticles.filter(item => item !== pillarArticle);
 
-    if (pillarArticle && pillarArea) {
+if (pillarArticle && pillarArea) {
       pillarArea.innerHTML = `
         <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
           <div class="card-image">
@@ -263,12 +263,12 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
           <div class="card-body">
             <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800;">
-              <a href="/${pillarArticle.slug}">${pillarArticle.title}</a>
+              <a href="${buildArticleUrl(pillarArticle.slug)}">${pillarArticle.title}</a>
             </h2>
             <p class="card-text">${pillarArticle.summary}</p>
             <div class="card-meta">
               <span>${pillarArticle.date}</span>
-              <a href="/${pillarArticle.slug}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
+              <a href="${buildArticleUrl(pillarArticle.slug)}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
             </div>
           </div>
         </article>
