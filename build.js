@@ -421,10 +421,4 @@ function run() {
 }
 
 run();
-```[cite: 24]
 
-### `_redirects` / 라우팅 연동 팁
-* 위 코드는 기사 URL을 `/post/<slug>.html`로 생성하므로, 별도 리라이트 없이도 `post/<slug>.html` 파일이 직접 응답합니다.
-* 혹시 `_redirects`나 `functions/`에서 `/post/<slug>`(확장자 없는 주소)를 `/post/<slug>.html`로 연결하고 싶다면 `buildArticleUrl`과 `buildSitemap`의 경로만 `/post/${encodeURIComponent(safeSlug)}`로 맞추고 `_redirects`에 `/post/* /post/:splat.html 200` 형태로 설정해 주시면 됩니다.
-
-적용해 보시고 `js/` 안의 스크립트나 `_redirects` 쪽에서 URL을 별도로 처리하는 부분이 있다면 알려주세요.
