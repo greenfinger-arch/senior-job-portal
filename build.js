@@ -39,7 +39,8 @@ function parseFrontmatter(raw) {
   if (!match) {
     return { meta: {}, body: raw.trim() };
   }
-  const meta = yaml.load(match[1]) || {};
+  const parsed = yaml.load(match[1]);
+  const meta = parsed && typeof parsed === 'object' ? parsed : {};
   const body = (match[2] || '').trim();
   return { meta, body };
 }
@@ -50,6 +51,10 @@ function escapeHtml(str = '') {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
 function getSafeSlug(slug = '') {
@@ -81,7 +86,9 @@ function extractSeriesName(title = '') {
 
 function parsePublishDate(rawValue) {
   if (!rawValue) return new Date(0);
-  if (rawValue instanceof Date) return rawValue;
+  if (rawValue instanceof Date) {
+    return Number.isNaN(rawValue.getTime()) ? new Date(0) : rawValue;
+  }
 
   const str = String(rawValue).trim();
   const dateOnlyMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -98,6 +105,9 @@ function parsePublishDate(rawValue) {
 
 function formatDateStr(rawValue, parsedDate) {
   if (!rawValue) return '';
+  if (rawValue instanceof Date && !Number.isNaN(rawValue.getTime())) {
+    return rawValue.toISOString().slice(0, 10);
+  }
   const str = String(rawValue).trim();
   const dateOnlyMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
   if (dateOnlyMatch) return dateOnlyMatch[1];
@@ -114,7 +124,7 @@ function cleanMarkdownFormatting(html) {
 }
 
 function calculateReadingTime(text) {
-  const cleanText = text.replace(/<[^>]*>?/gm, '');
+  const cleanText = String(text || '').replace(/<[^>]*>?/gm, '');
   const minutes = Math.ceil(cleanText.length / 200);
   return minutes < 1 ? 1 : minutes;
 }
@@ -257,7 +267,7 @@ function buildArticlePage(templateHtml, article) {
     </div>
   `.trim();
 
-  const jsonLd = JSON.stringify({
+  const jsonLd = safeJsonLd({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -300,8 +310,8 @@ function buildArticlePage(templateHtml, article) {
   <script type="application/ld+json">${jsonLd}</script>
   `.trim();
 
-  let out = templateHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(fullTitle)}</title>`);
-  out = out.replace(/<\/head>/i, `${seoHeadTags}\n</head>`);
+  let out = templateHtml.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(fullTitle)}</title>`);
+  out = out.replace(/<\/head>/i, () => `${seoHeadTags}\n</head>`);
   out = injectIntoSlot(out, 'articleContent', articleMainHtml);
   return out;
 }
@@ -353,7 +363,6 @@ function run() {
 
       const title = String(meta.title || slug).trim();
       const category = String(meta.category || '기타').trim();
-      // categoryKey는 한글 카테고리명 기준 매핑을 우선 적용해 오기입(예: business 등) 방지
       const categoryKey = String(CATEGORY_MAP[category] || meta.categoryKey || '').trim();
       const series = String(meta.series || extractSeriesName(title) || '').trim();
 
