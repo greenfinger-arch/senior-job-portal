@@ -1,597 +1,214 @@
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-soft: #f1f5f9;
-  --text: #0f172a;
-  --text-sub: #475569;
-  --text-muted: #64748b;
-  --muted: #64748b;
-  --primary: #0369a1;
-  --primary-dark: #075985;
-  --primary-soft: #e0f2fe;
-  --accent: #b45309;
-  --accent-soft: #fef3c7;
-  --border: #e2e8f0;
-  --border-color: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.07);
-  --container: 1160px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* 헤더 */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 68px;
-  gap: 16px;
-}
-
-.brand-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.12rem;
-  letter-spacing: -0.02em;
-}
-
-.logo-image {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-}
-
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 9px;
-  border-radius: 7px;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 800;
-}
-
-.main-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.main-nav a {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text-sub);
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.main-nav a:hover,
-.main-nav a.active {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.mobile-menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.mobile-menu-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-}
-
-/* 카테고리 헤더 / 히어로 */
-.category-header {
-  padding: 12px 0 28px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.page-title {
-  margin: 0 0 8px;
-  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--text);
-}
-
-.page-subtitle {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--text-sub);
-}
-
-.category-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 58%, #0369a1 100%);
-  color: #ffffff;
-  padding: 52px 0 56px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.category-hero h1 {
-  margin: 0 0 14px;
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-  line-height: 1.25;
-  font-weight: 800;
-}
-
-.hero-desc {
-  margin: 0 0 24px;
-  max-width: 740px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* 메인 콘텐츠 */
-.main-content {
-  padding-top: 36px;
-  padding-bottom: 64px;
-}
-
-.latest-articles,
-.section-block {
-  margin-bottom: 48px;
-}
-
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
-  flex-wrap: wrap;
-}
-
-.section-subtitle,
-.section-header h2 {
-  margin: 0;
-  font-size: 1.42rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-/* 필라 영역 & 카드 */
-.pillar-container {
-  margin-bottom: 32px;
-}
-
-.pillar-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-/* 카드 그리드 (build.js / app.js 출력 기준) */
-.card-grid,
-.article-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.info-card,
-.article-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.info-card:hover,
-.article-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
-}
-
-.card-image {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--surface-soft);
-  overflow: hidden;
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--primary);
-}
-
-.badge-blue {
-  background: var(--primary);
-}
-
-.card-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.card-series-tag {
-  align-self: flex-start;
-  margin-bottom: 8px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.card-title {
-  margin: 0 0 10px;
-  font-size: 1.08rem;
-  line-height: 1.44;
-  font-weight: 700;
-}
-
-.card-title a:hover {
-  color: var(--primary);
-}
-
-.card-text {
-  margin: 0 0 16px;
-  font-size: 0.92rem;
-  color: var(--text-sub);
-  flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.read-more,
-.card-link {
-  font-weight: 700;
-  color: var(--primary-dark);
-}
-
-.read-more:hover,
-.card-link:hover {
-  text-decoration: underline;
-}
-
-/* 페이지네이션 */
-.pagination-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 36px;
-  flex-wrap: wrap;
-}
-
-.page-btn {
-  min-width: 38px;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.page-btn:hover:not(:disabled) {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  color: var(--primary-dark);
-}
-
-.page-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-}
-
-.page-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.page-ellipsis {
-  padding: 0 4px;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-/* 기사 상세 본문 */
-.article-header {
-  margin-bottom: 24px;
-}
-
-.article-category {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.article-title {
-  margin: 0 0 12px;
-  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-  line-height: 1.3;
-  font-weight: 800;
-}
-
-.article-meta-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.article-thumb {
-  width: 100%;
-  max-height: 460px;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  margin-bottom: 28px;
-}
-
-.article-body {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-}
-
-.article-body h2,
-.article-body h3 {
-  margin-top: 28px;
-  margin-bottom: 12px;
-  line-height: 1.35;
-}
-
-.article-body p {
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-
-/* 푸터 */
-.site-footer {
-  background: #0f172a;
-  color: rgba(255, 255, 255, 0.82);
-  padding: 36px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.footer-info strong {
-  display: block;
-  color: #ffffff;
-  font-size: 1.02rem;
-  margin-bottom: 6px;
-}
-
-.footer-info p,
-.footer-copy {
-  margin: 0;
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.68);
-}
-
-.footer-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-}
-
-.footer-links a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-/* 반응형 */
-@media (max-width: 960px) {
-  .card-grid,
-  .article-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  .mobile-menu-toggle {
-    display: inline-flex;
-  }
-
-  .main-nav {
-    display: none;
-    width: 100%;
-    padding-top: 8px;
-  }
-
-  .main-nav.open {
-    display: block;
-  }
-
-  .main-nav ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-
-  .header-inner {
-    flex-wrap: wrap;
-  }
-
-  .card-grid,
-  .article-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .article-body {
-    padding: 20px;
-  }
-
-  .footer-right {
-    align-items: flex-start;
-  }
-}
-
-  .pillar-card .card-image img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  display: block;
-}
-
-.info-card .card-image img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  display: block;
-}
-
-.live-search-bar {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin: 0 0 24px;
-}
-
-.live-search-input {
-  flex: 1;
-  padding: 12px 14px;
-  border: 1px solid var(--border-color, #d1d5db);
-  border-radius: 10px;
-  font-size: 0.98rem;
-  background: #ffffff;
-}
-
-.live-search-clear {
-  padding: 12px 16px;
-  border: 1px solid var(--border-color, #d1d5db);
-  border-radius: 10px;
-  background: #f8fafc;
-  cursor: pointer;
-  font-weight: 600;
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시니어내일포럼 - 5060 시니어 재취업·부업·창업·지원금 가이드</title>
+  <meta name="description" content="5060 중장년과 시니어를 위한 재취업, 부업/N잡, 교육/자격증, 정부 지원금, 시니어 창업 정보를 한곳에서 정리합니다." />
+  <link rel="canonical" href="https://rework5060.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta property="og:title" content="시니어내일포럼 - 5060 시니어 재취업·부업·창업·지원금 가이드" />
+  <meta property="og:description" content="5060 중장년과 시니어를 위한 재취업, 부업/N잡, 교육/자격증, 정부 지원금, 시니어 창업 정보를 한곳에서 정리합니다." />
+  <meta property="og:url" content="https://rework5060.com/" />
+  <meta property="og:image" content="https://rework5060.com/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span>시니어내일포럼</span>
+      </a>
+      <button type="button" id="menuToggle" class="mobile-menu-toggle" aria-label="메뉴 열기" aria-controls="mainNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="주요 카테고리">
+        <ul>
+          <li><a href="/" class="active">전체</a></li>
+          <li><a href="/jobs.html">시니어 재취업</a></li>
+          <li><a href="/side-hustle.html">중장년 부업/N잡</a></li>
+          <li><a href="/education.html">교육/자격증</a></li>
+          <li><a href="/welfare.html">정부 지원금</a></li>
+          <li><a href="/senior-startup.html">시니어 창업</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="category-hero">
+    <div class="container">
+      <h1>인생 2막을 준비하는 5060 실전 가이드</h1>
+      <p class="hero-desc">퇴직 후 재취업과 중장년 부업, 자격증 취득, 정부 지원금 활용, 시니어 창업까지 실질적으로 도움이 되는 정보를 단계별로 모았습니다.</p>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div id="pillarArea" class="pillar-container">
+      <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
+        <div class="card-image">
+          <span class="badge" style="background-color: var(--primary);">EXPERT INSIGHT</span>
+          <img src="https://rework5060.com/images/uploads/untitled-design-2026-09-24t114408.022.jpg" alt="[2026 재취업] 5060 인기 직종 ① 시설관리원: 현실 연봉, 필수 자격증, 취업 팁 총정리" loading="lazy">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800;">
+            <a href="/post/facility-manager-guide-for-5060.html">[2026 재취업] 5060 인기 직종 ① 시설관리원: 현실 연봉, 필수 자격증, 취업 팁 총정리</a>
+          </h2>
+          <p class="card-text">퇴직 후 제2의 직업으로 가장 먼저 떠올리는 직종 중 하나가 바로 '시설관리원'입니다.
+
+아파트나 빌딩, 병원, 쇼핑몰 등 건물이 있는 곳이라면 어디서나 필수 인력을 채용하기 때문에, 5060 신중년층이 가장 안정적으로 진입할 수 있는 대표 직종으로 꼽힙니다.</p>
+          <div class="card-meta">
+            <span>2026-09-24</span>
+            <a href="/post/facility-manager-guide-for-5060.html" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section id="articleSection" class="latest-articles" aria-label="최신 가이드 목록">
+      <div class="section-header">
+        <h2 class="section-subtitle">최신 가이드</h2>
+      </div>
+
+      <div class="live-search-bar" role="search">
+        <input
+          id="liveSearchInput"
+          class="live-search-input"
+          type="search"
+          placeholder="제목, 카테고리, 키워드로 바로 검색..."
+          aria-label="기사 즉시 검색"
+        />
+        <button id="liveSearchClear" class="live-search-clear" type="button">초기화</button>
+      </div>
+
+      <div id="articleGrid" class="card-grid" data-category="all">
+        <!-- build.js가 SSG 빌드 시 기존 기사 카드 목록을 이 영역에 주입합니다. -->
+      </div>
+
+      <div id="paginationControls" class="pagination-controls" aria-label="페이지 이동"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <strong>시니어내일포럼</strong>
+        <p>5060 세대의 재취업, 부업, 교육·자격증, 정부 지원금, 창업을 안내하는 정보 포털입니다.</p>
+        <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="/jobs.html">시니어 재취업</a>
+          <a href="/side-hustle.html">중장년 부업/N잡</a>
+          <a href="/education.html">교육/자격증</a>
+          <a href="/welfare.html">정부 지원금</a>
+          <a href="/senior-startup.html">시니어 창업</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+  <script>
+  (function () {
+    const input = document.getElementById('liveSearchInput');
+    const clearBtn = document.getElementById('liveSearchClear');
+    const grid = document.getElementById('articleGrid');
+    const pillar = document.getElementById('pillarArea');
+    const pagination = document.getElementById('paginationControls');
+    if (!input || !grid) return;
+
+    const initialGridHtml = grid.innerHTML;
+    const initialPillarDisplay = pillar ? pillar.style.display : '';
+    const initialPaginationDisplay = pagination ? pagination.style.display : '';
+    const pageCategory = grid.getAttribute('data-category') || 'all';
+    let allPosts = null;
+
+    async function loadPosts() {
+      if (allPosts) return allPosts;
+      const res = await fetch('/posts-data.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('posts-data.json 로드 실패');
+      const data = await res.json();
+      allPosts = Array.isArray(data) ? data : [];
+      return allPosts;
+    }
+
+    function escapeText(v) {
+      return String(v || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFiltered(items, query) {
+      if (!items.length) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 36px 0;">"${escapeText(query)}"에 맞는 글이 없습니다.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map(item => {
+        const slug = encodeURIComponent(item.slug || '');
+        const thumb = escapeText(item.thumbnail || '/images/logo.png');
+        const title = escapeText(item.title || '');
+        const category = escapeText(item.category || '기타');
+        const summary = escapeText(item.summary || '');
+        const dateStr = escapeText(item.dateStr || '');
+        return `
+          <article class="info-card">
+            <div class="card-image">
+              <span class="badge badge-blue">${category}</span>
+              <img src="${thumb}" alt="${title}" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="/post/${slug}.html">${title}</a></h3>
+              <p class="card-text">${summary}</p>
+              <div class="card-meta"><span>${dateStr}</span><a href="/post/${slug}.html" class="read-more">자세히 보기 &rarr;</a></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function onSearch() {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        if (pillar) pillar.style.display = initialPillarDisplay;
+        if (pagination) pagination.style.display = initialPaginationDisplay;
+        grid.innerHTML = initialGridHtml;
+        return;
+      }
+      try {
+        const posts = await loadPosts();
+        const scoped = pageCategory === 'all'
+          ? posts
+          : posts.filter(p => p.categoryKey === pageCategory);
+        const matched = scoped.filter(p => {
+          const hay = `${p.title || ''} ${p.summary || ''} ${p.category || ''} ${p.series || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (pillar) pillar.style.display = 'none';
+        if (pagination) pagination.style.display = 'none';
+        renderFiltered(matched, input.value.trim());
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    input.addEventListener('input', onSearch);
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        onSearch();
+        input.focus();
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
