@@ -293,20 +293,25 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       window.addEventListener('resize', updateProgress, { passive: true });
 
-      function extractSlug() {
+function extractSlug() {
         const params = new URLSearchParams(window.location.search);
         const querySlug = params.get('slug');
-        if (querySlug && querySlug.trim()) {
+        if (typeof querySlug === 'string' && querySlug.trim()) {
           return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
         }
         const pathParts = window.location.pathname.split('/').filter(Boolean);
         if (!pathParts.length) return '';
-        const last = decodeURIComponent(pathParts[pathParts.length - 1]);
-        if (last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
         return last.replace(/\.md$/i, '');
       }
 
       function parseFrontmatter(rawText) {
+        // 정적 HTML로 이미 렌더되었거나 외부 조회를 중단해 null/비문자열이 들어오면 안전하게 종료합니다.
+        if (typeof rawText !== 'string' || !rawText.trim()) {
+          return { data: {}, body: '' };
+        }
+
         const normalized = rawText.replace(/\r\n/g, '\n');
         const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
         if (!match) {
