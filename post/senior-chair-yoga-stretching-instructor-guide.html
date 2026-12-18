@@ -407,11 +407,11 @@
           if (cached) return cached;
         } catch (e) {}
 
-        // 1. 직접 raw 파일 경로 우선 조회
-        const directCandidates = [
-          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}.md`,
-          `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${POSTS_DIR}/${encodeURIComponent(slug)}/index.md`
-        ];
+// 이미 build.js로 정적 본문이 주입된 경우 외부 raw.githubusercontent.com 조회 중단
+const articleContainer = document.getElementById('articleContent');
+if (articleContainer && articleContainer.querySelector('.article-body')) {
+  return;
+}
 
         for (const rawUrl of directCandidates) {
           try {
