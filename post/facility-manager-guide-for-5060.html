@@ -468,9 +468,11 @@ if (articleContainer && articleContainer.querySelector('.article-body')) {
           document.getElementById('postAuthor').textContent = authorText;
           document.getElementById('crumbTitle').textContent = title;
 
+// marked가 없을 때 폴백에서도 문자열 여부를 확인해 replace() 예외를 막습니다.
+          const safeBody = typeof body === 'string' ? body : '';
           const renderedHtml = window.marked && typeof window.marked.parse === 'function'
-            ? window.marked.parse(body)
-            : body.replace(/\n/g, '<br>');
+            ? window.marked.parse(safeBody)
+            : safeBody.replace(/\n/g, '<br>');
 
           contentEl.innerHTML = renderedHtml;
           statusEl.style.display = 'none';
