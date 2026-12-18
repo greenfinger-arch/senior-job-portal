@@ -6,13 +6,13 @@
   <title>[5060 재취업 리얼 리포트 ⑤] 화려한 자문역의 고립 vs 현장 맞춤형 멘토의 연착륙 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,181 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-freelancer-njob-advisor-vs-practical-mentor">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[5060 재취업 리얼 리포트 ⑤] 화려한 자문역의 고립 vs 현장 맞춤형 멘토의 연착륙</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-26</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 27분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-freelancer-njob-advisor-vs-practical-mentor.jpg" class="article-thumb" alt="[5060 재취업 리얼 리포트 ⑤] 화려한 자문역의 고립 vs 현장 맞춤형 멘토의 연착륙">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">은퇴 후 꿈꾸는 N잡·프리랜서, 왜 대다수가 실패할까?</a></li>
+<li><a href="#failure-case">[실패 사례] &quot;고액 컨설팅 단가만 고집하다 프로젝트 수주 0건입니다&quot; (A씨, 58세)</a></li>
+<li><a href="#success-case">[성공 사례] &quot;스타트업의 손발이 되어주니 3곳에서 연이어 재계약했습니다&quot; (B씨, 60세)</a></li>
+<li><a href="#comparison">실패담 vs 성공담 핵심 요인 비교</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 시니어 프리랜서·N잡 연착륙 3단계 전략</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 은퇴 후 꿈꾸는 N잡·프리랜서, 왜 대다수가 실패할까?</h2>
+<p>정년퇴직 후 특정 회사에 매여 매일 출퇴근하기보다, 자신의 노하우를 바탕으로 주 2-3일 일하며 여러 프로젝트를 수행하는 <strong>&#39;시니어 N잡·프리랜서&#39;</strong>는 많은 5060 은퇴자들의 로망입니다.</p>
+<p>하지만 현실의 프리랜서 시장은 냉혹합니다. 기업들이 외주 인력이나 외부 멘토에게 기대하는 것은 &quot;이 방향이 맞습니다&quot;라고 말로만 지시하는 &#39;입&#39;이 아닙니다. 당장 인력이 부족한 현장에 뛰어들어 실질적인 작업 결과물을 완성해 줄 <strong>&#39;손과 발&#39;</strong>입니다. 대기업 임원 출신의 타이틀만 믿고 고액 자문역을 고집하다 고립된 실패 사례와, 현장 밀착형 실무 멘토로 N잡 안착에 성공한 생생한 사례를 비교해 봅니다.</p>
+<hr>
+<h2><a id="failure-case"></a>2. [실패 사례] &quot;고액 컨설팅 단가만 고집하다 프로젝트 수주 0건입니다&quot; (A씨, 58세)</h2>
+<p>대기업 마케팅 이사로 퇴직한 A씨는 자신의 화려한 이력을 바탕으로 프리랜서 컨설턴트 시장에 도전했습니다. 개인 명함에 &#39;브랜드 전략 경영 자문역&#39;을 인쇄하고, 대기업 시절 자신의 몸값을 기준 삼아 시간당 높은 컨설팅 단가를 제시했습니다.</p>
+<h3>💬 경험자 A씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;퇴직 후 몇몇 스타트업과 중소기업 대표들을 만나 마케팅 자문을 진행했습니다. 저는 대기업에서 수십억 원짜리 캠페인을 총괄했던 경험을 바탕으로 거시적인 브랜딩 방향성과 전략 보고서를 설명했죠.<br>하지만 미팅이 끝나면 추가 계약으로 이어지지 않았습니다. 한 스타트업 대표는 &#39;방향성은 알겠는데, 당장 내일 집행할 인스타그램 광고 소재를 만들고 실행해 줄 사람이 필요하다&#39;고 하더군요.<br>자문역이라는 타이틀과 높은 단가만 고집하다 보니 1년 동안 정식 프로젝트 수주는 단 0건이었습니다. <strong>과거의 내 몸값에 갇혀 현장이 원하지 않는 이야기만 혼자 떠들고 있었다는 걸 너무 늦게 깨달았습니다.</strong>&quot;</p>
+</blockquote>
+<h3>🔴 실패 원인 분석</h3>
+<ul>
+<li><strong>고액 단가 및 자문역 고집</strong>: 현장의 예산 범위를 벗어난 대기업 시절 몸값 기준 적용</li>
+<li><strong>실무 결과물 부재</strong>: 전략적 방향 제시(입)에만 그치고 실행 파일이나 구체적 작업물(손발)을 내지 못함</li>
+<li><strong>고객사 니즈 파악 실패</strong>: 당장 실행력이 부족한 중소·스타트업의 시급한 현장 문제 외면</li>
+</ul>
+<hr>
+<h2><a id="success-case"></a>3. [성공 사례] &quot;스타트업의 손발이 되어주니 3곳에서 연이어 재계약했습니다&quot; (B씨, 60세)</h2>
+<p>중소기업 영업 부장 출신 B씨는 프리랜서 시장에 진입할 때 자신을 &#39;경영 자문&#39;이 아닌 <strong>&#39;실무형 영업 멘토&#39;</strong>로 정의했습니다. 초기 단가를 낮추는 대신, 주 2일 출근하며 스타트업의 영업 현장을 직접 뛰어주겠다고 제안했습니다.</p>
+<h3>💬 경험자 B씨의 생생한 수기</h3>
+<blockquote>
+<p>&quot;스타트업 대표들은 마케팅이나 영업 방향을 몰라서가 아니라, 당장 바이어에게 전화 걸고 미팅 나갈 숙련된 사람이 없어서 발을 굴립니다. 저는 제 &#39;영업 부장&#39; 타이틀을 내던지고 직접 손발이 되기로 했습니다.<br>주 2일 출근해서 인바운드 고객 DB를 직접 정리하고, 대표와 함께 바이어 미팅에 동행해 협상 팁을 알려주며 현장 계약을 성사시켰습니다. 엑셀 견적서 작성까지 직접 해주니 대표들이 너무 좋아하더군요.<br>한 달 만에 성과가 보이자 첫 번째 회사가 바로 계약을 연장했고, 입소문이 나면서 현재 3개 스타트업의 영업 멘토로 연이어 재계약에 성공했습니다. <strong>현장의 가려운 곳을 직접 긁어주는 것이 시니어 N잡의 핵심입니다.</strong>&quot;</p>
+</blockquote>
+<h3>🟢 성공 요인 분석</h3>
+<ul>
+<li><strong>실무형 멘토 포지셔닝</strong>: 고액 자문이 아닌 주 2-3일 현장 밀착형 실무 지원 서비스 제공</li>
+<li><strong>직접 실행 방식 선택</strong>: DB 정리, 바이어 미팅 동행, 견적서 작성 등 작업 결과물 직접 생성</li>
+<li><strong>유연한 단가 및 성과 기반 재계약</strong>: 진입 장벽을 낮추어 고객사를 확보한 후 성과 기반으로 장기 계약 유도</li>
+</ul>
+<hr>
+<h2><a id="comparison"></a>4. 실패담 vs 성공담 핵심 요인 비교</h2>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">실패 사례 (A씨 - 대기업 이사 출신)</th>
+<th align="left">성공 사례 (B씨 - 현장형 부장 출신)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>포지셔닝</strong></td>
+<td align="left">고액 브랜드 전략 경영 자문역</td>
+<td align="left">스타트업 현장 밀착형 영업 멘토</td>
+</tr>
+<tr>
+<td align="left"><strong>주요 활동</strong></td>
+<td align="left">방향성 제시, 거시적 전략 보고서 발표</td>
+<td align="left">DB 관리, 바이어 미팅 동행, 실무 실행</td>
+</tr>
+<tr>
+<td align="left"><strong>가격 정책</strong></td>
+<td align="left">대기업 기준 고액 컨설팅 단가 고집</td>
+<td align="left">유연한 시간제/월정액 실무 단가 적용</td>
+</tr>
+<tr>
+<td align="left"><strong>고객사 반응</strong></td>
+<td align="left">실행력 부족, 비용 부담으로 계약 무산</td>
+<td align="left">현장 부백 해소로 높은 만족도 및 입소문</td>
+</tr>
+<tr>
+<td align="left"><strong>결과</strong></td>
+<td align="left">1년간 정식 프로젝트 수주 0건</td>
+<td align="left">3개 기업 연이어 장기 재계약 성공</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 시니어 프리랜서·N잡 연착륙 3단계 전략</h2>
+<ol>
+<li><strong>1단계 - &#39;조언&#39;에서 &#39;작업(Deliverable)&#39; 중심으로 포트폴리오 재구성</strong>: &quot;마케팅 전략 수립 가능&quot;이 아니라 &quot;주 1회 실행 리포트 및 미팅 동행 2회 제공&quot;처럼 구체적인 손발의 결과물을 명시하세요.</li>
+<li><strong>2단계 - 진입 장벽을 낮추는 &#39;파트타임/월정액&#39; 상품화</strong>: 초기부터 고액 프로젝트를 고집하기보다 &quot;주 1-2일 출근, 월 100만-150만 원&quot; 수준의 접근하기 쉬운 실무 파트너십을 제안하세요.</li>
+<li><strong>3단계 - 시니어 프리랜서 전문 플랫폼 및 지역 창업지원센터 활용</strong>: 숨고, 크몽, 원티드긱스 같은 프리랜서 플랫폼과 지역 창조경제혁신센터의 &#39;창업기업 멘토단&#39; 모집을 적극 활용하세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 시니어 N잡·프리랜서 공식 매칭 포털</strong><br>
+  • <strong>K-Startup 창업지원포털 (전문가 멘토단 모집)</strong><br>
+  ➔ <a href="https://www.k-startup.go.kr" target="_blank" rel="noopener noreferrer">K-Startup 포털 바로가기</a><br>
+  • <strong>원티드긱스 (프리랜서 전문 매칭)</strong><br>
+  ➔ <a href="https://www.wanted.co.kr/gigs" target="_blank" rel="noopener noreferrer">원티드긱스 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 시니어 프리랜서로 계약할 때 개인사업자 등록이 반드시 필요한가요?</strong><br>A1. 처음 시작할 때는 개인사업자 등록 없이 3.3% 사업소득 원천징수 방식으로 계약해도 무방합니다. 다만, 여러 기업과 지속적으로 거래하며 단가가 높아질 경우 간이과세자나 일반과세자 사업자등록을 하는 것이 세금 관리 및 기업 간 B2B 거래에 유리합니다.</p>
+<p><strong>Q2. 스타트업이나 중소기업과의 미팅 시 대기업 경력을 어떻게 어필해야 부담스럽지 않을까요?</strong><br>A2. &quot;내가 대기업에서 이런 자리에 있었다&quot;는 지위 중심이 아니라, <strong>&quot;대기업에서 수년 동안 직접 다뤄본 수치, 세부 프로세스, 실패와 성공 경험을 귀사에 그대로 적용해 드릴 수 있다&quot;</strong>는 실무적 유용성 중심으로 전달해야 합니다.</p>
+<hr>
+<h3>🔗 [5060 재취업 리얼 리포트] 연재 기사 모아보기</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-business-startup-success-failure-cases" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ①&gt; 생계형 프랜차이즈의 함정 vs 소자본 기술 창업의 반전</a></li>
+<li><a href="https://rework5060.com/senior-reemployment-executive-vs-practical-worker" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ②&gt; 대기업 이사님의 눈높이 실패 vs 현장 친화형 임원의 실무 재취업 성공</a></li>
+<li><a href="https://rework5060.com/senior-technical-certification-vs-practical-training" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ③&gt; 자격증 맹신주의의 낙방 vs 현장 실무 이수자의 반전 채용</a></li>
+<li><a href="https://rework5060.com/senior-public-jobs-simple-labor-vs-professional-knowledge" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 리얼 리포트 ④&gt; 단순 노무 공공근로의 한계 vs 전문성 살린 지식일자리 성공</a></li>
+<li><strong>&lt;5060 재취업 리얼 리포트 ⑤&gt; 화려한 자문역의 고립 vs 현장 맞춤형 멘토의 연착륙</strong></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5060 재취업 리얼 리포트 화려한 자문역 vs 현장 맞춤형 멘토",
+          "item": "https://rework5060.com/senior-freelancer-njob-advisor-vs-practical-mentor"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 재취업 리얼 리포트 ⑤] 화려한 자문역의 고립 vs 현장 맞춤형 멘토의 연착륙",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-freelancer-njob-advisor-vs-practical-mentor.jpg"
+      ],
+      "datePublished": "2026-11-26T12:00:00+09:00",
+      "dateModified": "2026-11-26T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "고액 자문 단가만 고집하다 낙방한 대기업 이사 출신의 실패담부터 실무형 영업 멘토로 스타트업 3곳 재계약에 성공한 B씨 이야기까지 시니어 N잡 성공 전략을 다룹니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +460,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +474,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +500,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +528,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +542,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +552,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

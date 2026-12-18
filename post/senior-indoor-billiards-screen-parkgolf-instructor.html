@@ -6,13 +6,13 @@
   <title>[영역 확장 ①] 초고령사회 신풍경! 시니어 전용 당구·스크린파크골프 지도사 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,182 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-indoor-billiards-screen-parkgolf-instructor">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[영역 확장 ①] 초고령사회 신풍경! 시니어 전용 당구·스크린파크골프 지도사</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-24</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 24분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-indoor-billiards-screen-parkgolf-instructor.jpg" class="article-thumb" alt="[영역 확장 ①] 초고령사회 신풍경! 시니어 전용 당구·스크린파크골프 지도사">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">날씨 영향 0%! 사계절 안정적인 실내 시니어 스포츠 지도자의 매력</a></li>
+<li><a href="#job-comparison">시니어 전용 당구 &amp; 스크린파크골프 지도사 비교 분석</a></li>
+<li><a href="#billiards-guide">시니어 전용 당구 지도자 &amp; 아카데미 매니저</a></li>
+<li><a href="#screen-parkgolf-guide">스크린파크골프 코치 &amp; 매장 운영 스태프</a></li>
+<li><a href="#qualification-tips">실내 스포츠 지도자 취업 경쟁력을 높이는 3가지 필수 자격 및 팁</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 날씨 영향 0%! 사계절 안정적인 실내 시니어 스포츠 지도자의 매력</h2>
+<p>기후 변화로 인한 여름철 폭염과 겨울철 한파, 미세먼지 등 야외 활동의 제약이 늘어나면서 <strong>쾌적한 환경에서 안전하게 즐길 수 있는 실내 시니어 스포츠 시장</strong>이 급격히 성장하고 있습니다.</p>
+<p>특히 <strong>시니어 전용 당구장</strong>과 <strong>스크린파크골프장</strong>은 신중년층의 대표적인 여가·건강 공간으로 자리 잡았습니다. 이에 따라 어르신들의 신체 활동을 안전하게 지도하고 매장 운영 및 동호회 관리를 전담할 <strong>5060 전문 지도자 및 매니저 수요가 폭발적으로 증가</strong>하고 있습니다.</p>
+<blockquote>
+<p>💡 <strong>실내 시니어 스포츠 지도 직종의 3가지 강점</strong></p>
+<ul>
+<li><strong>사계절 안정적 근로</strong>: 쾌적한 냉난방 환경에서 날씨 제약 없이 연중 지속적인 근무 가능</li>
+<li><strong>낮은 신체 부담</strong>: 격렬한 운동 없이 정확한 자세 교정과 이론·기술 지도 위주 활동</li>
+<li><strong>동호회 기반의 고정 수입</strong>: 정기 레슨 및 마일리지 회원 관리를 통한 지속적인 수익 창출</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="job-comparison"></a>2. 시니어 전용 당구 &amp; 스크린파크골프 지도사 비교 분석</h2>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">시니어 전용 당구 지도사</th>
+<th align="left">스크린파크골프 지도사</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>주요 대상</strong></td>
+<td align="left">만 55세 이상 시니어 당구 동호인</td>
+<td align="left">파크골프 초보자 및 입문 시니어</td>
+</tr>
+<tr>
+<td align="left"><strong>핵심 업무</strong></td>
+<td align="left">스트로크·자세 교정, 룰 지도, 대회 개최</td>
+<td align="left">스크린 기기 조작법 안내, 스윙 분석, 정기 레슨</td>
+</tr>
+<tr>
+<td align="left"><strong>필요 역량</strong></td>
+<td align="left">당구 기본 수지(3구/4구), 친화력</td>
+<td align="left">파크골프 경기 규정 숙지, IT 기기 조작 능력</td>
+</tr>
+<tr>
+<td align="left"><strong>수입 수준</strong></td>
+<td align="left">월 150만 원 ~ 250만 원 선 (파트/정직원)</td>
+<td align="left">월 180만 원 ~ 280만 원 선 (레슨 수당 포함)</td>
+</tr>
+<tr>
+<td align="left"><strong>주요 취업처</strong></td>
+<td align="left">시니어 당구 클럽, 복지관 당구교실, 구민체육센터</td>
+<td align="left">스크린파크골프 가맹점, 스마트 경로당, 문화센터</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="billiards-guide"></a>3. 시니어 전용 당구 지도자 &amp; 아카데미 매니저</h2>
+<p>당구는 치매 예방과 집중력 향상, 하체 근력 유지에 탁월한 효과가 있어 지자체 복지관과 시니어 전용 클럽에서 가장 인기 있는 종목 중 하나입니다.</p>
+<ul>
+<li><strong>주요 역할</strong>: 당구 입문자를 위한 기본 자세 및 분사각·두께 지도, 시니어 당구 리그전 기획 및 진행</li>
+<li><strong>자격 요구사항</strong>: 대한당구연맹 지도자 자격증 또는 생활스포츠지도사(당구) 보유자 우대 (민간 자격증 보유자도 취업 가능)</li>
+<li><strong>활동 포인트</strong>: 어르신들의 소통 창구 역할을 겸하므로 기술 지도 못지않게 친절한 대화 기술과 경청 태도가 중요합니다.</li>
+</ul>
+<hr>
+<h2><a id="screen-parkgolf-guide"></a>4. 스크린파크골프 코치 &amp; 매장 운영 스태프</h2>
+<p>야외 파크골프장의 예약 난과 우천 시 대안으로 <strong>스크린파크골프</strong>가 큰 주목을 받고 있습니다. 스크린 타석 시스템을 활용해 1:1 맞춤형 레슨을 제공하는 전문 인력의 값이 높아지고 있습니다.</p>
+<ul>
+<li><strong>주요 역할</strong>: 스크린파크골프 센서 및 키오스크 안내, 클럽 잡는 법과 스윙 폼 코칭, 동호회 매칭</li>
+<li><strong>자격 요구사항</strong>: 파크골프 지도자 자격증(1급/2급) 또는 노인스포츠지도사 보유 시 우선 선발</li>
+<li><strong>활동 포인트</strong>: 디지털 센서가 분석해 주는 비거리와 방향성 데이터를 어르신 눈높이에 맞춰 쉽게 설명해 주는 역량이 핵심입니다.</li>
+</ul>
+<hr>
+<h2><a id="qualification-tips"></a>5. 실내 스포츠 지도자 취업 경쟁력을 높이는 3가지 필수 자격 및 팁</h2>
+<ol>
+<li><strong>국가공인 및 민간 지도자 자격증 연계</strong>: 노인스포츠지도사 자격증을 기반으로 당구 및 파크골프 민간 지도자 자격을 추가 취득하면 서류 전형 통과율이 급증합니다.</li>
+<li><strong>응급처치 및 CPR 이수증 구비</strong>: 실내 공간에서 발생할 수 있는 시니어 응급상황에 대비해 대한적십자사 심폐소생술(CPR) 교육을 이수하세요.</li>
+<li><strong>지자체 체육회 및 신규 개업 매장 사전 모니터링</strong>: 지역 시니어클럽 및 구민체육센터의 강사 모집 공고나 지역 내 신규 오픈하는 스크린파크골프장을 직접 방문해 프로필을 등록해 두는 것이 유리합니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 전국 시니어 스포츠 지도자 채용 및 연수 정보</strong><br>
+  • <strong>대한파크골프협회 / 대한당구연맹</strong>: 종목별 지도자 자격 연수 일정 및 강사 채용 공고 확인<br>
+  ➔ <a href="https://kpga-uat.kpga7330.com/" target="_blank" rel="noopener noreferrer">대한파크골프협회 공식 홈페이지 바로가기</a><br>
+  ➔ <a href="https://www.k-billiards.or.kr/" target="_blank" rel="noopener noreferrer">대한당구연맹 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 당구 수지(점수)가 높지 않은데도 지도사로 일할 수 있나요?</strong><br>A1. 네, 가능합니다. 시니어 당구 교실은 선수 육성이 아닌 입문자의 즐거운 여가 활동과 기본 자세 교정이 목적이므로, 3구 기준 100~150점 수준의 기본기만 갖추고 계셔도 친절한 지도 능력만 입증된다면 충분히 활동 가능합니다.</p>
+<p><strong>Q2. 스크린파크골프 매장 근무 시 기기 기계 조작이 어렵지 않나요?</strong><br>A2. 대부분의 스크린파크골프 시스템은 시니어 이용자에 맞춰 터치스크린 기반의 간편한 UI로 구성되어 있습니다. 기본 매뉴얼을 1~2시간 정도 이수하면 5060 누구나 쉽게 조작할 수 있습니다.</p>
+<p><strong>Q3. 근무 형태는 주로 어떻게 이루어지나요?</strong><br>A3. 주 2~3일 파트타임 레슨 강사부터, 매장 전반을 관리하는 주 5일 정직원 매니저 형태까지 다양하게 채용이 이루어지므로 본인의 생활 패턴에 맞게 선택할 수 있습니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 스포츠 재취업 실전 지원 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-sports-license-hrd-card-top4" target="_blank" rel="noopener noreferrer">&lt;5060 실전 지원 ①&gt; 내일배움카드로 0원에 도전하는 시니어 스포츠 자격증 코스 TOP 4</a></li>
+<li><a href="https://rework5060.com/senior-club-free-education-guide" target="_blank" rel="noopener noreferrer">&lt;5060 실전 지원 ②&gt; 지자체 시니어클럽 무료 교육 활용법: 선발 기준 및 신청 일정</a></li>
+<li><a href="https://rework5060.com/senior-sports-instructor-study-guide" target="_blank" rel="noopener noreferrer">&lt;5060 실전 지원 ③&gt; 5060 비전공자를 위한 노인스포츠지도사 필기·실기 독학 공부법 &amp; 추천 교재</a></li>
+<li><a href="https://rework5060.com/senior-sports-instructor-license-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ①&gt; 국가공인 &#39;노인스포츠지도사&#39; 완벽 가이드: 시험 일정, 연수, 취업 및 처우</a></li>
+<li><a href="https://rework5060.com/park-golf-umpire-instructor-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ②&gt; 파크골프 전문 심판 및 지도자 완벽 가이드: 자격증 취득, 급여 수당, 취업 경로</a></li>
+<li><a href="https://rework5060.com/senior-healthcare-manager-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ③&gt; 시니어 맞춤형 헬스케어 매니저 완벽 가이드: 역할, 자격, 급여, 스마트 경로당 취업</a></li>
+<li><a href="https://rework5060.com/senior-sports-event-planner-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ④&gt; 시니어 스포츠 대회 및 이벤트 기획자 완벽 가이드: 역할, 자격, 수입, 프리랜서 취업</a></li>
+<li><a href="https://rework5060.com/silver-sports-equipment-fitter-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ⑤&gt; 실버 스포츠 용품 컨설턴트 및 피터 완벽 가이드: 역할, 자격, 수입, 취업 및 창업</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "시니어 전용 당구·스크린파크골프 지도사",
+          "item": "https://rework5060.com/senior-indoor-billiards-screen-parkgolf-instructor"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[영역 확장 ①] 초고령사회 신풍경! 시니어 전용 당구·스크린파크골프 지도사",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-indoor-billiards-screen-parkgolf-instructor.jpg"
+      ],
+      "datePublished": "2026-10-24T12:00:00+09:00",
+      "dateModified": "2026-10-24T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2026년 5060 신중년을 위한 실내 시니어 스포츠 직종! 시니어 전용 당구장 및 스크린파크골프 지도사 채용 및 자격증 취득 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +461,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +475,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +501,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +529,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +543,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +553,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

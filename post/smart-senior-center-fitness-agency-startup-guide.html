@@ -6,13 +6,13 @@
   <title>[소자본 창업 ②] 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,185 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="smart-senior-center-fitness-agency-startup-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[소자본 창업 ②] 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-28</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 26분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/smart-senior-center-fitness-agency-startup-guide-2.jpg" class="article-thumb" alt="[소자본 창업 ②] 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">스마트 경로당 보급 확대와 위탁 기획사의 부상</a></li>
+<li><a href="#business-model">위탁 운동 프로그램 기획사의 핵심 사업 모델 및 수익 구조</a></li>
+<li><a href="#requirements-b2g">기획사 설립을 위한 필수 준비 사항 및 B2G 영업 노하우</a></li>
+<li><a href="#cost-profit">초기 설립 비용 및 연간/월간 매출·수익성 분석</a></li>
+<li><a href="#execution-process">공공기관의 선택을 받는 제안서 작성 및 운영 4단계 프로세스</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 스마트 경로당 보급 확대와 위탁 기획사의 부상</h2>
+<p>전국 지자체를 중심으로 ICT 기술과 화상 플랫폼이 결합된 <strong>&#39;스마트 경로당&#39;</strong> 및 <strong>&#39;스마트 헬스케어 복지관&#39;</strong> 구축 사업이 빠르게 확산되고 있습니다. 이제 공공 복지 기관은 단순 시설 제공을 넘어, 어르신들에게 체계적이고 흥미로운 <strong>운동·재활·레크리에이션 콘텐츠</strong>를 지속적으로 공급하기를 원합니다.</p>
+<p>그러나 개별 복지관이나 지자체 담당자가 매번 다양한 분야의 프리랜서 강사를 일일이 구하고 관리하는 것은 현실적으로 어렵습니다. 이에 따라 맞춤형 획기적 운동 프로그램을 기획하고, 검증된 강사진을 패키지 형태로 파견·관리해 주는 <strong>위탁 운동 프로그램 기획사(에이전시)</strong>의 수요가 급증하고 있습니다. 5060의 현장 경험과 행정 네트워크를 살릴 수 있는 대표적인 무자본·지식 창업 모델입니다.</p>
+<blockquote>
+<p>💡 <strong>위탁 운동 프로그램 기획사의 3가지 핵심 강점</strong></p>
+<ul>
+<li><strong>무자본·무점포 창업 가능</strong>: 사무실 없이 공유오피스나 재택으로 시작 가능하며 재고 부담 제로</li>
+<li><strong>공공 예산(B2G) 기반의 안정성</strong>: 지자체, 국민건강보험공단, 복지관 등 공공 예산 사업 수주로 미수금 리스크 최소화</li>
+<li><strong>확장 가능한 확장성</strong>: 한 번 검증된 커리큘럼을 여러 지역 경로당 및 복지관에 동시에 확장 파견 가능</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="business-model"></a>2. 위탁 운동 프로그램 기획사의 핵심 사업 모델 및 수익 구조</h2>
+<ul>
+<li><strong>강사 파견 및 위탁 수수료</strong>: 지자체/복지관으로부터 수주한 정규 운동 교실 예산 중 프로그램 기획, 강사 관리, 행정 대행 수수료 수입</li>
+<li><strong>양질의 기획 콘텐츠 제공</strong>: &#39;의자 요가&#39;, &#39;스마트 댄스&#39;, &#39;낙상 예방 스트레칭&#39; 등 시니어 특화 커리큘럼 개발 및 공급</li>
+<li><strong>운동 소도구 및 스마트 헬스케어 기기 납품</strong>: 수업에 사용되는 밴드, 폼롤러, 악력계, ICT 측정 기기 패키지 공급 마진</li>
+<li><strong>지자체 특화 시니어 체육 행사 기획</strong>: 구민 체육대회, 경로당 한마음 운동회 등 일회성 대형 이벤트 총괄 위탁 수주</li>
+</ul>
+<hr>
+<h2><a id="requirements-b2g"></a>3. 기획사 설립을 위한 필수 준비 사항 및 B2G 영업 노하우</h2>
+<h3>1) 사업자 등록 및 업태 설정</h3>
+<ul>
+<li><strong>사업자 종류</strong>: 서비스업 (행화·교육 기획, 강사 파견, 이벤트 기획 등)</li>
+<li><strong>나라장터(G2B) 조달청 등록</strong>: 지자체 및 공공기관 입찰 참여를 위한 입찰참가자격 등록 필수</li>
+</ul>
+<h3>2) 강사 인력 풀(Pool) 확보</h3>
+<ul>
+<li>노인스포츠지도사, 시니어 요가/댄스 자격, 재활운동 자격 등을 보유한 지역 내 5060 및 청년 강사 네트워크 구축</li>
+<li>강사들의 프로필, 강의 영상, 자격증 사본을 포트폴리오화하여 데이터베이스 구축</li>
+</ul>
+<h3>3) B2G 공공 영업 핵심 타깃</h3>
+<ul>
+<li><strong>지자체 어르신 복지과 및 보건소</strong>: 스마트 경로당 건강증진 사업 담당</li>
+<li><strong>지역 노인종합복지관 및 시니어클럽</strong>: 분기별/연간 교양·체육 프로그램 담당 사회복지사</li>
+<li><strong>국민건강보험공단 지역지사</strong>: 백세건강운동교실 위탁 사업 담당자</li>
+</ul>
+<hr>
+<h2><a id="cost-profit"></a>4. 초기 설립 비용 및 연간/월간 매출·수익성 분석</h2>
+<p>[초기 투자 비용 예시 (무점포/1인 창업 기준)]<br>• 사업자 등록 및 나라장터 등록 ➔ 약 10만 원 내외<br>• 홈페이지/제안서 브로슈어 제작 ➔ 100만 원 ~ 150만 원<br>• 초기 영업 및 강사 모집 비용 ➔ 50만 원<br>• <strong>총 초기 투자금</strong>: 약 200만 원 내외 (사무실 미임대 기준)</p>
+<table>
+<thead>
+<tr>
+<th align="left">매출 및 지출 항목</th>
+<th align="left">월 평균 예상 금액 (경로당/복지관 10곳 위탁 기준)</th>
+<th align="left">비고</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>월 총 수주액</strong></td>
+<td align="left">1,000만 원 ~ 1,500만 원</td>
+<td align="left">기관당 월 100~150만 원 위탁료 기준</td>
+</tr>
+<tr>
+<td align="left"><strong>강사료 지급 (직접비)</strong></td>
+<td align="left">600만 원 ~ 900만 원</td>
+<td align="left">전체 수주액의 약 60% 수준 강사 지급</td>
+</tr>
+<tr>
+<td align="left"><strong>운영비 (교재/교구/행정)</strong></td>
+<td align="left">100만 원 ~ 150만 원</td>
+<td align="left">수업 소도구 및 이동 교통비 등</td>
+</tr>
+<tr>
+<td align="left"><strong>대표자 순수익</strong></td>
+<td align="left"><strong>300만 원 ~ 450만 원</strong></td>
+<td align="left">1인 기획사 운영 기준 (수수료율 30% 내외)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="execution-process"></a>5. 공공기관의 선택을 받는 제안서 작성 및 운영 4단계 프로세스</h2>
+<ol>
+<li><strong>1단계 - 특화 커리큘럼 개발</strong>: 어르신 신체 기능 수준(경증, 중증, 일반)에 맞춘 맞춤형 12주/24주 운동 프로그램 구성</li>
+<li><strong>2단계 - 기관 맞춤형 제안서 작성</strong>: 출석률 관리, 전후 건강 지표(악력, 유연성) 측정 계획, 안전사고 대책을 명시한 제안서 준비</li>
+<li><strong>3단계 - 방문 영업 및 시범 수업</strong>: 지자체 담당자 및 복지관 관장 대상 1회 무료 시범 수업(Open Class) 제공으로 만족도 입증</li>
+<li><strong>4단계 - 위탁 계약 및 강사 파견</strong>: 정식 위탁 계약 체결 후 매월 출석부, 수업 사진, 만족도 조사 결과보고서 제출 및 정산</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 B2G 공공 입찰 및 복지관 정보</strong><br>
+  • <strong>조달청 나라장터(G2B)</strong>: 전국 지자체 스마트 경로당 및 어르신 운동 사업 입찰 공고 확인<br>
+  ➔ <a href="https://www.g2b.go.kr" target="_blank" rel="noopener noreferrer">조달청 나라장터 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 혼자서 기획사를 설립해도 공공기관 사업을 수주할 수 있나요?</strong><br>A1. 네, 충분히 가능합니다. 지자체나 복지관은 업체의 규모보다 <strong>&#39;프로그램의 차별성&#39;</strong>, <strong>&#39;강사의 자격 자질&#39;</strong>, 그리고 <strong>&#39;결과보고서 및 행정 처리의 정확성&#39;</strong>을 훨씬 중요하게 평가합니다. 1인 기획사로 시작해 규모를 키워가는 경우가 많습니다.</p>
+<p><strong>Q2. 강사 수급은 어떻게 진행하나요?</strong><br>A2. 지역 내 노인스포츠지도사 연수원, 지자체 여성인력개발센터, 민간 자격증 협회와 제휴를 맺으면 우수한 강사를 쉽게 확보할 수 있습니다. 또한 SNS 및 지역 구인 구직 사이트를 활용해 면접 후 파견합니다.</p>
+<p><strong>Q3. 경쟁 기획사와의 차별화 전략은 무엇이 있을까요?</strong><br>A3. 단순 운동 수업에 그치지 않고, 수업 시작 전후 <strong>&#39;스마트 혈압·악력 측정&#39;</strong>을 통한 어르신 건강 데이터 리포트 제공, 또는 <strong>&#39;스마트폰 화상 시스템을 활용한 다원 중계&#39;</strong> 기능을 제안서에 포함하면 낙찰률이 크게 올라갑니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 스포츠 재취업 실전 지원 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/park-golf-fitting-shop-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ①&gt; 파크골프장 인근 5평 피팅 숍 및 소모품 매장 소자본 창업 가이드</a></li>
+<li><a href="https://rework5060.com/senior-chair-yoga-stretching-instructor-guide" target="_blank" rel="noopener noreferrer">&lt;영역 확장 ③&gt; 시니어 요가 및 의자 스트레칭(Chair Yoga) 전문 지도자 가이드</a></li>
+<li><a href="https://rework5060.com/senior-indoor-dance-gymnastics-recreation-instructor" target="_blank" rel="noopener noreferrer">&lt;영역 확장 ②&gt; 어르신 맞춤형 실내 댄스·체조·유산소 레크리에이션 강사 도전기</a></li>
+<li><a href="https://rework5060.com/senior-sports-equipment-fitter-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ⑤&gt; 실버 스포츠 용품 컨설턴트 및 피터 완벽 가이드: 역할, 자격, 수입, 취업 및 창업</a></li>
+<li><a href="https://rework5060.com/senior-sports-event-planner-guide" target="_blank" rel="noopener noreferrer">&lt;5060 재취업 심화 ④&gt; 시니어 스포츠 대회 및 이벤트 기획자 완벽 가이드: 역할, 자격, 수입, 프리랜서 취업</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "스마트 경로당 및 복지관 위탁 운동 기획사 창업 가이드",
+          "item": "https://rework5060.com/smart-senior-center-fitness-agency-startup-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[소자본 창업 ②] 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우",
+      "image": [
+        "https://rework5060.com/images/uploads/smart-senior-center-fitness-agency-startup-guide.jpg"
+      ],
+      "datePublished": "2026-10-28T12:00:00+09:00",
+      "dateModified": "2026-10-28T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2026년 5060 신중년을 위한 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 창업 가이드! 사업자 등록부터 B2G 입찰, 제안서 작성 및 수익 구조 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +464,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +478,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +504,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +532,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +546,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +556,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

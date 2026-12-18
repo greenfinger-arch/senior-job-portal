@@ -6,13 +6,13 @@
   <title>[70+ 맞춤 일자리 ①] 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,185 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-silver-pedestrian-safety-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[70+ 맞춤 일자리 ①] 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-07</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-silver-pedestrian-safety-guide.jpg" class="article-thumb" alt="[70+ 맞춤 일자리 ①] 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">70대 건강 시니어에게 보행 안전 지도원이 최고의 일자리인 이유</a></li>
+<li><a href="#roles">스쿨존 안심 도우미 &amp; 보행 안전 지도원의 주요 역할</a></li>
+<li><a href="#types-income">노인일자리 사업 구분(공공형 vs 사회서비스형) 및 수입 구조</a></li>
+<li><a href="#application">자격 조건 및 지자체 공공일자리 신청 방법 (노인일자리 여기)</a></li>
+<li><a href="#health-checklist">초고령 어르신을 위한 건강 관리 및 실전 근무 체크리스트</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 70대 건강 시니어에게 보행 안전 지도원이 최고의 일자리인 이유</h2>
+<p>초고령사회에 접어들며 70대 이상 어르신 중에서도 <strong>&quot;아직 건강과 체력이 충분하여 소소한 보람과 용돈 벌이를 위해 일하고 싶다&quot;</strong>는 분들이 늘고 있습니다. 하지만 고령층에게 긴 근무 시간이나 무거운 신체 노동, 높은 업무 스트레스가 동반되는 일자리는 건강에 부담을 줄 수 있습니다.</p>
+<p><strong>&#39;실버 보행 안전 지도원(스쿨존 안심 도우미)&#39;</strong>은 초등학교 등하깃길과 지역 주요 횡단보도에서 어린이와 보행자의 안전을 지키는 대표적인 70+ 맞춤형 일자리입니다. 매일 아침 규칙적으로 밖으로 나와 산책하듯 걸으며 건강을 유지하고, 우리 동네 어린이들의 안전을 지킨다는 높은 사회적 보람을 얻을 수 있어 어르신들에게 선호도가 매우 높습니다.</p>
+<blockquote>
+<p>💡 <strong>70+ 어르신 맞춤 일자리의 3가지 핵심 장점</strong></p>
+<ul>
+<li><strong>규칙적인 아침 활동과 건강 증진</strong>: 등교 시간(오전 8시~9시) 위주의 가벼운 활동으로 바른 생활 습관 유지 및 유산소 운동 효과</li>
+<li><strong>신체적 부담 최소화</strong>: 하루 2~3시간 이내 단시간 근무로 무릎이나 관절에 무리 없는 적정 노동 강도</li>
+<li><strong>지역사회 기여 및 이웃 교류</strong>: 동네 아이들, 학부모, 동년배 동료들과 인사를 나누며 고립감 해소 및 정서적 만족감 증대</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 스쿨존 안심 도우미 &amp; 보행 안전 지도원의 주요 역할</h2>
+<ul>
+<li><strong>초등학교 스쿨존 교통안전 지도</strong>: 횡단보도 정지신호 준수 유도, 노란 깃발 및 정지 표지판을 활용한 안전한 건너기 지원</li>
+<li><strong>어린이 우발 행동 예방</strong>: 무단횡단 방지, 스마트폰 보며 걷기 주의 환기, 횡단보도 대기선 안쪽 서기 지도</li>
+<li><strong>지역 생활 안전 순찰</strong>: 보도블록 파손, 신호등 고장, 위험 시설물 모니터링 및 지자체 제보</li>
+<li><strong>노약자 및 보행자 길안내</strong>: 거동이 불편한 어르신이나 어린 어린이의 안전한 보행 동행</li>
+</ul>
+<hr>
+<h2><a id="types-income"></a>3. 노인일자리 사업 구분(공공형 vs 사회서비스형) 및 수입 구조</h2>
+<p>보건복지부와 지자체에서 운영하는 노인일자리 사업은 근무 형태와 연령 기준, 지급 수당에 따라 크게 두 가지 유형으로 나뉩니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구 분</th>
+<th align="left">공익활동형 (공공형)</th>
+<th align="left">사회서비스형</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>참여 연령</strong></td>
+<td align="left"><strong>만 65세 이상</strong> (기초연금 수급자 우선)</td>
+<td align="left"><strong>만 65세 이상</strong> (사업에 따라 만 60세 이상)</td>
+</tr>
+<tr>
+<td align="left"><strong>주요 역할</strong></td>
+<td align="left">스쿨존 안전 지도, 마을 환경 정비, 노노케어</td>
+<td align="left">초등 돌봄 보조, 안전 시설 모니터링, 보행 안전 전문 지도</td>
+</tr>
+<tr>
+<td align="left"><strong>근무 시간</strong></td>
+<td align="left">월 30시간 (주 3일, 하루 3시간)</td>
+<td align="left">월 60시간 (주 5일, 하루 3시간)</td>
+</tr>
+<tr>
+<td align="left"><strong>수입 구조</strong></td>
+<td align="left"><strong>월 29만 원 ~ 32만 원</strong> (활동비)</td>
+<td align="left"><strong>월 70만 원 ~ 75만 원</strong> (주휴수당·연차수당 포함)</td>
+</tr>
+<tr>
+<td align="left"><strong>4대 보험</strong></td>
+<td align="left">상해보험 가입</td>
+<td align="left">4대 보험 의무 가입 (국민연금 제외 가능)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="application"></a>4. 자격 조건 및 지자체 공공일자리 신청 방법 (노인일자리 여기)</h2>
+<h3>1) 주요 신청 자격</h3>
+<ul>
+<li><strong>연령</strong>: 만 65세 이상 (건강 상태가 양호하고 야외 활동이 가능한 70대 어르신 적극 권장)</li>
+<li><strong>우대 조건</strong>: 기초연금 수급자(공익활동형 기준), 시니어 교통안전 교육 이수자, 해당 지역 실거주자</li>
+</ul>
+<h3>2) 신청 절차 (매년 11월~12월 정기 모집)</h3>
+<ol>
+<li><strong>모집 공고 확인</strong>: 매년 12월경 지자체 시·군·구청, 시니어클럽, 노인복지관을 통해 다음 해 참여자 모집</li>
+<li><strong>온라인/방문 신청</strong>: 포털 사이트 <strong>&#39;노인일자리 여기&#39;</strong> 또는 관할 주민센터 및 시니어클럽 직접 방문</li>
+<li><strong>증빙 서류 제출</strong>: 주민등록등본, 참여 신청서, 개인정보 수집 동의서</li>
+<li><strong>면접 및 선발</strong>: 소득 인정액, 세대 구성, 건강 상태 등을 종합 평가하여 최종 선발 후 사전 안전교육 이수</li>
+</ol>
+<hr>
+<h2><a id="health-checklist"></a>5. 초고령 어르신을 위한 건강 관리 및 실전 근무 체크리스트</h2>
+<p>70대 이상 어르신들은 야외 활동 시 계절 변화와 관절 건강에 특히 유의하셔야 합니다.</p>
+<ul>
+<li><strong>[계절별 안전 복장]</strong>: 겨울철에는 얇은 옷을 여러 겹 겹쳐 입고 장갑과 모자를 착용하여 체온을 유지하며, 미끄럼 방지 운동화를 필수 착용합니다.</li>
+<li><strong>[관절 부상 예방]</strong>: 근무 전 10분간 무릎, 발목, 허리 스트레칭을 실시하여 근육을 풀어줍니다.</li>
+<li><strong>[눈에 띄는 안전 복장]</strong>: 야간이나 어두운 새벽·비 오는 날에는 형광 안전 조끼와 반사 띠를 반드시 착용합니다.</li>
+<li><strong>[휴식 및 수분 섭취]</strong>: 활동 중간중간 그늘이나 대기 장소에서 휴식을 취하고 미지근한 물을 자주 마십니다.</li>
+</ul>
+<div class="highlight-box">
+  <strong>📌 전국 노인일자리 신청 및 안내</strong><br>
+  • <strong>노인일자리 여기 (한국노인인력개발원)</strong>: 내 지역 맞춤형 실버 일자리 검색 및 온라인 신청<br>
+  ➔ <a href="https://www.seniorro.or.kr" target="_blank" rel="noopener noreferrer">노인일자리 여기 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 70대 후반인데도 신청해서 합격할 수 있나요?</strong><br>A1. 네, 충분히 가능합니다. 노인일자리 공익활동형 사업은 연령 상한선이 없으며, 실제로 70대 후반~80대 초반 어르신들도 건강 상태가 양호하다면 많이 참여하고 계십니다. 건강검진 결과나 간단한 이동 능력 확인을 통해 활동 가능 여부를 평가합니다.</p>
+<p><strong>Q2. 기초연금을 받고 있는데 노인일자리에 참여하면 기초연금이 깎이나요?</strong><br>A2. 아니요, 깎이지 않습니다. 노인일자리 공익활동형(월 30만 원 내외)에서 지급받는 활동비는 비과세 실비 변상적 금품으로 분류되어 기초연금 수급 자격이나 수령액에 영향을 주지 않습니다.</p>
+<p><strong>Q3. 비가 오거나 눈이 많이 오는 날에도 야외에서 근무해야 하나요?</strong><br>A3. 폭우, 폭설, 한파·폭염 경보 등 기상 악화 시에는 어르신들의 안전을 위해 야외 활동이 중단되거나 실내 안전 교육으로 대체됩니다. 안전이 최우선이므로 무리하게 활동하지 않도록 운영 기관에서 관리합니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 유망 직종 및 근무 환경 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-female-horticultural-therapist-guide" target="_blank" rel="noopener noreferrer">&lt;여성 시니어 유망 직종 ⑤&gt; 자연 속 힐링을 선사하는 여성 전문가! 병원·복지관 원예치료사</a></li>
+<li><a href="https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ③&gt; 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정</a></li>
+<li><a href="https://rework5060.com/senior-sports-instructor-contract-settlement-checklist" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ②&gt; 프리랜서 스포츠 강사를 위한 근로계약서 및 강사료 정산 체크리스트</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "70+ 맞춤 일자리 실버 보행 안전 지도원 가이드",
+          "item": "https://rework5060.com/senior-silver-pedestrian-safety-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[70+ 맞춤 일자리 ①] 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 & 스쿨존 안심 도우미",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-silver-pedestrian-safety-guide.jpg"
+      ],
+      "datePublished": "2026-11-07T12:00:00+09:00",
+      "dateModified": "2026-11-07T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2026년 70대 이상 건강한 초고령 시니어를 위한 실버 보행 안전 지도원 및 스쿨존 안심 도우미 가이드! 노인일자리 공공형/사회서비스형 신청 방법, 근무 형태, 월 수입 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +464,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +478,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +504,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +532,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +546,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +556,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

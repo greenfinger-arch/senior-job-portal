@@ -6,13 +6,13 @@
   <title>[경력재부팅 5060 ①] 대기업 부장님의 경영 노하우를 팝니다! 중소기업 CFO 대행 &amp; 경영 자문 가이드 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,174 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-executive-management-consulting-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[경력재부팅 5060 ①] 대기업 부장님의 경영 노하우를 팝니다! 중소기업 CFO 대행 &amp; 경영 자문 가이드</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-17</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-executive-management-consulting-guide.jpg" class="article-thumb" alt="[경력재부팅 5060 ①] 대기업 부장님의 경영 노하우를 팝니다! 중소기업 CFO 대행 &amp; 경영 자문 가이드">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">퇴직 후 더 빛나는 수십 년의 직무 경험: 경영 자문·CFO 대행의 가치</a></li>
+<li><a href="#roles">경영·재무 분야 5060 핵심 직무 및 주요 역할</a></li>
+<li><a href="#education">전문 자문가 및 컨설턴트 등록 교육·육성 과정</a></li>
+<li><a href="#income-platform">활동 형태별 수입 구조, 근무 조건 및 핵심 등록 플랫폼</a></li>
+<li><a href="#execution-process">5060 경영전문가를 위한 경력 재부팅 4단계 실전 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 퇴직 후 더 빛나는 수십 년의 직무 경험: 경영 자문·CFO 대행의 가치</h2>
+<p>대기업이나 중견기업, 공공기관에서 부장·이사급으로 오랜 기간 근무하며 재무, 기획, 조직 관리를 총괄했던 5060 전문직 퇴직자의 경험은 매우 희소하고 소중한 자산입니다. 하지만 많은 중소기업과 스타트업은 뛰어난 제품과 기술력을 갖추고도 자금 관리, 조직 기획, 정부 지원 사업 대응 등의 <strong>전문 경영 관리 역량 부족</strong>으로 성장의 한계에 부딪히곤 합니다.</p>
+<p>이러한 격차를 메우는 유용한 대안이 바로 <strong>&#39;파트타임 CFO(최고재무책임자) 대행&#39;</strong>과 <strong>&#39;경영 자문 컨설턴트&#39;</strong>입니다. 주 1-2일 출근이나 프로젝트 단위로 경영 노하우를 전달하면서 정년 없이 전문성을 이어나가는 5060 신중년의 새로운 재취업 모델을 소개합니다.</p>
+<blockquote>
+<p>💡 <strong>경영·재무 전문직 재부팅의 3가지 핵심 강점</strong></p>
+<ul>
+<li><strong>높은 전문성 중심 일자리</strong>: 단순 노무나 생계형 창업이 아닌, 본인의 수십 년 직무 노하우를 그대로 활용</li>
+<li><strong>유연한 근무 형태</strong>: 풀타임 상근 부담 없이 주 1-3일 출근, 파트타임 자문, 단기 프로젝트 수행 가능</li>
+<li><strong>높은 사회적 보람</strong>: 성장의 갈증을 느끼는 중소기업·청년 스타트업의 구원투수로 활약하며 동반 성장</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 경영·재무 분야 5060 핵심 직무 및 주요 역할</h2>
+<ul>
+<li><strong>중소기업·스타트업 CFO 대행</strong>: 자금 수지 계획 수립, 투자 유치(IR) 전략 자문, 금융권 대출 및 재무제표 개선 가이드</li>
+<li><strong>정부지원사업(R&amp;D·지원금) 기획 컨설턴트</strong>: 중소벤처기업부, 산업통상자원부 등 정부 지원 과제 기획, 사업계획서 작성 및 발표 코칭</li>
+<li><strong>소상공인·자영업자 경영 진단 멘토</strong>: 상권 분석, 손익분기점 계산, 원가 절감 및 마케팅 개선 자문</li>
+<li><strong>비상근 사외이사 및 경영 자문위원</strong>: 중소·중견기업의 의사결정 참여, 조직 관리 및 B2B 네트워크 연계 지원</li>
+</ul>
+<hr>
+<h2><a id="education"></a>3. 전문 자문가 및 컨설턴트 등록 교육·육성 과정</h2>
+<p>개인 명함만으로 자문 계약을 맺기보다 국가기관이나 공인된 유관기관의 전문 컨설턴트 양성 과정을 이수하면 신뢰도를 크게 높일 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">교육 및 자격명</th>
+<th align="left">주관 및 시행 기관</th>
+<th align="left">주요 교육 내용 및 특전</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>중소기업 경영지도사</strong></td>
+<td align="left">한국산업인력공단 / 중소기업기술정보진흥원</td>
+<td align="left">경영·재무·마케팅 종합 진단 자격, 정부 컨설팅 사업 참여 필수 요건</td>
+</tr>
+<tr>
+<td align="left"><strong>소상공인 전문기술 컨설턴트</strong></td>
+<td align="left">소상공인시장진흥공단</td>
+<td align="left">소상공인 맞춤형 경영 진단, 손익 개선, 자문 보고서 작성 실무</td>
+</tr>
+<tr>
+<td align="left"><strong>NIPA 전문인력(경영·기획)</strong></td>
+<td align="left">정보통신산업진흥원 (NIPA)</td>
+<td align="left">ICT 및 중소기업 대상 기술·경영 자문위원 등록 및 매칭</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="income-platform"></a>4. 활동 형태별 수입 구조, 근무 조건 및 핵심 등록 플랫폼</h2>
+<p>활동 방식(공공 컨설팅, 사기업 파트타임 자문, 프로젝트 수주)에 따라 다양한 수익 체계가 형성됩니다.</p>
+<h3>1) 활동 형태별 수입 및 근무 조건</h3>
+<ul>
+<li><strong>중소기업 파트타임 CFO/자문역</strong>: 주 1-2일 근무 기준 <strong>월 150만 원 ~ 300만 원</strong> (여러 기업 병행 자문 가능)</li>
+<li><strong>정부/지자체 공공 컨설턴트</strong>: 건당 또는 회당 일비 지급, <strong>월 80만 원 ~ 200만 원</strong> (수주 건수에 따라 변동)</li>
+<li><strong>정부 지원 사업 과제 기획 성공보수</strong>: 기본 자문료 외 지원 사업 선정 시 성공 인센티브(협의)</li>
+</ul>
+<h3>2) 5060 경영전문가 필수 등록 플랫폼</h3>
+<ul>
+<li><strong>중소벤처기업부 비즈인포 (Bizinfo)</strong>: 전국 경영 지도 및 자문위원 인력풀 등록</li>
+<li><strong>소상공인 컨설팅 시스템</strong>: 소상공인 진흥공단 주관 경영자문 인력 등록 매칭</li>
+<li><strong>전경련/대한상공회의소 중소기업자문단</strong>: 대기업 퇴직 임원 및 부장급 전용 자문단 채널</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 5060 경영전문가를 위한 경력 재부팅 4단계 실전 가이드</h2>
+<ol>
+<li><strong>1단계 - 직무 경력 포트폴리오 재정비</strong>: 회사명이 아닌 자신이 성공시킨 자금 조달, 조직 개선, 프로젝트 성과 중심 이력서 작성</li>
+<li><strong>2단계 - 공공기관 컨설턴트 인력풀 등록</strong>: 소상공인시장진흥공단, 중소벤처기업진흥공단 등 공공 자문위원 등록</li>
+<li><strong>3단계 - 네트워크 및 컨설팅 펌 참여</strong>: 경영지도사 법인, 시니어 전문 컨설팅 그룹, 헤드헌팅 로펌의 자문역 명단 등록</li>
+<li><strong>4단계 - 소규모 프로젝트로 시작하기</strong>: 첫 자문은 재능기부나 단기 소액 프로젝트로 시작하여 자문 포트폴리오 축적</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 경영·재무 전문직 자문위원 등록 사이트 안내</strong><br>
+  • <strong>소상공인 컨설팅 지원시스템</strong>: 소상공인 전문 자문위원 신청 및 매칭 지원<br>
+  ➔ <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">소상공인 컨설팅 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 대기업 출신이지만 경영지도사나 세무사 자격증이 없어도 컨설턴트 활동이 가능한가요?</strong><br>A1. 네, 가능합니다. 국가 전문 자격증이 있으면 공공 사업 입찰에 유리하지만, 실제 스타트업이나 중소기업 현장에서는 &#39;실무에서 직접 자금을 유치하거나 정부 과제를 따낸 구체적인 경험&#39;을 더 높게 평가합니다. 공공기관 자문 인력풀이나 민간 매칭 플랫폼을 활용하시면 자격증 유무와 관계없이 기회를 얻을 수 있습니다.</p>
+<p><strong>Q2. 파트타임 CFO는 일주일에 며칠 정도 근무하나요?</strong><br>A2. 보통 주 1회 또는 주 2회 정기 방문을 기본으로 합니다. 평소에는 온라인 및 전화로 수시 자문을 제공하고, 월말 결산이나 자금 집행, 투자자 미팅(IR) 시 현장에 출근하여 업무를 수행하므로 여러 기업을 동시에 자문할 수도 있습니다.</p>
+<p><strong>Q3. 이력서에 회사 타이틀 외에 무엇을 강조해야 중소기업 대표들의 선택을 받을 수 있나요?</strong><br>A3. &#39;대기업 00팀장&#39;이라는 타이틀보다 <strong>&#39;금융권 대출 20억 원 집행 경력&#39;</strong>, <strong>&#39;정부 R&amp;D 과제 3건 선정 경험&#39;</strong>, <strong>&#39;손익구조 개선을 통한 고정비 15% 절감&#39;</strong> 등 중소기업 대표가 당장 직면한 문제를 해결해 준 실질적인 숫자와 수치화된 성과를 강조하는 것이 핵심입니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 [경력재부팅 5060] 시리즈 연재 기사</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-rural-welfare-subsidy-education-guide" target="_blank" rel="noopener noreferrer">&lt;농어촌 6070+ ⑤&gt; 농부수당부터 창업 자금까지! 2027 농어촌 시니어 혜택 완벽 정리 (지자체 지원금 &amp; 무료 교육)</a></li>
+<li><a href="https://rework5060.com/senior-local-food-farm-tour-guide" target="_blank" rel="noopener noreferrer">&lt;농어촌 6070+ ④&gt; 우리 동네 특산품과 맛을 알린다! 로컬푸드 직매장 매니저 &amp; 농촌 체험 마을 홍보원</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "경력재부팅 5060 대기업 부장님의 경영 노하우를 팝니다 (CFO 대행 & 경영 자문 가이드)",
+          "item": "https://rework5060.com/senior-executive-management-consulting-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[경력재부팅 5060 ①] 대기업 부장님의 경영 노하우를 팝니다! 중소기업 CFO 대행 & 경영 자문 가이드",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-executive-management-consulting-guide.jpg"
+      ],
+      "datePublished": "2026-11-17T12:00:00+09:00",
+      "dateModified": "2026-11-17T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "5060 대기업·중견기업 퇴직자를 위한 중소기업 CFO 대행, 정부 지원 사업 컨설턴트, 소상공인 경영 자문 가이드! 주요 역량, 수익 구조 및 등록 플랫폼 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +453,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +467,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +493,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +521,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +535,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +545,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

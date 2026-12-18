@@ -6,13 +6,13 @@
   <title>[지식창직 5060 ②] 전문 자격증과 실무 경력의 힘! 행정사·손해사정 보조인 &amp; 기업 규제 대응 컨설턴트 가이드 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,183 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-legal-administrative-paralegal-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[지식창직 5060 ②] 전문 자격증과 실무 경력의 힘! 행정사·손해사정 보조인 &amp; 기업 규제 대응 컨설턴트 가이드</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-23</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-legal-administrative-paralegal-guide.jpg" class="article-thumb" alt="[지식창직 5060 ②] 전문 자격증과 실무 경력의 힘! 행정사·손해사정 보조인 &amp; 기업 규제 대응 컨설턴트 가이드">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">규제와 행정의 시대를 여는 베테랑의 법무·행정 지식 자산화</a></li>
+<li><a href="#roles">행정·법무 분야 5060 핵심 진출 경로 4가지</a></li>
+<li><a href="#requirements">필수 자격 요건 및 수료 교육 체계</a></li>
+<li><a href="#income-platform">활동 형태별 수입 구조 및 추천 등록 플랫폼</a></li>
+<li><a href="#execution-process">행정·법무 전문가 재부팅 4단계 실전 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 규제와 행정의 시대를 여는 베테랑의 법무·행정 지식 자산화</h2>
+<p>중대재해처벌법, ESG 공시 의무화, 인허가 절차의 복잡화 등 현대 기업 환경은 날로 까다로운 법적·행정적 규제에 직면해 있습니다. 이러한 환경에서 기업과 개인이 필요로 하는 것은 단순한 법률 지식이 아닌, <strong>&#39;행정 절차와 규제 대응을 원활하게 풀어내는 현장 실무 노하우&#39;</strong>입니다.</p>
+<p>대기업, 공공기관, 금융사 등에서 법무, 인사, 총무, 안전관리, 손해배상 관련 업무를 수십 년간 담당해 온 5060의 경력은 그 자체로 대체 불가능한 지식 자산입니다. 국가 자격증 취득 및 실무 이수 과정을 결합해 정년 없이 일할 수 있는 <strong>&#39;행정·법무 기반 지식창직&#39;</strong>의 길을 제시합니다.</p>
+<blockquote>
+<p>💡 <strong>행정·법무 지식창직의 3가지 핵심 경쟁력</strong></p>
+<ul>
+<li><strong>높은 진입장벽과 전문성</strong>: 법률·행정 지식 및 실무 경험을 결합한 독보적 전문 서비스 제공</li>
+<li><strong>정년 없는 장기 활동</strong>: 자격증 및 실무 인력풀 기반으로 70대 이후까지 지속 가능한 활동</li>
+<li><strong>B2B 중심의 높은 수익성</strong>: 기업 인허가, 규제 대응 자문, 손해사정 조사 등 건당 단가가 높은 사업 구조</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 행정·법무 분야 5060 핵심 진출 경로 4가지</h2>
+<ul>
+<li><strong>행정사 사무소 개업 및 기업 행정 자문</strong>: 공공기관 인허가, 국가 지원금 신청, 법인 설립 등 행정 서류 작성 및 대리 수행</li>
+<li><strong>손해사정 보조인</strong>: 보험사 및 손해사정법인에 소속되어 사고 현장 조사, 손해액 산정 보조, 서류 검토 실무 담당</li>
+<li><strong>법무사·행정사 사무소 실무 실장(사무장)</strong>: 법무/행정 사무소의 고객 상담, 의뢰 사건 실무 관리 및 총괄 운영</li>
+<li><strong>기업 규제 대응 컨설턴트</strong>: 중대재해처벌법 예방, 산업안전 진단, ESG 인허가 및 기업 규제 위험 요소 사전 자문</li>
+</ul>
+<hr>
+<h2><a id="requirements"></a>3. 필수 자격 요건 및 수료 교육 체계</h2>
+<p>각 분야로 진출하기 위해 필요한 자격 요건 및 법적 이수 절차입니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">주요 자격 및 경력 요건</th>
+<th align="left">필수 이수 과정 및 등록 체계</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>행정사</strong></td>
+<td align="left">행정사 자격증 소지자 (공무원 경력 면제 대상자 포함)</td>
+<td align="left">대한행정사회 실무교육 (이론 31시간 + 실습 29시간) 이수</td>
+</tr>
+<tr>
+<td align="left"><strong>손해사정 보조인</strong></td>
+<td align="left">학력/경력 제한 없음 (보험·금융·경찰 경력자 우대)</td>
+<td align="left">한국손해사정사회 보조인 등록 교육 이수</td>
+</tr>
+<tr>
+<td align="left"><strong>사무소 실무 실장</strong></td>
+<td align="left">법무, 행정, 총무 관련 5-10년 이상 실무 경력자</td>
+<td align="left">사무원 등록 및 관련 법무실무 보수교육 이수</td>
+</tr>
+<tr>
+<td align="left"><strong>기업 규제 컨설턴트</strong></td>
+<td align="left">안전, 환경, 노무, 인사 관련 대기업/공공기관 팀장급 이상 경력</td>
+<td align="left">관련 분야 전문 교육 및 컨설턴트 포트폴리오</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="income-platform"></a>4. 활동 형태별 수입 구조 및 추천 등록 플랫폼</h2>
+<p>업무 전문성과 계약 형태에 따라 고정급, 건당 수수료, 인센티브 등 다양한 수입 체계가 적용됩니다.</p>
+<h3>1) 활동 형태별 수입 체계</h3>
+<ul>
+<li><strong>행정사 (개업/합정)</strong>: 건당 인허가/작성 수수료 <strong>50만 원 ~ 500만 원</strong> (기업 자문 시 월 고정 자문료 가능)</li>
+<li><strong>손해사정 보조인</strong>: 기본급 + 조사 건별 수당, <strong>월 250만 원 ~ 450만 원</strong> 수준</li>
+<li><strong>사무소 실무 실장</strong>: 고정급 + 수임 인센티브, <strong>월 300만 원 ~ 500만 원</strong></li>
+<li><strong>기업 규제 대응 컨설턴트</strong>: 프로젝트당 <strong>200만 원 ~ 1,000만 원</strong> 또는 월 자문료 <strong>100만~200만 원</strong></li>
+</ul>
+<h3>2) 핵심 등록 및 연계 플랫폼</h3>
+<ul>
+<li><strong>대한행정사회</strong>: 행정사 실무교육 신청, 사무소 개업 및 구인구직 정보 확인</li>
+<li><strong>한국손해사정사회</strong>: 손해사정 보조인 등록 및 손해사정법인 채용 정보 확인</li>
+<li><strong>중소기업 옴부즈만 / 규제혁신 인력풀</strong>: 기업 규제 발굴 및 행정 자문 전문가 등록</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 행정·법무 전문가 재부팅 4단계 실전 가이드</h2>
+<ol>
+<li><strong>1단계 - 경력 분석 및 진출 영역 확정</strong>: 법무·안전·인허가·보험 관련 기존 직무 경력에 맞는 세부 분야 선정</li>
+<li><strong>2단계 - 자격 취득 및 필수 이수 교육 완수</strong>: 행정사 시험/면제 신청 또는 손해사정 보조인 등록 교육 이수</li>
+<li><strong>3단계 - 네트워크 구축 및 사무소/기업 연결</strong>: 대한행정사회, 손해사정법인, 지역 법무 사무소 인력풀 등록</li>
+<li><strong>4단계 - 특화 영역 선정 및 자문 서비스 상품화</strong>: &#39;중대재해 예방 서류 전문&#39;, &#39;지자체 인허가 전문&#39; 등 니치마켓 공략</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 행정사 및 손해사정 보조인 공식 안내</strong><br>
+  • <strong>대한행정사회 공식 포털</strong>: 행정사 자격 확인 및 실무교육 신청<br>
+  ➔ <a href="https://daaa.or.kr/" target="_blank" rel="noopener noreferrer">대한행정사회 바로가기</a><br>
+  • <strong>한국손해사정사회</strong>: 손해사정 보조인 등록 체계 및 연수 안내<br>
+  ➔ <a href="https://kicaa.or.kr/" target="_blank" rel="noopener noreferrer">한국손해사정사회 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 공무원 경력이 없어도 행정사 자격증을 취득하여 개업할 수 있나요?</strong><br>A1. 네, 가능합니다. 매년 실시되는 국가자격시험(1차·2차)을 통해 합격하면 자격을 취득할 수 있습니다. 최근에는 기업 행정, 출입국 행정, 토지 보상 등 특화 영역을 개척하여 성공적으로 개업하는 비공무원 출신 시니어 행정사가 크게 늘고 있습니다.</p>
+<p><strong>Q2. 손해사정 보조인은 나이 제한이나 필수 자격증이 별도로 있나요?</strong><br>A2. 별도의 연령 제한이나 법적 자격증은 없습니다. 지정된 보조인 교육을 이수하면 등록이 가능합니다. 현장 조사 및 서류 검토 능력이 중요하므로, 자동차/보험 회사 경력자나 경찰/조사 관련 경력이 있는 5060에게 매우 유리합니다.</p>
+<p><strong>Q3. 기업 규제 대응 컨설턴트로 진출하려면 어디에 프로필을 등록해야 하나요?</strong><br>A3. 중소벤처기업부, 지자체 테크노파크, 중소기업 옴부즈만 등 공공기관의 자문단 인력풀에 등록하거나, 탤런트뱅크, 크몽 엔터프라이즈 등 민간 비즈니스 매칭 플랫폼에 &#39;규제·안전 컨설턴트&#39;로 프로필을 등록해 프로젝트를 수주할 수 있습니다.</p>
+<hr>
+<h3>🔗 [지식창직 5060] 연재 기사 모아보기</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-lecture-professor-mentor-guide" target="_blank" rel="noopener noreferrer">&lt;지식창직 5060 ①&gt; 기업체 연수원에서 학교로! 직무 전문 강사 &amp; 대학 겸임교수 도전 가이드</a></li>
+<li><a href="https://rework5060.com/senior-ebook-author-columnist-guide" target="_blank" rel="noopener noreferrer">&lt;지식창직 5060 ③&gt; 내 분야의 전문 입문서 만들기! 전자책 출판 &amp; 전문 칼럼니스트 도전 가이드</a></li>
+<li><a href="https://rework5060.com/senior-fractional-executive-pm-guide" target="_blank" rel="noopener noreferrer">&lt;지식창직 5060 ④&gt; 필요할 때만 투입되는 C-Level! 프랙셔널 임원(Fractional Executive) &amp; 단기 PM 가이드</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "지식창직 5060 전문 자격증과 실무 경력의 힘 (행정사·손해사정 보조인 & 규제 대응 컨설턴트 가이드)",
+          "item": "https://rework5060.com/senior-legal-administrative-paralegal-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[지식창직 5060 ②] 전문 자격증과 실무 경력의 힘! 행정사·손해사정 보조인 & 기업 규제 대응 컨설턴트 가이드",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-legal-administrative-paralegal-guide.jpg"
+      ],
+      "datePublished": "2026-11-23T12:00:00+09:00",
+      "dateModified": "2026-11-23T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "5060 베테랑의 법무·인사·안전 경력을 지식 자산으로! 행정사, 손해사정 보조인, 법무 사무장, 기업 규제 대응 컨설턴트 활동법과 수입 구조 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +462,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +476,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +502,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +530,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +544,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +554,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

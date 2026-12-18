@@ -6,13 +6,13 @@
   <title>[5060 재취업 특별 리포트] 과욕이 부른 건강 악화 퇴직 vs 지속 가능한 일-생활 균형 재취업 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,172 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-health-management-work-life-balance-reemployment">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[5060 재취업 특별 리포트] 과욕이 부른 건강 악화 퇴직 vs 지속 가능한 일-생활 균형 재취업</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-01</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 26분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-health-management-work-life-balance-reemployment.jpg" class="article-thumb" alt="[5060 재취업 특별 리포트] 과욕이 부른 건강 악화 퇴직 vs 지속 가능한 일-생활 균형 재취업">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">5060 재취업의 가장 큰 자산은 &#39;몸&#39;, 의욕보다 중요한 체력 안배</a></li>
+<li><a href="#failure-case">[실패 사례] &quot;인정받고 싶어 무리하다 허리 디스크로 6개월 만에 그만뒀습니다&quot; (A씨, 63세)</a></li>
+<li><a href="#success-case">[성공 사례] &quot;주 3~4일 파트타임과 근력 운동으로 70세까지 일할 체력을 만들었습니다&quot; (B씨, 62세)</a></li>
+<li><a href="#comparison">실패담 vs 성공담 핵심 요인 비교</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 70세까지 일하는 체력 안배·워라밸 3단계 수칙</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 5060 재취업의 가장 큰 자산은 &#39;몸&#39;, 의욕보다 중요한 체력 안배</h2>
+<p>어렵게 재취업에 성공한 5060 시니어들이 흔히 범하는 치명적인 실수가 있습니다. 바로 <strong>&#39;청년 시절과 똑같은 체력&#39;</strong>을 과신하거나, 조직에 빨리 성과를 증명하고 싶다는 조급함 때문에 자신의 몸을 혹사하는 것입니다.</p>
+<p>하지만 60대 전후의 신체는 회복력과 면역력이 현저히 떨어지는 시기입니다. 단기적인 고수익이나 과도한 노동량에 집착하다 건강을 잃으면 재취업의 기회조차 완전히 사라집니다. 5060 재취업의 참된 성공은 &#39;얼마나 많이 버느냐&#39;가 아니라 <strong>&#39;체력을 안배하며 얼마나 건강하게 오래 일할 수 있느냐&#39;</strong>에 달려 있습니다.</p>
+<hr>
+<h2><a id="failure-case"></a>2. [실패 사례] &quot;인정받고 싶어 무리하다 허리 디스크로 6개월 만에 그만뒀습니다&quot; (A씨, 63세)</h2>
+<p>공공기관 간부로 퇴직한 A씨는 한 중소 유통업체의 현장 물류 및 재고 관리 관리자로 재취업했습니다. 청년 직원들에게 뒤처지지 않고 능력 있는 시니어라는 점을 보여주기 위해 입사 초기부터 과도하게 열정을 쏟아부었습니다.</p>
+<h3>💬 경험자 A씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;나이가 많다는 이유로 은근히 눈치를 줄까 봐 일부러 더 나섰습니다. 청년 직원들도 힘들어하는 야간 잔업과 주말 특근을 마다하지 않았고, 중량물 운반이나 육체 노동도 솔선수범했죠.<br>입사 3개월 차부터 허리와 무릎에 신호가 왔지만 &#39;이 정도쯤이야&#39; 하고 통증을 참아가며 영양제와 파스로 버텼습니다.<br>결국 6개월째 되던 날, 현장에서 허리를 심하게 다쳐 응급실로 실려 갔고 급성 허리 디스크와 극심한 만성 피로 진단을 받았습니다. 장기 병가를 낸 끝에 결국 회사를 그만둘 수밖에 없었죠. <strong>의욕만 앞서 내 몸의 한계를 무시했던 무모함이 불러온 비극이었습니다.</strong>&quot;</p>
+</blockquote>
+<h3>🔴 실패 원인 분석</h3>
+<ul>
+<li><strong>체력적 한계 오판</strong>: 청년층과 동일한 노동 강도 및 야간/주말 특근을 무리하게 감당</li>
+<li><strong>건강 신호 무시</strong>: 신체 경고 신호(통증, 피로)를 정신력으로만 버티다 대형 부상으로 악화</li>
+<li><strong>단기 성과 집착</strong>: 조급한 마음에 과도한 노동량을 자처하여 지속 가능한 근무 형태 구축 실패</li>
+</ul>
+<hr>
+<h2><a id="success-case"></a>3. [성공 사례] &quot;주 3~4일 파트타임과 근력 운동으로 70세까지 일할 체력을 만들었습니다&quot; (B씨, 62세)</h2>
+<p>금융권 출신 B씨는 은퇴 후 재취업을 준비할 때 <strong>&#39;주 5일 풀타임 고강도 노동&#39;</strong>을 과감히 포기했습니다. 대신 자신의 경험을 살릴 수 있는 주 3일 파트타임(빌딩 시설 종합 점검 및 자문) 일자리를 선택했습니다.</p>
+<h3>💬 경험자 B씨의 생생한 수기</h3>
+<blockquote>
+<p>&quot;전직할 때 스스로 약속했습니다. &#39;욕심내지 말고 70세까지 즐겁게 일할 수 있는 체력 환경을 만들자&#39;고요.<br>주 3일, 하루 6시간만 일하는 파트타임 자리를 구했습니다. 수입은 현역 시절에 비할 바 못 되지만, 남는 주 2-3일은 홈트레이닝과 근처 주민센터에서 수영, 스쿼트 등 근력 운동을 꾸준히 했습니다.<br>적절한 휴식과 규칙적인 운동으로 몸이 가벼워지니 근무하는 날의 업무 몰입도와 집중력이 훨씬 높아졌습니다. 회사에서도 건강하고 활기찬 제 모습을 높이 평가해 계약을 지속 연장해 주고 있죠. <strong>적당한 버림을 통해 얻은 일과 삶의 균형이 70세 커리어의 비밀입니다.</strong>&quot;</p>
+</blockquote>
+<h3>🟢 성공 요인 분석</h3>
+<ul>
+<li><strong>현실적인 일자리 선택</strong>: 주 3-4일, 하루 6-8시간 이내의 유연하고 지속 가능한 근로 형태(파트타임/유연근무) 타깃팅</li>
+<li><strong>철저한 자기 체력 관리</strong>: 일하지 않는 날을 활용하여 근력 운동 및 유산소 운동으로 신체 기본기 강화</li>
+<li><strong>장기적 관점의 일-삶 균형</strong>: 단기 고수익보다 건강 유지 및 장기 정속 근무(Long-run)에 가치 부여</li>
+</ul>
+<hr>
+<h2><a id="comparison"></a>4. 실패담 vs 성공담 핵심 요인 비교</h2>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">실패 사례 (A씨 - 무리한 풀타임 감행)</th>
+<th align="left">성공 사례 (B씨 - 체력 안배 파트타임)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>근무 형태</strong></td>
+<td align="left">주 5일+야근, 주말 특근, 풀타임 육체 노동</td>
+<td align="left">주 3-4일, 파트타임, 유연근무제 활용</td>
+</tr>
+<tr>
+<td align="left"><strong>건강 관리</strong></td>
+<td align="left">통증 무시, 파스와 영양제로 무리하게 버텼음</td>
+<td align="left">휴식일 활용, 수영·근력 운동 등 꾸준한 체력 단련</td>
+</tr>
+<tr>
+<td align="left"><strong>재취업 목표</strong></td>
+<td align="left">단기 성과 입증, 높은 수입 및 능력 과시</td>
+<td align="left">70세까지 지속 가능한 건강한 커리어 유지</td>
+</tr>
+<tr>
+<td align="left"><strong>신체 상태</strong></td>
+<td align="left">만성 피로, 허리 디스크 발병, 응급실 이송</td>
+<td align="left">활력 유지, 높은 업무 집중도 및 신체 회복력</td>
+</tr>
+<tr>
+<td align="left"><strong>결과</strong></td>
+<td align="left">부상 및 병가 후 6개월 만에 중도 퇴직</td>
+<td align="left">건강과 수입을 모두 챙기며 70세 장기 연장 안착</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 70세까지 일하는 체력 안배·워라밸 3단계 수칙</h2>
+<ol>
+<li><strong>1단계 - &#39;주 3~4일 / 일 6시간&#39; 파트타임·유연근무 직종 우선 검색</strong>: 구직 시 풀타임만 고집하지 마시고, 한국고용정보원이나 지자체 중장년일자리희망센터의 파트타임·스마트워크 채용관을 적극 활용하세요.</li>
+<li><strong>2단계 - &#39;하체 근력 운동&#39;을 일상의 필수 루틴으로 편성</strong>: 시니어의 체력은 하체 근력에서 나옵니다. 주 3회 스쿼트, 계단 오르기, 가벼운 유산소 운동을 통해 근무 중 부상 위험을 사전에 예방하세요.</li>
+<li><strong>3단계 - 신체 신호 발생 시 즉시 &#39;업무 강도 조율&#39; 요청</strong>: 근무 중 통증이나 극심한 피로가 2주 이상 지속되면 참지 마시고 상사나 사업주와 근무 시간 조율, 타 업무 배정 등을 솔직하게 상의하세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 5060 파트타임 및 체력 안배 일자리 탐색 포털</strong><br>
+  • <strong>워크넷 중장년 전용관 (시간선택제·파트타임 필터 활용)</strong><br>
+  ➔ <a href="https://www.work.go.kr" target="_blank" rel="noopener noreferrer">워크넷 포털 바로가기</a><br>
+  • <strong>노사발전재단 중장년청춘리스타트센터 (워라밸 일자리 상담)</strong><br>
+  ➔ <a href="https://www.nosa.or.kr" target="_blank" rel="noopener noreferrer">노사발전재단 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 파트타임 일자리는 풀타임에 비해 4대 보험이나 퇴직금 혜택을 받지 못하나요?</strong><br>A1. 그렇지 않습니다. 주 15시간 이상(월 60시간 이상) 근무하는 파트타임 근로자라면 나이와 상관없이 <strong>4대 보험 가입 및 1년 이상 근무 시 퇴직금 지급 대상</strong>에 해당하므로 안심하고 일하실 수 있습니다.</p>
+<p><strong>Q2. 재취업 면접 시 체력적 한계나 체력 관리 노하우를 어떻게 어필하는 것이 좋나요?</strong><br>A2. &quot;아직 청년 못지않게 체력이 좋다&quot;는 식의 무리한 장담보다는 <strong>&quot;주 3회 꾸준히 근력 운동을 하고 있어 잔병치레 없이 약속된 근무 시간 동안 최고의 몰입도와 집중력을 유지할 수 있다&quot;</strong>고 과학적이고 실질적인 체력 관리 루틴을 말씀하시는 것이 면접관에게 신뢰를 줍니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5060 재취업 특별 리포트 과욕이 부른 건강 악화 vs 지속 가능한 워라밸",
+          "item": "https://rework5060.com/senior-health-management-work-life-balance-reemployment"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 재취업 특별 리포트] 과욕이 부른 건강 악화 퇴직 vs 지속 가능한 일-생활 균형 재취업",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-health-management-work-life-balance-reemployment.jpg"
+      ],
+      "datePublished": "2026-12-01T12:00:00+09:00",
+      "dateModified": "2026-12-01T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "재취업 후 무리한 근로로 건강이 악화되어 퇴직한 시니어 실패 사례부터 주 3~4일 파트타임과 체력 관리로 70세 커위어를 구축한 성공 사례까지 5060 워라밸 필승 전략을 소개합니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +451,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +465,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +491,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +519,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +533,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +543,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

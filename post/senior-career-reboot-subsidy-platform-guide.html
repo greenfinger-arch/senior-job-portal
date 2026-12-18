@@ -6,13 +6,13 @@
   <title>[경력재부팅 5060 ⑤] 내 경력에 딱 맞는 일자리 찾기! 2027 신중년 경력형 지원금 &amp; 플랫폼 총정리 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,167 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-career-reboot-subsidy-platform-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[경력재부팅 5060 ⑤] 내 경력에 딱 맞는 일자리 찾기! 2027 신중년 경력형 지원금 &amp; 플랫폼 총정리</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-21</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 24분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-career-reboot-subsidy-platform-guide.jpg" class="article-thumb" alt="[경력재부팅 5060 ⑤] 내 경력에 딱 맞는 일자리 찾기! 2027 신중년 경력형 지원금 &amp; 플랫폼 총정리">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">경력 재부팅의 완결: 정부 지원금과 전용 플랫폼 활용법</a></li>
+<li><a href="#subsidies">2027 핵심 신중년 경력형 일자리 지원 사업 및 혜택</a></li>
+<li><a href="#platforms">5060 맞춤형 주요 취업·자문 플랫폼 비교</a></li>
+<li><a href="#roadmap">지원금 신청 및 플랫폼 활용 실전 4단계 로드맵</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 경력 재부팅의 완결: 정부 지원금과 전용 플랫폼 활용법</h2>
+<p>경영, 기술, 영업, 인사 등 수십 년간 쌓아온 소중한 경력을 바탕으로 제2의 커리어를 시작하려 할 때 가장 큰 장벽은 <strong>&#39;어디서 내 경력을 원하는 기업을 찾고, 정부 지원을 어떻게 받느냐&#39;</strong>입니다. </p>
+<p>정부와 지자체는 5060 베테랑 인재의 유출을 막고 중소·중견기업의 경쟁력을 높이기 위해 다양한 <strong>&#39;신중년 경력형 일자리 지원금&#39;</strong>과 <strong>&#39;시니어 전용 채용 플랫폼&#39;</strong>을 적극적으로 운영하고 있습니다. 기업 입장에서는 인건비 부담을 대폭 줄일 수 있고, 시니어 구직자는 전문성을 살린 맞춤형 일자리를 찾을 수 있는 핵심 정보를 총정리해 드립니다.</p>
+<blockquote>
+<p>💡 <strong>신중년 경력 재부팅 3가지 핵심 성공 전략</strong></p>
+<ul>
+<li><strong>정부 지원금 제도 적극 활용</strong>: 신중년 적합직무 고용장려금 등 인건비 지원 제도를 구직 시 제안 카드 활용</li>
+<li><strong>공공·민간 매칭 플랫폼 동시 등록</strong>: 고용노동부, 지자체 인력풀 및 민간 전문 컨설팅 플랫폼에 프로필 등록</li>
+<li><strong>지속 가능한 파트타임/프로젝트형 활동</strong>: 풀타임에 연연하지 않고 유연한 근무 형태로 다양화</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="subsidies"></a>2. 2027 핵심 신중년 경력형 일자리 지원 사업 및 혜택</h2>
+<p>정부는 만 50세 이상 신중년 퇴직자의 전문성을 활용하기 위해 기업과 구직자 양측에 다각도의 지원 혜택을 제공합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">사업 및 지원금명</th>
+<th align="left">주요 지원 대상 및 요건</th>
+<th align="left">지원 내용 및 혜택</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>신중년 적합직무 고용장려금</strong></td>
+<td align="left">만 50세 이상 신중년을 적합직무에 우선 채용한 우선지원대상기업/중견기업</td>
+<td align="left">신규 채용 인원 1인당 <strong>월 최대 40만~80만 원</strong> 지원 (최대 1년간 지원)</td>
+</tr>
+<tr>
+<td align="left"><strong>신중년 경력형 사회공헌 일자리</strong></td>
+<td align="left">만 50세 이상 70세 미만 퇴직 전문 인력 (관련 경력 3년 이상 또는 자격증 소지)</td>
+<td align="left">비영리단체, 사회적기업, 공공기관 자문 및 멘토링 활동 시 <strong>참여수당 및 활동비 지급</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>신중년 재도약 수당 (지자체별)</strong></td>
+<td align="left">퇴직 후 재취업 및 창업을 준비하는 만 50-64세 시니어 구직자</td>
+<td align="left">구직 활동비 및 역량 강화 교육비 <strong>월 30만~50만 원</strong> 지원 (최대 3-6개월)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="platforms"></a>3. 5060 맞춤형 주요 취업·자문 플랫폼 비교</h2>
+<p>자신의 경력 유형과 희망 활동 스타일에 맞춰 최적의 플랫폼을 선택하는 것이 중요합니다.</p>
+<h3>1) 공공 중심 전문 플랫폼</h3>
+<ul>
+<li><strong>고용노동부 워크넷 (신중년 전용관)</strong>: 신중년 적합직무 채용 정보 및 재취업 지원 프로그램 한눈에 확인</li>
+<li><strong>서울시50플러스포털 / 지역별 5060 통합지원센터</strong>: 지자체 연계 경력형 일자리, 파트타임 상담사 및 멘토단 매칭</li>
+<li><strong>경영자재능나눔단 / 중소기업 자문 플랫폼</strong>: 중소기업 기술 및 경영 문제 해결을 위한 전문가 인력풀 등록</li>
+</ul>
+<h3>2) 민간 및 프리랜서 매칭 플랫폼</h3>
+<ul>
+<li><strong>리멤버 (커리어 매칭)</strong>: 대기업·중견기업 출신 임원 및 부장급 대상 헤드헌팅 및 경력직 스카우트 제안</li>
+<li><strong>숨고 / 크몽 (비즈니스 컨설팅)</strong>: 경영, 마케팅, 인사, 번역 등 개인 단위의 1:1 자문 및 프로젝트 수주</li>
+<li><strong>사람인 N잡 / 잡코리아 프리랜서</strong>: 파트타임 자문역, 외부 면접위원, 서치펌 헤드헌터 파트너 모집</li>
+</ul>
+<hr>
+<h2><a id="roadmap"></a>4. 지원금 신청 및 플랫폼 활용 실전 4단계 로드맵</h2>
+<ol>
+<li><strong>1단계 - 희망 직무의 &#39;신중년 적합직무&#39; 해당 여부 확인</strong>: 고용노동부 적합직무 리스트를 확인하여 이력서 상단에 해당 코드 명시</li>
+<li><strong>2단계 - 공공 및 민간 인력풀 동시 등록</strong>: 워크넷 신중년 전용관, 지역 50플러스센터, 리멤버 등에 정교한 경력기술서 등록</li>
+<li><strong>3단계 - 기업 면접 시 &#39;정부 인건비 지원 혜택&#39; 역제안</strong>: 중소기업 면접 시 적합직무 고용장려금 활용 가능 여부를 안내하여 채용 매력도 증대</li>
+<li><strong>4단계 - 프로젝트 기반 다각화 활동 시작</strong>: 단기 컨설팅, 멘토링으로 시작해 신뢰 형성 후 파트타임 고정 계약으로 전환</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 신중년 일자리 정보 및 지원금 공식 안내</strong><br>
+  • <strong>고용노동부 워크넷 신중년 전용관</strong>: 신중년 적합직무 및 정부 지원금 신청 절차 안내<br>
+  ➔ <a href="https://www.work.go.kr" target="_blank" rel="noopener noreferrer">고용노동부 워크넷 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 퇴직 후 구직급여(실업급여)를 받는 동안에도 신중년 경력형 일자리에 참여할 수 있나요?</strong><br>A1. 실업급여 수급 중에는 소득이 발생하는 일자리에 동시 참여할 수 없거나 소득 신고에 따라 구직급여가 감액/중단될 수 있습니다. 다만, 수급 기간 종료 후 곧바로 신중년 적합직무 고용장려금 대상 기업이나 경력형 일자리 사업에 참여하도록 시기를 조율하는 것이 좋습니다.</p>
+<p><strong>Q2. 신중년 적합직무 고용장려금은 구직자가 직접 신청하는 건가요?</strong><br>A2. 아니요, 장려금 자체는 <strong>시니어 인재를 채용하는 &#39;기업&#39;</strong>이 고용센터에 신청하여 받는 지원금입니다. 하지만 구직자가 이 제도를 미리 숙지하고 면접 시 &quot;저를 채용하시면 월 최대 80만 원의 정부 지원금을 받으실 수 있습니다&quot;라고 제안하면 채용 확률이 크게 높아집니다.</p>
+<p><strong>Q3. 지방에 거주하고 있는데 지역에서도 경력형 일자리를 찾을 수 있나요?</strong><br>A3. 네, 물론입니다. 각 지자체별 테크노파크, 상공회의소, 농업기술센터, 지역 50플러스센터 등에서 지역 내 중소기업 및 농가 연계 기술 멘토링, 경영 자문 사업을 활발히 운영하고 있습니다. 지역 일자리 통합 지원센터를 방문하시면 맞춤형 인력풀 등록이 가능합니다.</p>
+<hr>
+<h3>🔗 [경력재부팅 5060] 기획 시리즈 전체 다시보기</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-hr-headhunter-career-coach-guide" target="_blank" rel="noopener noreferrer">&lt;경력재부팅 5060 ④&gt; 인재를 알아보는 눈, 조직을 살리는 리더십! 헤드헌터 &amp; 인사 코치 가이드</a></li>
+<li><a href="https://rework5060.com/senior-sales-marketing-export-consultant-guide" target="_blank" rel="noopener noreferrer">&lt;경력재부팅 5060 ③&gt; 판로 개척부터 수출까지, 중소기업의 영업 구원투수! B2B 마케팅 &amp; 해외수출 컨설턴트 가이드</a></li>
+<li><a href="https://rework5060.com/senior-engineer-technical-mentor-safety-guide" target="_blank" rel="noopener noreferrer">&lt;경력재부팅 5060 ②&gt; 기술자의 손때 묻은 숙련 기술, 현장의 구원투수가 되다! 기술 멘토 &amp; 안전 진단 가이드</a></li>
+<li><a href="https://rework5060.com/senior-executive-management-consulting-guide" target="_blank" rel="noopener noreferrer">&lt;경력재부팅 5060 ①&gt; 대기업 부장님의 경영 노하우를 팝니다! 중소기업 CFO 대행 &amp; 경영 자문 가이드</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "경력재부팅 5060 내 경력에 딱 맞는 일자리 찾기! 2027 신중년 경력형 지원금 & 플랫폼 총정리",
+          "item": "https://rework5060.com/senior-career-reboot-subsidy-platform-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[경력재부팅 5060 ⑤] 내 경력에 딱 맞는 일자리 찾기! 2027 신중년 경력형 지원금 & 플랫폼 총정리",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-career-reboot-subsidy-platform-guide.jpg"
+      ],
+      "datePublished": "2026-11-21T12:00:00+09:00",
+      "dateModified": "2026-11-21T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "5060 퇴직자를 위한 2027 신중년 경력형 일자리 지원금, 적합직무 고용장려금, 공공 및 민간 주요 취업·자문 플랫폼 완벽 총정리 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +446,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +460,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +486,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +514,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +528,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +538,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

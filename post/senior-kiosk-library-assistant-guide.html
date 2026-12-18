@@ -6,13 +6,13 @@
   <title>[70+ 맞춤 일자리 ⑤] 나이 든 눈높이로 더 친절하게! 키오스크 안심 도우미 &amp; 동네 도서관 실버 도우미 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,176 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-kiosk-library-assistant-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[70+ 맞춤 일자리 ⑤] 나이 든 눈높이로 더 친절하게! 키오스크 안심 도우미 &amp; 동네 도서관 실버 도우미</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-11</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-kiosk-library-assistant-guide.jpg" class="article-thumb" alt="[70+ 맞춤 일자리 ⑤] 나이 든 눈높이로 더 친절하게! 키오스크 안심 도우미 &amp; 동네 도서관 실버 도우미">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">70대도 할 수 있다! 동년배 눈높이에 맞춘 친절한 디지털·생활 도우미</a></li>
+<li><a href="#roles">키오스크 안심 도우미 &amp; 동네 도서관 실버 도우미의 주요 역할</a></li>
+<li><a href="#education">초보 어르신도 가능한 기초 키오스크 지도 교육 및 수료 방법</a></li>
+<li><a href="#income">지자체 공공일자리 모집 방식 및 활동 수당(수입 구조)</a></li>
+<li><a href="#execution-process">70+ 시니어를 위한 현장 실전 4단계 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 70대도 할 수 있다! 동년배 눈높이에 맞춘 친절한 디지털·생활 도우미</h2>
+<p>무인 결제기와 키오스크가 늘어나는 요즘, 많은 어르신들이 식당, 병원, 은행, 무인 민원발급기 앞에서 망설이거나 어려움을 겪고 계십니다. 하지만 <strong>&quot;어르신의 마음과 눈높이는 같은 세대가 가장 잘 안다&quot;</strong>는 사실 알고 계신가요? </p>
+<p><strong>&#39;키오스크 안심 도우미&#39;</strong>와 <strong>&#39;동네 도서관 실버 도우미&#39;</strong>는 70대 초고령 시니어도 기초 교육만 이수하면 충분히 활동할 수 있는 대표적인 <strong>디지털·간편 맞춤형 일자리</strong>입니다. 동년배 어르신들에게 키오스크 사용법을 친절히 안내하며 디지털 두려움을 없애주고, 마을 도서관에서 책을 정돈하며 쾌적한 문화 공간을 만드는 이 일자리는 높은 성취감과 뿌듯한 보람을 선사합니다.</p>
+<blockquote>
+<p>💡 <strong>70+ 키오스크 &amp; 도서관 도우미의 3가지 핵심 장점</strong></p>
+<ul>
+<li><strong>동년배 공감대 형성</strong>: 젊은 층보다 어르신들의 눈높이에서 천천히 친절하게 설명하여 높은 만족도 제공</li>
+<li><strong>뇌 활성화 및 디지털 적응</strong>: 최신 기기 사용법을 배우고 가르치며 인지 기능 향상 및 치매 예방 효과</li>
+<li><strong>쾌적하고 안전한 실내 근무</strong>: 미세먼지나 계절 날씨의 영향 없이 쾌적한 실내 환경에서 부담 없이 활동</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 키오스크 안심 도우미 &amp; 동네 도서관 실버 도우미의 주요 역할</h2>
+<ul>
+<li><strong>공공기관 및 병원 키오스크 안내</strong>: 병원 처방전 발급기, 무인 민원발급기, 주민센터 키오스크 터치 및 결제 보조</li>
+<li><strong>생활 밀착형 무인 결제기 도우미</strong>: 패스트푸드점, 영화관, 고속버스터미널, 식당 무인 결제기 사용법 현장 지원</li>
+<li><strong>동네 도서관 도서 정돈 및 관리</strong>: 서가 내 도서 반납 및 재정열, 훼손 도서 수리 보조, 서가 청결 유지</li>
+<li><strong>어린이 도서실 및 대출·반납 보조</strong>: 아동 도서 코너 정리정돈, 방문객 대출·반납 기기 안내 및 질서 유지</li>
+</ul>
+<hr>
+<h2><a id="education"></a>3. 초보 어르신도 가능한 기초 키오스크 지도 교육 및 수료 방법</h2>
+<p>기계를 잘 다루지 못하는 70대 어르신이라도 지자체와 공공기관에서 제공하는 무료 교육 과정을 통해 쉽게 도우미로 거듭날 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">교육 구분</th>
+<th align="left">주요 교육 내용 및 기관</th>
+<th align="left">추천 대상 및 장점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>디지털 배움터 (과기정통부)</strong></td>
+<td align="left">전국 주민센터, 복지관 등에서 스마트폰·키오스크 기초 및 체험 교육 실시</td>
+<td align="left">기계에 대한 두려움이 있는 초보 어르신</td>
+</tr>
+<tr>
+<td align="left"><strong>시니어 디지털 안내사 교육</strong></td>
+<td align="left">지자체 및 시니어클럽 주관, 무인 발급기 및 결제 모의 프로그램 실습</td>
+<td align="left">실전 현장 배치를 희망하는 70대 어르신</td>
+</tr>
+<tr>
+<td align="left"><strong>도서관 실버 자원봉사 교육</strong></td>
+<td align="left">지자체 공공도서관 주관, 십진분류법 기초 및 도서 정돈 실습</td>
+<td align="left">차분하고 정적인 실내 활동을 선호하는 어르신</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="income"></a>4. 지자체 공공일자리 모집 방식 및 활동 수당(수입 구조)</h2>
+<p>본 일자리는 주로 보건복지부 노인일자리 사업 및 지자체 디지털 일자리 창출 사업의 일환으로 추진됩니다.</p>
+<h3>1) 노인일자리 공익활동형 (도서관 도우미 &amp; 공공기관 키오스크 안내)</h3>
+<ul>
+<li><strong>신청 자격</strong>: 만 65세 이상 (기초연금 수급자 우대, 70대 어르신 참여 용이)</li>
+<li><strong>근무 조건</strong>: 월 30시간 (주 3일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 29만 원 ~ 32만 원</strong> (비과세 실비 활동비)</li>
+</ul>
+<h3>2) 노인일자리 사회서비스형 &amp; 지자체 디지털 안내사</h3>
+<ul>
+<li><strong>신청 자격</strong>: 만 65세 이상 (기초 키오스크 교육 이수자 및 신체 활동이 원활한 어르신)</li>
+<li><strong>근무 조건</strong>: 월 60시간 내외 (주 5일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 70만 원 ~ 75만 원</strong> (주휴수당·연차수당 포함, 4대 보험 적용)</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 70+ 시니어를 위한 현장 실전 4단계 가이드</h2>
+<ol>
+<li><strong>1단계 - 디지털 배움터 무료 교육 이수</strong>: 집 근처 주민센터나 노인복지관의 &#39;디지털 배움터&#39;에서 키오스크 체험 교육 수강</li>
+<li><strong>2단계 - 노인일자리 사업 지원</strong>: 매년 11월~12월 정기 모집 시 시니어클럽 또는 도서관에 &#39;도움이 일자리&#39; 신청</li>
+<li><strong>3단계 - 현장 모의 실습 참여</strong>: 배정된 도서관이나 공공기관 현장에서 키오스크 화면 동선 및 도서 배치 규칙 숙지</li>
+<li><strong>4단계 - 친절하고 따뜻한 현장 활동</strong>: 당황하는 동년배 어르신들에게 눈높이를 맞추어 천천히 친절하게 안내 시작</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 전국 디지털 배움터 안내</strong><br>
+  • <strong>디지털 배움터 (과학기술정보통신부)</strong>: 내 집 근처 무료 키오스크 및 스마트폰 교육장 검색<br>
+  ➔ <a href="https://www.디지털배움터.kr" target="_blank" rel="noopener noreferrer">디지털 배움터 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 평소에 스마트폰도 겨우 쓰는데 키오스크 도우미를 할 수 있을까요?</strong><br>A1. 네, 충분히 가능합니다. 활동 전에 반복 실습 중심으로 구성된 기초 교육을 먼저 이수하게 됩니다. 또한 복잡한 기기 수리가 아니라 &#39;화면 터치 위치&#39;, &#39;카드 넣는 법&#39; 등 가장 기본적이고 단순한 과정을 안내하는 업무이므로 전혀 걱정하실 필요 없습니다.</p>
+<p><strong>Q2. 70대 후반 어르신도 도서관 실버 도우미 지원이 가능한가요?</strong><br>A2. 네, 가능합니다. 도서관 실버 도우미는 소음이 없는 쾌적한 실내에서 서가를 정돈하고 책을 분류하는 활동이 중심이므로, 연령보다 정성스럽고 차분한 태도가 더 중요합니다. 70대 후반 어르신들도 많이 참여하고 계십니다.</p>
+<p><strong>Q3. 키오스크 안내 중에 기계가 고장 나거나 오류가 나면 어떻게 하나요?</strong><br>A3. 도우미 어르신이 기계를 직접 고치실 필요는 없습니다. 각 기관의 담당자 및 기기 관리자 연락망이 구축되어 있으므로, 고장 시 즉시 상주 직원에 보고하여 안내 조치를 받으시면 됩니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 [70+ 맞춤 일자리] 시리즈 연재 기사</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-silver-pedestrian-safety-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ①&gt; 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미</a></li>
+<li><a href="https://rework5060.com/senior-cultural-heritage-commentator-storyteller-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ②&gt; 인생의 지혜와 이야기를 전합니다! 문화재 해설사 &amp; 전래동화 스토리텔러</a></li>
+<li><a href="https://rework5060.com/senior-urban-forest-ecological-manager-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ③&gt; 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조</a></li>
+<li><a href="https://rework5060.com/senior-village-guide-nono-care-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ④&gt; 우리 동네 사정은 우리가 가장 잘 알죠! 실버 마을 가이드 &amp; 노노케어 돌봄 보조</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "70+ 맞춤 일자리 키오스크 안심 도우미 및 도서관 실버 도우미 가이드",
+          "item": "https://rework5060.com/senior-kiosk-library-assistant-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[70+ 맞춤 일자리 ⑤] 나이 든 눈높이로 더 친절하게! 키오스크 안심 도우미 & 동네 도서관 실버 도우미",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-kiosk-library-assistant-guide.jpg"
+      ],
+      "datePublished": "2026-11-11T12:00:00+09:00",
+      "dateModified": "2026-11-11T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2027년 70대 이상 시니어를 위한 키오스크 안심 도우미 및 동네 도서관 실버 도우미 재취업 가이드! 디지털 교육 수료법, 주요 근무처, 수입 구조 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +455,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +469,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +495,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +523,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +537,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +547,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

@@ -6,13 +6,13 @@
   <title>[위기를 기회로 바꾼 사람들] ① 디지털 까막눈 소리 듣던 50대, 현장 최고 '스마트 관리자'가 되기까지 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,150 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-overcoming-digital-barrier-smart-manager">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[위기를 기회로 바꾼 사람들] ① 디지털 까막눈 소리 듣던 50대, 현장 최고 '스마트 관리자'가 되기까지</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-04</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-overcoming-digital-barrier-smart-manager.jpg" class="article-thumb" alt="[위기를 기회로 바꾼 사람들] ① 디지털 까막눈 소리 듣던 50대, 현장 최고 '스마트 관리자'가 되기까지">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;아버님, 스마트폰 앱도 못 쓰시면 일하기 힘듭니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 모바일 앱과 PC 보고서라는 거대한 장벽</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - 자존심을 내려놓고 &#39;손그림 매뉴얼&#39;을 그리다</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - &#39;디지털 까막눈&#39;에서 &#39;스마트 교육 전담자&#39;로</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 재취업 시니어의 디지털 기술 장벽 극복 3단계 수칙</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;아버님, 스마트폰 앱도 못 쓰시면 일하기 힘듭니다&quot;</h2>
+<p>30년 동안 공기업 일반 행정직으로 일하다 은퇴한 김명수 씨(58세)는 1년 전 한 대형 상업 빌딩의 시설관리직으로 재취업에 성공했습니다. 현장 시설 점검이나 간단한 보수 작업은 현역 시절 익혀둔 손재주로 자신 있었지만, 그를 기다리고 있던 진짜 난관은 예상치 못한 곳에 있었습니다.</p>
+<p>바로 <strong>&#39;모바일 업무 앱&#39;과 &#39;디지털 보고서 시스템&#39;</strong>이었습니다. 종이 수첩에 볼펜으로 적어 제출하던 시절은 끝났고, 모든 점검 결과와 하아 처리 과정은 모바일 앱으로 사진을 찍어 실시간 전송해야 했던 것입니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 모바일 앱과 PC 보고서라는 거대한 장벽</h2>
+<p>입사 첫 주부터 김명수 씨는 현장의 &#39;공공의 적&#39;이 되었습니다. 스마트폰 터치 반응이 서툴러 사진 업로드가 누락되기 일쑤였고, 점검 항목 카테고리를 잘못 선택해 시스템 전체 데이터를 꼬이게 만드는 실수를 저질렀습니다.</p>
+<h3>💬 김명수 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;30대 젊은 조장이 저에게 오더니 한숨을 쉬며 &#39;아버님, 요즘 모바일 앱 점검 결과 못 올리시면 현장 일 못 하십니다&#39;라고 하더군요. 나이 어린 동료들이 뒤에서 &#39;디지털 까막눈&#39;이라며 소곤거리는 소리를 들었을 때는 밤잠을 이룰 수 없을 만큼 자존심이 상했습니다.<br>퇴근 후 집으로 돌아오는 길에 내가 과연 이 나이에 새 기술을 배워서 일할 수 있을까 스스로를 원망하며 몇 번이나 사표를 써서 주머니에 넣고 다녔습니다. 입사 3개월 만에 찾아온 인생 최대의 퇴사 위기였습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - 자존심을 내려놓고 &#39;손그림 매뉴얼&#39;을 그리다</h2>
+<p>퇴사를 고민하던 김 씨는 그대로 포기하기엔 자신의 제2의 인생이 너무 억울하다고 생각했습니다. 그는 30년 행정직 경험의 장점인 &#39;기록하는 습관&#39;을 디지털 공부에 접목하기로 결심했습니다.</p>
+<h3>💡 김 씨가 실행한 3가지 독학 솔루션</h3>
+<ol>
+<li><p><strong>나만의 손그림 앱 매뉴얼 제작</strong><br>스마트폰 화면을 캡처하는 대신 노트에 스마트폰 모양을 그대로 그리고, <code>[메인 화면 ➔ 버튼 위치 ➔ 사진 첨부 ➔ 저장 버튼]</code> 순서를 화살표와 기호로 하나하나 직접 그렸습니다.</p>
+</li>
+<li><p><strong>자녀를 전담 튜터로 초빙</strong><br>퇴근 후 밤마다 20대 자녀에게 치킨을 사주며 모바일 앱 조작법과 PC 엑셀 기본 사용법을 매일 1시간씩 훈련받았습니다.</p>
+</li>
+<li><p><strong>지자체 &#39;디지털 배움터&#39; 강좌 수강</strong><br>주말에는 과학기술정보통신부와 지자체가 무료로 운영하는 &#39;중장년 맞춤 디지털 배움터&#39;를 찾아가 스마트폰 기초 및 모바일 협업 툴 교육을 수강했습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📱 김명수 씨의 손그림 매뉴얼 예시</h4>
+<p><strong>[ 스마트폰 화면 입력 순서 ]</strong></p>
+<ol>
+<li><strong>[📷 사진 촬영]</strong> ➔ <em>(클릭)</em> ➔ 현장 누수 부위 촬영</li>
+<li><strong>[📂 파일 선택]</strong> ➔ <em>(클릭)</em> ➔ <strong>[갤러리]</strong> ➔ 최근 사진 선택</li>
+<li><strong>[💾 최종 제출]</strong> ➔ <em>(초록색 버튼 3초간 누르기)</em></li>
+</ol>
+<p>⚠️ <strong>주의사항:</strong> 파란색 아이콘은 <strong>&#39;수정&#39;</strong>, 빨간색 아이콘은 <strong>&#39;삭제&#39;</strong>이므로 절대 누르지 말 것!</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - &#39;디지털 까막눈&#39;에서 &#39;스마트 교육 전담자&#39;로</h2>
+<p>손그림 노트가 때가 타고 마모될 만큼 반복 훈련을 거듭한 지 3개월 후, 놀라운 변화가 찾아왔습니다. 김 씨의 앱 점검 결과 입력 속도는 현장에서 가장 빨라졌고, 입력을 누락하는 비율은 0%를 기록했습니다.</p>
+<p>사진 촬영 시 누수 위치나 균열 상태를 한눈에 파악할 수 있도록 특유의 꼼꼼함으로 구도를 잡아 보고서를 올리자, 관리소장과 조장들의 평가가 완전히 뒤바뀌었습니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>실시간 모니터링 베테랑 등극</strong>: 현장 점검 앱 결과를 가장 신속하고 명확하게 업로드하는 &#39;스마트 관리자&#39;로 인정받음.</li>
+<li><strong>신입 시니어 교육 전담자 발탁</strong>: 김 씨가 직접 그린 &#39;손그림 업무 매뉴얼&#39;이 사내 공식 시니어 교육 자료로 채택되었으며, 새로 들어오는 5060 신입 직원들의 디지털 적응 전담 멘토로 지정됨.</li>
+<li><strong>근무 계약 연장 성공</strong>: 단순 계약직에서 정기 계약 연장 대상 핵심 인력으로 전격 승격.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 재취업 시니어의 디지털 기술 장벽 극복 3단계 수칙</h2>
+<ol>
+<li><strong>1단계 - 자존심을 버리고 &#39;나만의 눈높이 매뉴얼&#39; 작성</strong>: 앱 용어나 아이콘이 낯설다면 전문 용어를 외우려 하지 말고, &quot;초록 버튼&quot;, &quot;톱니바퀴 모양&quot; 등 본인에게 익숙한 언어와 그림으로 가이드를 노트에 적어 보면서 익히세요.</li>
+<li><strong>2단계 - 정부·지자체 무료 디지털 교육 기관 200% 활용</strong>: 무작정 독학하려 하지 말고 집 근처 &#39;디지털 배움터&#39;나 &#39;50플러스센터&#39;의 무료 중장년 스마트폰/PC 강좌를 이용하세요.</li>
+<li><strong>3단계 - 현장의 꼼꼼함과 디지털의 신속함 결합</strong>: 디지털 도구는 단순한 수단일 뿐입니다. 시니어 특유의 현장 노하우와 꼼꼼한 관찰력을 앱 사진과 메모에 담아 전달하면 청년층이 따라올 수 없는 차별화된 보고서가 완성됩니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 시니어 디지털 역량 강화 무료 교육 포털</strong><br>
+  • <strong>디지털 배움터 (과학기술정보통신부 무료 디지털 교육)</strong><br>
+  ➔ <a href="https://www.디지털배움터.kr" target="_blank" rel="noopener noreferrer">디지털 배움터 바로가기</a><br>
+  • <strong>서울시50플러스포털 (중장년 디지털 정보화 교육)</strong><br>
+  ➔ <a href="https://50plus.or.kr" target="_blank" rel="noopener noreferrer">서울시50플러스포털 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 현장에서 젊은 상사나 동료에게 모바일 앱 사용법을 물어볼 때 눈치가 보이는데 어떻게 해야 하나요?</strong><br>A1. 같은 질문을 여러 번 반복해서 묻는 것은 민폐가 될 수 있습니다. 한 번 설명을 들을 때 휴대폰 화면을 녹화하거나 메모장에 순서를 정확히 적어두고, &quot;한 번만 시범을 보여주시면 제가 메모해서 다시는 안 물어보도록 하겠습니다&quot;라고 진정성 있게 다가가는 것이 좋습니다.</p>
+<p><strong>Q2. 디지털 배움터 강좌는 비용이 드나요? 어디서 신청할 수 있나요?</strong><br>A2. 정부가 지원하는 &#39;디지털 배움터&#39; 교육은 <strong>100% 전액 무료</strong>입니다. 대표 전화(1800-0096) 또는 공식 홈페이지를 통해 집 근처 주민센터나 도서관 등에서 열리는 중장년 맞춤 스마트폰·모바일 앱 교육을 간편하게 신청하실 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "위기를 기회로 바꾼 사람들 ① 디지털 까막눈 소리 듣던 50대, 현장 최고 스마트 관리자가 되기까지",
+          "item": "https://rework5060.com/senior-overcoming-digital-barrier-smart-manager"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[위기를 기회로 바꾼 사람들] ① 디지털 까막눈 소리 듣던 50대, 현장 최고 '스마트 관리자'가 되기까지",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-overcoming-digital-barrier-smart-manager.jpg"
+      ],
+      "datePublished": "2026-12-04T12:00:00+09:00",
+      "dateModified": "2026-12-04T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "재취업 후 모바일 업무 앱 조작 미숙으로 퇴사 위기에 몰렸던 50대 시니어가 자신만의 손그림 매뉴얼과 디지털 배움터 수강을 통해 스마트 관리자로 성공적으로 연착륙한 극복기를 전합니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +429,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +443,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +469,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +497,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +511,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +521,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

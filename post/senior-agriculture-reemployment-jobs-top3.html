@@ -6,13 +6,13 @@
   <title>[5060 농업 재도약] 초기 자본 없는 시니어 농업 재취업 TOP 3: 스마트팜·품질관리·농촌체험 매니저 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,164 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-agriculture-reemployment-jobs-top3">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[5060 농업 재도약] 초기 자본 없는 시니어 농업 재취업 TOP 3: 스마트팜·품질관리·농촌체험 매니저</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-03</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 22분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-agriculture-reemployment-jobs-top3.jpg" class="article-thumb" alt="[5060 농업 재도약] 초기 자본 없는 시니어 농업 재취업 TOP 3: 스마트팜·품질관리·농촌체험 매니저">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">자본 위험 없는 &#39;농업 재취업&#39;이 5060에게 뜨는 이유</a></li>
+<li><a href="#top3-jobs">농업 분야 재취업 인기 직종 TOP 3 상세 비교</a></li>
+<li><a href="#job-1">스마트팜 시설 운용 및 환경 관리 기술자</a></li>
+<li><a href="#job-2">농산물 품질관리 및 산지 유통·물류 관리자</a></li>
+<li><a href="#job-3">농촌체험휴양마을 사무장 및 귀농 코디네이터</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 자본 위험 없는 &#39;농업 재취업&#39;이 5060에게 뜨는 이유</h2>
+<p>많은 중장년층이 농업 분야로 진출할 때 토지 구매나 하우스 신축 등 억 단위의 초기 자본을 투자하는 <strong>&#39;창농(創農)&#39;</strong>만을 떠올립니다. 하지만 영농 경험이 부족한 상태에서의 대규모 투자는 높은 리스크를 동반합니다.</p>
+<p>최근에는 농업의 첨단화와 농촌의 6차 산업화(생산+가공+체험·관광) 바람에 힘입어, <strong>자본 투자 없이 주경력(기술, 행정, 유통, 마케팅)을 살려 안정적으로 월급을 받는 &#39;농업 재취업&#39;</strong>이 새로운 대안으로 각광받고 있습니다.</p>
+<blockquote>
+<p>💡 <strong>농업 분야 재취업의 3가지 핵심 장점</strong></p>
+<ul>
+<li><strong>초기 자본 &#39;0원&#39;</strong>: 토지 매입이나 시설 투자 부담 없이 즉시 경제활동 가능</li>
+<li><strong>주경력 이식 용이</strong>: 사무, 시설 관리, 유통, 마케팅 등 기존 경력 재활용</li>
+<li><strong>정부 시니어 일자리 지원 연계</strong>: 지자체 및 농림부 연계 일자리 사업 혜택 체감</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="top3-jobs"></a>2. 농업 분야 재취업 인기 직종 TOP 3 상세 비교</h2>
+<table>
+<thead>
+<tr>
+<th align="left">직종명</th>
+<th align="left">주요 직무 내용</th>
+<th align="left">우대 경력 및 자격 조건</th>
+<th align="left">평균 근무 형태 및 연봉 수준</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>스마트팜 운용·관리자</strong></td>
+<td align="left">온실 환경 제어(온·습도, 양액), 양액기·제어기 설비 정비, 재배 보조</td>
+<td align="left">전기·기계·시설 관리 경력자, 스마트팜 교육 수료자</td>
+<td align="left">정규직/계약직 (월 250만~350만 원 수준)</td>
+</tr>
+<tr>
+<td align="left"><strong>농산물 품질·유통 관리자</strong></td>
+<td align="left">산지 유통센터(APC) 품질 검수, 포장·출하 관리, 유통 판로 개척</td>
+<td align="left">물류·유통·사무 경력자, 농산물품질관리사 우대</td>
+<td align="left">계절직/정규직 (월 230만~300만 원 수준)</td>
+</tr>
+<tr>
+<td align="left"><strong>농촌체험마을 사무장</strong></td>
+<td align="left">체험 프로그램 기획·운영, 마을 홍보, 행정·회계 처리</td>
+<td align="left">행정·사무 경력자, 마케팅/블로그 운영 경험자</td>
+<td align="left">지자체 지원 사업 연계 (월 200만~250만 원 수준)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="job-1"></a>3. 스마트팜 시설 운용 및 환경 관리 기술자</h2>
+<p>최근 전국적으로 급증한 첨단 유리온실 및 비닐 스마트팜에서는 작물 재배뿐만 아니라 <strong>복잡한 환경 제어 시스템과 시설을 관리할 전담 인력</strong>을 크게 필요로 하고 있습니다.</p>
+<ul>
+<li><strong>핵심 직무</strong>: ICT 환경 제어장치 운용, 양액 공급장치 점검, 온실 내 기계 설비 유지보수 및 재배 현장 지원</li>
+<li><strong>추천 대상</strong>: 과거 공장·건물 시설 관리, 전기, 기계, IT 관련 분야에 종사했던 5060 기술 경력자</li>
+<li><strong>취업 팁</strong>: 각 지자체 농업기술센터나 &#39;스마트팜 보육센터&#39;에서 제공하는 short-term 기술 교육 과정을 이수하면 채용 시 매우 유리합니다.</li>
+</ul>
+<div class="highlight-box">
+  <strong>📌 취업 정보 탐색 경로</strong><br>
+  • <strong>농업인력포털 / 도농인력중개플랫폼</strong>: 전국 스마트팜 단지 및 법인 농가 구인 공고 수시 등록<br>
+  • <strong>지자체 농업기술센터 구인란</strong>: 지역 내 대형 스마트팜 채용 연계
+</div>
+
+<hr>
+<h2><a id="job-2"></a>4. 농산물 품질관리 및 산지 유통·물류 관리자</h2>
+<p>농협 산지유통센터(APC)나 영농조합법인에서는 수확된 농산물의 <strong>선별, 품질 검수, 포장, 물류 및 거래처 관리</strong>를 담당할 신뢰할 수 있는 중장년 인력을 선호합니다.</p>
+<ul>
+<li><strong>핵심 직무</strong>: 농산물 등급 판정 및 품질 관리, 입출고 재고 관리, 유통망(온라인 쇼핑몰, 대형마트) 출하 행정</li>
+<li><strong>추천 대상</strong>: 기업체 사무직, 재무·회계, 유통·물류, 영업 경력을 보유한 퇴직자</li>
+<li><strong>우대 사항</strong>: 농산물품질관리사 자격증 보유자 또는 지자체 유통 관련 가공·포장 교육 이수자</li>
+</ul>
+<hr>
+<h2><a id="job-3"></a>5. 농촌체험휴양마을 사무장 및 귀농 코디네이터</h2>
+<p>농촌 마을의 관광·체험 자원을 상품화하고 마을의 살림살이를 맡아 처리하는 <strong>농촌체험휴양마을 사무장(매니저)</strong>은 지자체 국비 지원이 연계되는 대표적인 시니어 친화 일자리입니다.</p>
+<ul>
+<li><strong>핵심 직무</strong>: 농촌 체험 프로그램 기획 및 진행, 마을 블로그/SNS 홍보, 행정 서류 및 회계 관리, 외지 방문객 안내</li>
+<li><strong>추천 대상</strong>: 기획, 마케팅, 교직, 행정, 인사·총무 분야에서 오랫동안 일해 온 5060 퇴직자</li>
+<li><strong>주요 혜택</strong>: 지자체에서 인건비의 일부를 지원하며, 귀농 전 농촌 지역 공동체에 자연스럽게 녹아들 수 있는 최고의 정착 디딤돌 역할을 합니다.</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 농사 경험이 전혀 없는 도시 출신 퇴직자도 바로 취업이 가능한가요?</strong><br>A1. 네, 충분히 가능합니다. 앞서 소개한 직종들은 직접 흙을 일구는 단순 노동보다는 <strong>기계 관리, 행정, 물류, 마케팅 등 기존 직장 생활에서 쌓은 &#39;주경력&#39;을 활용하는 직무</strong>가 중심이기 때문입니다.</p>
+<p><strong>Q2. 관련 일자리 정보는 주로 어디서 찾아봐야 하나요?</strong><br>A2. <strong>도농인력중개플랫폼(agriwork.kr)</strong>, <strong>귀농귀촌종합센터(returnfarm.com)</strong>의 채용 게시판, 그리고 희망 지역 <strong>농협 산지유통센터(APC) 및 시·군 농업기술센터 홈페이지</strong>를 주기적으로 확인하시는 것이 가장 정확합니다.</p>
+<p><strong>Q3. 나이 제한이 엄격한 편인가요?</strong><br>A3. 민간 일반 기업에 비해 나이 제한이 매우 완만합니다. 만 50세 이상~60대 후반까지도 성실함과 관련 직무 역량(시설 관리, 컴퓨터 활용, 운전 등)만 갖추고 있다면 충분히 장기 근무가 가능합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "농업 분야 재취업 인기 직종 TOP 3",
+          "item": "https://rework5060.com/senior-agriculture-reemployment-jobs-top3"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 농업 재도약] 초기 자본 없는 시니어 농업 재취업 TOP 3: 스마트팜·품질관리·농촌체험 매니저",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-agriculture-reemployment-jobs-top3.jpg"
+      ],
+      "datePublished": "2026-10-03T15:00:00+09:00",
+      "dateModified": "2026-10-03T15:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "초기 투자금 없이 5060 세대가 경력을 활용해 즉시 재취업할 수 있는 스마트팜 관리자, 농산물 품질·유통 관리자, 농촌체험마을 사무장 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +443,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +457,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +483,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +511,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +525,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +535,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

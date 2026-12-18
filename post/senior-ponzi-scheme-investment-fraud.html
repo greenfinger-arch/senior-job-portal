@@ -6,13 +6,13 @@
   <title>[시니어 창업·투자 잔혹사] ② &quot;매월 3% 고정 수익 보장&quot;… 연금 통장 반토막 난 확정 수익의 덫 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,178 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-ponzi-scheme-investment-fraud">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[시니어 창업·투자 잔혹사] ② &quot;매월 3% 고정 수익 보장&quot;… 연금 통장 반토막 난 확정 수익의 덫</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-15</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 31분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-ponzi-scheme-investment-fraud.jpg" class="article-thumb" alt="[시니어 창업·투자 잔혹사] ② &quot;매월 3% 고정 수익 보장&quot;… 연금 통장 반토막 난 확정 수익의 덫">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;지인이 매달 450만 원씩 꽂히는 계좌를 직접 보여줬습니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 친환경 스마트팜, &#39;원금 보장+월 3% 배당&#39;의 달콤한 유혹</a></li>
+<li><a href="#substance">2단계: 실체(Substance) - 신종 폰지 사기의 전형: 나중 투자자 돈으로 먼저 투자자 배당 주기</a></li>
+<li><a href="#action">3단계: 대처 및 수사(Action) - 집단 형사 고소와 계좌 추적으로 밝혀낸 실체</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 유사수신 및 고수익 투자 사기 판별 3대 원칙</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;지인이 매달 450만 원씩 꽂히는 계좌를 직접 보여줬습니다&quot;</h2>
+<p>평생 공무원으로 재직하다 정년퇴직 후 평온한 노후를 보내던 정만수 씨(65세). 시중 은행 금리가 아쉽던 차에 오랫동안 알고 지낸 산악회 동창 B씨로부터 솔깃한 제안을 받았습니다.</p>
+<p>&quot;요즘 정부 지원받는 친환경 스마트팜 사업이 대세야. 1억 5천만 원만 투자해 봐. 원금은 100% 보장되고, 매달 3%(450만 원)씩 꼬박꼬박 배당금이 나와. 내 통장에 찍힌 입금 내역 직접 봐라.&quot;</p>
+<p>B씨가 찍어준 거래 내역에는 실제로 매달 정확한 날짜에 450만 원씩 입금되어 있었습니다. 눈으로 확인한 정 씨는 망설임 없이 평생 모은 노후 연금 통장에서 1억 5천만 원을 꺼내 해당 업체 계좌로 송금했습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 친환경 스마트팜, &#39;원금 보장+월 3% 배당&#39;의 달콤한 유혹</h2>
+<p>첫 6개월 동안은 약속이 완벽하게 지켜졌습니다. 매달 15일마다 450만 원씩 정확히 입금되었고, 정 씨는 &quot;은행에 묵혀뒀으면 큰일 날 뻔했다&quot;며 스스로의 선택을 뿌듯해했습니다. 업체 측은 전국 각지의 첨단 스마트팜 부지 현장 견학까지 시켜주며 정 씨의 신뢰를 완전히 샀습니다.</p>
+<p>그러나 7개월 차가 되던 해, 갑자기 배당금 입금이 지연되었습니다. 업체 이사는 &quot;스마트팜 설비 확장으로 인해 이번 달만 배당이 2주 뒤로 밀린다&quot;며 정 씨를 안심시켰습니다.</p>
+<p>그리고 한 달 뒤, 해당 업체의 강남 본사 사무실은 불이 꺼진 채 텅 비어 있었고, 대표와 임원진은 이미 해외로 도주한 뒤였습니다. 정 씨뿐만 아니라 동창 B씨를 비롯해 수백 명의 시니어들이 수백억 원의 피해를 입은 전형적인 <strong>폰지 사기(돌려막기)</strong>였습니다.</p>
+<h3>💬 정만수 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;매달 입금되는 돈을 제 눈으로 확인했고 현장 견학까지 다녀왔으니 의심할 여지가 없었습니다.<br>알고 보니 제 돈으로 앞선 투자자들 배당을 주고, 뒤에 들어온 사람 돈으로 제 배당을 주던 거였더군요. 연금 통장이 반토막 난 걸 알고 하늘이 무너지는 것 같았습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="substance"></a>3. 2단계: 실체(Substance) - 신종 폰지 사기의 전형: 나중 투자자 돈으로 먼저 투자자 배당 주기</h2>
+<p>정 씨가 당한 수법은 법적으로 인가받지 않은 업체가 원금 보장과 고수익을 약속하며 자금을 모으는 <strong>&#39;유사수신행위&#39;</strong>였습니다.</p>
+<h3>💡 시니어를 노리는 신종 폰지 사기의 3대 트릭</h3>
+<ol>
+<li><strong>원금 보장과 고수익의 동시 약속</strong><br>금융 투자 상품에서 &#39;고수익&#39;과 &#39;원금 보장&#39;은 법적으로 함께 존재할 수 없습니다. 금융위원회 인가를 받은 정식 금융회사는 절대로 원금과 확정 고수익을 동시에 보장하여 자금을 모집하지 않습니다.</li>
+<li><strong>초기 신뢰 형성을 위한 &#39;착시 배당&#39;</strong><br>신규 투자자가 낸 원금의 일부를 기존 투자자에게 배당금 형태로 지급하는 &#39;돌려막기&#39; 방식을 사용합니다. 6개월-1년 정도 착실히 배당을 주어 안심시킨 뒤, 투자금을 늘리게 하거나 주변 지인을 소개하도록 유도합니다.</li>
+<li><strong>첨단 신사업 위장 (스마트팜, 신재생에너지, 가상자산, 해외 부동산)</strong><br>시니어들이 구조를 정확히 이해하기 어려운 첨단 기술이나 정부 정책 수혜 사업을 명목으로 내세워 정당한 수익 모델이 있는 것처럼 포장합니다.</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📊 일반 정식 금융상품 vs 유사수신 사기 업체 비교</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">정식 인가 금융회사 (은행/증권/자산운용)</th>
+<th align="left">유사수신 사기 업체 (투자조합/신사업 위장)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>원금 보장 여부</strong></td>
+<td align="left">예금자보호법 적용 (5천만 원 한도) 또는 원금 손실 가능성 명시</td>
+<td align="left"><strong>&quot;원금 100% 보장&quot; 및 &quot;확정 고수익&quot; 동시 약속</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>수익률 구조</strong></td>
+<td align="left">시장 금리 및 실적 기반 변동 수익</td>
+<td align="left"><strong>월 2~5% 이상 비현실적인 고정 배당 약속</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>제도권 조회</strong></td>
+<td align="left">금융감독원 파인(FINE)에서 정식 인가 여부 즉시 조회 가능</td>
+<td align="left"><strong>제도권 금융회사 조회 불가 (일반 법인에 불과)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>모집 방식</strong></td>
+<td align="left">정식 창구 및 수수료/약관 공시</td>
+<td align="left"><strong>지인 소개, 친목 모임, 다단계식 수수료 지급</strong></td>
+</tr>
+</tbody></table>
+<p>⚠️ <strong>핵심 포인트:</strong> 세상에 <strong>&#39;고수익이면서 원금이 100% 보장되는 투자&#39;는 존재하지 않습니다.</strong> 사업체가 금융감독원에 등록된 정식 금융업체인지 확인하는 것이 최우선입니다!</p>
+</blockquote>
+<hr>
+<h2><a id="action"></a>4. 3단계: 대처 및 수사(Action) - 집단 형사 고소와 계좌 추적으로 밝혀낸 실체</h2>
+<p>피해 사실을 깨달은 정 씨와 피해자들은 즉시 <strong>&#39;유사수신행위 규제에 관한 법률 위반&#39;</strong> 및 <strong>&#39;특정경제범죄 가중처벌 등에 관한 법률 위반(사기)&#39;</strong> 혐의로 경찰청 금융범죄수사대에 집단 고소장을 제출했습니다.</p>
+<p>경찰 수사 결과, 해당 업체는 실제 스마트팜 사업을 운영한 적이 없으며, 허위 계약서와 가짜 설비로 투자자들을 속여온 것으로 밝혀졌습니다.</p>
+<p>경찰의 신속한 법인 계좌 압류 및 기소전 몰수·추징 보전 조치를 통해 남아있던 일부 자산을 동결시켰고, 정 씨는 민사 소송 및 배상명령 신청을 병행하여 <strong>투자 원금 1억 5천만 원 중 이미 받은 배당금을 제외한 미회수금의 약 40%를 몰수 자금에서 환수</strong>할 수 있었습니다. 큰 손실을 입었지만, 신속한 법적 대처로 최소한의 노후 자금은 지켜낼 수 있었습니다.</p>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 유사수신 및 고수익 투자 사기 판별 3대 원칙</h2>
+<ol>
+<li><strong>1단계 - 금감원 &#39;파인(FINE)&#39; 사이트에서 인허가 여부 확인</strong>: 투자를 제안받았다면 가장 먼저 금융소비자 정보포털 &#39;파인&#39;의 [제도권 금융회사 조회] 메뉴에서 정식 인가 업체인지 검색하세요. 검색되지 않는 업체는 100% 불법 유사수신입니다.</li>
+<li><strong>2단계 - &#39;원금 보장+월 고정 배당&#39; 문구는 100% 사기로 간주</strong>: 원금을 보장하면서 시중 금리의 수 배에 달하는 월 배당을 약속하는 행위는 유사수신행위법상 불법입니다. </li>
+<li><strong>3단계 - 법인 계좌가 아닌 개인 계좌 입금 절대 금지</strong>: 투자금을 법인이 아닌 임원 개인 계좌나 제3의 대포통장으로 입금하라고 유도한다면 즉시 투자를 중단하고 신고해야 합니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 투자 사기 예방 및 불법 유사수신 신고 공식 기관</strong><br>
+  • <strong>금융소비자 정보포털 파인 (제도권 금융회사 조회)</strong><br>
+  ➔ <a href="https://fine.fss.or.kr" target="_blank" rel="noopener noreferrer">금감원 파인 공식 홈페이지 바로가기</a><br>
+  • <strong>금융감독원 불법금융신고센터 (국번없이 ☎ 1332)</strong><br>
+  ➔ <a href="https://www.fss.or.kr" target="_blank" rel="noopener noreferrer">금융감독원 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 지인 동업의 함정</strong><br>➔ <a href="https://rework5060.com/senior-business-partnership-trap-loss-case">돈만 대면 내가 다 할게… 선후배 동업으로 통장 털린 60대</a></li>
+<li><strong>[2편] 고수익 확정 투자(유사수신) 사기 (현재글)</strong><br>➔ <a href="https://rework5060.com/senior-ponzi-scheme-investment-fraud">매월 3% 고정 수익 보장… 연금 통장 반토막 난 확정 수익의 덫</a></li>
+<li><strong>[3편] 명의 대여 및 연대보증의 비극</strong><br>➔ <a href="https://rework5060.com/senior-identity-borrowing-guarantee-risk">이름만 올려주면 세금 처리해 줄게… 신용불량자로 전락한 시니어</a></li>
+<li><strong>[4편] 부동산 상가 및 컨설팅 브로커 사기</strong><br>➔ <a href="https://rework5060.com/commercial-real-estate-broker-fraud">대기업 브랜드 입점 확정! 권리금 뻥튀기와 허위 상권에 낚인 사장님</a></li>
+<li><strong>[5편] 안전 자산 수호 및 대처 가이드</strong><br>➔ <a href="https://rework5060.com/senior-asset-protection-legal-guide">이미 당했다면 이렇게! 피해 최소화 절차와 은퇴 자금 사수 5계명</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 지인이 직접 수익 통장을 보여주며 권유하는데도 사기일 수 있나요?</strong><br>A1. 네, 폰지 사기의 전형적인 수법입니다. 초기 수개월 동안은 신규 투자자들의 돈으로 실제 배당금을 지급하기 때문에 통장 내역은 진짜처럼 보입니다. 투자금의 출처가 정당한 사업 수익이 아닌 &#39;다른 투자자의 투자금&#39;이라는 점이 핵심입니다.</p>
+<p><strong>Q2. 이미 불법 유사수신 업체에 투자금을 송금했는데, 어떻게 대처해야 하나요?</strong><br>A2. 즉시 투자금 반환을 서면으로 요구하고, 응하지 않을 경우 거래 내역, 약정서, 카카오톡 대화 내용 등의 증거를 확보하여 금융감독원 불법금융신고센터(1332)나 경찰(112)에 신고해야 합니다. 업체가 자금을 은닉하기 전에 계좌 압류 등 기소전 몰수 보전 신청을 진행하는 것이 유리합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "시니어 창업·투자 잔혹사 ② 매월 3% 고정 수익 보장… 연금 통장 반토막 난 확정 수익의 덫",
+          "item": "https://rework5060.com/senior-ponzi-scheme-investment-fraud"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[시니어 창업·투자 잔혹사] ② \"매월 3% 고정 수익 보장\"… 연금 통장 반토막 난 확정 수익의 덫",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-ponzi-scheme-investment-fraud.jpg"
+      ],
+      "datePublished": "2026-12-15T12:00:00+09:00",
+      "dateModified": "2026-12-15T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "스마트팜 사업 원금 보장과 월 3% 고수익 약속에 속아 연금 자금을 잃은 60대 은퇴자의 실화와 유사수신 폰지 사기 판별 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +457,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +471,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +497,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +525,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +539,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +549,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

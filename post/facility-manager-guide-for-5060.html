@@ -6,13 +6,13 @@
   <title>[2026 재취업] 5060 인기 직종 ① 시설관리원: 현실 연봉, 필수 자격증, 취업 팁 총정리 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -222,26 +247,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -256,7 +281,118 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="facility-manager-guide-for-5060">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[2026 재취업] 5060 인기 직종 ① 시설관리원: 현실 연봉, 필수 자격증, 취업 팁 총정리</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-09-24</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 13분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/untitled-design-2026-09-24t114408.022.jpg" class="article-thumb" alt="[2026 재취업] 5060 인기 직종 ① 시설관리원: 현실 연봉, 필수 자격증, 취업 팁 총정리">
+      <div class="article-body">
+        <p>하지만 막상 도전하려 하면 &quot;야간 교대 근무가 체력적으로 너무 힘들지 않을까?&quot;, &quot;자격증이 없어도 취업이 될까?&quot; 하는 걱정이 앞서기 마련입니다.</p>
+<p>오늘은 현장 취업을 준비하시는 분들을 위해 <strong>빌딩·아파트 시설관리원의 실제 업무, 필수 자격 요건, 현실 연봉, 그리고 합격률을 높이는 실전 팁</strong>을 심도 있게 정돈해 드립니다.</p>
+<blockquote>
+<p>💡 <strong>한 줄 요약</strong>: 전기·소방 관련 초급 자격증(기능사/수첩)을 미리 준비하면 60대 이후에도 정년 걱정 없이 장기 근로가 가능한 알짜 직종입니다.</p>
+</blockquote>
+<hr>
+<h2>1. 시설관리원은 무슨 일을 하나요?</h2>
+<p>시설관리원의 핵심 목표는 <strong>&#39;건물 내 각종 설비의 안전한 운용과 유지 보수&#39;</strong>입니다. 전문 기술이 요구되는 대형 수리는 외주 업체에 맡기기 때문에, 일상적인 업무는 <strong>점검, 기록, 단순 교체 및 입주민/점포 민원 처리</strong>가 중심이 됩니다.</p>
+<h3>주요 담당 분야</h3>
+<ul>
+<li><strong>전기 설비</strong>: 변전실 수배전반 점검, 누전 체크, 각 세대/사무실 전등 및 콘센트 교체</li>
+<li><strong>소방 설비</strong>: 화재 감지기 점검, 소화전 및 스프링클러 상태 확인, 비상 경보 대응</li>
+<li><strong>기계 및 기계설비</strong>: 냉난방기(보일러, 칠러) 가동, 배관 누수 확인 및 간단한 밸브 교체</li>
+<li><strong>일반 시설 관리</strong>: 문고리, 유리창, 간단한 도색 등 건물 내 소규모 하차 보수</li>
+</ul>
+<hr>
+<h2>2. 근무 형태와 현실적인 연봉 수준</h2>
+<h3>① 근무 형태 (주간 vs 교대)</h3>
+<ul>
+<li><strong>주간 근무</strong>: 주 5일, 오전 9시 ~ 오후 6시 출퇴근 (주로 소규모 빌딩이나 상가)</li>
+<li><strong>교대 근무</strong>: <ul>
+<li><strong>당직/비번 (24시간 교대)</strong>: 하루(24시간) 근무 후 하루 휴무 (아파트/중소형 빌딩에서 흔한 형태)</li>
+<li><strong>3교대 (주간-당직-비번 / 주간-야간-비번)</strong>: 일정 주기로 야간 및 당직을 순환 근무</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>체력 체크</strong>: 24시간 당직 근무 시 야간 휴게 시간(약 4~6시간)이 제공되지만, 밤샘 근무 특성상 혈압이나 수면 장애가 있는 분은 사전에 본인의 건강 상태를 반드시 체크해야 합니다.</p>
+</blockquote>
+<h3>② 현실 연봉 수준 (2026년 기준)</h3>
+<ul>
+<li><strong>초보/무자격 단순 기사</strong>: 월 230만 원 ~ 260만 원 선 (최저임금 수준)</li>
+<li><strong>자격증 소지자 (전기/소방 선임 가능)</strong>: 월 280만 원 ~ 350만 원 이상</li>
+<li><strong>소장 및 관리 책임자</strong>: 월 350만 원 ~ 450만 원 이상</li>
+</ul>
+<hr>
+<h2>3. 취업 성공률을 높이는 필수 &amp; 추천 자격증</h2>
+<p>특별한 자격증 없이 &#39;단순 기사&#39;로 입사할 수도 있지만, <strong>자격증을 보유하면 채용 우선순위는 물론 &#39;선임 수당&#39;이 추가되어 수입이 크게 늘어납니다.</strong></p>
+<h3>1) 가성비 최상: 소방안전관리자 (2급 / 1급)</h3>
+<ul>
+<li><strong>추천 이유</strong>: 별도의 자격증 시험 없이 한국소방안전원에서 <strong>5일간의 교육 이수 후 평가 시험</strong>을 거쳐 빠르게 취득 가능합니다.</li>
+<li><strong>활용도</strong>: 중소형 건물의 소방안전관리자로 즉시 선임될 수 있어 시설관리 입문의 &#39;필수 아이템&#39;으로 통합니다.</li>
+</ul>
+<h3>2) 장기 근로의 핵심: 전기기능사 및 전기기사</h3>
+<ul>
+<li><strong>추천 이유</strong>: 건물 관리의 꽃은 &#39;전기 선임&#39;입니다.</li>
+<li><strong>취득 가이드</strong>:<ul>
+<li><strong>전기기능사</strong>: 학력/경력 제한 없이 응시 가능. 취득 후 실무 경력을 쌓으면 전기 안전관리자로 선임 가능.</li>
+<li><strong>전기산업기사 / 전기기사</strong>: 관련 학과 졸업자나 실무 경력자 대상. 취득 시 고연봉 및 소장급으로 승진이 용이함.</li>
+</ul>
+</li>
+</ul>
+<h3>3) 틈새 공략: 기계설비유지관리자 / 소방시설자격</h3>
+<ul>
+<li>최근 법정 의무 배치 기준으로 인해 <strong>기계설비 유관 자격(공조냉동기계기능사, 에너지관리기능사 등)</strong> 보유자의 몸값이 지속적으로 상승하고 있습니다.</li>
+</ul>
+<hr>
+<h2>4. 시설관리원 취업 4단계 실행 가이드</h2>
+<ol>
+<li><strong>내일배움카드 발급 및 교육 수강</strong><ul>
+<li>고용24에서 <strong>&#39;전기기능사&#39;</strong> 또는 <strong>&#39;시설관리 실무 과정&#39;</strong> 국비 지원 수강 신청 (비용 70~100% 절감).</li>
+</ul>
+</li>
+<li><strong>소방안전관리자 2급 자격증 취득</strong><ul>
+<li>한국소방안전원 홈페이지에서 강좌 등록 후 5일간 이수하여 자격 수첩 확보.</li>
+</ul>
+</li>
+<li><strong>이력서 작성 시 &#39;조직 적응력&#39; 강조</strong><ul>
+<li>이전 직장의 화려한 경력보다는 <strong>&quot;젊은 입주민/관리소장과 마찰 없이 소통할 수 있는 협조적인 태도&quot;</strong>를 이력서에 작성.</li>
+</ul>
+</li>
+<li><strong>전문 채용 사이트 매일 검색</strong><ul>
+<li>일반 구직 사이트 외에 시설관리 전문 구인 포털을 적극 활용.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>📋 준비 전 최종 체크리스트</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 고용24 내일배움카드 발급 신청</li>
+<li><input disabled="" type="checkbox"> 한국소방안전원 교육 일정 확인 및 신청</li>
+<li><input disabled="" type="checkbox"> 교대 근무(당직) 가능 여부 건강 상태 점검</li>
+<li><input disabled="" type="checkbox"> 정갈한 용모의 최신 이력서 사진 준비</li>
+</ul>
+<blockquote>
+<p>💡 <strong>다음 연재 예고</strong>:<br>다음 기사에서는 시설관리원 취업 시 가장 많이 활용하는 <strong>&#39;주요 구인 구직 사이트 TOP 3와 서류 합격 이력서 양식&#39;</strong>을 공유해 드립니다.</p>
+</blockquote>
+<hr>
+<p><strong>관련 사이트 및 정보 바로가기:</strong></p>
+<ul>
+<li><a href="https://www.work24.go.kr">고용24 국비지원 교육 검색</a></li>
+<li><a href="https://www.kfsi.or.kr">한국소방안전원 강좌 신청</a></li>
+</ul>
+
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -267,9 +403,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -281,7 +417,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -307,19 +443,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -331,7 +471,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -345,7 +485,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -355,16 +495,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

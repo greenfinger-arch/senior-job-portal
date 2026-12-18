@@ -6,13 +6,13 @@
   <title>[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,179 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-public-job-four-insurances-dual-employment-guide">
+      <article class="article-header">
+        <span class="article-category">교육/자격증</span>
+        <h1 class="article-title">[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-01</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 26분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg" class="article-thumb" alt="[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">지자체 공공 일자리 사업과 프리랜서 병행의 현실</a></li>
+<li><a href="#four-insurances">공공 일자리 참여 시 4대 보험(국민·건강·고용·산재) 적용 기준</a></li>
+<li><a href="#dual-employment">이중 취업(중복 참여) 규정과 허용·제한 범위 분석</a></li>
+<li><a href="#prevention-rules">부정 수급 및 중복 참여 불이익 방지 4대 수칙</a></li>
+<li><a href="#execution-process">안전하게 병행 출강하는 실전 4단계 프로세스</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 지자체 공공 일자리 사업과 프리랜서 병행의 현실</h2>
+<p>5060 신중년 스포츠 지도자 및 헬스케어 전문가 중 상당수가 소득의 안정성을 높이기 위해 <strong>지자체 신중년 경력형 일자리, 사회공헌 활동 지원 사업, 노인 맞춤형 일자리</strong> 등 공공 사업에 참여하면서 동시에 <strong>민간 기관이나 복지관에 프리랜서 강사로 출강</strong>하고 있습니다.</p>
+<p>공공 일자리는 주 15~30시간 내외의 정기적인 수입을 보장해 주므로 매우 유용하지만, 참여 과정에서 <strong>4대 보험의 이중 가입 문제</strong>나 <strong>공공 일자리 간 중복 참여(겸직) 금지 규정</strong>을 명확히 알지 못해 불이익을 당하는 경우가 빈번히 발생합니다. 안전하고 지속 가능한 수입 구조를 만들기 위해서는 관련 규정을 정확히 숙지하고 행정 절차를 이행해야 합니다.</p>
+<blockquote>
+<p>💡 <strong>공공 일자리 병행 참여 시 3가지 핵심 체크 포인트</strong></p>
+<ul>
+<li><strong>이중 가입 가부 확인</strong>: 고용보험은 원칙적으로 중복 가입이 불가능하며, 나머지 보험은 일정 조건 충족 시 이중 가입 가능</li>
+<li><strong>중복 참여 제한 규정 확인</strong>: 동일한 시간대에 타 일자리 수당을 중복 수령하거나 참여 자격 요건(소득/재산 제한) 초과 주의</li>
+<li><strong>사전 겸직 승인 및 신고</strong>: 공공 일자리 사업장에 프리랜서 및 타 기관 출강 사실을 사전에 성실하게 신고</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="four-insurances"></a>2. 공공 일자리 참여 시 4대 보험(국민·건강·고용·산재) 적용 기준</h2>
+<p>지자체 공공 일자리에 근로자로 채용될 경우 근로 조건(근무 시간 및 소득)에 따라 4대 보험이 가입됩니다. 타 기관 출강과 병행할 때의 보험별 적용 기준은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">보험 종류</th>
+<th align="left">가입 기준 (월 60시간 이상 근무 시)</th>
+<th align="left">타 사업장 병행(이중 가입) 시 적용 규칙</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>국민연금</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 의무 가입</td>
+<td align="left">양쪽 사업장 모두 가입 가능 (각 사업장 소득에 맞춰 분할 납부, 최고 상한액 존재)</td>
+</tr>
+<tr>
+<td align="left"><strong>건강보험</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 직장가입자 적용</td>
+<td align="left">양쪽 사업장 모두 직장가입자로 이중 가입 가능 (소득에 따라 각각 부과)</td>
+</tr>
+<tr>
+<td align="left"><strong>고용보험</strong></td>
+<td align="left">주 15시간(월 60시간) 이상 근무 시 의무 가입</td>
+<td align="left"><strong>이중 가입 불가</strong> (월 수입이 많거나 주 근무 시간이 길어 주된 사업장 1곳만 가입)</td>
+</tr>
+<tr>
+<td align="left"><strong>산재보험</strong></td>
+<td align="left">근로자성 입증 시 근무 시간 상관없이 100% 사업주 부담</td>
+<td align="left"><strong>각 사업장에서 모두 적용</strong> (근무 중 발생하는 사고에 대해 각각 산재 보상)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="dual-employment"></a>3. 이중 취업(중복 참여) 규정과 허용·제한 범위 분석</h2>
+<h3>1) 공공 일자리 타 사업 간 중복 참여 (원칙적 제한)</h3>
+<ul>
+<li>정부 및 지자체 재정이 직접 투입되는 <strong>&#39;일자리 사업 2개 이상 동시에 정규 참여&#39;</strong>는 대부분 엄격히 금지됩니다. (예: 지자체 신중년 경력형 일자리 참여 중 중앙정부 노인 일자리 사업 동시 수당 수령 불가)</li>
+<li>시간대가 겹치지 않더라도 동일 재정 지원 사업 간 중복 수급은 부정 수급에 해당하여 지원금 환수 및 참여 자격 박탈 조치가 취해질 수 있습니다.</li>
+</ul>
+<h3>2) 공공 일자리 + 민간 프리랜서 출강 (조건부 허용)</h3>
+<ul>
+<li>공공 일자리 근무 시간(예: 평일 09:00~13:00) 외의 시간에 <strong>3.3% 사업소득 형태의 민간 복지관/문화센터 출강은 가능</strong>합니다.</li>
+<li>단, 참여 중인 공공 일자리의 취업규칙이나 사업 운영 지침에 <strong>&#39;겸직 금지 및 사전 승인 조항&#39;</strong>이 있는지 반드시 확인해야 합니다.</li>
+</ul>
+<hr>
+<h2><a id="prevention-rules"></a>4. 부정 수급 및 중복 참여 불이익 방지 4대 수칙</h2>
+<ol>
+<li><strong>근무 시간대 절대 중첩 금지</strong>: 공공 일자리 일과 시간과 프리랜서 출강 시간이 단 10분이라도 겹치지 않도록 스케줄 설정</li>
+<li><strong>소득 및 재산 기준 사전 점검</strong>: 일부 취약계층 대상 공공 일자리의 경우, 프리랜서 추가 소득 발생 시 참여 자격을 상실할 수 있으므로 소득 합산액 점검</li>
+<li><strong>고용보험 피보험 자격 정리</strong>: 타 사업장에서 고용보험이 이미 가입되어 있는 경우, 공공 일자리 채용 담당자에게 사전에 알려 고용보험 중복 취득 오류 방지</li>
+<li><strong>출석부 및 일지 허위 작성 금지</strong>: 실제 출근하지 않은 시간에 대한 수당을 수령할 경우 고용노동부 및 지자체 감사 시 엄중한 제재 대상</li>
+</ol>
+<hr>
+<h2><a id="execution-process"></a>5. 안전하게 병행 출강하는 실전 4단계 프로세스</h2>
+<ol>
+<li><strong>1단계 - 모집 공고문 겸직 규정 확인</strong>: 공공 일자리 모집 공고의 참여 자격 및 겸직 금지 관련 조항 확인</li>
+<li><strong>2단계 - 사업 담당자에게 사전 문의 및 신고</strong>: 참여 확정 시 기존 출강 중인 프리랜서 일정(요일 및 시간)을 담담자에게 명확히 전달</li>
+<li><strong>3단계 - 겸직 허가 신청서 제출 (필요 시)</strong>: 기관 내부 서식에 따라 외부 강의 및 겸업에 대한 승인 절차 이행</li>
+<li><strong>4단계 - 정기적인 소득 및 보험가입 내역 확인</strong>: 국민건강보험공단 및 근로복지공단 앱을 통해 4대 보험 이중 가입 처리 상태 주기적 점검</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 일자리 사업 중복 참여 및 4대 보험 정보</strong><br>
+  • <strong>고용노동부 일자리록 / 근로복지공단</strong>: 정부 재정 지원 일자리 중복 참여 확인 및 4대 보험 자격 확인<br>
+  ➔ <a href="https://www.comwel.or.kr" target="_blank" rel="noopener noreferrer">근로복지공단 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 공공 일자리를 하면서 주말에 프리랜서 강사로 일하면 고용보험은 어떻게 되나요?</strong><br>A1. 고용보험은 중복 가입이 되지 않으므로, 월 소득이 더 높거나 근무 시간이 긴 사업장 1곳에만 가입됩니다. 나머지 사업장에서는 고용보험을 제외한 산재보험 및 (조건 충족 시) 국민연금·건강보험만 적용받게 됩니다.</p>
+<p><strong>Q2. 3.3% 떼는 프리랜서 강사 수입도 공공 일자리 참여 시 소득으로 조회되나요?</strong><br>A2. 네, 그렇습니다. 5월 종합소득세 신고나 국세청 소득 자료 공유를 통해 소득 내역이 행정망으로 확인됩니다. 소득 제한이 있는 공공 일자리에 참여 중이라면 프리랜서 수입 합산액이 기준을 초과하지 않는지 사전에 점검하셔야 합니다.</p>
+<p><strong>Q3. 두 곳 이상의 지자체에서 운영하는 공공 사업에 동시에 참여할 수 있나요?</strong><br>A3. 아니요, 원칙적으로 불가합니다. 정부 및 지자체 예산이 들어가는 직접 일자리 사업은 &#39;1인 1사업 참여&#39;가 원칙입니다. 중복 참여 사실이 확인되면 한쪽 사업에서 탈락 처리되며 이미 지급된 수당이 환수될 수 있습니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 스포츠 재취업 실전 지원 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-sports-instructor-contract-settlement-checklist" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ②&gt; 프리랜서 스포츠 강사를 위한 근로계약서 및 강사료 정산 체크리스트</a></li>
+<li><a href="https://rework5060.com/senior-sports-instructor-injury-prevention-guide" target="_blank" rel="noopener noreferrer">&lt;근무 환경 ①&gt; 강사도 몸이 재산! 지도 중 발생하기 쉬운 관절·근육 부상 예방법</a></li>
+<li><a href="https://rework5060.com/senior-custom-insole-functional-shoes-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ③&gt; 시니어 전용 맞춤형 풋케어(인솔) 및 기능성 신발 전문점 창업</a></li>
+<li><a href="https://rework5060.com/smart-senior-center-fitness-agency-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ②&gt; 스마트 경로당 및 복지관 위탁 운동 프로그램 기획사 설립 노하우</a></li>
+<li><a href="https://rework5060.com/park-golf-fitting-shop-startup-guide" target="_blank" rel="noopener noreferrer">&lt;소자본 창업 ①&gt; 파크골프장 인근 5평 피팅 숍 및 소모품 매장 소자본 창업 가이드</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "공공 일자리 4대 보험 및 겹치기 취업 규정 가이드",
+          "item": "https://rework5060.com/senior-public-job-four-insurances-dual-employment-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[근무 환경 ③] 지자체 공공 일자리 참여 시 꼭 알아야 할 4대 보험 및 겹치기 취업 규정",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-public-job-four-insurances-dual-employment-guide.jpg"
+      ],
+      "datePublished": "2026-11-01T12:00:00+09:00",
+      "dateModified": "2026-11-01T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2026년 5060 신중년을 위한 공공 일자리 4대 보험 가입 기준 및 중복 참여 겸직 규정 가이드! 이중 가입 수칙, 겸직 허용 범위, 부정 수급 예방법 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +458,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +472,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +498,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +526,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +540,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +550,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

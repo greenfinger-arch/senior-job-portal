@@ -6,13 +6,13 @@
   <title>[중장년 창업 잔혹사 극복기] ① C급 상권 권리금 호구에서 '지역 대표 맛집'으로 반전시킨 골목식당 사장님 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,161 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="offline-store-overcoming-bad-location-commercial-analysis">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[중장년 창업 잔혹사 극복기] ① C급 상권 권리금 호구에서 '지역 대표 맛집'으로 반전시킨 골목식당 사장님</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-09</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 30분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/offline-store-overcoming-bad-location-commercial-analysis.jpg" class="article-thumb" alt="[중장년 창업 잔혹사 극복기] ① C급 상권 권리금 호구에서 '지역 대표 맛집'으로 반전시킨 골목식당 사장님">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;보증금에 권리금까지 얹어줬는데… 하루 손님 5명&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 눈으로만 본 입지의 배신과 피 말리는 적자 행진</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - &#39;감&#39;을 버리고 &#39;데이터 상권 분석&#39;을 수용하다</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - 동선 개편과 타겟 마케팅으로 월 매출 3배 반전</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 입지 불리함을 극복하는 소상공인 3단계 매장 소생 전략</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;보증금에 권리금까지 얹어줬는데… 하루 손님 5명&quot;</h2>
+<p>30년간 대기업 영업직으로 근무하다 정년퇴직한 김철수 씨(56세). 은퇴 후 평소 관심 있던 한식 전문점을 차리기 위해 퇴직금과 집담보 대출을 모아 총 1억 5천만 원의 창업 자금을 마련했습니다.</p>
+<p>&quot;대로변에서 한 블록만 들어가면 되는 골목이라 임대료도 싸고 맛만 있으면 손님들이 알아서 찾아올 것&quot;이라 확신했던 김 씨. 권리금 2,000만 원까지 선뜻 얹어주며 계약을 체결했지만, 오픈의 기쁨은 딱 일주일뿐이었습니다. 점심시간에도 매장은 썰렁했고, 하루 매출이 10만 원도 나오지 않는 날이 수두룩했습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 눈으로만 본 입지의 배신과 피 말리는 적자 행진</h2>
+<p>김 씨가 놓친 것은 &#39;눈에 보이는 상권&#39;과 &#39;실제 유동인구의 동선&#39; 간의 거대한 격차였습니다. 알고 보니 그 골목은 인근 직장인들이 출퇴근 시 지름길로만 스쳐 지나가는 &#39;통과형 상권&#39;이었고, 식사나 소비가 일어나는 상권이 전혀 아니었습니다.</p>
+<p>매달 나가는 임대료 220만 원과 재료비, 공과금을 감당하지 못해 6개월 만에 마이너스 통장 잔고가 바닥을 드러냈습니다. 밤마다 잠을 이루지 못했고, 은퇴 자금을 모두 날릴지 모른다는 극심한 공포와 자책감이 김 씨를 짓눌렀습니다.</p>
+<h3>💬 김철수 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;주변에서 &#39;입지가 절반&#39;이라고 말할 때 코웃음을 쳤던 제 오만이 원망스러웠습니다. 점심시간에 텅 빈 홀을 지키고 서 있을 때의 그 참담함은 말로 다 표현할 수 없습니다.<br>원상복구 비용이라도 아끼려면 지금 당장 접어야 하나 매일 밤 울적한 마음으로 술잔을 기울였습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - &#39;감&#39;을 버리고 &#39;데이터 상권 분석&#39;을 수용하다</h2>
+<p>벼랑 끝에 선 김 씨는 지자체에서 운영하는 <strong>소상공인 자영업 지원센터</strong>의 현장 컨설팅을 신청했습니다. 전담 컨설턴트와 함께 공공데이터 소상공인 상권분석 시스템 및 빅데이터 솔루션을 활용해 매장 주변을 정밀 재분석했습니다.</p>
+<p>분석 결과, 매장 앞을 지나는 인구의 70%는 3040 직장인 및 인근 빌라촌 1인 가구였으며, 홀 방문보다는 <strong>&#39;빠른 포장(Take-out)과 배달&#39;</strong>을 선호하는 라이프스타일을 가지고 있다는 점을 발견했습니다.</p>
+<h3>💡 김 씨가 실행한 3가지 C급 입지 반전 전략</h3>
+<ol>
+<li><p><strong>홀 중심 매장에서 &#39;픽업/배달 특화&#39; 매장으로 동선 전면 개편</strong><br>매장 전면에 픽업 전용 키오스크와 대기 공간을 설치하고, 주방 동선을 용기 포장에 최적화되도록 수정했습니다.</p>
+</li>
+<li><p><strong>메뉴 단순화 및 &#39;1인 가구·직장인 맞춤형 세트&#39; 개발</strong><br>기존의 복잡한 15가지 메뉴를 대표 메뉴 3가지로 압축하고, 혼밥족을 위한 &#39;1인 메인+사이드&#39; 알찬 세트를 구성했습니다.</p>
+</li>
+<li><p><strong>골목 입구를 겨냥한 &#39;핀포인트 지역 마케팅&#39; 실시</strong><br>메인 대로변 입구 배너 거치대 설치, 네이버 플레이스 위치 등록 및 지역 당근마켓 픽업 할인 쿠폰 발행으로 동네 주민들의 인지도를 끌어올렸습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📊 김철수 씨의 상권 체질 개선 수칙</h4>
+<p><strong>[ C급 상권 살리는 3대 리빌딩 수칙 ]</strong></p>
+<ol>
+<li><strong>[동선 단순화]</strong> ➔ 지나가는 유동인구가 10초 안에 주문하고 받아갈 수 있는 포장 시스템 구축</li>
+<li><strong>[타깃 재설정]</strong> ➔ 홀 손님 유치 포기, 인근 500m 내 거주 1인 가구 및 오피스 배달 집중</li>
+<li><strong>[시각적 노출]</strong> ➔ 골목 안 매장 위치를 알려주는 입간판 및 지도 검색 최적화(SEO) 실시</li>
+</ol>
+<p>⚠️ <strong>주의사항:</strong> 입지가 안 좋은 곳에서 메뉴 수만 늘리는 것은 재고 부담만 키우는 자살행위입니다! 대표 메뉴 1~2개에 집중하세요.</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - 동선 개편과 타겟 마케팅으로 월 매출 3배 반전</h2>
+<p>전략을 수정한 지 3개월 만에 매장에는 놀라운 변화가 일어났습니다. 포장 고객과 배달 주문이 폭주하면서 홀 손님 부진을 완벽하게 메웠고, 점심·저녁 시간대 픽업 대기 줄이 골목 입구까지 이어지기 시작했습니다.</p>
+<p>김 씨의 매장은 이제 &#39;찾아가서 먹는 골목 맛집&#39;으로 입소문이 났으며, 폐업 위기를 딛고 <strong>월 매출 3,000만 원, 순이익률 28%</strong>를 기록하는 알짜 매장으로 정착했습니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>일 매출 10만 원 ➔ 월 매출 3,000만 원 반전</strong>: C급 입지의 한계를 온라인 노출과 포장 매출로 극복.</li>
+<li><strong>고정비 부담 최소화</strong>: 홀 인원을 줄이고 부부 2인 운영 체제로 전환하여 인건비 비중 대폭 절감.</li>
+<li><strong>지역 대표 포장·배달 맛집 등극</strong>: 네이버 플레이스 평점 4.9점 달성 및 단골 고객층 확보.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 입지 불리함을 극복하는 소상공인 3단계 매장 소생 전략</h2>
+<ol>
+<li><strong>1단계 - 무료 공공 빅데이터 상권분석 활용</strong>: 소상공인시장진흥공단 상권분석시스템(sg.sbiz.or.kr)을 통해 내 매장 주변 유동인구의 연령대, 성별, 시간대별 이동 동선을 데이터로 확인하세요.</li>
+<li><strong>2단계 - 매출 다각화(홀/포장/배달) 추진</strong>: 입지가 안 좋아 홀 방문객이 적다면 오프라인 간판만 바라보지 말고 배달 플랫폼과 네이버 스마트주문 등 디지털 길목을 확보해야 합니다.</li>
+<li><strong>3단계 - 지자체 무료 컨설팅 지원사업 신청</strong>: 혼자 고민하지 말고 소상공인지원센터의 &#39;1:1 자영업 맞춤형 컨설팅&#39;을 신청하여 전문가의 객관적 시각을 반영하세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 상권분석 및 소상공인 창업 지원 무료 기관</strong><br>
+  • <strong>소상공인시장진흥공단 상권분석시스템 (무료 상권 분석 보고서)</strong><br>
+  ➔ <a href="https://bigdata.sbiz.or.kr/" target="_blank" rel="noopener noreferrer">소상공인 상권분석시스템 바로가기</a><br>
+  • <strong>서울시 자영업지원센터 (경영 컨설팅 및 자금 지원)</strong><br>
+  ➔ <a href="https://www.seoulsbdc.or.kr/" target="_blank" rel="noopener noreferrer">서울시 자영업지원센터 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="series"></a>관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 입지 실패 및 유동인구 부진 극복</strong><br>➔ <a href="https://rework5060.com/offline-store-overcoming-bad-location-commercial-analysis">C급 상권 권리금 호구에서 &#39;지역 대표 맛집&#39;으로 반전시킨 골목식당 사장님</a></li>
+<li><strong>[2편] 프랜차이즈 가맹 구조 극복</strong><br>➔ <a href="https://rework5060.com/franchise-to-independent-cafe-rebranding-success">매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 &#39;독립 점포&#39;로 자립한 50대</a></li>
+<li><strong>[3편] 구인난 및 고정비 폭등 극복</strong><br>➔ <a href="https://rework5060.com/smart-store-cost-reduction-automation-success">알바생 무단 결근에 손절, &#39;1인 스마트 시스템&#39;으로 고정비 반토막 낸 가게</a></li>
+<li><strong>[4편] 매장 노후화 및 타겟 이탈 극복</strong><br>➔ <a href="https://rework5060.com/old-store-rebranding-sns-hotplace-success">손님 발길 끊긴 20년 된 동네 가게, &#39;SNS 핫플&#39;로 탈바꿈한 60대 사장님</a></li>
+<li><strong>[5편] 상가 임대차 위기 및 영업권 수호</strong><br>➔ <a href="https://rework5060.com/commercial-lease-protection-gentrification-building-owner-success">쫓겨날 위기에서 &#39;내 매장 건물&#39; 마련까지, 젠트리피케이션을 이겨낸 집념</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 권리금을 주고 들어갔는데 입지가 너무 안 좋습니다. 계약 해지나 환불이 가능한가요?</strong><br>A1. 단순 입지 판단 착오나 매출 부진만으로는 이전 양도인이나 임대인에게 권리금 반환을 청구하기 어렵습니다. 따라서 폐업을 논하기 전에 포장·배달 전환이나 메뉴 리뉴얼 등 매장 체질 개선을 우선 시도해야 합니다.</p>
+<p><strong>Q2. B급, C급 골목 입지에서 온라인 마케팅을 시작할 때 가장 먼저 해야 할 일은 무엇인가요?</strong><br>A2. <strong>&#39;네이버 스마트플레이스 등록 및 위치 최적화&#39;</strong>가 1순위입니다. 손님들이 지도 앱에서 검색했을 때 매장 위치, 대표 메뉴 사진, 포장 가능 여부, 이벤트 쿠폰이 한눈에 보이도록 정돈하는 것만으로도 방문율이 대폭 상승합니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "중장년 창업 잔혹사 극복기 ① C급 상권 권리금 호구에서 지역 대표 맛집으로 반전시킨 골목식당 사장님",
+          "item": "https://rework5060.com/offline-store-overcoming-bad-location-commercial-analysis"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[중장년 창업 잔혹사 극복기] ① C급 상권 권리금 호구에서 '지역 대표 맛집'으로 반전시킨 골목식당 사장님",
+      "image": [
+        "https://rework5060.com/images/uploads/offline-store-overcoming-bad-location-commercial-analysis.jpg"
+      ],
+      "datePublished": "2026-12-09T12:00:00+09:00",
+      "dateModified": "2026-12-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "은퇴 후 외곽 골목에 식당을 차렸다가 유동인구 부진으로 위기에 내몰렸던 50대 자영업자가 데이터 상권 분석과 포장·배달 동선 개편으로 월 매출 3천만 원을 달성한 극복 수기입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +440,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +454,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +480,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +508,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +522,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +532,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

@@ -6,13 +6,13 @@
   <title>[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,175 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-urban-forest-ecological-manager-guide">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-11-09</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg" class="article-thumb" alt="[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 &amp; 반려식물 병원 보조">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">70대 어르신을 위한 그린 힐링! 건강 친화형 야외 일자리의 매력</a></li>
+<li><a href="#roles">도시숲 생태 관리원 &amp; 반려식물 병원 보조의 핵심 역할</a></li>
+<li><a href="#health-benefits">야외 활동의 건강 효과: 근력 증진부터 우울증 예방까지</a></li>
+<li><a href="#workplace-income">사업 참여 경로(지자체 공공일자리·산림청) 및 수입 구조</a></li>
+<li><a href="#execution-process">안전하고 즐겁게 일하기 위한 4단계 실전 행동 가이드</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 70대 어르신을 위한 그린 힐링! 건강 친화형 야외 일자리의 매력</h2>
+<p>70대 초고령 시니어에게 가장 중요한 재취업 조건은 <strong>&#39;체력에 무리가 가지 않으면서 신체 건강을 자연스럽게 유지할 수 있는가&#39;</strong>입니다. 실내에만 머물기보다 규칙적으로 야외로 나와 햇빛을 받고 자연과 교감하는 활동은 어르신들의 신체와 정신 건강 모두에 긍정적인 영향을 미칩니다.</p>
+<p><strong>&#39;도시숲·공원 생태 관리원&#39;</strong>과 <strong>&#39;반려식물 병원(클리닉) 보조 인력&#39;</strong>은 우리 동네 공원, 산책로, 공공 정원을 가꾸며 자연을 돌보는 대표적인 <strong>건강 친화형 70+ 일자리</strong>입니다. 가벼운 걷기 운동을 병행하며 유산소 운동 효과를 누릴 수 있고, 요즘 늘어나는 지자체 반려식물 클리닉에서 주민들의 화초 정리를 돕는 보람까지 얻을 수 있어 어르신들에게 매우 인기가 높습니다.</p>
+<blockquote>
+<p>💡 <strong>70+ 생태 관리 및 반려식물 보조 일자리의 3가지 핵심 강점</strong></p>
+<ul>
+<li><strong>자연스러운 걷기 운동과 비타민 D 합성</strong>: 매일 2-3시간 야외 햇살을 받으며 걸어 다리 근력을 강화하고 비타민 D 합성을 촉진</li>
+<li><strong>신체적 부담 최소화</strong>: 무거운 짐을 옮기거나 위험한 도구를 사용하는 작업 제외, 정비 및 모니터링 중심의 적정 노동 강도</li>
+<li><strong>우울증 예방 및 정서적 안점감</strong>: 흙과 식물을 만지는 가드닝 활동을 통해 스트레스를 해소하고 우울감 완화</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="roles"></a>2. 도시숲 생태 관리원 &amp; 반려식물 병원 보조의 핵심 역할</h2>
+<ul>
+<li><strong>도시숲·공원 환경 정비 및 산책로 점검</strong>: 공원 내 쓰레기 수거, 잡초 제거, 위험 시설물(파손된 벤치, 야코코넛 매트 등) 사전 점검</li>
+<li><strong>식물 생태 모니터링 및 안내</strong>: 유해 식물 제거, 계절별 꽃과 나무 생육 상태 관찰, 방문객 안전 이용 안내</li>
+<li><strong>지자체 반려식물 클리닉 접수 및 보조</strong>: 주민들이 가져온 병든 화초 분갈이 보조, 흙 섞기, 잎 닦기, 영양제 투입 지원</li>
+<li><strong>공공 정원 및 쉼터 유지 관리</strong>: 마을 가꾸기 사업단과 연계한 미니 화단 조성 및 물주기 관리</li>
+</ul>
+<hr>
+<h2><a id="health-benefits"></a>3. 야외 활동의 건강 효과: 근력 증진부터 우울증 예방까지</h2>
+<p>70대 어르신의 신체 기능 감소를 막기 위해서는 꾸준한 유산소 운동과 햇빛 노출이 필수적입니다. 생태 관리 일자리는 의학적으로도 뛰어난 건강 증진 효과를 제공합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">건강 관리 항목</th>
+<th align="left">생태 관리원 활동의 주요 효과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>하체 근력 및 균형 감각</strong></td>
+<td align="left">평지와 가벼운 산책로를 걸으며 하체 근육을 유지하고 낙상 사고 예방</td>
+</tr>
+<tr>
+<td align="left"><strong>비타민 D 및 뼈 건강</strong></td>
+<td align="left">햇빛 노출을 통한 비타민 D 자연 합성으로 골다공증 예방 및 면역력 강화</td>
+</tr>
+<tr>
+<td align="left"><strong>인지 기능 및 우울 예방</strong></td>
+<td align="left">식물의 성장 관찰과 야외 활동을 통한 멜라토닌/세로토닌 분비 촉진, 수면 장애 및 우울감 개선</td>
+</tr>
+<tr>
+<td align="left"><strong>심폐 지구력 유지</strong></td>
+<td align="left">과도하지 않은 강도로 주 3-5회 지속해서 활동하여 심뇌혈관 건강 증진</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="workplace-income"></a>4. 사업 참여 경로(지자체 공공일자리·산림청) 및 수입 구조</h2>
+<p>이 일자리는 주로 보건복지부, 산림청, 각 지자체 환경/공원녹지과에서 주관하는 공공일자리 사업으로 추진됩니다.</p>
+<h3>1) 노인일자리 공익활동형 (공원·도시숲 환경 지킴이)</h3>
+<ul>
+<li><strong>참여 자격</strong>: 만 65세 이상 (기초연금 수급자 우대, 70대 어르신 적극 참여)</li>
+<li><strong>근무 조건</strong>: 월 30시간 (주 3일, 하루 3시간 근무)</li>
+<li><strong>수입 구조</strong>: <strong>월 29만 원 ~ 32만 원</strong> 내외 (활동비, 비과세)</li>
+</ul>
+<h3>2) 노인일자리 사회서비스형 &amp; 지자체 공공근로 (반려식물 클리닉·생태 가꾸기)</h3>
+<ul>
+<li><strong>참여 자격</strong>: 만 65세 이상 (사업에 따라 만 60세 이상)</li>
+<li><strong>근무 조건</strong>: 월 60시간 내외 (주 5일, 하루 3시간 내외)</li>
+<li><strong>수입 구조</strong>: <strong>월 70만 원 ~ 80만 원</strong> (주휴·연차수당 포함, 4대 보험 적용)</li>
+</ul>
+<hr>
+<h2><a id="execution-process"></a>5. 안전하고 즐겁게 일하기 위한 4단계 실전 행동 가이드</h2>
+<ol>
+<li><strong>1단계 - 내 지역 사업 모집 확인</strong>: 매년 11월-12월 &#39;노인일자리 여기&#39; 포털이나 관할 구청 공원녹지과 모집 공고 확인</li>
+<li><strong>2단계 - 건강 상태 체크 및 신청</strong>: 무릎 관절이나 야외 활동 적합성을 고려하여 적절한 유형(평지 공원 vs 산책로) 선택 신청</li>
+<li><strong>3단계 - 야외 안전 규칙 준수</strong>: 챙 넓은 모자, 미끄럼 방지 작업화, 자외선 차단제, 작업용 장갑을 반드시 준비</li>
+<li><strong>4단계 - 수분 섭취 및 체온 관리</strong>: 활동 중 20분마다 온수를 마시고, 한파·폭염 시 지정된 쉼터에서 충분한 휴식 취하기</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 산림청 및 공원 생태 정보 안내</strong><br>
+  • <strong>산림청 (Forest Service)</strong>: 도시숲 조성 및 산림치유, 생태 일자리 정보 확인<br>
+  ➔ <a href="https://www.forest.go.kr" target="_blank" rel="noopener noreferrer">산림청 공식 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 무릎 관절염이 있는 70대 어르신도 참여할 수 있나요?</strong><br>A1. 네, 참여할 수 있습니다. 다만 경사가 심한 산책로보다는 경사가 없는 평지 공원이나 주민센터 내 반려식물 클리닉 보조 업무로 지원하시는 것을 권장합니다. 신청 시 담당자와 상담하여 본인의 신체 상태에 맞는 근무지를 배정받으실 수 있습니다.</p>
+<p><strong>Q2. 식물이나 화초에 대해 전문 지식이 없어도 신청 가능한가요?</strong><br>A2. 네, 가능합니다. 생태 관리원 및 반려식물 병원 보조 일자리는 전문 농학 지식보다는 정성스럽게 식물을 가꾸고 주변을 깨끗하게 정리하는 마음가짐이 중요합니다. 사업 참여 시 지자체나 시니어클럽에서 기본 안전 및 화초 관리 교육을 제공합니다.</p>
+<p><strong>Q3. 여름철 폭염이나 겨울철 한파 때도 야외에서 일해야 하나요?</strong><br>A3. 아니요, 어르신들의 건강과 안전이 가장 우선입니다. 폭염 경보나 한파 경보 발령 시 야외 활동은 전면 중단되며, 실내 안전 교육으로 대체되거나 단축 근무로 전환되므로 안심하고 참여하셔도 됩니다.</p>
+<hr>
+<h3>🔗 함께 읽으면 좋은 시니어 유망 직종 및 근무 환경 시리즈</h3>
+<ul>
+<li><a href="https://rework5060.com/senior-cultural-heritage-commentator-storyteller-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ②&gt; 인생의 지혜와 이야기를 전합니다! 문화재 해설사 &amp; 전래동화 스토리텔러</a></li>
+<li><a href="https://rework5060.com/senior-silver-pedestrian-safety-guide" target="_blank" rel="noopener noreferrer">&lt;70+ 맞춤 일자리 ①&gt; 우리 동네 안전은 내가 지킨다! 실버 보행 안전 지도원 &amp; 스쿨존 안심 도우미</a></li>
+<li><a href="https://rework5060.com/senior-female-horticultural-therapist-guide" target="_blank" rel="noopener noreferrer">&lt;여성 시니어 유망 직종 ⑤&gt; 자연 속 힐링을 선사하는 여성 전문가! 병원·복지관 원예치료사</a></li>
+</ul>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "70+ 맞춤 일자리 도시숲 생태 관리원 및 반려식물 병원 보조 가이드",
+          "item": "https://rework5060.com/senior-urban-forest-ecological-manager-guide"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[70+ 맞춤 일자리 ③] 자연을 돌보며 건강도 챙겨요! 도시숲·공원 생태 관리원 & 반려식물 병원 보조",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-urban-forest-ecological-manager-guide.jpg"
+      ],
+      "datePublished": "2027-11-09T12:00:00+09:00",
+      "dateModified": "2027-11-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "2027년 70대 이상 시니어를 위한 도시숲·공원 생태 관리원 및 반려식물 병원 보조 재취업 가이드! 근력 강화와 우울증 예방에 최적인 야외 일자리 신청 방법 및 수입 안내입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +454,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +468,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +494,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +522,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +536,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +546,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

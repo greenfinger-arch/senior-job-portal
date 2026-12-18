@@ -6,13 +6,13 @@
   <title>[5060 농업 재도약] 농업 정보 사이트 ①: 귀농귀촌 종합 플랫폼 '그린대로' 200% 활용법 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,166 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="greendaero-comprehensive-guide-for-5060">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[5060 농업 재도약] 농업 정보 사이트 ①: 귀농귀촌 종합 플랫폼 '그린대로' 200% 활용법</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-09</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 22분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/greendaero-comprehensive-guide-for-5060.jpg" class="article-thumb" alt="[5060 농업 재도약] 농업 정보 사이트 ①: 귀농귀촌 종합 플랫폼 '그린대로' 200% 활용법">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">귀농귀촌 대표 포털 &#39;그린대로&#39;란 무엇인가?</a></li>
+<li><a href="#key-services">5060을 위한 &#39;그린대로&#39; 4대 핵심 서비스</a></li>
+<li><a href="#funding-and-housing">지원금 및 정주 여건 검색 실전 가이드</a></li>
+<li><a href="#training-and-counseling">맞춤형 교육 및 1:1 컨설팅 신청 방법</a></li>
+<li><a href="#job-matching">지역 유입 정보 및 농업 일자리 매칭 활용법</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 귀농귀촌 대표 포털 &#39;그린대로&#39;란 무엇인가?</h2>
+<p>은퇴 후 농촌 정착을 꿈꾸는 5060 중장년층이 가장 먼저 방문해야 할 필수 플랫폼이 바로 농림축산식품부와 농림수산식품교육문화정보원(농정원)이 운영하는 <strong>&#39;그린대로&#39;</strong>입니다.</p>
+<p>과거 각 지자체와 유관 기관에 파편화되어 있던 귀농귀촌 정주 여건, 지원 정책, 교육, 빈집/농지 정보, 구인구직 데이터를 하나로 통합한 국가 대표 플랫폼입니다. <strong>&#39;데이터 기반의 맞춤형 정착 서비스&#39;</strong>를 제공하여 귀농 진입 장벽을 대폭 낮춰주고 있습니다.</p>
+<blockquote>
+<p>💡 <strong>&#39;그린대로&#39; 이용 시 얻을 수 있는 3대 핵심 혜택</strong></p>
+<ul>
+<li><strong>원스톱 정책 검색</strong>: 전국 지자체별 정착 지원금, 주택 수리비, 농지 임대 보조금 통합 조회</li>
+<li><strong>데이터 기반 지역 추천</strong>: 희망 작물, 자본 규모, 연령대에 맞춘 시·군 추천 알고리즘 제공</li>
+<li><strong>실시간 정주 자원 확인</strong>: 농지은행 및 정주 여건 데이터 연동을 통한 빈집·농지 매물 검색</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="key-services"></a>2. 5060을 위한 &#39;그린대로&#39; 4대 핵심 서비스</h2>
+<p>그린대로 포털은 크게 네 가지 영역의 핵심 서비스를 중심으로 구성되어 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구 분</th>
+<th align="left">제공 기능 및 주요 데이터</th>
+<th align="left">5060 활용 포인트</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>정책 및 지원금</strong></td>
+<td align="left">지자체별 귀농 창업 자금, 정착 지원금, 주택 마련 보조금</td>
+<td align="left">지역별 지원금 액수 및 신청 자격 조건 일괄 비교</td>
+</tr>
+<tr>
+<td align="left"><strong>정주 자원 탐색</strong></td>
+<td align="left">전국 빈집 정보, 농지 매물(농지은행 연계), 편의시설 현황</td>
+<td align="left">초기 투자 비용 절감을 위한 저렴한 농지/주택 파악</td>
+</tr>
+<tr>
+<td align="left"><strong>교육 및 멘토링</strong></td>
+<td align="left">온·오프라인 귀농 교육, 농촌에서 살아보기, 1:1 현장 멘토</td>
+<td align="left">국비 인정 교육 수료증 발급 및 현장 실습 신청</td>
+</tr>
+<tr>
+<td align="left"><strong>일자리 및 상담</strong></td>
+<td align="left">농업 일자리 매칭, 지자체 상담 신청, 귀농 코디네이터 연계</td>
+<td align="left">자본 없는 시니어 재취업 및 마을 사무장 채용 정보 확인</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="funding-and-housing"></a>3. 지원금 및 정주 여건 검색 실전 가이드</h2>
+<p>귀농 초기 자금 계획을 세울 때 그린대로의 <strong>&#39;지역유입·지원정책&#39;</strong> 메뉴를 활용하면 시행착오를 크게 줄일 수 있습니다.</p>
+<h3>1) 지자체 지원금 통합 조회 방법</h3>
+<ul>
+<li><strong>스텝 1</strong>: 그린대로 메인 페이지 접속 ➔ <a href="https://www.greendaero.go.kr" target="_blank" rel="noopener noreferrer">greendaero.go.kr 바로가기</a></li>
+<li><strong>스텝 2</strong>: [지역유입 정보] ➔ [지자체 지원정책] 메뉴 선택</li>
+<li><strong>스텝 3</strong>: 희망 지역(시·도 및 시·군·구) 및 지원 분야(창업, 주택, 교육, 수확후 관리 등) 필터 설정 후 검색</li>
+</ul>
+<div class="highlight-box">
+  <strong>📌 5060을 위한 꿀팁: '농촌에서 살아보기' 활용</strong><br>
+  귀농 전 1~6개월간 해당 지역에 임시 거주하며 농작업 실습과 주민 교류를 체험할 수 있는 정부 지원 프로그램입니다. 최장 6개월간 무료 숙소와 연간 주거 지원금이 제공되므로 위험 부담 없는 사전 탐색에 필수적입니다.
+</div>
+
+<hr>
+<h2><a id="training-and-counseling"></a>4. 맞춤형 교육 및 1:1 컨설팅 신청 방법</h2>
+<p>정부의 귀농 창업 자금(최대 3억 원 융자)이나 지자체 보조금을 지원받기 위해서는 <strong>&#39;귀농 교육 100시간 이수&#39;</strong> 실적이 필수로 요구되는 경우가 많습니다.</p>
+<ol>
+<li><strong>온라인 교육 (귀농귀촌 배움터)</strong>: 공간 제약 없이 기초 이론, 법률, 작물 재배 기초 과정을 무료로 이수할 수 있습니다.</li>
+<li><strong>오프라인 및 현장 체험 교육</strong>: 1:1 멘토링, 농업기술센터 실습 교육 공고를 조회하여 즉시 신청이 가능합니다.</li>
+<li><strong>전문 코디네이터 상담</strong>: 지역별 귀농귀촌지원센터 전문 상담사와 전화 및 방문 상담 예약이 가능합니다.</li>
+</ol>
+<hr>
+<h2><a id="job-matching"></a>5. 지역 유입 정보 및 농업 일자리 매칭 활용법</h2>
+<p>초기 자본 투자가 부담스러운 시니어의 경우 그린대로 내 <strong>&#39;일자리·구인구직&#39;</strong> 세션을 통해 농업 분야 취업을 노릴 수 있습니다.</p>
+<ul>
+<li><strong>농작업 일자리 매칭</strong>: 시·군 농업인력지원센터와 연계되어 단기/장기 농작업 일자리 정보 제공</li>
+<li><strong>공공·상담직 구인 정보</strong>: 각 지자체 귀농귀촌 지원센터의 코디네이터, 마을 사무장, 농촌 활성화 인력 공고 상시 업데이트</li>
+<li><strong>농업회사법인 채용 연계</strong>: 스마트팜 관리자, 산지유통센터(APC) 선별 및 품질 관리자 채용 정보 확인</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 그린대로 회원가입 시 혜택이 별도로 있나요?</strong><br>A1. 회원가입 시 본인의 관심 지역, 희망 작물, 보유 자본 수준을 입력하면 맞춤형 지원 정책 및 교육 공고가 개별 알림으로 제공되며, 교육 이수증 관리도 한곳에서 통합 관리됩니다.</p>
+<p><strong>Q2. 그린대로에서 검색되는 빈집 정보는 즉시 매매나 임대가 가능한가요?</strong><br>A2. 포털에서 제공하는 빈집 데이터는 지자체가 실태조사를 마친 매물로, 상세 상담 및 계약은 해당 지자체의 귀농귀촌지원센터 또는 농지은행 매물 시스템과 연계하여 안전하게 진행됩니다.</p>
+<p><strong>Q3. 귀농 창업 자금 신청을 위한 교육 시간도 그린대로에서 모두 채울 수 있나요?</strong><br>A3. 네, 가능합니다. 그린대로 내 온라인 귀농 교육 수료 실적 및 플랫폼을 통해 신청한 현장 실습 교육 시간은 정부 및 지자체 공식 이수 시간으로 100% 인정됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "귀농귀촌 종합 플랫폼 그린대로 활용법",
+          "item": "https://rework5060.com/greendaero-comprehensive-guide-for-5060"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[5060 농업 재도약] 농업 정보 사이트 ①: 귀농귀촌 종합 플랫폼 '그린대로' 200% 활용법",
+      "image": [
+        "https://rework5060.com/images/uploads/greendaero-comprehensive-guide-for-5060.jpg"
+      ],
+      "datePublished": "2026-10-09T12:00:00+09:00",
+      "dateModified": "2026-10-09T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "5060 중장년의 성공적인 귀농귀촌을 위한 대표 국가지원 포털 '그린대로'의 핵심 기능, 지자체 지원금 통합 조회, 빈집 및 농지 탐색, 무료 교육 활용 완벽 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +445,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +459,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +485,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +513,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +527,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +537,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

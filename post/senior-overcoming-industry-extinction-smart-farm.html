@@ -6,13 +6,13 @@
   <title>[위기를 기회로 바꾼 사람들] ⑤ 30년 일했던 분야의 완전한 소멸, '완전히 다른 길'에서 찾은 제2의 전성기 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,152 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-overcoming-industry-extinction-smart-farm">
+      <article class="article-header">
+        <span class="article-category">교육/자격증</span>
+        <h1 class="article-title">[위기를 기회로 바꾼 사람들] ⑤ 30년 일했던 분야의 완전한 소멸, '완전히 다른 길'에서 찾은 제2의 전성기</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-08</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 27분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-overcoming-industry-extinction-smart-farm.jpg" class="article-thumb" alt="[위기를 기회로 바꾼 사람들] ⑤ 30년 일했던 분야의 완전한 소멸, '완전히 다른 길'에서 찾은 제2의 전성기">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;30년을 일했던 내 직업이 세상에서 사라졌다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 익숙했던 산업의 소멸과 완전히 막혀버린 재취업 문턱</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - 내일배움카드로 연 낯선 IT 농업, 초심자로 다시 서다</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - 과거의 문서화 역량과 스마트팜의 만남, 최고의 전문가로</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 산업 변화 속 &#39;완전히 다른 분야&#39; 도전 3단계 수칙</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;30년을 일했던 내 직업이 세상에서 사라졌다&quot;</h2>
+<p>30년 가깝고 인쇄 및 출판 제조업 현장에서 공정 관리와 출력 검수를 담당했던 한상철 씨(58세). 젊은 시절부터 손때 묻은 인쇄 기계 소리와 함께 청춘을 바쳤던 그였지만, 디지털화와 출판 시장의 침체라는 거대한 시대의 흐름을 피할 수는 없었습니다.</p>
+<p>50대 후반, 공장이 문을 닫으면서 정든 일터를 떠나야 했던 한 씨는 동종 업계의 문을 두드렸으나 돌아오는 답은 하나같았습니다. &quot;요즘 인쇄소는 물량이 없어 사람을 더 줄이는 형편입니다.&quot; 평생 쌓아온 인쇄 노하우가 하루아침에 쓸모없는 기술이 되어버린 순간이었습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 익숙했던 산업의 소멸과 완전히 막혀버린 재취업 문턱</h2>
+<p>구직 활동을 이어가던 한 씨가 가장 깊은 상실감을 느낀 것은 &#39;자신이 갈 수 있는 곳이 세상에 더 이상 없다&#39;는 사실을 깨달았을 때였습니다. 30년간 단 한 번도 게으름 피우지 않고 일해온 베테랑이었지만, 사멸해 가는 산업군 속에서 그의 경력은 재취업 시장의 무관심 속에 잊혀갔습니다.</p>
+<p>&quot;50대 후반에 내가 처음부터 다시 배울 수 있는 일이 있을까?&quot;, &quot;컴퓨터나 최신 기기를 다루는 일은 젊은 사람들 몫이 아닌가?&quot; 하는 불안감이 나날이 커져갔고, 하루하루가 거대한 벽에 가로막힌 듯한 암담한 날들의 연속이었습니다.</p>
+<h3>💬 한상철 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;평생 자랑스럽게 여겼던 내 기술이 시대의 변화 앞에 한순간에 아무 의미가 없어지는 것을 보며 세상에서 버림받았다는 느낌을 받았습니다.<br>다른 일을 찾고 싶어도 무작정 어디서부터 시작해야 할지 몰라 밤잠을 설쳤죠. 나이라는 벽과 생소한 분야에 대한 두려움 때문에 첫발을 떼기가 가장 힘들었습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - 내일배움카드로 연 낯선 IT 농업, 초심자로 다시 서다</h2>
+<p>절망에 빠져 있던 한 씨에게 전환점이 된 것은 고용노동부의 <strong>국민내일배움카드</strong>였습니다. 직업훈련포털(HRD-Net)을 검색하던 중, 미래 유망 직종으로 눈에 띤 국비 지원 과정 <strong>&#39;스마트팜 재배 및 시설 관리 전문 과정&#39;</strong>이 그의 눈길을 사로잡았습니다.</p>
+<p>농사 경험이라곤 주말농장이 전부였던 한 씨에게 센서 제어, 온·습도 데이터 분석, 자동 제어 시스템 같은 용어는 생소함 그 자체였습니다. 그러나 그는 &quot;이 나이에 계급장 떼고 진짜 초등학생의 마음으로 다시 시작해 보자&quot;며 6개월간의 정규 교육 과정에 온몸을 던졌습니다.</p>
+<h3>💡 한 씨가 실행한 3가지 완전 전환 솔루션</h3>
+<ol>
+<li><p><strong>&#39;초심자&#39;의 태도로 배움에 몰입</strong><br>나이나 과거 경력을 완전히 비우고, 매일 맨 앞자리에 앉아 스마트팜 센서 제어와 데이터 분석 기초를 노트에 수기로 적어가며 복습했습니다.</p>
+</li>
+<li><p><strong>정부 지원 국비 교육 및 자격증 취득 활용</strong><br>국민내일배움카드로 수강료 부담을 없애고, 6개월간 실습 중심 교육을 이수하며 &#39;스마트팜 생육 관리 자격증&#39;을 취득해 전문성을 갖추었습니다.</p>
+</li>
+<li><p><strong>이전 직장 경험과의 융합(Convergence)</strong><br>새로운 IT 기술에 과거 인쇄 공정에서 수십 년간 훈련했던 &#39;오차 없는 정교한 기록과 오타 검수 능력&#39;을 접목하는 아이디어를 떠올렸습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>🌱 한상철 씨의 새 분야 적응(New Path) 수칙</h4>
+<p><strong>[ 새로운 직무 완수 3단계 프로세스 ]</strong></p>
+<ol>
+<li><strong>[과거 비우기]</strong> ➔ 이전 분야의 직급과 경험을 잊고 겸손한 초심자의 마음가짐 갖기</li>
+<li><strong>[디지털 기초 습득]</strong> ➔ 태블릿 PC 및 스마트팜 제어 프로그램 기본 조작법 매일 연습</li>
+<li><strong>[강점 융합하기]</strong> ➔ 과거에 강했던 세심한 기록 및 점검 습득 노하우를 신기술에 접목</li>
+</ol>
+<p>⚠️ <strong>주의사항:</strong> &quot;내 나이에 이런 걸 어떻게 배워&quot;라는 지레 지레짐작은 금물! 차근차근 배우면 5060도 얼마든지 디지털 장비를 다룰 수 있습니다.</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - 과거의 문서화 역량과 스마트팜의 만남, 최고의 전문가로</h2>
+<p>교육 수료 후 한 씨는 경기도의 한 첨단 첨단 스마트팜 유리온실 농장의 <strong>&#39;스마트팜 생육 및 시설 관리사&#39;</strong>로 재취업에 성공했습니다. </p>
+<p>입사 초기 스마트 장비 조작에 서툴렀던 그는 출판 인쇄 시절 닦았던 정교한 기록 습관을 살려 매일 작물의 생육 상태, 온도, 습도, 양액 공급량을 정밀한 데일리 데이터 일지로 작성하기 시작했습니다. 이 세심한 데이터 모니터링은 농장의 생산성을 대폭 올리는 열쇠가 되었습니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>농장 내 &#39;최고의 데이터 모니터링 전문가&#39; 인정</strong>: 센서 오류나 환경 변화를 정밀한 기록을 통해 사전에 감지해 내며 농장주와 동료들에게 대체 불가능한 핵심 인재로 평가받음.</li>
+<li><strong>제2의 직업에 대한 높은 만족도</strong>: 날씨나 외부 환경에 구애받지 않고 첨단 온실에서 작물을 키우며 &#39;내가 시대 변화에 맞춰 성장하고 있다&#39;는 깊은 보람을 체감.</li>
+<li><strong>100세 시대 정년 없는 기회의 길 확립</strong>: &quot;사라진 분야에 연연하지 않고 용기 내어 새로움을 배운 덕분에, 앞으로 10년 이상 더 기쁨으로 일할 수 있는 터전을 마련했다&quot;며 크게 만족해함.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 산업 변화 속 &#39;완전히 다른 분야&#39; 도전 3단계 수칙</h2>
+<ol>
+<li><strong>1단계 - 사멸 산업에 대한 집착 내려놓기</strong>: 내가 잘하던 산업이 축소되거나 사라졌다면 과거의 영광을 포기하고 빠르게 유망 신산업으로 눈을 돌려야 합니다.</li>
+<li><strong>2단계 - 국비 지원 교육제도 적극 활용</strong>: 국민내일배움카드, 지자체 기술교육원 등 신중년 전용 국비 지원 훈련 과정을 통해 비용 부담 없이 새로운 기술을 이수하세요.</li>
+<li><strong>3단계 - 과거의 내 강점과 신기술의 &#39;융합&#39;</strong>: 완전히 새로운 분야라 할지라도 과거 직장 생활에서 쌓은 소통력, 문서화 능력, 공정 관리 노하우 등은 신산업 현장에서도 강력한 무기가 됩니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 신중년 새로운 분야 도전 및 국비 교육 지원 기관</strong><br>
+  • <strong>고용노동부 HRD-Net (국민내일배움카드 국비 지원 직업훈련 포털)</strong><br>
+  ➔ <a href="https://www.hrd.go.kr" target="_blank" rel="noopener noreferrer">직업훈련포털 HRD-Net 바로가기</a><br>
+  • <strong>한국폴리텍대학 신중년 특화과정 (맞춤형 기술 재교육)</strong><br>
+  ➔ <a href="https://www.kopo.ac.kr" target="_blank" rel="noopener noreferrer">한국폴리텍대학 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 50대 후반에 디지털 장비나 생소한 기술을 배우는 것이 너무 어렵지 않을까요?</strong><br>A1. 처음에는 용어와 기기 조작이 어색할 수 있지만, 신중년 대상 교육 과정은 기초부터 차근차근 실습 위주로 진행됩니다. 나이에 대한 조바심을 버리고 매일 조금씩 반복 연습하면 누구든지 충분히 숙달될 수 있습니다.</p>
+<p><strong>Q2. 완전히 다른 분야로 재취업할 때 이력서에 과거 경력을 어떻게 작성해야 하나요?</strong><br>A2. 이전 직종의 전문 용어보다는 <strong>&#39;근면성&#39;, &#39;문제 해결 능력&#39;, &#39;꼼꼼한 공정/문서 관리&#39;, &#39;협업 능력&#39;</strong> 등 어느 현장에서나 공통적으로 적용되는 <strong>&#39;전이 가능한 역량(Transferable Skills)&#39;</strong>을 중심으로 작성하는 것이 효과적입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "교육/자격증",
+          "item": "https://rework5060.com/education"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "위기를 기회로 바꾼 사람들 ⑤ 30년 일했던 분야의 완전한 소멸 완전히 다른 길에서 찾은 제2의 전성기",
+          "item": "https://rework5060.com/senior-overcoming-industry-extinction-smart-farm"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[위기를 기회로 바꾼 사람들] ⑤ 30년 일했던 분야의 완전한 소멸, '완전히 다른 길'에서 찾은 제2의 전성기",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-overcoming-industry-extinction-smart-farm.jpg"
+      ],
+      "datePublished": "2026-12-08T12:00:00+09:00",
+      "dateModified": "2026-12-08T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "30년간 종사하던 출판 인쇄업의 침체로 일자리를 잃었으나 내일배움카드로 스마트팜 기술을 배워 최고의 모니터링 전문가로 제2의 전성기를 찾은 50대 후반 성공 수기입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +431,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +445,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +471,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +499,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +513,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +523,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

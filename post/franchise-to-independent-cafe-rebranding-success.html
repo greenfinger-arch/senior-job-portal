@@ -6,13 +6,13 @@
   <title>[중장년 창업 잔혹사 극복기] ② 매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 '독립 점포'로 자립한 50대 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,184 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="franchise-to-independent-cafe-rebranding-success">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[중장년 창업 잔혹사 극복기] ② 매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 '독립 점포'로 자립한 50대</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-10</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 31분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/franchise-to-independent-cafe-rebranding-success.jpg" class="article-thumb" alt="[중장년 창업 잔혹사 극복기] ② 매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 '독립 점포'로 자립한 50대">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;월 매출 3천만 원인데 제 통장엔 100만 원도 안 찍힙니다&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 빛 좋은 개살구, 프랜차이즈 필수재 사입의 덫</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - &#39;탈(脫)프랜차이즈&#39; 결단과 홀로서기 준비</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - 직접 유통 및 시그니처 메뉴로 마진율 3배 달성</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 프랜차이즈에서 개인 점포로 안전하게 전환하는 3대 체크리스트</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;월 매출 3천만 원인데 제 통장엔 100만 원도 안 찍힙니다&quot;</h2>
+<p>50대 중반에 퇴직 후 유명 프랜차이즈 카페를 오픈했던 박성진 씨(55세). 이름만 대면 아는 대형 브랜드 간판을 달고 개업했을 때는 매일 손님이 줄을 서서 커피를 사 갔습니다.</p>
+<p>하지만 기쁨도 잠시, 매달 통장 입출금 내역을 정리할 때마다 박 씨는 한숨을 내쉬어야 했습니다. 월 매출이 3,000만 원에 육박했음에도 본사 물품 대금, 로열티, 가맹비, 포스(POS) 수수료를 떼고 나면 실제 박 씨 부부가 쥐는 정산금은 100만 원 남짓에 불과했습니다. 일은 일대로 하루 14시간씩 하면서 인건비조차 건지지 못하는 &#39;빛 좋은 개살구&#39; 구조에 빠져 있었습니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 빛 좋은 개살구, 프랜차이즈 필수재 사입의 덫</h2>
+<p>박 씨를 가장 괴롭힌 것은 본사의 <strong>&#39;필수 품목 부풀리기&#39;</strong>였습니다. 시중에서 킬로그램당 1만 5,000원에 구할 수 있는 원두를 본사 필수재라는 이유로 3만 2,000원에 공급받아야 했고, 종이컵·빨대·우유까지 본사 지정 품목을 쓰지 않으면 영업정지 경고가 날아왔습니다.</p>
+<p>&quot;매출은 높은데 남는 게 없는 구조&quot;는 가맹계약서에 묶여 있는 한 빠져나올 수 없는 늪이었습니다. 계약 기간 3년 동안 박 씨는 본사를 위해 노동력을 제공하는 무급 관리자에 지나지 않았습니다.</p>
+<h3>💬 박성진 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;손님이 밀려들어 올 때마다 신이 나는 게 아니라 &#39;이거 팔아서 본사 배만 불려주는구나&#39; 싶어 괴로웠습니다.<br>몸은 몸대로 골병이 들고 마이너스 대출로 연명하는 상황에서 &#39;간판을 떼면 손님이 완전히 끊길 텐데&#39;라는 두려움 때문에 쉽게 결단을 내리지 못했습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - &#39;탈(脫)프랜차이즈&#39; 결단과 홀로서기 준비</h2>
+<p>계약 만료를 6개월 앞두고 박 씨는 프랜차이즈 재계약을 포기하고 <strong>&#39;독립 점포(개인 카페)&#39;로의 전격 전환</strong>을 결심했습니다. 본사 간판을 내리는 순간 단골이 이탈할 위험을 줄이기 위해, 박 씨는 6개월 동안 치밀한 자립 준비에 들어갔습니다.</p>
+<h3>💡 박 씨가 실행한 프랜차이즈 탈출 3대 자립 전략</h3>
+<ol>
+<li><p><strong>직가공 원두 유통망 확보로 재료비 50% 절감</strong><br>로스팅 전문 공장 5곳을 직접 찾아다니며 테스트한 끝에 품질은 높이고 가격은 본사 대비 50% 이상 저렴한 자체 원두 공급망을 계약했습니다.</p>
+</li>
+<li><p><strong>간판을 대체할 &#39;자체 시그니처 디저트&#39; 개발</strong><br>프랜차이즈의 흔한 메뉴 대신, 지역 소상공인 지원센터의 레시피 컨설팅을 받아 수제 수플레와 로컬 특산물을 활용한 &#39;시그니처 음료&#39;를 직접 개발했습니다.</p>
+</li>
+<li><p><strong>고객 대상 사전 브랜드 리뉴얼 알림 및 쿠폰 마케팅</strong><br>&quot;더 좋은 원두와 수제 메뉴로 새로 찾아옵니다&quot;라는 안내 문구와 함께 기존 단골들에게 리뉴얼 오픈 후 사용 가능한 할인 쿠폰을 미리 배포했습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>📊 박성진 씨의 독립 점포 재무 구조 비교</h4>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">프랜차이즈 가맹점 시절</th>
+<th align="left">독립 브랜드 전환 후</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>월 매출</strong></td>
+<td align="left">3,000만 원</td>
+<td align="left">2,800만 원 <em>(매출 소폭 감소)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>원자재비 (원두/부자재)</strong></td>
+<td align="left">1,350만 원 (45%)</td>
+<td align="left">780만 원 (28%)</td>
+</tr>
+<tr>
+<td align="left"><strong>본사 로열티/수수료</strong></td>
+<td align="left">180만 원 (6%)</td>
+<td align="left"><strong>0원 (0%)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>순이익 (마진율)</strong></td>
+<td align="left"><strong>360만 원 (12%)</strong></td>
+<td align="left"><strong>980만 원 (35%)</strong></td>
+</tr>
+</tbody></table>
+<p>⚠️ <strong>핵심 포인트:</strong> 매출이 약간 줄더라도 재료비 및 수수료 절감을 통해 <strong>실제 손에 쥐는 순이익은 2.7배 이상 폭증</strong>했습니다!</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - 직접 유통 및 시그니처 메뉴로 마진율 3배 달성</h2>
+<p>계약 만료 당일, 박 씨는 프랜차이즈 간판을 내리고 감성적인 개인 상호로 교체했습니다. 오픈 초기에는 간판 변경으로 인한 손님 감소가 우려되었으나, 미리 준비한 시그니처 메뉴와 상품질의 원두 맛이 입소문을 타면서 불과 한 달 만에 기존 매출 수준을 회복했습니다.</p>
+<p>무엇보다 본사로 빠져나가던 로열티와 거품 낀 재료비가 사라지자 <strong>순이익률이 기존 12%에서 35%로 극적인 반전</strong>을 이루었습니다. 이제 박 씨 부부는 한 달에 약 1,000만 원에 달하는 순수입을 올리며 안정적인 노후 기반을 마련했습니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>순이익률 12% ➔ 35% 대폭 개선</strong>: 필수재 사입 구조 탈피로 매출 대비 수입 극대화.</li>
+<li><strong>시그니처 메뉴 인지도 확보</strong>: 자체 개발 디저트가 인스타그램 등 SNS에서 인기를 끌며 원거리 유입 증가.</li>
+<li><strong>매장 운영의 자율성 확보</strong>: 본사 통제 없이 휴무일, 이벤트, 메뉴 가격을 주도적으로 결정.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 프랜차이즈에서 개인 점포로 안전하게 전환하는 3대 체크리스트</h2>
+<ol>
+<li><strong>1단계 - 경업금지 조항 및 가맹계약서 확인</strong>: 가맹계약서상 &#39;계약 종료 후 인근 지역 내 동일 업종 영업 금지&#39; 조항이 있는지 법률 전문가 또는 가맹거래사와 먼저 상의하세요.</li>
+<li><strong>2단계 - 대체 유통망 및 원자재 공급처 사전 확보</strong>: 간판을 내리기 전 원두, 상자, 스티커, 용기 등 부자재를 자체 공급받을 수 있는 거래처를 최소 2곳 이상 확보해야 개업 공백이 없습니다.</li>
+<li><strong>3단계 - 상호권 및 플레이스 재등록</strong>: 기존 가맹점 네이버 스마트플레이스 계정을 개인 점포로 이전·변경 신청하고, 브랜드 변경 스토리를 블로그와 SNS에 적극 홍보하세요.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 프랜차이즈 분쟁 및 자립 전환 무료 상담 기관</strong><br>
+  • <strong>공정거래조정원 가맹사업거래센터 (가맹 분쟁 및 법률 상담)</strong><br>
+  ➔ <a href="https://www.kofair.or.kr/" target="_blank" rel="noopener noreferrer">공정거래조정원 가맹사업거래 바로가기</a><br>
+  • <strong>소상공인마당 자영업 컨설팅 (독립 매장 메뉴 및 마케팅 지원)</strong><br>
+  ➔ <a href="https://www.sbiz.or.kr" target="_blank" rel="noopener noreferrer">소상공인마당 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 입지 실패 및 유동인구 부진 극복</strong><br>➔ <a href="https://rework5060.com/offline-store-overcoming-bad-location-commercial-analysis">C급 상권 권리금 호구에서 &#39;지역 대표 맛집&#39;으로 반전시킨 골목식당 사장님</a></li>
+<li><strong>[2편] 프랜차이즈 가맹 구조 극복</strong><br>➔ <a href="https://rework5060.com/franchise-to-independent-cafe-rebranding-success">매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 &#39;독립 점포&#39;로 자립한 50대</a></li>
+<li><strong>[3편] 구인난 및 고정비 폭등 극복</strong><br>➔ <a href="https://rework5060.com/smart-store-cost-reduction-automation-success">알바생 무단 결근에 손절, &#39;1인 스마트 시스템&#39;으로 고정비 반토막 낸 가게</a></li>
+<li><strong>[4편] 매장 노후화 및 타겟 이탈 극복</strong><br>➔ <a href="https://rework5060.com/old-store-rebranding-sns-hotplace-success">손님 발길 끊긴 20년 된 동네 가게, &#39;SNS 핫플&#39;로 탈바꿈한 60대 사장님</a></li>
+<li><strong>[5편] 상가 임대차 위기 및 영업권 수호</strong><br>➔ <a href="https://rework5060.com/commercial-lease-protection-gentrification-building-owner-success">쫓겨날 위기에서 &#39;내 매장 건물&#39; 마련까지, 젠트리피케이션을 이겨낸 집념</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 프랜차이즈 가맹계약 해지 시 권리금이나 위약금 문제가 발생하지 않나요?</strong><br>A1. 약정된 가맹계약 기간(보통 2년-3년)을 다 채우고 만료 시점에 재계약을 하지 않는 경우 별도의 위약금은 발생하지 않습니다. 단, 중도 해지 시에는 가맹계약서상의 위약금 규정을 확인해야 하므로 계약 만료 타이밍에 맞춰 전환하는 것이 가장 안전합니다.</p>
+<p><strong>Q2. 프랜차이즈 간판을 내리면 손님이 확 줄어들지 않을까 걱정됩니다.</strong><br>A2. 초기 1~2개월은 인지도 감소로 매출이 10-20%가량 줄어들 수 있습니다. 하지만 본사에 내던 로열티와 부풀려진 재료비가 사라지므로 손익분기점 자체가 낮아집니다. 이 기간에 자체 시그니처 메뉴와 차별화된 서비스를 제공하면 단골 손님을 수월하게 유치할 수 있습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오프라인 창업",
+          "item": "https://rework5060.com/business"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "중장년 창업 잔혹사 극복기 ② 매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 독립 점포로 자립한 50대",
+          "item": "https://rework5060.com/franchise-to-independent-cafe-rebranding-success"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[중장년 창업 잔혹사 극복기] ② 매출은 높은데 남는 게 없다? 프랜차이즈 탈퇴 후 '독립 점포'로 자립한 50대",
+      "image": [
+        "https://rework5060.com/images/uploads/franchise-to-independent-cafe-rebranding-success.jpg"
+      ],
+      "datePublished": "2026-12-10T12:00:00+09:00",
+      "dateModified": "2026-12-10T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "유명 프랜차이즈 카페 가맹점주가 비싼 재료비와 본사 로열티 구조를 극복하고, 계약 만료 후 독립 점포로 전환하여 마진율과 순이익을 3배 이상 끌어올린 실전 성공 수기입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +463,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +477,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +503,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +531,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +545,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +555,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

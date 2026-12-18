@@ -6,13 +6,13 @@
   <title>[위기를 기회로 바꾼 사람들] ③ 갑작스러운 건강 이상으로 찾아온 재실직 위기, '체질 개선'으로 극복한 60대 - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,150 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-overcoming-health-limit-flexible-work">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[위기를 기회로 바꾼 사람들] ③ 갑작스러운 건강 이상으로 찾아온 재실직 위기, '체질 개선'으로 극복한 60대</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-06</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 27분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-overcoming-health-limit-flexible-work.jpg" class="article-thumb" alt="[위기를 기회로 바꾼 사람들] ③ 갑작스러운 건강 이상으로 찾아온 재실직 위기, '체질 개선'으로 극복한 60대">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: &quot;3개월 만에 찾아온 관절 통증, 이러다 평생 누워 지내는 건 아닐까&quot;</a></li>
+<li><a href="#crisis">1단계: 위기(Crisis) - 의욕만 앞선 현장 노동과 갑작스러운 몸의 경고</a></li>
+<li><a href="#turning-point">2단계: 전환점(Turning Point) - 무작정 참는 대신 &#39;유연 근로&#39;와 &#39;건강 관리&#39;를 선택하다</a></li>
+<li><a href="#settling-down">3단계: 극복 및 안착(Settling down) - 3년째 기복 없는 &#39;만점 근로자&#39;로 인정받기까지</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 재취업 시니어의 신체적 한계 극복 3단계 수칙</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: &quot;3개월 만에 찾아온 관절 통증, 이러다 평생 누워 지내는 건 아닐까&quot;</h2>
+<p>제조업 사무직에서 은퇴한 정철우 씨(61세)는 3년 전 은퇴 후 쉬는 것보다 현장에서 움직이며 보람을 얻고자 대형 물류센터의 상품 분류 및 포장 현장으로 재취업했습니다. </p>
+<p>&quot;남들보다 일찍 출근해 묵묵히 일하겠다&quot;는 의욕으로 하루 8시간 내내 서서 물품을 옮겼지만, 3개월이 지나자 예기치 못한 신체적 한계가 찾아왔습니다. 무릎 관절과 허리에 극심한 통증이 시작되었고, 퇴근 후에는 손가락이 쥐어지지 않을 정도로 체력이 고갈되어 침대에서 일어나는 것조차 힘들어진 것입니다.</p>
+<hr>
+<h2><a id="crisis"></a>2. 1단계: 위기(Crisis) - 의욕만 앞선 현장 노동과 갑작스러운 몸의 경고</h2>
+<p>정 씨를 가장 괴롭힌 것은 &#39;몸이 마음을 따라가지 못한다&#39;는 절망감이었습니다. 은퇴 전에는 한 번도 느껴보지 못했던 만성 통증이 일상 전체를 집어삼켰고, 아침에 눈을 뜰 때마다 출근에 대한 두려움에 휩싸였습니다.</p>
+<p>병원 검진 결과는 &quot;관절 염증 및 체력 고갈로 인한 만성 피로&quot;. 주위에서는 &quot;나이 생각해서 당장 일을 그만두라&quot;고 말렸고, 정 씨 역시 &#39;다시 실직자로 돌아가야 하는가&#39; 하는 깊은 좌절감에 빠졌습니다.</p>
+<h3>💬 정철우 씨의 절절한 고백</h3>
+<blockquote>
+<p>&quot;아침에 일어나 발을 땅에 디딜 때마다 무릎에 칼로 베는 듯한 통증이 올 때면 눈물이 핑 돌았습니다. 현장에서 젊은 친구들에게 피해를 줄까 봐 아픈 티도 못 내고 복대를 차며 버텼죠.<br>이러다 일은커녕 평생 병석에 누워 지내는 것 아닌가 하는 두려움이 엄습했습니다. 재취업에 성공했다는 기쁨도 잠시, 3개월 만에 다시 찾아온 재실직의 먹구름이 나를 짓눌렀습니다.&quot;</p>
+</blockquote>
+<hr>
+<h2><a id="turning-point"></a>3. 2단계: 전환점(Turning Point) - 무작정 참는 대신 &#39;유연 근로&#39;와 &#39;건강 관리&#39;를 선택하다</h2>
+<p>퇴사를 결심하기 전, 정 씨는 담당 주치의와 상의를 거쳤습니다. 주치의는 &quot;갑작스러운 과도한 입식 노동이 원인이니 무조건 쉴 것이 아니라 근무시간을 줄이고 근력을 기르는 체질 개선이 필요하다&quot;고 조언했습니다. 정 씨는 포기 대신 사업주에게 솔직한 상태를 알리고 제안하기로 결심했습니다.</p>
+<h3>💡 정 씨가 실행한 3가지 신체 극복 솔루션</h3>
+<ol>
+<li><p><strong>사업주와의 진정성 있는 근무 형태 조율</strong><br>자신의 신체 상태와 주치의 소견을 솔직하게 밝히며 &#39;주 5일 풀타임(40시간)&#39;에서 &#39;주 3일 단시간 근로(24시간)&#39;로의 전환을 건의했습니다. 자신이 빠지는 시간대의 대체 인력 확보 스케줄까지 직접 구상해 사업주를 설득했습니다.</p>
+</li>
+<li><p><strong>매일 아침 30분 저강도 근력 운동 routine</strong><br>퇴근 후 무작정 눕는 대신, 아침마다 관절에 무리가 가지 않는 맨몸 스쿼트, 폼롤러 스트레칭, 실내 자전거 타기를 매일 30분씩 지속하여 하체 근력을 보강했습니다.</p>
+</li>
+<li><p><strong>항염식단 및 맞춤형 건강 관리</strong><br>염증 완화를 위해 인스턴트 식단을 피하고, 단백질과 항산화 영양소가 풍부한 고단백·채소 위주 식단으로 개편하여 체중 감량과 관절 부담 완화를 동시에 이뤄냈습니다.</p>
+</li>
+</ol>
+<hr>
+<blockquote>
+<h4>🏃‍♂️ 정철우 씨의 신체 리셋(Body Reset) 수칙</h4>
+<p><strong>[ 매일 실천하는 3단계 건강 루틴 ]</strong></p>
+<ol>
+<li><strong>[아침 스트레칭]</strong> ➔ 관절 부상 예방을 위한 15분 하체 및 허리 유연성 운동</li>
+<li><strong>[근무 중 휴식]</strong> ➔ 50분 작업 후 5분간 손목·무릎 관절 이완 동작 필수 실시</li>
+<li><strong>[영양 섭취]</strong> ➔ 단백질 중심 식단과 충분한 수분 섭취로 체력 고갈 방지</li>
+</ol>
+<p>⚠️ <strong>주의사항:</strong> 통증을 참고 &#39;파스&#39;로 버티는 행위는 관절 손상을 악화시키므로, 즉시 주치의와 상담하고 근무 환경을 조율할 것!</p>
+</blockquote>
+<hr>
+<h2><a id="settling-down"></a>4. 3단계: 극복 및 안착(Settling down) - 3년째 기복 없는 &#39;만점 근로자&#39;로 인정받기까지</h2>
+<p>근무 형태를 주 3일로 바꾸고 꾸준한 체력 관리를 병행한 지 6개월이 지나자, 정 씨의 몸에 놀라운 변화가 일어났습니다. 관절 통증이 대폭 줄어들었고, 일하는 3일 동안은 최고조의 집중력과 체력을 발휘할 수 있게 된 것입니다.</p>
+<h3>🟢 안착 및 성과</h3>
+<ul>
+<li><strong>3년 연속 무단결근·병가 0회 기록</strong>: 체력 부담이 줄어들면서 3년 동안 잔병치레나 결근 없이 완전무결한 근무 이력을 유지.</li>
+<li><strong>사업주가 인정한 &#39;가장 신뢰받는 멘토&#39;</strong>: 주 5일 일하며 지쳐있는 젊은 근로자들보다 출근하는 날 훨씬 높은 완성도와 집중력을 보여주어, 사내에서 &#39;가장 신뢰할 수 있는 베테랑 근로자&#39;로 평가받음.</li>
+<li><strong>지치지 않는 100세 시대 삶의 모델</strong>: &quot;내 신체 조건에 맞게 일의 강도를 조절하니, 건강도 지키고 일을 통한 삶의 활력도 유지가 된다&quot;며 진정한 워라밸을 실현함.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 재취업 시니어의 신체적 한계 극복 3단계 수칙</h2>
+<ol>
+<li><strong>1단계 - 통증의 신호를 무시하지 않기</strong>: 재취업 초기 의욕이 앞서 통증을 참고 무리하다가는 장기적인 신체 장애로 이어질 수 있습니다. 아픈 부위가 있다면 초기부터 의사의 진단을 받으세요.</li>
+<li><strong>2단계 - 사업주에게 솔직하고 합리적인 대안 제시</strong>: 무조건적인 퇴사 대신 &#39;주 3일 근무&#39;, &#39;파트타임 전환&#39;, &#39;업무 분담 조정&#39; 등 사업주와 근로자 모두에게 이로운 대안을 제시하며 협상하세요.</li>
+<li><strong>3단계 - 지속 가능한 근력·식단 관리</strong>: 일을 계속하기 위한 기초 체력은 필수입니다. 일상에서 실천할 수 있는 저강도 근력 운동과 규칙적인 식단 관리로 기본 체력을 쌓아야 장기 근속이 가능합니다.</li>
+</ol>
+<div class="highlight-box">
+  <strong>📌 중장년 유연근무제 및 건강 관리 지원 프로그램</strong><br>
+  • <strong>고용노동부 장장년 신중년 적합직무 고용지원금 (단시간 근로 지원)</strong><br>
+  ➔ <a href="https://www.moel.go.kr" target="_blank" rel="noopener noreferrer">고용노동부 포털 바로가기</a><br>
+  • <strong>국민체력100 (국가공인 맞춤형 체력 측정 및 운동 처방)</strong><br>
+  ➔ <a href="https://nfa.kspo.or.kr/" target="_blank" rel="noopener noreferrer">국민체력100 홈페이지 바로가기</a>
+</div>
+
+<hr>
+<h2><a id="faq"></a>6. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 재취업 후 몸이 아파서 근무 시간을 줄여달라고 하면 해고당할까 두려운데 어떻게 상의해야 하나요?</strong><br>A1. 무작정 &quot;힘들어서 못 하겠다&quot;고 하기보다는 &quot;현재 건강 상태를 보완하여 장기적으로 무단결근 없이 신뢰성 있게 일하기 위해 주 3일(또는 파트타임)로 전환하고 싶다&quot;는 점을 강조하세요. 사업주 입장에서도 갑작스러운 퇴사보다 숙련된 인력이 일부 시간이라도 신뢰성 있게 일해주는 것이 이득입니다.</p>
+<p><strong>Q2. 60대에 시작하기 좋은 관절 무리 없는 체력 강화 운동은 무엇이 있나요?</strong><br>A2. 관절 부담을 최소화하는 <strong>수영, 실내 자전거 타기, 평지 천천히 걷기, 폼롤러 스트레칭</strong>을 추천합니다. 특히 하체 대퇴사두근을 강화하는 맨몸 스쿼트는 무릎 관절로 가는 충격을 줄여주어 현장 노동을 하는 시니어에게 매우 효과적입니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "위기를 기회로 바꾼 사람들 ③ 갑작스러운 건강 이상으로 찾아온 재실직 위기 체질 개선으로 극복한 60대",
+          "item": "https://rework5060.com/senior-overcoming-health-limit-flexible-work"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[위기를 기회로 바꾼 사람들] ③ 갑작스러운 건강 이상으로 찾아온 재실직 위기, '체질 개선'으로 극복한 60대",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-overcoming-health-limit-flexible-work.jpg"
+      ],
+      "datePublished": "2026-12-06T12:00:00+09:00",
+      "dateModified": "2026-12-06T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "물류 현장 재취업 후 관절 통증과 체력 고갈로 재실직 위기에 몰렸으나 주 3일 유연 근로와 체력 관리를 통해 3년째 기복 없이 근무 중인 60대 시니어의 신체 한계 극복기를 전합니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +429,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +443,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +469,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +497,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +511,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +521,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

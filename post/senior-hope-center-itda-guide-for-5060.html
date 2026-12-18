@@ -6,13 +6,13 @@
   <title>&quot;[시니어 재취업 심화] 5060 구인구직 사이트 ③ 중장년내일센터: 전문직·기술직 경력 재취업, 맞춤 컨설팅&quot; - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,167 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="senior-hope-center-itda-guide-for-5060">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">&quot;[시니어 재취업 심화] 5060 구인구직 사이트 ③ 중장년내일센터: 전문직·기술직 경력 재취업, 맞춤 컨설팅&quot;</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-05</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 20분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/senior-hope-center-itda-guide-for-5060.jpg" class="article-thumb" alt="&quot;[시니어 재취업 심화] 5060 구인구직 사이트 ③ 중장년내일센터: 전문직·기술직 경력 재취업, 맞춤 컨설팅&quot;">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#overview">중장년내일센터란? 전문직·기술직 5060에 특화된 이유</a></li>
+<li><a href="#key-services">제공 핵심 서비스: 생애경력설계부터 맞춤 알선까지</a></li>
+<li><a href="#step-by-step">중장년내일센터 서비스 신청 및 활용 4단계</a></li>
+<li><a href="#expert-programs">퇴직 전문 인력 전용 사업: 기업 컨설팅 및 자문위원 참여</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="overview"></a>1. 중장년내일센터란? 전문직·기술직 5060에 특화된 이유</h2>
+<p><strong>중장년내일센터</strong>(구 중장년일자리희망센터)는 만 40세 이상 중장년층의 지속적인 경제활동을 지원하기 위해 고용노동부와 노사발전재단이 운영하는 <strong>공공 전직·재취업 전문 종합 지원 기관</strong>입니다.</p>
+<p>단순 현장 노무나 초급 일자리 중심의 민간 플랫폼과 달리, <strong>기업체 퇴직자, 기술 경력자, 사무·관리직, 전문 자격 소지자</strong>가 자신의 주경력을 살려 재취업하거나 자문위원으로 전환할 수 있도록 체계적인 솔루션을 제공합니다.</p>
+<blockquote>
+<p>💡 <strong>중장년내일센터의 3가지 차별화 강점</strong></p>
+<ul>
+<li><strong>경력 맞춤형 전직지원</strong>: 전문 컨설턴트와의 1:1 심층 상담을 통한 개인별 맞춤 경력 재설계</li>
+<li><strong>전문직·기술직 전용 알선</strong>: 중소·중견기업의 기술 자문, 경영 관리, 현장 관리자 등 고숙련 직무 연계</li>
+<li><strong>100% 정부 지원 무료 서비스</strong>: 교육, 컨설팅, 취업 알선까지 전 과정 비용 부담 없음</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="key-services"></a>2. 제공 핵심 서비스: 생애경력설계부터 맞춤 알선까지</h2>
+<p>중장년내일센터는 구직자의 연령, 경력 상태, 재취업 목표에 맞춰 단계별 프로그램을 운영합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">서비스 구분</th>
+<th align="left">주요 내용</th>
+<th align="left">추천 대상</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>생애경력설계</strong></td>
+<td align="left">경력 진단, 은퇴 후 재무/건강/인간관계 및 직업 방향성 수립</td>
+<td align="left">퇴직 예정자 및 만 40세 이상 재직자·구직자</td>
+</tr>
+<tr>
+<td align="left"><strong>전직지원 서비스</strong></td>
+<td align="left">1:1 전담 컨설턴트 배치, 이력서/면접 클리닉, 맞춤 일자리 매칭</td>
+<td align="left">퇴직 후 주경력 살려 재취업을 희망하는 구직자</td>
+</tr>
+<tr>
+<td align="left"><strong>중장년 특화 교육</strong></td>
+<td align="left">기술 직무 재교육, 디지털 역량 강화, 전문직 자문 역량 교육</td>
+<td align="left">새로운 기술 및 실무 역량 보완이 필요한 구직자</td>
+</tr>
+<tr>
+<td align="left"><strong>재도약 프로그램</strong></td>
+<td align="left">소그룹 모임, 구직 네트워크 형성, 동료 간 정보 공유</td>
+<td align="left">구직 활동에 유대감과 정보를 얻고자 하는 분</td>
+</tr>
+</tbody></table>
+<div class="highlight-box">
+  <strong>📌 경력직 5060을 위한 핵심 매칭 포인트</strong><br>
+  중장년내일센터는 <strong>중소기업 및 스타트업에서 필요로 하는 고숙련 퇴직 인력(생산관리, 품질관리, 재무·회계, 마케팅, 기술 개발 등)</strong>의 구인 수요를 집중 확보하여 경력 연결 성공률이 뛰어납니다.
+</div>
+
+<hr>
+<h2><a id="step-by-step"></a>3. 중장년내일센터 서비스 신청 및 활용 4단계</h2>
+<p>고용24 포털 또는 지역 센터 방문을 통해 간편하게 신청하실 수 있습니다.</p>
+<h3>1단계: 고용24 통합 로그인 및 참여 신청</h3>
+<ul>
+<li>고용24(work24.go.kr) 접속 후 &#39;중장년 서비스 &gt; 중장년내일센터&#39; 메뉴에서 참여를 신청합니다.</li>
+</ul>
+<h3>2단계: 거주지 인근 센터 배정 및 상담 예약</h3>
+<ul>
+<li>전국 주요 지역에 위치한 노사발전재단, 상공회의소, 지자체 운영 중장년내일센터 중 가까운 곳을 선택합니다.</li>
+</ul>
+<h3>3단계: 1:1 전담 컨설턴트 상담 및 경력 진단</h3>
+<ul>
+<li>센터 방문 또는 온라인을 통해 담당 컨설턴트와 이전 경력, 희망 연봉, 출퇴근 거리, 직무 선호도를 정밀하게 진단합니다.</li>
+</ul>
+<h3>4단계: 타깃 이력서 작성 및 맞춤 알선 받기</h3>
+<ul>
+<li>기존 이력서를 시니어 채용 시장에 맞춰 리모델링한 뒤, 센터로 들어오는 전용 구인 공고에 우선 추천 및 알선을 받습니다.</li>
+</ul>
+<hr>
+<h2><a id="expert-programs"></a>4. 퇴직 전문 인력 전용 사업: 기업 컨설팅 및 자문위원 참여</h2>
+<p>단순 재취업 외에도 전문성을 활용할 수 있는 다양한 연계 사업이 존재합니다.</p>
+<ul>
+<li><strong>신중년 경력형 일자리 사업</strong>: 지자체 및 공공기관과 연계하여 지역사회에 필요한 전문 지식(행정, 교육, 문화, 기술)을 제공하는 일자리</li>
+<li><strong>중소기업 경영·기술 자문단</strong>: 엔지니어, 대기업 간부 출신이 중소기업의 현장 문제를 해결하고 자문 수수료 및 수당을 지급받는 프로그램</li>
+<li><strong>멘토링 및 강사 활동</strong>: 청년 창업가나 후배 직장인을 대상으로 한 경력 전수 멘토 참여</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>5. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 신청 시 나이 제한이 있나요? 40대나 70대도 가능한가요?</strong><br>A1. 기본 신청 대상은 <strong>만 40세 이상 중장년 및 시니어</strong>입니다. 5060 세대는 물론 40대 퇴직 구직자와 70대 분들도 건강 상태 및 경력에 따라 적합한 서비스를 받으실 수 있습니다.</p>
+<p><strong>Q2. 구직급여(실업급여) 수급 중에도 이용할 수 있나요?</strong><br>A2. 네, 이용 가능합니다. 중장년내일센터에서 제공하는 전직지원 프로그램 참여 및 1:1 상담은 실업급여 수급을 위한 <strong>&#39;구직활동&#39; 또는 &#39;취업지원 프로그램 이수&#39;로 인정</strong>받을 수 있습니다.</p>
+<p><strong>Q3. 비용이 정말 전액 무료인가요?</strong><br>A3. 네, 고용노동부 주관 공공 서비스이므로 1:1 컨설팅, 이력서 교정, 면접 코칭, 교육 프로그램 등 모든 과정이 <strong>100% 무료</strong>로 제공됩니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "중장년내일센터 활용 가이드",
+          "item": "https://rework5060.com/senior-hope-center-itda-guide-for-5060"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[시니어 재취업 심화] 5060 구인구직 사이트 ③ 중장년내일센터: 전문직·기술직 경력 재취업, 맞춤 컨설팅",
+      "image": [
+        "https://rework5060.com/images/uploads/senior-hope-center-itda-guide-for-5060.jpg"
+      ],
+      "datePublished": "2026-10-05T12:00:00+09:00",
+      "dateModified": "2026-10-05T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rework5060.com/images/logo.png"
+        }
+      },
+      "description": "5060 퇴직 전문직 및 기술직을 위한 고용노동부 중장년내일센터의 1:1 전직지원 컨설팅, 경력 활용 맞춤 알선 및 실업급여 연계 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +446,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +460,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +486,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +514,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +528,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +538,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'

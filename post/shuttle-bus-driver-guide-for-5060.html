@@ -6,13 +6,13 @@
   <title>&quot;[2026 재취업] 5060 인기 직종 ⑤ 셔틀버스 운전기사: 어린이 통학·병원·기업 기사 자격, 월급, 취업 전략&quot; - 시니어내일포럼</title>
   <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
   <meta name="robots" content="index,follow" />
-  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
 
   <meta id="ogType" property="og:type" content="article" />
   <meta property="og:site_name" content="시니어내일포럼" />
   <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
   <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
-  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article" />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
   <meta property="og:locale" content="ko_KR" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,7 +72,8 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .post-category {
+    .post-category,
+    .article-category {
       display: inline-block;
       padding: 4px 11px;
       border-radius: 999px;
@@ -83,7 +84,8 @@
       margin-bottom: 14px;
     }
 
-    .post-title {
+    .post-title,
+    .article-title {
       margin: 0 0 14px;
       font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       line-height: 1.32;
@@ -92,7 +94,8 @@
       color: var(--text);
     }
 
-    .post-meta {
+    .post-meta,
+    .article-meta-info {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -104,13 +107,15 @@
       color: var(--muted);
     }
 
-    .post-content {
+    .post-content,
+    .article-body {
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
     }
 
-    .post-content h2 {
+    .post-content h2,
+    .article-body h2 {
       margin: 34px 0 14px;
       font-size: 1.42rem;
       font-weight: 800;
@@ -119,28 +124,34 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .post-content h3 {
+    .post-content h3,
+    .article-body h3 {
       margin: 26px 0 10px;
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.45;
     }
 
-    .post-content p {
+    .post-content p,
+    .article-body p {
       margin: 0 0 16px;
     }
 
     .post-content ul,
-    .post-content ol {
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
       margin: 0 0 18px;
       padding-left: 22px;
     }
 
-    .post-content li {
+    .post-content li,
+    .article-body li {
       margin-bottom: 8px;
     }
 
-    .post-content blockquote {
+    .post-content blockquote,
+    .article-body blockquote {
       margin: 22px 0;
       padding: 16px 20px;
       background: var(--surface-soft);
@@ -149,7 +160,8 @@
       color: var(--text-sub);
     }
 
-    .post-content table {
+    .post-content table,
+    .article-body table {
       width: 100%;
       border-collapse: collapse;
       margin: 22px 0;
@@ -157,20 +169,33 @@
     }
 
     .post-content th,
-    .post-content td {
+    .post-content td,
+    .article-body th,
+    .article-body td {
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
     }
 
-    .post-content th {
+    .post-content th,
+    .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
     }
 
-    .post-content a {
+    .post-content a,
+    .article-body a {
       color: var(--primary-dark);
       text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
     }
 
     .post-status {
@@ -216,26 +241,26 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/">홈</a>
-        <a href="/jobs">일자리·자격증</a>
-        <a href="/finance">연금·재무</a>
-        <a href="/welfare">복지·정책</a>
-        <a href="/health">건강·생활</a>
-        <a href="/about">소개</a>
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
       </nav>
     </div>
   </header>
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/">홈</a>
+      <a href="/index.html">홈</a>
       <span>/</span>
-      <a id="crumbCategoryLink" href="/jobs">가이드</a>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
       <span id="crumbTitle">본문</span>
     </nav>
@@ -250,7 +275,169 @@
           <span id="postAuthor">시니어내일포럼 편집부</span>
         </div>
       </div>
-      <div id="postContent" class="post-content" style="display: none;"></div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="shuttle-bus-driver-guide-for-5060">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">&quot;[2026 재취업] 5060 인기 직종 ⑤ 셔틀버스 운전기사: 어린이 통학·병원·기업 기사 자격, 월급, 취업 전략&quot;</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-10-02</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 20분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/shuttle-bus-driver-guide-for-5060.jpg" class="article-thumb" alt="&quot;[2026 재취업] 5060 인기 직종 ⑤ 셔틀버스 운전기사: 어린이 통학·병원·기업 기사 자격, 월급, 취업 전략&quot;">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#job-description">셔틀버스 운전기사 주요 분야 및 직무 특징</a></li>
+<li><a href="#salary-and-work">2026년 기준 분야별 근무 시간 및 월급 수준</a></li>
+<li><a href="#requirements">취업 필수 자격 조건 및 안전 교육</a></li>
+<li><a href="#job-strategy">5060 셔틀기사 취업 성공 4단계 전략</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="job-description"></a>1. 셔틀버스 운전기사 주요 분야 및 직무 특징</h2>
+<p><strong>셔틀버스 및 운전기사</strong> 직종은 오랜 운전 경력을 가진 5060 남성 및 은퇴자들이 자신의 노하우를 가장 직관적으로 활용할 수 있는 대표적인 재취업 분야입니다.</p>
+<p>주요 근무처는 <strong>어린이 통학버스(학원/유치원)</strong>, <strong>병원 및 요양원</strong>, <strong>기업체 통근버스</strong>로 나뉘며, 분야별 근무 형태와 정성적 요구 항목에 차이가 있습니다.</p>
+<blockquote>
+<p>💡 <strong>주요 셔틀 운전 분야별 한눈에 비교</strong></p>
+<ul>
+<li><strong>어린이 통학버스</strong>: 유치원, 학원, 어린이집 승하차 및 안전 운행. (어린이 안전의식 및 신원조회 필수)</li>
+<li><strong>병원 및 요양원 셔틀</strong>: 환자, 어르신, 검진자 이동 지원. (친절한 응대 및 승하차 부축 태도 중요)</li>
+<li><strong>기업체 통근/사내 기사</strong>: 임직원 출퇴근 지원 또는 임원 전담 운전. (정시 운행 및 철저한 보안 유지)</li>
+</ul>
+</blockquote>
+<hr>
+<h2><a id="salary-and-work"></a>2. 2026년 기준 분야별 근무 시간 및 월급 수준</h2>
+<p>셔틀버스 운전기사는 대형 버스뿐만 아니라 11인승~15인승 승합차(카니발, 쏠라티, 스타리아 등) 운행 수요도 많아 면허 종류와 근무 시간에 따라 급여 폭이 다양합니다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">어린이 통학버스 기사</th>
+<th align="left">병원 / 요양원 셔틀기사</th>
+<th align="left">기업체 통근 / 임원기사</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>주요 차종</strong></td>
+<td align="left">11~25인승 승합차/소형버스</td>
+<td align="left">스타렉스/카니발/25인승</td>
+<td align="left">25~45인승 대형버스 / 승용차</td>
+</tr>
+<tr>
+<td align="left"><strong>근무 형태</strong></td>
+<td align="left">파트타임 (출·하원 시간 위주)</td>
+<td align="left">주 5일 풀타임 또는 반일제</td>
+<td align="left">주 5일 (초근무/야간 운행 가능)</td>
+</tr>
+<tr>
+<td align="left"><strong>2026년 월급</strong></td>
+<td align="left"><strong>약 140만 ~ 200만 원</strong> (시간제)</td>
+<td align="left"><strong>약 220만 ~ 270만 원</strong></td>
+<td align="left"><strong>약 270만 ~ 350만 원 이상</strong></td>
+</tr>
+</tbody></table>
+<div class="highlight-box">
+  <strong>📌 2026년 운전직 채용 핵심 포인트</strong><br>
+  어린이 통학버스의 경우 아침 출석 시간과 오후 하원 시간에 집중적으로 근무하므로 <strong>투잡이나 개인 여가시간 활용</strong>을 원하시는 5060 세대에게 만족도가 매우 높습니다.
+</div>
+
+<hr>
+<h2><a id="requirements"></a>3. 취업 필수 자격 조건 및 안전 교육</h2>
+<p>셔틀버스 운전기사로 취업하기 위해서는 면허증 외에도 법정 안전 교육 및 정밀 검사를 이수해야 합니다.</p>
+<h3>필수 및 우대 자격 조건</h3>
+<ol>
+<li><strong>운전면허</strong>: <ul>
+<li>1종 보통 (15인승 이하 승합차)</li>
+<li>1종 대형 (25인승 이상 소형/대형 버스)</li>
+</ul>
+</li>
+<li><strong>운전적성정밀검사 (필수)</strong>: 한국교통안전공단에서 시행하는 정밀검사 적격 판정 필수</li>
+<li><strong>어린이통학버스 안전교육 (필수 - 어린이 통학 기사)</strong>: 도로교통공단 안전교육 이수 필수</li>
+<li><strong>성범죄 및 아동학대 전력 조회</strong>: 결격 사유가 없어야 함</li>
+</ol>
+<hr>
+<h2><a id="job-strategy"></a>4. 5060 셔틀기사 취업 성공 4단계 전략</h2>
+<h3>1단계: 운전경력증명서 및 사고 이력 관리</h3>
+<ul>
+<li>최근 3~5년간 무사고 경력은 최우선 채용 기준입니다. 경찰서나 정부24에서 <strong>&#39;운전경력증명서(음주/사고 이력 포함)&#39;</strong>를 발급받아 미리 준비하세요.</li>
+</ul>
+<h3>2단계: 한국교통안전공단 &#39;운전적성정밀검사&#39; 받기</h3>
+<ul>
+<li>구직 지원 전 미리 교통안전공단 예약 후 정밀검사를 받아 두면 채용 공고 발생 시 즉시 투입이 가능하여 선발 확률이 높아집니다.</li>
+</ul>
+<h3>3단계: 1종 대형 면허 및 버스운전자격증 취득</h3>
+<ul>
+<li>1종 보통 면허만으로도 승합차 운행이 가능하지만, <strong>1종 대형 면허 및 버스운전자격증</strong>을 보유하면 25인승 이상 대형 셔틀까지 지원 기회가 2배 이상 넓어집니다.</li>
+</ul>
+<h3>4단계: 무사고·안전운전 및 친절 마인드 어필</h3>
+<ul>
+<li>면접 시 과속하지 않는 무사고 운전 습관, 차량 점검 능력, 그리고 승객(어린이/어르신/임직원)을 대하는 친절한 태도를 자신 있게 강조하세요.</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>5. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 나이 제한이 있나요? 60대 후반도 취업 가능한가요?</strong><br>A1. 네, 가능합니다. 셔틀기사 직종은 건강 상태와 시력, 운전적성정밀검사만 통과하면 <strong>60대 중후반 이상도 왕성하게 근무</strong>하는 대표적인 연령 무관 직종입니다.</p>
+<p><strong>Q2. 자차를 소유해야만 가능한가요?</strong><br>A2. 대부분의 학원, 병원, 기업체는 <strong>회사/기관 소유 차량</strong>을 지급합니다. 단, 일부 학원이나 특수 셔틀의 경우 자차 지입 형태로 모집하는 경우도 있으므로 채용 공고를 잘 확인하셔야 합니다.</p>
+<p><strong>Q3. 버스운전자격증이 반드시 필요한가요?</strong><br>A3. 노선 버스나 여객자동차 운수사업법 적용을 받는 버스는 필수입니다. 다만, 자가용으로 등록된 학원/유치원/병원 자체 셔틀(자가용 승합차)은 1종 보통 또는 1종 대형 면허로도 운행이 가능한 경우가 많습니다.</p>
+<hr>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://rework5060.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "시니어 재취업",
+          "item": "https://rework5060.com/jobs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "셔틀버스 운전기사 가이드",
+          "item": "https://rework5060.com/shuttle-bus-driver-guide-for-5060"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "[2026 재취업] 5060 인기 직종 ⑤ 셔틀버스 운전기사: 어린이 통학·병원·기업 기사 자격, 월급, 취업 전략",
+      "image": [
+        "https://rework5060.com/images/uploads/shuttle-bus-driver-guide-for-5060.jpg"
+      ],
+      "datePublished": "2026-10-02T12:00:00+09:00",
+      "dateModified": "2026-10-02T12:00:00+09:00",
+      "author": {
+        "@type": "Organization",
+        "name": "rework5060",
+        "url": "https://rework5060.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "rework5060",
+
+        }
+      },
+      "description": "5060 중장년 경력자에게 인기 있는 셔틀버스 운전기사의 분야별 근무 조건, 2026년 월급, 필수 자격 및 취업 성공 전략을 정리한 가이드입니다."
+    }
+  ]
+}
+</script>
+      </div>
+    </div>
+</div>
     </article>
   </main>
 
@@ -261,9 +448,9 @@
         <p>5060 세대의 안정적인 재취업, 자격 취득, 연금·재무, 복지 정보를 전합니다.</p>
       </div>
       <div class="footer-links">
-        <a href="/about">사이트 소개</a>
-        <a href="/privacy">개인정보처리방침</a>
-        <a href="/terms">이용약관</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -275,7 +462,7 @@
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
-      const contentEl = document.getElementById('postContent');
+      const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
 
       function updateProgress() {
@@ -301,19 +488,23 @@
         return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
       }
 
-      // build.js로 이미 정적 본문과 제목이 주입된 페이지인지 확인합니다.
       function hasPreRenderedStaticArticle() {
-        const hasBody = Boolean(
-          contentEl &&
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
           contentEl.textContent &&
           contentEl.textContent.trim().length > 0
         );
-        const hasTitle = Boolean(
-          titleEl &&
-          titleEl.textContent &&
-          titleEl.textContent.trim().length > 0
-        );
-        return hasBody && hasTitle;
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
       }
 
       function purgeLegacyPostCache(slug) {
@@ -325,7 +516,7 @@
 
       function updateCanonicalUrl(slug) {
         if (!slug) return;
-        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}`;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
         const canonicalTag = document.getElementById('canonicalLink');
         const ogUrl = document.getElementById('ogUrl');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
@@ -339,7 +530,7 @@
           statusEl.style.display = 'block';
           statusEl.innerHTML = `
             <p>${message}</p>
-            <a href="/jobs">일자리·자격증 목록으로 이동</a>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
           `;
         }
       }
@@ -349,16 +540,15 @@
         purgeLegacyPostCache(slug);
         updateCanonicalUrl(slug);
 
-        // 정적 빌드(build.js -> post/*.html)로 이미 렌더된 본문은 클라이언트에서 건드리지 않습니다.
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
-          if (headerEl) headerEl.style.display = 'block';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
           updateProgress();
           return;
         }
 
-        // 외부 GitHub API/raw 조회는 중단되었으므로, 정적 본문이 없는 경우 slug를 제목으로 노출하지 않습니다.
         renderNotFound(
           slug
             ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
