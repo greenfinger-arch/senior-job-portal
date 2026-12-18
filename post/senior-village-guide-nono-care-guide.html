@@ -413,45 +413,9 @@ if (articleContainer && articleContainer.querySelector('.article-body')) {
   return;
 }
 
-        for (const rawUrl of directCandidates) {
-          try {
-            const res = await fetch(rawUrl);
-            if (res.ok) {
-              const text = await res.text();
-              try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
-              return text;
-            }
-          } catch (err) {}
-        }
-
-        // 2. 폴백: GitHub Contents API로 슬러그 접두/포함 파일 탐색
-        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${POSTS_DIR}?ref=${encodeURIComponent(GH_BRANCH)}`;
-        const listRes = await fetch(apiUrl);
-        if (!listRes.ok) {
-          throw new Error('게시글 목록을 불러오지 못했습니다.');
-        }
-        const items = await listRes.json();
-        if (!Array.isArray(items)) {
-          throw new Error('게시글 목록 형식이 올바르지 않습니다.');
-        }
-
-        const target = items.find((item) => {
-          if (!item || item.type !== 'file' || !/\.md$/i.test(item.name)) return false;
-          const baseName = item.name.replace(/\.md$/i, '');
-          return baseName === slug || baseName.endsWith(`-${slug}`) || baseName.includes(slug);
-        });
-
-        if (!target || !target.download_url) {
-          throw new Error('요청하신 기사를 찾을 수 없습니다.');
-        }
-
-        const fileRes = await fetch(target.download_url);
-        if (!fileRes.ok) {
-          throw new Error('기사 본문을 불러오지 못했습니다.');
-        }
-        const text = await fileRes.text();
-        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
-        return text;
+// 정적 빌드(build.js -> post/*.html) 구조에서는 브라우저에서 raw.githubusercontent.com 및
+        // GitHub Contents API를 직접 호출하지 않으므로 외부 조회를 중단하고 null을 반환합니다.
+        return null;
       }
 
       function renderNotFound(message) {
