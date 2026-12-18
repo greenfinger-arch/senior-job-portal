@@ -21,24 +21,52 @@ export async function onRequest(context) {
   }
 
   const pathname = rawPathname.replace(/\/+$/, '') || '/';
-  const segments = pathname.split('/').filter(Boolean);
 
+  // 확장자 없는 카테고리·고정 페이지는 대응 .html로 연결
+  const pageRoutes = new Set([
+    '/jobs',
+    '/side-hustle',
+    '/education',
+    '/welfare',
+    '/senior-startup',
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/article',
+    '/404'
+  ]);
+
+  if (pageRoutes.has(pathname)) {
+    const pageUrl = new URL(`${pathname}.html`, url.origin);
+    const pageRes = await env.ASSETS.fetch(new Request(pageUrl.toString(), { method: request.method }));
+    if (pageRes.ok) return pageRes;
+  }
+
+  const segments = pathname.split('/').filter(Boolean);
   if (segments.length === 1) {
     let slug = segments[0];
     try {
       slug = decodeURIComponent(segments[0]);
     } catch {
-      return env.ASSETS.fetch(new Request(new URL('/404.html', url.origin), request));
+      return serve404(env, url.origin, request.method);
     }
 
     const postUrl = new URL(`/post/${encodeURIComponent(slug)}.html`, url.origin);
-    const postRes = await env.ASSETS.fetch(new Request(postUrl, { method: request.method }));
+    const postRes = await env.ASSETS.fetch(new Request(postUrl.toString(), { method: request.method }));
     if (postRes.ok) return postRes;
   }
 
-  const notFoundRes = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin), { method: 'GET' }));
-  return new Response(request.method === 'HEAD' ? null : notFoundRes.body, {
+  return serve404(env, url.origin, request.method);
+}
+
+async function serve404(env, origin, method) {
+  const notFoundRes = await env.ASSETS.fetch(new Request(new URL('/404.html', origin).toString(), { method: 'GET' }));
+  return new Response(method === 'HEAD' ? null : notFoundRes.body, {
     status: 404,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store'
+    }
   });
 }
