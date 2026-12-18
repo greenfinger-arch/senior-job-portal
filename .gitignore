@@ -1,0 +1,14 @@
+# 의존성 및 로컬 캐시
+node_modules/
+.wrangler/
+.cache/
+*.log
+
+# 환경 변수 / 비밀키
+.env
+.env.*
+!.env.example
+
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
