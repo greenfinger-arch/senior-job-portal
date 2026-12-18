@@ -14,6 +14,3 @@
 /privacy         /privacy.html              200
 /terms           /terms.html                200
 /article         /article.html              200
-
-# 동적/미매칭 경로 최종 404 폴백
-/*               /404.html                  404
