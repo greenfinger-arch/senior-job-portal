@@ -1195,7 +1195,7 @@
     "categoryKey": "jobs",
     "summary": "퇴직 후 제2의 직업으로 가장 먼저 떠올리는 직종 중 하나가 바로 '시설관리원'입니다.\n\n아파트나 빌딩, 병원, 쇼핑몰 등 건물이 있는 곳이라면 어디서나 필수 인력을 채용하기 때문에, 5060 신중년층이 가장 안정적으로 진입할 수 있는 대표 직종으로 꼽힙니다.",
     "thumbnail": "/images/uploads/untitled-design-2026-09-24t114408.022.jpg",
-    "isPillar": true,
+    "isPillar": false,
     "featured": false,
     "dateStr": "2026-09-24"
   },
