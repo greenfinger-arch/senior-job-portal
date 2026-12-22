@@ -232,6 +232,13 @@ function injectIntoSlot(htmlContent, id, innerHtml) {
   return htmlContent;
 }
 
+function stripInlineJsonLd(html = '') {
+  return String(html).replace(
+    /<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,
+    ''
+  );
+}
+
 function buildArticlePage(templateHtml, article) {
   const canonicalUrl = `${SITE_URL}${buildArticleUrl(article.slug)}`;
   const fullTitle = `${article.title} - ${SITE_NAME}`;
@@ -243,6 +250,7 @@ function buildArticlePage(templateHtml, article) {
     : `${SITE_URL}/`;
 
   let htmlBody = marked.parse(article.body);
+  htmlBody = stripInlineJsonLd(htmlBody); // [추가] 마크다운 본문에 섞인 중복/깨진 JSON-LD 제거
   htmlBody = cleanMarkdownFormatting(htmlBody);
   htmlBody = htmlBody.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
 
