@@ -203,6 +203,32 @@ function renderCardsHtml(articles) {
   }).join('\n');
 }
 
+function selectRelatedArticles(currentArticle, allArticles, limit = 3) {
+  const others = allArticles.filter(a => a.slug !== currentArticle.slug);
+  const scored = others
+    .map(item => {
+      let score = 0;
+      if (currentArticle.series && item.series === currentArticle.series) score += 10;
+      if (item.category === currentArticle.category) score += 5;
+      return { item, score };
+    })
+    .sort((a, b) => (b.score - a.score) || (b.item.rawDate - a.item.rawDate));
+
+  return scored.slice(0, limit).map(s => s.item);
+}
+
+function renderRelatedSectionHtml(relatedArticles) {
+  if (!relatedArticles.length) return '';
+  return `
+    <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        ${renderCardsHtml(relatedArticles)}
+      </div>
+    </section>
+  `.trim();
+}
+
 function injectIntoSlot(htmlContent, id, innerHtml) {
   const openTagRegex = new RegExp(`<([a-zA-Z0-9]+)\\b[^>]*\\bid=["']${id}["'][^>]*>`, 'i');
   const openMatch = openTagRegex.exec(htmlContent);
@@ -239,7 +265,7 @@ function stripInlineJsonLd(html = '') {
   );
 }
 
-function buildArticlePage(templateHtml, article) {
+function buildArticlePage(templateHtml, article, allArticles = []) {
   const canonicalUrl = `${SITE_URL}${buildArticleUrl(article.slug)}`;
   const fullTitle = `${article.title} - ${SITE_NAME}`;
   const description = article.summary || article.title;
@@ -250,11 +276,14 @@ function buildArticlePage(templateHtml, article) {
     : `${SITE_URL}/`;
 
   let htmlBody = marked.parse(article.body);
-  htmlBody = stripInlineJsonLd(htmlBody); // [추가] 마크다운 본문에 섞인 중복/깨진 JSON-LD 제거
+  htmlBody = stripInlineJsonLd(htmlBody);
   htmlBody = cleanMarkdownFormatting(htmlBody);
   htmlBody = htmlBody.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
 
   const readingTime = calculateReadingTime(article.body);
+  const relatedArticles = selectRelatedArticles(article, allArticles, 3);
+  const relatedHtml = renderRelatedSectionHtml(relatedArticles);
+
   const articleMainHtml = `
     <div data-slug="${escapeHtml(article.slug)}">
       <article class="article-header">
@@ -272,6 +301,7 @@ function buildArticlePage(templateHtml, article) {
       <div class="article-body">
         ${htmlBody}
       </div>
+      ${relatedHtml}
     </div>
   `.trim();
 
@@ -284,7 +314,13 @@ function buildArticlePage(templateHtml, article) {
         description,
         image: article.thumbnail ? [ogImage] : [],
         datePublished: article.dateStr,
+        dateModified: article.dateStr,
         author: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: SITE_URL
+        },
+        publisher: {
           '@type': 'Organization',
           name: SITE_NAME,
           url: SITE_URL
@@ -409,8 +445,13 @@ function run() {
     const pillar = filtered.find(item => item.isPillar === true) || null;
     const regular = filtered.filter(item => item !== pillar);
 
-    html = injectIntoSlot(html, 'pillarArea', renderPillarHtml(pillar));
-    html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(regular));
+    if (pageName === 'index.html') {
+      html = injectIntoSlot(html, 'pillarArea', '');
+      html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(filtered));
+    } else {
+      html = injectIntoSlot(html, 'pillarArea', renderPillarHtml(pillar));
+      html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(regular));
+    }
     fs.writeFileSync(pagePath, html, 'utf8');
   }
 
@@ -422,7 +463,7 @@ function run() {
 
     for (const article of published) {
       const outFilePath = path.join(POST_OUT_DIR, `${article.slug}.html`);
-      fs.writeFileSync(outFilePath, buildArticlePage(templateHtml, article), 'utf8');
+      fs.writeFileSync(outFilePath, buildArticlePage(templateHtml, article, published), 'utf8');
     }
   }
 
