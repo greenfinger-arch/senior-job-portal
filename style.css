@@ -614,4 +614,16 @@ img {
   .footer-right {
     align-items: flex-start;
   }
-}
+
+  /* 상세 페이지 하단 관련 기사 */
+  .related-articles {
+   margin-top: 44px;
+   padding-top: 28px;
+   border-top: 1px solid var(--border);
+  }
+  .related-articles h2 {
+    margin: 0 0 18px;
+    font-size: 1.28rem;
+    font-weight: 800;
+  }
+ } 
