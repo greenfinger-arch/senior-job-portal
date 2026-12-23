@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
+
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+<meta name="description" content="복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부 가이드입니다. 병원 방문, 장보기, 산책, 소일거리 출퇴근 때 타는 버스·지하철 요금을 카드 등록과 지자체 할인 제도로 아끼는 현실적인 방법을 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/post/welfare-quick-part1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드 - 시니어내일포럼">
+  <meta property="og:description" content="복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부 가이드입니다. 병원 방문, 장보기, 산책, 소일거리 출퇴근 때 타는 버스·지하철 요금을 카드 등록과 지자체 할인 제도로 아끼는 현실적인 방법을 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/welfare-quick-part1.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/welfare-quick-part1.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드">
+  <meta name="twitter:description" content="복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부 가이드입니다. 병원 방문, 장보기, 산책, 소일거리 출퇴근 때 타는 버스·지하철 요금을 카드 등록과 지자체 할인 제도로 아끼는 현실적인 방법을 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/welfare-quick-part1.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드","description":"복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부 가이드입니다. 병원 방문, 장보기, 산책, 소일거리 출퇴근 때 타는 버스·지하철 요금을 카드 등록과 지자체 할인 제도로 아끼는 현실적인 방법을 정리했습니다.","image":["https://rework5060.com/images/uploads/welfare-quick-part1.jpg"],"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/welfare-quick-part1.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"중장년 부업/N잡","item":"https://rework5060.com/side-hustle.html"},{"@type":"ListItem","position":3,"name":"[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드","item":"https://rework5060.com/post/welfare-quick-part1.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="welfare-quick-part1">
+      <article class="article-header">
+        <span class="article-category">중장년 부업/N잡</span>
+        <h1 class="article-title">[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-23</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 24분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/welfare-quick-part1.jpg" class="article-thumb" alt="[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택: 카드 등록만으로 시작하는 알뜰 이동 가이드">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#intro">[시작하며] &quot;매일 타는 버스·지하철 요금, 신청만 해도 새는 돈이 줄어듭니다&quot;</a></li>
+<li><a href="#case">[현실 사례] 주 4회 병원·복지관·동네 마트를 오가며 카드 연동과 지자체 혜택을 챙긴 60대 초반 O 씨의 이야기</a></li>
+<li><a href="#compare">[혜택 비교] K-패스 환급형 대 지자체 정액·어르신 교통 지원</a></li>
+<li><a href="#guide">[단계별 따라 하기] 10분 만에 끝내는 카드 확인·연동·지자체 기준 점검 순서</a></li>
+<li><a href="#warning">[주의사항] 중복 신청·지역 차이·스미싱 문자를 피하는 3가지 수칙</a></li>
+<li><a href="#series">[관련 시리즈 모아보기]</a></li>
+<li><a href="#faq">[자주 묻는 질문 (FAQ)]</a></li>
+</ol>
+<hr>
+<h2><a id="intro"></a>1. [시작하며] &quot;매일 타는 버스·지하철 요금, 신청만 해도 새는 돈이 줄어듭니다&quot;</h2>
+<p>은퇴 후에는 월급처럼 꼬박꼬박 들어오는 돈보다 <strong>매달 나가는 고정비를 줄이는 일</strong>이 훨씬 체감이 큽니다. 그중에서도 병원 진료, 장보기, 문화센터 수강, 가벼운 소일거리 출퇴근으로 자주 타는 <strong>버스·지하철 교통비</strong>는 한 달만 모아도 꽤 큰 금액이 됩니다.</p>
+<p>복잡한 서류를 떼거나 어렵게 심사받는 제도가 아니어도, <strong>내 카드가 환급 대상에 연동되어 있는지 확인하고 우리 시·군·구의 교통 지원 기준을 맞추는 것만으로도</strong> 이동 부담을 덜 수 있습니다. <em>(※ 정책 대상·환급률·지자체별 지원 금액은 연도와 지역에 따라 달라질 수 있으니 신청 전 공식 안내를 꼭 확인해 주세요.)</em></p>
+<hr>
+<h2><a id="case"></a>2. [현실 사례] 주 4회 병원·복지관·동네 마트를 오가며 카드 연동과 지자체 혜택을 챙긴 60대 초반 O 씨의 이야기</h2>
+<p>은퇴 후 주 4회 정도 외출하던 60대 초반 O 씨는 처음에 &quot;교통비 할인은 나이 더 들어서나 받는 거겠지&quot;라며 일반 카드를 그대로 썼습니다. 그러다 자녀와 함께 쓰던 교통카드의 환급 등록 여부를 확인하고, 거주지 지자체에서 안내하는 어르신·중장년 이동 지원 조건을 비교해 보았습니다.</p>
+<p>무작정 여러 카드를 만들기보다 <strong>실제로 이용하는 노선(시내버스·광역버스·지하철)과 월 이용 횟수</strong>를 따져 한 가지 방식으로 정리했더니, 매달 빠져나가던 이동 비용이 눈에 띄게 줄어 식사나 커피 한 잔 여유가 생겼습니다.</p>
+<hr>
+<h2><a id="compare"></a>3. [혜택 비교] K-패스 환급형 대 지자체 정액·어르신 교통 지원</h2>
+<p>내 이동 패턴에 따라 유리한 방식이 다릅니다. 아래 표로 큰 틀을 먼저 잡아 보세요.</p>
+<table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">K-패스 등 대중교통 환급형</th>
+<th align="left">지자체 어르신·맞춤형 교통 지원</th>
+<th align="left">기존 일반 할인·경로 우대</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>핵심 구조</strong></td>
+<td align="left">월 일정 횟수 이상 이용 시 지출액의 일부를 환급</td>
+<td align="left">지자체 조례·연령·대상 기준에 따른 카드 충전·감면</td>
+<td align="left">도시철도 무임 등 법정·운영사 기본 할인</td>
+</tr>
+<tr>
+<td align="left"><strong>잘 맞는 분</strong></td>
+<td align="left">버스·지하철을 섞어 주 3-5회 이상 꾸준히 타는 5060</td>
+<td align="left">해당 시·군·구 지원 대상 연령·요건에 들어가는 분</td>
+<td align="left">특정 노선 위주로 가끔 이동하는 분</td>
+</tr>
+<tr>
+<td align="left"><strong>확인할 점</strong></td>
+<td align="left">카드사별 연회비·전월 실적·환급 한도</td>
+<td align="left">거주지 기준, 대상 노선(마을버스·시내버스 포함 여부)</td>
+<td align="left">환승 할인 적용 여부 및 카드 분실 시 재등록</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><a id="guide"></a>4. [단계별 따라 하기] 10분 만에 끝내는 카드 확인·연동·지자체 기준 점검 순서</h2>
+<p>복잡하게 생각하지 마시고 아래 3단계만 순서대로 점검해 보세요.</p>
+<h3>1단계: 지난 달 교통비 지출부터 가볍게 보기</h3>
+<ul>
+<li>카드 앱이나 명세서에서 <strong>지난 달 버스·지하철·택시 합계</strong>를 확인합니다. 월 2만-3만 원 수준인지, 6만-10만 원 이상인지에 따라 체감 폭이 달라집니다.</li>
+</ul>
+<h3>2단계: 공식 앱·포털에서 환급 등록 여부 확인하기</h3>
+<ul>
+<li><strong>K-패스</strong> 이용 시 공식 홈페이지 또는 앱에서 본인 명의 카드 번호 등록과 회원 가입 상태를 먼저 점검합니다.</li>
+<li>실물 카드와 모바일 카드 중 <strong>실제로 찍고 다니는 카드가 맞는지</strong> 한 번 더 확인하세요.</li>
+</ul>
+<h3>3단계: 거주지 시·군·구청·주민센터 안내 대조하기</h3>
+<ul>
+<li>같은 5060이라도 <strong>광역·기초 지자체별로 별도 지원 사업</strong>을 운영하는 경우가 있습니다. &#39;시·군·구청 이름 + 교통비 지원&#39;으로 검색하거나 행정복지센터 창구에서 내 주민등록지 기준 적용 여부를 물어보는 것이 가장 정확합니다.</li>
+</ul>
+<hr>
+<h2><a id="warning"></a>5. [주의사항] 중복 신청·지역 차이·스미싱 문자를 피하는 3가지 수칙</h2>
+<ol>
+<li><strong>&#39;무조건 다 된다&#39;는 말보다 중복·제외 기준 확인:</strong> 지자체 지원과 국가 환급 제도는 지역·카드 종류에 따라 함께 쓰기 어렵거나 계산 방식이 다를 수 있습니다.</li>
+<li><strong>이사·전입신고 후 누락 점검:</strong> 다른 동네나 시·군으로 이사했다면 기존 지원이 끊기거나 새 지역 신청이 필요할 수 있습니다.</li>
+<li><strong>문자 속 링크로 카드 번호·비밀번호 입력 금지:</strong> 환급 안내를 사칭한 문자나 카카오톡 링크는 피하고, 반드시 직접 검색해 들어간 공식 앱·사이트나 주민센터 창구를 이용하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 1부] (현재글) 대중교통·K-패스·어르신 교통비 환급 및 할인 혜택</strong><br>➔ <a href="https://rework5060.com/welfare-quick-part1">카드 등록만으로 시작하는 알뜰 이동 가이드</a></li>
+<li><em>(다음 편 예고)</em> <strong>2부: 건강검진·국가암검진·본인부담상한제 등 병원비 아끼는 제도</strong></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 스마트폰 앱을 잘 못 다루는데 창구에서도 물어볼 수 있나요?</strong>  </p>
+<p>A1. <strong>네, 가능합니다.</strong> 지자체별 교통 지원이나 카드 안내가 헷갈릴 때는 가까운 읍·면·동 행정복지센터나 카드사 고객센터에서 본인 신분증을 지참해 문의하시면 됩니다.</p>
+<p><strong>Q2. 자가용을 주로 타는데도 챙길 만한 혜택이 있나요?</strong>  </p>
+<p>A2. 자가용 위주라면 대중교통 환급보다 <strong>공영주차장 할인, 병원·복지관 이용 동선 최적화, 2부에서 다룰 건강검진·의료비 제도</strong> 쪽이 실질적인 도움이 될 수 있습니다.</p>
+<p><strong>Q3. 한 번 등록해 두면 매년 자동으로 계속 적용되나요?</strong>  </p>
+<p>A3. 카드 유효기간 만료, 카드 교체, 주소지 변경, 제도 개편이 생기면 재등록이나 확인이 필요할 수 있으니 <strong>반기에 한 번씩</strong> 상태를 점검해 두는 것이 안전합니다.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/senior-safe-job-search-guide.jpg" alt="[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/senior-safe-job-search-guide.html">[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책</a>
+          </h3>
+          <p class="card-text">시니어 구직 사기 피해를 예방하는 안전 구직 5계명과 신분증 및 명의 유출 시 자산을 지키는 1시간 이내 골든타임 종합 대처 가이드를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-23</span>
+            <a href="/post/senior-safe-job-search-guide.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/side-hustle-easy-part1.jpg" alt="[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부] 도보·자전거 동네 배달 &amp; 편의점·카페 오픈·마감 초단기 알바: 헬스장 갈 시간에 돈 버는 하루 3시간 꿀팁" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/side-hustle-easy-part1.html">[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부] 도보·자전거 동네 배달 &amp; 편의점·카페 오픈·마감 초단기 알바: 헬스장 갈 시간에 돈 버는 하루 3시간 꿀팁</a>
+          </h3>
+          <p class="card-text">전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부 가이드입니다. 오토바이 면허나 초기 자본 없이 걸어서 하는 동네 도보 배달(배민커넥트·쿠팡이츠)과 하루 2~3시간 편의점·카페 오픈·마감 초단기 알바로 건강과 월 30만~80만 원의 용돈을 동시에 챙기는 실전 꿀팁을 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-23</span>
+            <a href="/post/side-hustle-easy-part1.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/senior-voice-phishing-mule-recruitment.jpg" alt="[시니어 구직·재취업 잔혹사] ⑤ 고수익 외근직인 줄 알았는데… 보이스피싱 현금 수거책으로 구속된 60대" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/senior-voice-phishing-mule-recruitment.html">[시니어 구직·재취업 잔혹사] ⑤ 고수익 외근직인 줄 알았는데… 보이스피싱 현금 수거책으로 구속된 60대</a>
+          </h3>
+          <p class="card-text">고수익 단순 외근 및 자금 관리 채용을 미끼로 구직자를 보이스피싱 현금 수거책으로 이용하는 구직 사기의 실태와 미필적 고의 처벌 기준, 긴급 체포 시 초기 대응 절차를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-22</span>
+            <a href="/post/senior-voice-phishing-mule-recruitment.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
