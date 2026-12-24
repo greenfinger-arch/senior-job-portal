@@ -559,6 +559,84 @@ img {
   text-decoration: underline;
 }
 
+/* 상세 페이지 하단 관련 기사 (전체 화면 공통) */
+.related-articles {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.related-articles h2 {
+  margin: 0 0 18px;
+  font-size: 1.28rem;
+  font-weight: 800;
+}
+
+/* 본문 표·인용박스 공통 래퍼 */
+.article-body blockquote,
+.post-content blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: var(--surface-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-sub);
+  overflow-x: auto;
+}
+
+.callout-table-box {
+  margin: 22px 0;
+  padding: 16px 18px;
+  background: var(--surface-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.callout-table-box h4 {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 18px 0;
+  border-radius: var(--radius-sm);
+}
+
+.callout-table-box .table-wrap {
+  margin: 0;
+}
+
+.article-body table,
+.post-content table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.article-body th,
+.article-body td,
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th,
+.post-content th {
+  background: var(--surface-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* 반응형 */
 @media (max-width: 960px) {
   .card-grid,
@@ -615,15 +693,27 @@ img {
     align-items: flex-start;
   }
 
-  /* 상세 페이지 하단 관련 기사 */
-  .related-articles {
-   margin-top: 44px;
-   padding-top: 28px;
-   border-top: 1px solid var(--border);
+  .callout-table-box {
+    padding: 14px 12px;
   }
-  .related-articles h2 {
-    margin: 0 0 18px;
-    font-size: 1.28rem;
-    font-weight: 800;
+
+  .article-body blockquote,
+  .post-content blockquote {
+    padding: 14px 14px;
   }
- } 
+
+  .article-body table,
+  .post-content table {
+    min-width: 500px;
+    font-size: 0.86rem;
+  }
+
+  .article-body th,
+  .article-body td,
+  .post-content th,
+  .post-content td {
+    padding: 8px 10px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
