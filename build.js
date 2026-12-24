@@ -148,6 +148,18 @@ function normalizeTablesForMobile(html = '') {
   return out;
 }
 
+  // 2) 일반 table도 .table-wrap으로 감싸기 (이미 감싼 경우 제외)
+  out = out.replace(
+    /(<div class="table-wrap"[^>]*>\s*)?<table([\s\S]*?)<\/table>(\s*<\/div>)?/gi,
+    (match, openWrap, tableInner, closeWrap) => {
+      if (openWrap && closeWrap) return match;
+      return `<div class="table-wrap" role="region" tabindex="0"><table${tableInner}</table></div>`;
+    }
+  );
+
+  return out;
+}
+
 function calculateReadingTime(text) {
   const cleanText = String(text || '').replace(/<[^>]*>?/gm, '');
   const minutes = Math.ceil(cleanText.length / 200);
