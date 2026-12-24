@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 
-  <style>
+<style>
     .reading-progress-wrap {
       position: fixed;
       top: 0;
@@ -70,6 +70,7 @@
       border-radius: var(--radius-lg);
       padding: 36px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
 
     .post-category,
@@ -112,6 +113,7 @@
       font-size: 1.03rem;
       line-height: 1.82;
       color: var(--text);
+      min-width: 0;
     }
 
     .post-content h2,
@@ -148,6 +150,8 @@
     .post-content li,
     .article-body li {
       margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .post-content blockquote,
@@ -158,13 +162,45 @@
       border-left: 4px solid var(--primary);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
     }
 
     .post-content table,
     .article-body table {
       width: 100%;
+      min-width: 540px;
       border-collapse: collapse;
-      margin: 22px 0;
+      margin: 0;
       font-size: 0.94rem;
     }
 
@@ -175,12 +211,14 @@
       border: 1px solid var(--border);
       padding: 10px 12px;
       text-align: left;
+      vertical-align: top;
     }
 
     .post-content th,
     .article-body th {
       background: var(--surface-soft);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .post-content a,
@@ -215,8 +253,44 @@
     }
 
     @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
       .post-card {
-        padding: 22px 18px;
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
       }
     }
   </style>
