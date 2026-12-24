@@ -114,6 +114,15 @@ function formatDateStr(rawValue, parsedDate) {
   return parsedDate.getTime() > 0 ? parsedDate.toISOString().slice(0, 10) : '';
 }
 
+function cleanMarkdownFormatting(html) {
+  if (!html) return '';
+  return html
+    .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
+    .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
+    .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
 function normalizeTablesForMobile(html = '') {
   if (!html) return '';
 
