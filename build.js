@@ -148,7 +148,7 @@ function normalizeTablesForMobile(html = '') {
   return out;
 }
 
-  // 2) 일반 table도 .table-wrap으로 감싸기 (이미 감싼 경우 제외)
+// 2) 일반 table도 .table-wrap으로 감싸기 (이미 감싼 경우 제외)
   out = out.replace(
     /(<div class="table-wrap"[^>]*>\s*)?<table([\s\S]*?)<\/table>(\s*<\/div>)?/gi,
     (match, openWrap, tableInner, closeWrap) => {
