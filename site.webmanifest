@@ -1,0 +1,18 @@
+{
+  "name": "시니어내일포럼",
+  "short_name": "시니어내일포럼",
+  "description": "5060 시니어 재취업, 부업/N잡, 교육·자격증, 정부 지원금 및 창업 가이드",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0369a1",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
