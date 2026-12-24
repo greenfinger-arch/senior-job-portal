@@ -300,7 +300,7 @@ function buildArticlePage(templateHtml, article, allArticles = []) {
     ? `${SITE_URL}/${article.categoryKey}.html`
     : `${SITE_URL}/`;
 
-let htmlBody = marked.parse(article.body);
+  let htmlBody = marked.parse(article.body);
   htmlBody = stripInlineJsonLd(htmlBody);
   htmlBody = cleanMarkdownFormatting(htmlBody);
   htmlBody = normalizeTablesForMobile(htmlBody);
