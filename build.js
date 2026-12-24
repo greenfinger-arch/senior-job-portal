@@ -114,13 +114,29 @@ function formatDateStr(rawValue, parsedDate) {
   return parsedDate.getTime() > 0 ? parsedDate.toISOString().slice(0, 10) : '';
 }
 
-function cleanMarkdownFormatting(html) {
+function normalizeTablesForMobile(html = '') {
   if (!html) return '';
-  return html
-    .replace(/\*\s*["'“‘]\s*\*\*(.*?)\*\*\s*["'”’]\s*\*/g, '<em>"$1"</em>')
-    .replace(/(["'“‘])\s*\*\*(.*?)\*\*\s*(["'”’])/g, '$1<strong>$2</strong>$3')
-    .replace(/\*\*\s*(["'“‘].*?["'”’])\s*\*\*/g, '<strong>$1</strong>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+  // 1) blockquote 안에 table이 포함된 경우 콜아웃 박스로 분리
+  let out = String(html).replace(
+    /<blockquote>\s*(?:<(?:h[1-6]|p)[^>]*>[\s\S]*?<\/(?:h[1-6]|p)>\s*)?(<table[\s\S]*?<\/table>)\s*<\/blockquote>/gi,
+    (fullMatch, tableHtml) => {
+      const headingMatch = fullMatch.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i);
+      const headingHtml = headingMatch ? `<h4>${headingMatch[1]}</h4>` : '';
+      return `<div class="callout-table-box">${headingHtml}<div class="table-wrap" role="region" tabindex="0">${tableHtml}</div></div>`;
+    }
+  );
+
+  // 2) 일반 table도 .table-wrap으로 감싸기 (이미 감싼 경우 제외)
+  out = out.replace(
+    /(<div class="table-wrap"[^>]*>\s*)?<table([\s\S]*?)<\/table>(\s*<\/div>)?/gi,
+    (match, openWrap, tableInner, closeWrap) => {
+      if (openWrap && closeWrap) return match;
+      return `<div class="table-wrap" role="region" tabindex="0"><table${tableInner}</table></div>`;
+    }
+  );
+
+  return out;
 }
 
 function calculateReadingTime(text) {
@@ -275,9 +291,10 @@ function buildArticlePage(templateHtml, article, allArticles = []) {
     ? `${SITE_URL}/${article.categoryKey}.html`
     : `${SITE_URL}/`;
 
-  let htmlBody = marked.parse(article.body);
+let htmlBody = marked.parse(article.body);
   htmlBody = stripInlineJsonLd(htmlBody);
   htmlBody = cleanMarkdownFormatting(htmlBody);
+  htmlBody = normalizeTablesForMobile(htmlBody);
   htmlBody = htmlBody.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
 
   const readingTime = calculateReadingTime(article.body);
