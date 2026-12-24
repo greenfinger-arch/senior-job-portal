@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기 - 시니어내일포럼</title>
+  <meta name="description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta name="robots" content="index,follow" />
+  <link id="canonicalLink" rel="canonical" href="https://rework5060.com/article.html" />
+
+  <meta id="ogType" property="og:type" content="article" />
+  <meta property="og:site_name" content="시니어내일포럼" />
+  <meta id="ogTitle" property="og:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="ogDesc" property="og:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+  <meta id="ogUrl" property="og:url" content="https://rework5060.com/article.html" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twTitle" name="twitter:title" content="기사 읽기 | 시니어내일포럼" />
+  <meta id="twDesc" name="twitter:description" content="5060 시니어 일자리, 자격증, 연금·재무, 복지·정책, 건강·생활 가이드를 전하는 시니어내일포럼입니다." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+<style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
+      .post-card {
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<meta name="description" content="리워크5060 심화 부업 7선 1부 가이드입니다. 전직 노하우와 실무 경험을 PDF 전자책, 체크리스트, 엑셀 양식 패키지로 정리해 재고와 배송 부담 없이 반복 판매하는 방법, 현실적인 가격 설정과 환불·저작권 주의사항까지 알기 쉽게 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/post/side-hustle-pro-part1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기 - 시니어내일포럼">
+  <meta property="og:description" content="리워크5060 심화 부업 7선 1부 가이드입니다. 전직 노하우와 실무 경험을 PDF 전자책, 체크리스트, 엑셀 양식 패키지로 정리해 재고와 배송 부담 없이 반복 판매하는 방법, 현실적인 가격 설정과 환불·저작권 주의사항까지 알기 쉽게 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/side-hustle-pro-part1.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/side-hustle-pro-part1.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기">
+  <meta name="twitter:description" content="리워크5060 심화 부업 7선 1부 가이드입니다. 전직 노하우와 실무 경험을 PDF 전자책, 체크리스트, 엑셀 양식 패키지로 정리해 재고와 배송 부담 없이 반복 판매하는 방법, 현실적인 가격 설정과 환불·저작권 주의사항까지 알기 쉽게 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/side-hustle-pro-part1.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기","description":"리워크5060 심화 부업 7선 1부 가이드입니다. 전직 노하우와 실무 경험을 PDF 전자책, 체크리스트, 엑셀 양식 패키지로 정리해 재고와 배송 부담 없이 반복 판매하는 방법, 현실적인 가격 설정과 환불·저작권 주의사항까지 알기 쉽게 정리했습니다.","image":["https://rework5060.com/images/uploads/side-hustle-pro-part1.jpg"],"datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/side-hustle-pro-part1.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"중장년 부업/N잡","item":"https://rework5060.com/side-hustle.html"},{"@type":"ListItem","position":3,"name":"[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기","item":"https://rework5060.com/post/side-hustle-pro-part1.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="side-hustle-pro-part1">
+      <article class="article-header">
+        <span class="article-category">중장년 부업/N잡</span>
+        <h1 class="article-title">[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-24</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 27분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/side-hustle-pro-part1.jpg" class="article-thumb" alt="[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매: 내 경력을 재고 없는 문서 자산으로 바꾸기">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#intro">[시작하며] &quot;물건을 사서 팔지 않아도, 내가 써 본 양식 하나가 상품이 됩니다&quot;</a></li>
+<li><a href="#case">[현실 사례] 20년 매장 관리 경험을 엑셀·체크리스트 묶음으로 만들어 첫 수익을 낸 50대 후반 M 씨의 이야기</a></li>
+<li><a href="#compare">[상품 비교] PDF 전자책(가이드북) 대 실전 체크리스트 대 엑셀·문서 양식 패키지</a></li>
+<li><a href="#guide">[단계별 따라 하기] 주제 정하기부터 첫 판매 페이지 올리기까지 3단계 순서</a></li>
+<li><a href="#warning">[주의사항] 과장 광고·저작권·환불 분쟁을 피하는 3가지 수칙</a></li>
+<li><a href="#series">[공식 확인 창구 &amp; 관련 시리즈 모아보기]</a></li>
+<li><a href="#faq">[자주 묻는 질문 (FAQ)]</a></li>
+</ol>
+<hr>
+<h2><a id="intro"></a>1. [시작하며] &quot;물건을 사서 팔지 않아도, 내가 써 본 양식 하나가 상품이 됩니다&quot;</h2>
+<p>왕초보 생활밀착형 부업으로 소소한 용돈을 만들어 보셨다면, 이제는 <strong>시간을 들인 만큼 단가가 올라가는 심화 부업</strong>으로 넘어갈 차례입니다.</p>
+<p> 그 첫 번째 출발점이 바로 <strong>디지털 전자책(PDF)과 실전 양식 패키지 판매</strong>입니다.</p>
+<p>창고에 재고를 쌓아 두거나 매일 택배를 싸지 않아도, 내가 지난 20-30년간 현장에서 익힌 <strong>업무 노하우, 인수인계 절차, 엑셀 가계·재고표, 체크리스트</strong>를 한 번 잘 정리해 두면 필요한 사람이 내려받을 때마다 반복해서 판매할 수 있습니다.</p>
+<p> 대단한 베스트셀러 작가가 될 필요는 없습니다. <strong>&quot;딱 지금 나보다 1-2년 뒤처진 초보자&quot;가 바로 사서 써먹을 수 있는 실용 문서</strong>가 가장 잘 팔립니다. <em>(※ 플랫폼별 수수료와 정산 기준은 수시로 바뀔 수 있으니 등록 전 공식 안내를 확인해 주세요.)</em></p>
+<hr>
+<h2><a id="case"></a>2. [현실 사례] 20년 매장 관리 경험을 엑셀·체크리스트 묶음으로 만들어 첫 수익을 낸 50대 후반 M 씨의 이야기</h2>
+<p>프랜차이즈 점포와 자재 관리를 오래 해 온 50대 후반 M 씨는 퇴직 후 블로그에 소소한 관리 팁을 올리다, 댓글로 &quot;혹시 쓰시던 엑셀 재고표 좀 공유해 주실 수 있나요?&quot;라는 질문을 받았습니다.</p>
+<p>M 씨는 거창한 책 대신 <strong>&#39;1인 매장 일일 마감 체크리스트 + 자동 합계 엑셀 재고표 + 직원 인수인계 양식&#39;</strong>을 깔끔하게 묶어 1만 5천 원짜리 디지털 패키지로 재능 마켓에 올렸습니다.</p>
+<p> 처음 몇 달은 한두 건씩 팔리더니, 블로그 글과 연결되면서 꾸준히 매달 소소한 부수입으로 자리를 잡았습니다.</p>
+<hr>
+<h2><a id="compare"></a>3. [상품 비교] PDF 전자책(가이드북) 대 실전 체크리스트 대 엑셀·문서 양식 패키지</h2>
+<p>내 경험과 컴퓨터 활용 수준에 맞춰 가장 부담 없는 형태부터 골라 보세요.</p>
+<div class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">PDF 전자책 (가이드북)</th>
+<th align="left">실전 체크리스트</th>
+<th align="left">엑셀·문서 양식 패키지</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>핵심 구성</strong></td>
+<td align="left">경험담과 해결 순서를 <strong>20-50쪽 분량</strong>으로 정리한 읽기용 문서</td>
+<td align="left">당장 따라 하며 지워 가는 <strong>1-5쪽 핵심 점검표</strong></td>
+<td align="left">바로 숫자·글자만 바꿔 쓰는 <strong>실무용 파일 묶음</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>잘 맞는 주제</strong></td>
+<td align="left">은퇴 준비, 재취업 면접, 소규모 창업 시행착오 정리</td>
+<td align="left">이사·계약, 행사 준비, 매장 오픈·마감 점검</td>
+<td align="left">가계부, 매출·재고 관리표, 견적서, 인수인계서</td>
+</tr>
+<tr>
+<td align="left"><strong>제작 난이도</strong></td>
+<td align="left">보통 (글쓰기·정리력 중요)</td>
+<td align="left">쉬움 (가장 빠르게 첫 상품 완성 가능)</td>
+<td align="left">보통 (함수·서식 기초 필요)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2><a id="guide"></a>4. [단계별 따라 하기] 주제 정하기부터 첫 판매 페이지 올리기까지 3단계 순서</h2>
+<p>완벽한 100쪽짜리 책을 쓰려다 포기하지 마시고, 아래 3단계로 작고 확실하게 첫 상품을 완성해 보세요.</p>
+<h3>1단계: &#39;내가 가장 많이 들었던 질문&#39; 하나로 주제 좁히기</h3>
+<ul>
+<li>거창한 인생 총정리 대신 <strong>&quot;퇴직 후 OO 준비할 때 가장 많이 실수하는 7가지&quot;</strong>, <strong>&quot;초보 사장님용 월말 정산 엑셀표&quot;</strong>처럼 문제를 딱 하나만 좁혀 잡습니다.</li>
+<li>주제가 뾰족할수록 구매자가 &quot;어, 이거 딱 내 얘기네!&quot; 하고 지갑을 열 확률이 높아집니다.</li>
+</ul>
+<h3>2단계: 큰 글씨·여백·캡처 화면으로 읽기 편하게 편집하기</h3>
+<ul>
+<li>한글(HWP), 워드, 구글 문서, 또는 <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">캔바(Canva)</a> 같은 무료 편집 도구를 활용해 깔끔한 PDF로 저장합니다.</li>
+<li><strong>본문 글자 크기를 11-12pt 이상</strong>으로 넉넉히 잡고, 중간중간 소제목과 표를 넣어 두면 스마트폰으로 읽는 중장년 독자에게 특히 반응이 좋습니다.</li>
+</ul>
+<h3>3단계: 재능 마켓에 등록하고 상세 설명에 &#39;목차·미리보기&#39; 넣기</h3>
+<ul>
+<li><a href="https://kmong.com/" target="_blank" rel="noopener noreferrer">크몽</a>이나 <a href="https://www.latpeed.com/" target="_blank" rel="noopener noreferrer">래피드</a> 같은 디지털 콘텐츠 판매 플랫폼에 상품을 등록합니다.</li>
+<li>처음에는 <strong>9,900원-25,000원대</strong>의 부담 없는 가격으로 시작하고, 구매자가 안심할 수 있도록 <strong>전체 목차와 실제 문서 1-2쪽 미리보기 이미지</strong>를 꼭 올려 두세요.</li>
+</ul>
+<hr>
+<h2><a id="warning"></a>5. [주의사항] 과장 광고·저작권·환불 분쟁을 피하는 3가지 수칙</h2>
+<ol>
+<li><p><strong>&quot;월 500만 원 자동수익 보장&quot; 같은 과장 문구 금지:</strong> 과장된 제목으로 팔면 당장 몇 건은 나가도 곧 악성 후기와 환불 요청이 쏟아집니다. <strong>이 문서로 해결할 수 있는 현실적인 범위</strong>만 정직하게 적으세요.</p>
+</li>
+<li><p><strong>전직 회사 내부 자료·타인 이미지 그대로 쓰지 않기:</strong> 예전 직장에서 쓰던 대외비 양식이나 로고, 유료 폰트·이미지를 그대로 넣으면 저작권·영업비밀 문제가 생길 수 있습니다. <strong>핵심 구조만 살려 내 언어로 새로 작성</strong>하세요.</p>
+</li>
+<li><p><strong>&#39;디지털 파일 특성상 환불 기준&#39; 미리 적기:</strong> PDF나 엑셀은 한 번 내려받으면 되돌리기 어렵기 때문에, 상세 페이지 하단에 <strong>다운로드 전·후 환불 조건과 업데이트(수정본 제공) 범위</strong>를 미리 명확히 적어 두면 분쟁을 크게 줄일 수 있습니다.</p>
+</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[리워크5060 심화 부업 7선 1부] (현재글) 디지털 전자책·실전 양식 패키지 판매</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part1">내 경력을 재고 없는 문서 자산으로 바꾸기</a></li>
+<li><em>(다음 편 예고)</em> <strong>2부: 로컬·전문 분야 큐레이션 뉴스레터 &amp; 유료 리포트</strong></li>
+<li><strong>[함께 보면 좋은 글] 리워크5060 실전 가이드 6부</strong><br>➔ <a href="https://rework5060.com/welfare-career-part6">소규모 부업·프리랜서·크리에이터 활동자를 위한 정책 자금·교육 연계</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 사업자등록 없이도 전자책이나 엑셀 양식을 팔 수 있나요?</strong>  </p>
+<p>A1. 네, 많은 재능 마켓에서 <strong>개인(비사업자) 판매자</strong>로 먼저 시작할 수 있습니다.</p>
+<p> 다만 판매량이 꾸준히 늘어나거나 별도 자사몰을 열 계획이라면, <a href="https://www.nts.go.kr/" target="_blank" rel="noopener noreferrer">국세청 홈택스</a> 기준과 종합소득세(3.3%·사업소득) 신고 일정을 미리 확인해 두시는 것이 안전합니다.</p>
+<p><strong>Q2. 문서가 팔리면 매번 제가 이메일로 파일을 보내야 하나요?</strong>  </p>
+<p>A2. 아닙니다. 대부분의 디지털 판매 플랫폼은 <strong>결제 즉시 구매자가 자동으로 파일을 내려받는 시스템</strong>을 지원합니다.</p>
+<p> 처음 등록할 때만 꼼꼼히 검수해 올려 두면 밤이나 주말에 결제가 일어나도 일일이 응대할 필요가 없습니다.</p>
+<p><strong>Q3. 컴퓨터가 서툰데 표지나 디자인은 어떻게 해결하나요?</strong>  </p>
+<p>A3. 화려한 디자인보다 <strong>깔끔한 제목과 읽기 쉬운 구성</strong>이 훨씬 중요합니다.</p>
+<p> 무료 템플릿이 많은 편집 도구를 쓰거나, 흰 배경에 진한 글씨로 제목·부제만 또렷하게 넣어도 충분히 신뢰감 있는 표지가 완성됩니다.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/side-hustle-easy-part2.jpg" alt="[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부] 우리 동네 당근·숨고 소소한 생활 심부름 &amp; 대행: 벌레 잡아주기부터 가구 조립까지 '손과 발'로 버는 실전 비법" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/side-hustle-easy-part2.html">[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부] 우리 동네 당근·숨고 소소한 생활 심부름 &amp; 대행: 벌레 잡아주기부터 가구 조립까지 '손과 발'로 버는 실전 비법</a>
+          </h3>
+          <p class="card-text">전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부 가이드입니다. 1인 가구와 맞벌이 부부를 대신해 대형 쓰레기 배출, 가구 조립, 병원 동행, 줄 서기 등 소소한 불편을 해결해 주고 건당 1.5만~5만 원을 버는 무자본 동네 심부름 실전 비법을 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-24</span>
+            <a href="/post/side-hustle-easy-part2.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/senior-safe-job-search-guide.jpg" alt="[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/senior-safe-job-search-guide.html">[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책</a>
+          </h3>
+          <p class="card-text">시니어 구직 사기 피해를 예방하는 안전 구직 5계명과 신분증 및 명의 유출 시 자산을 지키는 1시간 이내 골든타임 종합 대처 가이드를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-23</span>
+            <a href="/post/senior-safe-job-search-guide.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/side-hustle-easy-part1.jpg" alt="[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부] 도보·자전거 동네 배달 &amp; 편의점·카페 오픈·마감 초단기 알바: 헬스장 갈 시간에 돈 버는 하루 3시간 꿀팁" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/side-hustle-easy-part1.html">[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부] 도보·자전거 동네 배달 &amp; 편의점·카페 오픈·마감 초단기 알바: 헬스장 갈 시간에 돈 버는 하루 3시간 꿀팁</a>
+          </h3>
+          <p class="card-text">전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 1부 가이드입니다. 오토바이 면허나 초기 자본 없이 걸어서 하는 동네 도보 배달(배민커넥트·쿠팡이츠)과 하루 2~3시간 편의점·카페 오픈·마감 초단기 알바로 건강과 월 30만~80만 원의 용돈을 동시에 챙기는 실전 꿀팁을 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-23</span>
+            <a href="/post/side-hustle-easy-part1.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
