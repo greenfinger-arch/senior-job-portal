@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법 - 시니어내일포럼</title>
+  <meta name="robots" content="index,follow" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="시니어내일포럼" />
+
+<style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
+      .post-card {
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<meta name="description" content="편의점 계약 타입(위탁가맹 vs 완전가맹)의 차이점과 일매출별 실제 점주 손쥐기 순수익 계산 공식을 정밀 분석해 드립니다.">
+  <link rel="canonical" href="https://rework5060.com/post/convenience-store-contract-profit-structure.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법 - 시니어내일포럼">
+  <meta property="og:description" content="편의점 계약 타입(위탁가맹 vs 완전가맹)의 차이점과 일매출별 실제 점주 손쥐기 순수익 계산 공식을 정밀 분석해 드립니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/convenience-store-contract-profit-structure.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/convenience-store-contract-profit-structure.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법">
+  <meta name="twitter:description" content="편의점 계약 타입(위탁가맹 vs 완전가맹)의 차이점과 일매출별 실제 점주 손쥐기 순수익 계산 공식을 정밀 분석해 드립니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/convenience-store-contract-profit-structure.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법","description":"편의점 계약 타입(위탁가맹 vs 완전가맹)의 차이점과 일매출별 실제 점주 손쥐기 순수익 계산 공식을 정밀 분석해 드립니다.","image":["https://rework5060.com/images/uploads/convenience-store-contract-profit-structure.jpg"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/convenience-store-contract-profit-structure.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법","item":"https://rework5060.com/post/convenience-store-contract-profit-structure.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="convenience-store-contract-profit-structure">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-25</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 25분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/convenience-store-contract-profit-structure.jpg" class="article-thumb" alt="[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 일매출 200만 원이면 손에 얼마 남을까?</a></li>
+<li><a href="#contract-types">1단계: 계약 타입 비교 - 완전가맹(P타입) vs 위탁가맹(G타입)</a></li>
+<li><a href="#profit-simulation">2단계: 손익 구조 분석 - 일매출 180만 원 점포의 &#39;실제 순수익&#39; 시뮬레이션</a></li>
+<li><a href="#support-system">3단계: 본사 지원금 - 최저수입 보장제 및 지원 제도의 실체</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 정산서에서 반드시 확인해야 할 3가지 비용</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 일매출 200만 원이면 손에 얼마 남을까?</h2>
+<p>편의점 창업을 상담받을 때 가맹본부 상담사가 제시하는 &quot;일매출 200만 원, 마진율 30%&quot;라는 말만 믿고 덥석 계약을 체결했다가 큰 좌절을 겪는 초보 점주들이 많습니다.</p>
+<p>편의점 정산 구조는 <strong>&#39;매출&#39;이 아닌 &#39;매출총이익(매출 - 원가)&#39;을 기준으로 가맹본부와 정산율을 나누는 구조</strong>입니다. 여기에 임차료, 인건비, 전기료, 폐기 비용, 카드 수수료 정산 등이 차감되므로, 계약 형태에 따른 정산 수수료율 차이를 명확히 이해하지 못하면 하루 14시간 일하고도 인건비조차 건지지 못하는 상황이 발생할 수 있습니다. 2편에서는 계약 타입별 차이와 실제 순수익 계산법을 철저히 해부합니다.</p>
+<hr>
+<h2><a id="contract-types"></a>2. 1단계: 계약 타입 비교 - 완전가맹(P타입) vs 위탁가맹(G타입)</h2>
+<p>편의점 가맹 계약은 크게 점주가 임대차 계약을 직접 체결하는 <strong>&#39;점주 임차형(완전가맹)&#39;</strong>과 가맹본부가 점포 임대차 계약을 맺고 점주에게 위탁하는 <strong>&#39;본사 임차형(위탁가맹)&#39;</strong>으로 나뉩니다.</p>
+<div class="callout-table-box"><h4>📊 편의점 계약 타입별 비용 부담 및 정산율 비교</h4><div class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">점주 임차형 (완전가맹 / P타입)</th>
+<th align="left">본사 임차형 (위탁가맹 / G타입)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>점포 보증금 및 월세</strong></td>
+<td align="left"><strong>점주 직접 부담</strong></td>
+<td align="left"><strong>가맹본부 부담</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>인테리어 및 시설 투자</strong></td>
+<td align="left">점주 및 본부 분담 (상세 옵션별 차이)</td>
+<td align="left">가맹본부 전액 부담</td>
+</tr>
+<tr>
+<td align="left"><strong>배분율 (매출총이익 기준)</strong></td>
+<td align="left"><strong>점주 65% ~ 80% : 본사 20% ~ 35%</strong></td>
+<td align="left"><strong>점주 40% ~ 50% : 본사 50% ~ 60%</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>점주 초기 투자금</strong></td>
+<td align="left">약 5,000만 원 - 1억 원 이상 (보증금 포함)</td>
+<td align="left">약 2,000만 원 - 3,500만 원 (가맹비·보증금)</td>
+</tr>
+<tr>
+<td align="left"><strong>장단점 요약</strong></td>
+<td align="left">배분율이 높아 매출이 클수록 점주 수익 극대화</td>
+<td align="left">초기 비용 부담이 적으나 월세 차감 후 점주 배분율 낮음</td>
+</tr>
+</tbody></table></div></div>
+<hr>
+<h2><a id="profit-simulation"></a>3. 2단계: 손익 구조 분석 - 일매출 180만 원 점포의 &#39;실제 순수익&#39; 시뮬레이션</h2>
+<p>편의점 매출의 상당 부분은 담배(마진율 약 9-10%)가 차지하므로 <strong>전체 평균 상품 마진율은 약 27%~30% 수준</strong>입니다. 일매출 180만 원(월 매출 5,400만 원) 기준 점주 임차형 매장의 실제 손익을 산출해 보겠습니다.</p>
+<blockquote>
+<h4>💡 일매출 180만 원 점포 월 손익 산출 예시 (점주 배분율 70% 적용 기준)</h4>
+<ol>
+<li><strong>월 총매출액</strong>: 5,400만 원 (180만 원 × 30일)</li>
+<li><strong>매출총이익 (마진율 28% 적용)</strong>: 1,512만 원</li>
+<li><strong>가맹본부 정산 후 점주 수입 (70% 적용)</strong>: <strong>1,058.4만 원</strong></li>
+</ol>
+<p><strong>[점주 월 고정지출 차감]</strong></p>
+<ul>
+<li>점포 월세: 200만 원</li>
+<li>아르바이트 인건비 (주중/주말 야간 포함): 450만 원</li>
+<li>매장 관리비 및 전기료 (본부 지원 50% 차감 후): 45만 원</li>
+<li>상품 폐기 손실 및 기타 잡비: 30만 원</li>
+</ul>
+<p>➔ <strong>점주 최종 순수익</strong>: 1,058.4만 원 - 725만 원 = <strong>약 333.4만 원</strong><br><em>(※ 점주 본인이 직접 일하는 근무 시간에 따라 인건비를 줄이면 순수익이 늘어나는 구조입니다.)</em></p>
+</blockquote>
+<hr>
+<h2><a id="support-system"></a>4. 3단계: 본사 지원금 - 최저수입 보장제 및 지원 제도의 실체</h2>
+<ol>
+<li><p><strong>최저수입 보장제 (1년~2년)</strong></p>
+<ul>
+<li>개업 초기 매출 안정을 위해 가맹본부가 일정 금액(예: 월 매출총이익 450만 원~500만 원선)을 보장해 주는 제도입니다.</li>
+<li><strong>주의점</strong>: 최저수입 지원금은 &#39;순수익&#39;을 보장해 주는 것이 아니라 &#39;매출총이익&#39; 부족분을 채워주는 개념이므로, 임차료와 인건비를 빼고 나면 적자가 발생할 수 있습니다.</li>
+</ul>
+</li>
+<li><p><strong>전기료 지원 제도</strong></p>
+<ul>
+<li>24시간 운영 점포에 한해 본사에서 전기료의 30%-50%를 보조해 줍니다. 심야 영업을 중단할 경우 전기료 지원이 감축되거나 중단될 수 있습니다.</li>
+</ul>
+</li>
+<li><p><strong>FF(신선식품) 폐기 지원</strong></p>
+<ul>
+<li>도시락, 김밥, 샌드위치 등 유통기한이 짧은 신선식품 판매 독려를 위해 본사에서 폐기 금액의 20%-50%를 지원합니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 정산서에서 반드시 확인해야 할 3가지 비용</h2>
+<ol>
+<li><strong>카드 수수료 정산 보조율</strong><br>카드 수수료는 매출액 전체에 발생하므로 본사와 점주가 가맹 수수료 배분율대로 나누어 부담하는지 확인하세요.</li>
+<li><strong>시재 로스(Loss) 차감 기준</strong><br>재고 조사 후 발생하는 로스 금액의 점주 부담 한도와 본사 감안 비율을 체크하세요.</li>
+<li><strong>가맹금 입금 일정 및 정산 주기</strong><br>매월 정산금 지급일과 정산금 미지급 시 본사의 지연 이자 지급 조항을 정밀 점검하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 상권 분석과 브랜드 선택</strong><br>➔ <a href="https://rework5060.com/convenience-store-brand-location-analysis">GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지</a></li>
+<li><strong>[2편] 계약 형태와 수익 정산 구조</strong><br>➔ [위탁가맹 vs 완전가맹, 매출 대비 실제 내 손에 쥐는 &#39;순수익&#39; 계산법]</li>
+<li><strong>[3편] 초기 창업비용과 가맹계약 독소조항</strong><br>➔ <a href="https://rework5060.com/convenience-store-startup-cost-toxic-clauses">계약서 도장 찍기 전 반드시 확인해야 할 5대 독소조항과 위약금</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 담배 매출 비중이 높으면 점주에게 무조건 손해인가요?</strong><br>A1. 담배는 마진율이 9-10% 수준으로 다른 일반 상품(30-40%)에 비해 낮아 전체 마진율을 떨어뜨립니다. 그러나 담배를 구매하면서 다른 고마진 상품(음료, 유제품 등)을 함께 구매하는 집객 효과가 크기 때문에 전체 절대 마진 금액을 늘리는 데 필수적입니다.</p>
+<p><strong>Q2. 본사 위탁가맹(G타입)이 완전가맹(P타입)보다 무조건 불리한가요?</strong><br>A2. 그렇지는 않습니다. 보증금과 인테리어 비용 등 수억 원대의 초기 자금이 부족하거나 상권 리스크를 본사와 분담하고자 할 때는 위탁가맹이 유용한 선택지가 될 수 있습니다. 다만 정산율이 낮으므로 인건비 관리를 더욱 철저히 해야 합니다.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/couple-job-part2.jpg" alt="[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ② [커플 이동식 글램핑 &amp; 감성 피크닉 렌탈] &quot;자연 속에서 펼치는 우리만의 감성 비즈니스: 주말마다 공원과 바닷가를 무대로 삼는: 이동식 감성 피크닉 &amp; 미니 글램핑 장비 렌탈 듀오 마스터&quot;" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/couple-job-part2.html">[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ② [커플 이동식 글램핑 &amp; 감성 피크닉 렌탈] &quot;자연 속에서 펼치는 우리만의 감성 비즈니스: 주말마다 공원과 바닷가를 무대로 삼는: 이동식 감성 피크닉 &amp; 미니 글램핑 장비 렌탈 듀오 마스터&quot;</a>
+          </h3>
+          <p class="card-text">특별한 자본 없이 건강한 몸과 2인 1조 감성 호흡으로 고수익을 거두는 부부·커플 창업 7선 2부 가이드입니다. 고정 상가 매장 없이 차량 한 대로 이동식 감성 피크닉 세트 대여, 커플 기념일 프라이빗 세팅, 기업 야외 행사 대행으로 높은 순수익을 달성하는 실전 SOP를 해부합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-25</span>
+            <a href="/post/couple-job-part2.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/convenience-store-brand-location-analysis.jpg" alt="[편의점 창업·운영의 모든 것] ① GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/convenience-store-brand-location-analysis.html">[편의점 창업·운영의 모든 것] ① GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지</a>
+          </h3>
+          <p class="card-text">편의점 4대 브랜드(GS25, CU, 세븐일레븐, 이마트24)의 정산 및 운영 방식 비교와 입지 승패를 가르는 담배 소권(50m) 확보 전략을 정리해 드립니다.</p>
+          <div class="card-meta">
+            <span>2026-12-24</span>
+            <a href="/post/convenience-store-brand-location-analysis.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/senior-vocational-education-recruitment-trap.jpg" alt="[시니어 구직·재취업 잔혹사] ② 수강만 하면 100% 취업 보장… 취업 빙자 학원·교육 수강료 갈취 사기" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/senior-vocational-education-recruitment-trap.html">[시니어 구직·재취업 잔혹사] ② 수강만 하면 100% 취업 보장… 취업 빙자 학원·교육 수강료 갈취 사기</a>
+          </h3>
+          <p class="card-text">국비 지원 및 취업 보장을 미끼로 고액 수강료와 특수 교재비를 결제하게 한 뒤 연락을 끊는 취업 빙자 교육 사기의 실태와 학원법·방문판매법을 활용한 실전 환불 청구 절차를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-20</span>
+            <a href="/post/senior-vocational-education-recruitment-trap.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

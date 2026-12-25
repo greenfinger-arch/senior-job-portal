@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기 - 시니어내일포럼</title>
+  <meta name="robots" content="index,follow" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="시니어내일포럼" />
+
+<style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
+      .post-card {
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<meta name="description" content="리워크5060 심화 부업 7선 5부 가이드입니다. 복잡한 편집 기술이 없어도 캡컷·AI 자막과 배경음 생성 도구를 묶어 소상공인 숏폼 외주, 채널 보조 운영, 작업용 BGM 패키지 수익을 만드는 방법과 저작권·라이선스 주의사항을 알기 쉽게 정리했습니다.">
+  <link rel="canonical" href="https://rework5060.com/post/side-hustle-pro-part5.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기 - 시니어내일포럼">
+  <meta property="og:description" content="리워크5060 심화 부업 7선 5부 가이드입니다. 복잡한 편집 기술이 없어도 캡컷·AI 자막과 배경음 생성 도구를 묶어 소상공인 숏폼 외주, 채널 보조 운영, 작업용 BGM 패키지 수익을 만드는 방법과 저작권·라이선스 주의사항을 알기 쉽게 정리했습니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/side-hustle-pro-part5.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/side-hustle-pro-part5.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기">
+  <meta name="twitter:description" content="리워크5060 심화 부업 7선 5부 가이드입니다. 복잡한 편집 기술이 없어도 캡컷·AI 자막과 배경음 생성 도구를 묶어 소상공인 숏폼 외주, 채널 보조 운영, 작업용 BGM 패키지 수익을 만드는 방법과 저작권·라이선스 주의사항을 알기 쉽게 정리했습니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/side-hustle-pro-part5.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 & 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기","description":"리워크5060 심화 부업 7선 5부 가이드입니다. 복잡한 편집 기술이 없어도 캡컷·AI 자막과 배경음 생성 도구를 묶어 소상공인 숏폼 외주, 채널 보조 운영, 작업용 BGM 패키지 수익을 만드는 방법과 저작권·라이선스 주의사항을 알기 쉽게 정리했습니다.","image":["https://rework5060.com/images/uploads/side-hustle-pro-part5.jpg"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/side-hustle-pro-part5.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"중장년 부업/N잡","item":"https://rework5060.com/side-hustle.html"},{"@type":"ListItem","position":3,"name":"[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 & 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기","item":"https://rework5060.com/post/side-hustle-pro-part5.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="side-hustle-pro-part5">
+      <article class="article-header">
+        <span class="article-category">중장년 부업/N잡</span>
+        <h1 class="article-title">[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-25</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 30분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/side-hustle-pro-part5.jpg" class="article-thumb" alt="[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#intro">[시작하며] &quot;화려한 영화 편집이 아니라, 자막·컷·음악만 깔끔하게 맞춰 주는 일이 돈이 됩니다&quot;</a></li>
+<li><a href="#case">[현실 사례] 카페·공방 홍보용 숏폼 템플릿과 잔잔한 배경음 묶음으로 부수입을 만든 50대 후반 R 씨의 이야기</a></li>
+<li><a href="#compare">[업무 비교] 숏폼·릴스 외주 편집 대 채널 운영 보조(리테이너) 대 배경음(BGM) 패키지 판매</a></li>
+<li><a href="#guide">[단계별 따라 하기] 편집 템플릿 세팅부터 첫 납품·라이선스 관리까지 3단계 순서</a></li>
+<li><a href="#warning">[주의사항] 저작권·음원 라이선스·납기 지연을 피하는 3가지 수칙</a></li>
+<li><a href="#series">[공식 확인 창구 &amp; 관련 시리즈 모아보기]</a></li>
+<li><a href="#faq">[자주 묻는 질문 (FAQ)]</a></li>
+</ol>
+<hr>
+<h2><a id="intro"></a>1. [시작하며] &quot;화려한 영화 편집이 아니라, 자막·컷·음악만 깔끔하게 맞춰 주는 일이 돈이 됩니다&quot;</h2>
+<p>요즘 동네 가게 사장님이나 작은 1인 브랜드, 시니어 강사님들은 모두 <strong>유튜브 쇼츠·인스타그램 릴스</strong>가 필요하다는 것을 알고 있습니다.</p>
+<p> 하지만 막상 스마트폰으로 찍어 놓고도 <strong>숨 고르는 구간을 자르고, 큰 글씨 자막을 넣고, 분위기 맞는 배경음을 얹는 과정</strong>에서 시간을 다 빼앗겨 포기하는 경우가 많습니다.</p>
+<p>다행히 이제는 <strong>AI 자동 자막과 간편 편집 템플릿, AI 배경음 생성 도구</strong> 덕분에 예전처럼 밤새워 편집하지 않아도 됩니다.</p>
+<p> <strong>&quot;템플릿 하나 잘 만들어 두고 빠르게 깔끔하게 뽑아 주는 실무자&quot;</strong>가 되면, 건당 편집 외주부터 월간 채널 보조 운영까지 안정적인 심화 부업이 됩니다. <em>(※ 각 도구의 유료 플랜과 상업적 이용 라이선스 기준은 수시로 바뀔 수 있으니 납품·판매 전 공식 약관을 꼭 확인해 주세요.)</em></p>
+<hr>
+<h2><a id="case"></a>2. [현실 사례] 카페·공방 홍보용 숏폼 템플릿과 잔잔한 배경음 묶음으로 부수입을 만든 50대 후반 R 씨의 이야기</h2>
+<p>평소 사진 찍기와 조용한 음악 듣기를 좋아하던 50대 후반 R 씨는 퇴직 후 <a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">캡컷(CapCut)</a>의 자동 자막 기능과 <a href="https://suno.com/" target="_blank" rel="noopener noreferrer">수노(Suno)</a> 같은 음악 생성 도구를 익혔습니다.</p>
+<p>이후 동네 꽃집·베이커리에서 찍어 보내 준 1분짜리 원본 영상의 불필요한 앞뒤를 자르고, <strong>보기 편한 큰 자막과 잔잔한 피아노·로파이 배경음</strong>을 얹어 건당 3만 원-5만 원에 납품하기 시작했습니다.</p>
+<p> &quot;전문 에이전시보다 소통이 편하고 가격 부담이 적다&quot;는 입소문이 나면서, 현재는 고정 거래처 몇 곳과 함께 여유롭게 작업을 이어 가고 있습니다.</p>
+<hr>
+<h2><a id="compare"></a>3. [업무 비교] 숏폼·릴스 외주 편집 대 채널 운영 보조(리테이너) 대 배경음(BGM) 패키지 판매</h2>
+<p>내 작업 속도와 컴퓨터 환경에 맞춰 가장 부담 없는 방식부터 골라 보세요.</p>
+<div class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">구분</th>
+<th align="left">숏폼·릴스 외주 편집</th>
+<th align="left">채널 운영 보조 (월간 리테이너)</th>
+<th align="left">배경음(BGM) 패키지 판매</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>핵심 작업</strong></td>
+<td align="left">원본 영상 <strong>컷 편집 + 자동 자막 + BGM 삽입</strong></td>
+<td align="left">주 2-3회 업로드, <strong>제목·설명란·썸네일 보조</strong></td>
+<td align="left">카페·독서·브이로그용 <strong>테마별 음원 10-20곡 묶음</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>수익 구조</strong></td>
+<td align="left">건당 3만 원-10만 원대 (분량·난이도별)</td>
+<td align="left">월 30만 원-80만 원대 고정 계약</td>
+<td align="left">디지털 파일 단품/번들 반복 판매</td>
+</tr>
+<tr>
+<td align="left"><strong>장점</strong></td>
+<td align="left">결과물이 눈에 바로 보여 <strong>첫 수주</strong>가 쉬움</td>
+<td align="left">매달 <strong>예측 가능한 현금흐름</strong> 확보 가능</td>
+<td align="left">한 번 만들어 두면 <strong>재고 없이 반복 판매</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2><a id="guide"></a>4. [단계별 따라 하기] 편집 템플릿 세팅부터 첫 납품·라이선스 관리까지 3단계 순서</h2>
+<p>매번 처음부터 새로 만들면 시급이 떨어집니다. 아래 3단계로 <strong>나만의 표준 작업 틀(워크플로우)</strong>을 먼저 만들어 두세요.</p>
+<h3>1단계: &#39;자막 크기·색상·마무리 화면&#39; 기본 템플릿 1개 고정하기</h3>
+<ul>
+<li>중장년 시청자와 동네 가게 손님 모두 <strong>흰 글씨 + 짙은 테두리(또는 반투명 배경)</strong>의 큰 자막을 가장 편하게 읽습니다.</li>
+<li><a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">캡컷(CapCut)</a> 같은 편집 도구에 자주 쓰는 자막 스타일, 화면 전환, 마지막 안내 문구 틀을 저장해 두면 영상 하나 편집하는 시간이 <strong>20분-30분 안팎</strong>으로 확 줄어듭니다.</li>
+</ul>
+<h3>2단계: &#39;Before(원본) vs After(완성본)&#39; 30초 샘플 3개 만들기</h3>
+<ul>
+<li>화려한 포트폴리오 사이트는 필요 없습니다. 내 스마트폰으로 찍은 <strong>① 동네 산책·카페 풍경 ② 간단한 요리·제품 소개 ③ 말로 설명하는 1분 팁</strong> 3가지를 편집해 샘플로 모아 두세요.</li>
+<li><a href="https://kmong.com/" target="_blank" rel="noopener noreferrer">크몽</a>이나 개인 블로그·유튜브 채널에 올려 두면 의뢰인이 실력을 바로 확인할 수 있습니다.</li>
+</ul>
+<h3>3단계: 배경음(BGM) 사용 시 &#39;상업적 이용 가능 여부&#39; 꼭 기록하기</h3>
+<ul>
+<li>의뢰인 영상이나 판매용 패키지에 음원을 넣을 때는 반드시 <strong>상업적 이용이 허용된 유료 플랜·공식 라이선스 음원</strong>인지 확인하세요.</li>
+<li>AI 생성 음원 역시 무료 계정과 유료 계정의 <strong>저작권·상업적 활용 조건</strong>이 다르므로, 작업 폴더 안에 결제 영수증이나 라이선스 안내 캡처를 함께 보관해 두면 안전합니다.</li>
+</ul>
+<hr>
+<h2><a id="warning"></a>5. [주의사항] 저작권·음원 라이선스·납기 지연을 피하는 3가지 수칙</h2>
+<ol>
+<li><p><strong>유명 가요·방송 음원·타인 영상 클립 무단 삽입 금지:</strong> &quot;짧게 5초만 넣으면 괜찮겠지&quot; 하다가 의뢰인 채널에 <strong>저작권 경고나 수익 창출 제한</strong>이 걸릴 수 있습니다. 반드시 공식 허용 음원과 직접 촬영·허가받은 소스만 사용하세요.</p>
+</li>
+<li><p><strong>작업 전 &#39;수정 횟수·원본 전달 방식&#39; 합의하기:</strong> 카카오톡으로 영상을 주고받으면 화질이 깨질 수 있습니다. <strong>구글 드라이브·이메일로 원본 받기, 수정 1-2회 포함, 납기일</strong>을 시작 전에 꼭 문자로 남겨 두세요.</p>
+</li>
+<li><p><strong>&#39;AI 티&#39;가 너무 나는 과장된 효과 줄이기:</strong> 번쩍이는 효과음과 빠른 화면 전환을 남발하면 오히려 5060 시청자들이 피로해합니다. <strong>깔끔한 컷 정리, 정확한 오탈자 검수, 편안한 배경음 볼륨</strong>이 가장 높은 만족도를 만듭니다.</p>
+</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[리워크5060 심화 부업 7선 1부] 디지털 전자책·실전 양식 패키지 판매</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part1">내 경력을 재고 없는 문서 자산으로 바꾸기</a></li>
+<li><strong>[리워크5060 심화 부업 7선 2부] 로컬·전문 분야 큐레이션 뉴스레터 &amp; 유료 리포트</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part2">남들이 놓친 정보를 엮어 수익 만드는 법</a></li>
+<li><strong>[리워크5060 심화 부업 7선 3부] 소상공인 리뷰·메뉴판·상세페이지 카피라이팅</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part3">사장님 이야기를 매출 문장으로 바꾸는 법</a></li>
+<li><strong>[리워크5060 심화 부업 7선 4부] 중장년 맞춤형 온라인 강의·코칭(1:1·소그룹)</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part4">내 경험을 단계별 커리큘럼으로 바꾸는 법</a></li>
+<li><strong>[리워크5060 심화 부업 7선 5부] (현재글) AI 보조 영상·숏폼 편집 &amp; 배경음 패키지 제작</strong><br>➔ <a href="https://rework5060.com/side-hustle-pro-part5">템플릿과 도구로 작업 시간 절반 줄이기</a></li>
+<li><em>(다음 편 예고)</em> <strong>6부: 틈새 제휴 마케팅(CPA·어필리에이트) 비교 리뷰</strong></li>
+<li><strong>[함께 보면 좋은 글] 리워크5060 실전 가이드 6부</strong><br>➔ <a href="https://rework5060.com/welfare-career-part6">소규모 부업·프리랜서·크리에이터 활동자를 위한 정책 자금·교육 연계</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 비싼 고사양 컴퓨터가 없으면 영상 편집 부업을 못 하나요?</strong>  </p>
+<p>A1. 아닙니다. 영화 같은 장편 영상이 아니라 <strong>1분 내외 숏폼·릴스 편집</strong>이라면 최근 몇 년 안에 산 일반 노트북이나 스마트폰·태블릿만으로도 충분히 쾌적하게 작업할 수 있습니다.</p>
+<p><strong>Q2. AI가 만든 자동 자막은 그대로 올려도 되나요?</strong>  </p>
+<p>A2. 고유명사, 가게 이름, 숫자, 사투리는 AI가 가끔 엉뚱하게 받아 적습니다.</p>
+<p> 자동 자막을 생성한 뒤 <strong>처음부터 끝까지 한 번만 재생하며 오탈자를 잡아 주는 검수 과정</strong>이 꼭 필요합니다.</p>
+<p><strong>Q3. 배경음(BGM) 패키지는 어디에 올려서 팔 수 있나요?</strong>  </p>
+<p>A3. <a href="https://kmong.com/" target="_blank" rel="noopener noreferrer">크몽</a>이나 <a href="https://www.latpeed.com/" target="_blank" rel="noopener noreferrer">래피드</a> 같은 디지털 마켓에 테마별(예: 잔잔한 카페 피아노 15곡, 브이로그용 어쿠스틱 10곡)로 묶어 판매하거나, 유튜브 채널의 작업용 음악 재생목록과 연결해 인지도를 쌓아갈 수 있습니다.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/side-hustle-easy-part3.jpg" alt="[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 3부] 스마트폰 사진·영수증·걷기 앱테크 &amp; 체험단·미스터리 쇼퍼: 커피값·외식비 0원 만드는 실전 비법" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/side-hustle-easy-part3.html">[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 3부] 스마트폰 사진·영수증·걷기 앱테크 &amp; 체험단·미스터리 쇼퍼: 커피값·외식비 0원 만드는 실전 비법</a>
+          </h3>
+          <p class="card-text">전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 3부 가이드입니다. 만보기·영수증 인증 같은 기본 앱테크부터 음식점·생필품 무료 체험단, 기업 서비스 품질을 점검하고 수당을 받는 미스터리 쇼퍼(암행평가원)까지 스마트폰 하나로 월 10만-40만 원 상당의 생활비를 아끼고 버는 실전 비법을 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-25</span>
+            <a href="/post/side-hustle-easy-part3.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/side-hustle-easy-part2.jpg" alt="[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부] 우리 동네 당근·숨고 소소한 생활 심부름 &amp; 대행: 벌레 잡아주기부터 가구 조립까지 '손과 발'로 버는 실전 비법" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/side-hustle-easy-part2.html">[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부] 우리 동네 당근·숨고 소소한 생활 심부름 &amp; 대행: 벌레 잡아주기부터 가구 조립까지 '손과 발'로 버는 실전 비법</a>
+          </h3>
+          <p class="card-text">전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 2부 가이드입니다. 1인 가구와 맞벌이 부부를 대신해 대형 쓰레기 배출, 가구 조립, 병원 동행, 줄 서기 등 소소한 불편을 해결해 주고 건당 1.5만~5만 원을 버는 무자본 동네 심부름 실전 비법을 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-24</span>
+            <a href="/post/side-hustle-easy-part2.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">중장년 부업/N잡</span>
+          <img src="https://rework5060.com/images/uploads/senior-safe-job-search-guide.jpg" alt="[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/senior-safe-job-search-guide.html">[시니어 구직·재취업 잔혹사] ⑥ 일자리 찾다 자산 잃지 않는 법! 시니어 안전 구직 5계명 &amp; 명의 수호 골든타임 대응책</a>
+          </h3>
+          <p class="card-text">시니어 구직 사기 피해를 예방하는 안전 구직 5계명과 신분증 및 명의 유출 시 자산을 지키는 1시간 이내 골든타임 종합 대처 가이드를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-23</span>
+            <a href="/post/senior-safe-job-search-guide.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

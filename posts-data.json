@@ -1,5 +1,65 @@
 [
   {
+    "slug": "couple-job-part2",
+    "title": "[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ② [커플 이동식 글램핑 & 감성 피크닉 렌탈] \"자연 속에서 펼치는 우리만의 감성 비즈니스: 주말마다 공원과 바닷가를 무대로 삼는: 이동식 감성 피크닉 & 미니 글램핑 장비 렌탈 듀오 마스터\"",
+    "series": "",
+    "category": "시니어 재취업",
+    "categoryKey": "jobs",
+    "summary": "특별한 자본 없이 건강한 몸과 2인 1조 감성 호흡으로 고수익을 거두는 부부·커플 창업 7선 2부 가이드입니다. 고정 상가 매장 없이 차량 한 대로 이동식 감성 피크닉 세트 대여, 커플 기념일 프라이빗 세팅, 기업 야외 행사 대행으로 높은 순수익을 달성하는 실전 SOP를 해부합니다.",
+    "thumbnail": "/images/uploads/couple-job-part2.jpg",
+    "isPillar": false,
+    "featured": false,
+    "dateStr": "2026-12-25"
+  },
+  {
+    "slug": "side-hustle-pro-part5",
+    "title": "[리워크5060 심화 부업 7선 5부] AI 보조 영상·숏폼 편집 & 배경음 패키지 제작: 템플릿과 도구로 작업 시간 절반 줄이기",
+    "series": "",
+    "category": "중장년 부업/N잡",
+    "categoryKey": "side-hustle",
+    "summary": "리워크5060 심화 부업 7선 5부 가이드입니다. 복잡한 편집 기술이 없어도 캡컷·AI 자막과 배경음 생성 도구를 묶어 소상공인 숏폼 외주, 채널 보조 운영, 작업용 BGM 패키지 수익을 만드는 방법과 저작권·라이선스 주의사항을 알기 쉽게 정리했습니다.",
+    "thumbnail": "/images/uploads/side-hustle-pro-part5.jpg",
+    "isPillar": false,
+    "featured": false,
+    "dateStr": "2026-12-25"
+  },
+  {
+    "slug": "welfare-quick-part3",
+    "title": "[복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 3부] 전기·가스·난방비 에너지바우처 및 요금 경감 신청: 한겨울·한여름 공과금 폭탄 방어 가이드",
+    "series": "",
+    "category": "정부 지원금",
+    "categoryKey": "welfare",
+    "summary": "복잡한 서류 NO! 5060 지금 당장 챙기는 정부 지원금 7선 3부 가이드입니다. 전기요금 복지할인, 도시가스·지역난방 감면, 에너지바우처 신청 순서와 고객번호 확인법까지 공과금 부담을 줄이는 현실적인 방법을 한눈에 정리했습니다.",
+    "thumbnail": "/images/uploads/welfare-quick-part3.jpg",
+    "isPillar": false,
+    "featured": false,
+    "dateStr": "2026-12-25"
+  },
+  {
+    "slug": "side-hustle-easy-part3",
+    "title": "[전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 3부] 스마트폰 사진·영수증·걷기 앱테크 & 체험단·미스터리 쇼퍼: 커피값·외식비 0원 만드는 실전 비법",
+    "series": "",
+    "category": "중장년 부업/N잡",
+    "categoryKey": "side-hustle",
+    "summary": "전문성 0%도 OK! 5060 왕초보 생활밀착형 부업 7선 3부 가이드입니다. 만보기·영수증 인증 같은 기본 앱테크부터 음식점·생필품 무료 체험단, 기업 서비스 품질을 점검하고 수당을 받는 미스터리 쇼퍼(암행평가원)까지 스마트폰 하나로 월 10만-40만 원 상당의 생활비를 아끼고 버는 실전 비법을 공개합니다.",
+    "thumbnail": "/images/uploads/side-hustle-easy-part3.jpg",
+    "isPillar": false,
+    "featured": false,
+    "dateStr": "2026-12-25"
+  },
+  {
+    "slug": "convenience-store-contract-profit-structure",
+    "title": "[편의점 창업·운영의 모든 것] ② 위탁가맹 vs 완전가맹 비교와 내 손에 쥐는 '순수익' 계산법",
+    "series": "",
+    "category": "시니어 재취업",
+    "categoryKey": "jobs",
+    "summary": "편의점 계약 타입(위탁가맹 vs 완전가맹)의 차이점과 일매출별 실제 점주 손쥐기 순수익 계산 공식을 정밀 분석해 드립니다.",
+    "thumbnail": "/images/uploads/convenience-store-contract-profit-structure.jpg",
+    "isPillar": false,
+    "featured": false,
+    "dateStr": "2026-12-25"
+  },
+  {
     "slug": "couple-job-part1",
     "title": "[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ① [부부 출장 홈클리닝 & 특수 방역 케어] \"두 사람의 손끝에서 되살아나는 쾌적함: 부부가 함께 출동해 집안을 새 것으로 만드는: 2인 1조 홈클리닝 & 입주·특수 방역 케어 듀오 마스터\"",
     "series": "",
