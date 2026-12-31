@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략 - 시니어내일포럼</title>
+  <meta name="robots" content="index,follow" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="시니어내일포럼" />
+
+<style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
+      .post-card {
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<meta name="description" content="매장 동선 설계부터 시선을 사로잡는 골든존 진열법, 팝업 상품 배치, 심야·야간 시간대 매출을 극대화하는 실전 매장 연출 노하우를 공개합니다.">
+  <link rel="canonical" href="https://rework5060.com/post/convenience-store-display-night-sales-strategy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략 - 시니어내일포럼">
+  <meta property="og:description" content="매장 동선 설계부터 시선을 사로잡는 골든존 진열법, 팝업 상품 배치, 심야·야간 시간대 매출을 극대화하는 실전 매장 연출 노하우를 공개합니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/convenience-store-display-night-sales-strategy.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/convenience-store-display-night-sales-strategy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략">
+  <meta name="twitter:description" content="매장 동선 설계부터 시선을 사로잡는 골든존 진열법, 팝업 상품 배치, 심야·야간 시간대 매출을 극대화하는 실전 매장 연출 노하우를 공개합니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/convenience-store-display-night-sales-strategy.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략","description":"매장 동선 설계부터 시선을 사로잡는 골든존 진열법, 팝업 상품 배치, 심야·야간 시간대 매출을 극대화하는 실전 매장 연출 노하우를 공개합니다.","image":["https://rework5060.com/images/uploads/convenience-store-display-night-sales-strategy.jpg"],"datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/convenience-store-display-night-sales-strategy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략","item":"https://rework5060.com/post/convenience-store-display-night-sales-strategy.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="convenience-store-display-night-sales-strategy">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-29</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 26분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/convenience-store-display-night-sales-strategy.jpg" class="article-thumb" alt="[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 같은 상품도 &#39;여기&#39; 놓으면 배로 팔린다</a></li>
+<li><a href="#golden-zone">1단계: 고객 시선을 훔치는 &#39;골든존(Golden Zone)&#39; 진열 법칙</a></li>
+<li><a href="#layout-cross">2단계: 구매 동선을 고려한 매장 레이아웃과 교차 진열(Cross-Merchandising)</a></li>
+<li><a href="#night-sales">3단계: 심야 시간대(22시~06시) 매출 극대화 전략</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 매출을 떨어뜨리는 3가지 진열 실수</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 같은 상품도 &#39;여기&#39; 놓으면 배로 팔린다</h2>
+<p>편의점에 들어선 고객이 매장에 머무는 평균 시간은 <strong>단 2분 30초</strong> 남짓입니다.</p>
+<p>이 짧은 순간 동안 고객의 눈길을 사로잡지 못한 상품은 아무리 품질이 뛰어나도 재고로 남게 됩니다. 똑같은 매장에서 똑같은 물건을 팔아도 점주의 진열 방식과 동선 구성에 따라 매출은 <strong>최대 30% 이상</strong> 격차가 발생합니다. 6편에서는 매출을 유인하는 시각적 진열 법칙(VMD)과 야간 시간대 특수 수요를 잡아내는 매출 연출법을 다룹니다.</p>
+<hr>
+<h2><a id="golden-zone"></a>2. 1단계: 고객 시선을 훔치는 &#39;골든존(Golden Zone)&#39; 진열 법칙</h2>
+<p>매장 내 진열대에서 고객의 눈높이와 손이 가장 자연스럽게 닿는 위치를 <strong>&#39;골든존(Golden Zone)&#39;</strong>이라고 부릅니다.</p>
+<div class="callout-table-box"><h4>📊 진열대 높이별 가치 및 전략적 배치 방법</h4><div class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">높이 구분</th>
+<th align="left">바닥 기준 높이</th>
+<th align="left">진열 가치</th>
+<th align="left">추천 배치 품목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>최상단 (1단)</strong></td>
+<td align="left">150cm 이상</td>
+<td align="left">보통 (상단 시선)</td>
+<td align="left">신상품, 유명 브랜드 시그니처, 패키지가 큰 상품</td>
+</tr>
+<tr>
+<td align="left"><strong>골든존 (2~3단)</strong></td>
+<td align="left"><strong>85cm ~ 130cm</strong></td>
+<td align="left"><strong>최상 (골든존)</strong></td>
+<td align="left"><strong>PB 상품, 마진율 높은 상품, 행사 상품(1+1, 2+1)</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>하단 (4단)</strong></td>
+<td align="left">60cm - 85cm</td>
+<td align="left">보통 (하단 시선)</td>
+<td align="left">번들 상품, 중량이 나가는 음료/주류, 대용량 과자</td>
+</tr>
+<tr>
+<td align="left"><strong>최하단 (5단)</strong></td>
+<td align="left">60cm 미만</td>
+<td align="left">낮음 (최하단)</td>
+<td align="left">목적성 구매 상품 (가공식품 묶음, 휴지, 소모품 등)</td>
+</tr>
+</tbody></table></div></div>
+<hr>
+<h2><a id="layout-cross"></a>3. 2단계: 구매 동선을 고려한 매장 레이아웃과 교차 진열(Cross-Merchandising)</h2>
+<p>고객이 매장 구석구석을 둘러보게 만드는 <strong>&#39;수라형(S자형) 동선&#39;</strong>과 연관 구매를 유도하는 <strong>&#39;교차 진열&#39;</strong>이 핵심입니다.</p>
+<ol>
+<li><strong>목적성 상품은 매장 가장 안쪽에 배치</strong><ul>
+<li>담배, 주류, 도시락, 음료 등 고객이 방문 목적을 가지고 찾는 상품을 매장 후면에 배치하여 자연스럽게 전체 진열대를 거쳐 오도록 유도합니다.</li>
+</ul>
+</li>
+<li><strong>연관 상품 연계 배치 (Cross-Merchandising)</strong><ul>
+<li>라면 진열대 바로 옆에 &#39;단무지·김치&#39; 소포장 배치</li>
+<li>안주류(육포, 오징어) 진열대 옆에 &#39;숙취해소제&#39; 및 &#39;스낵&#39; 배치</li>
+<li>원두커피 머신 옆에 &#39;디저트/베이커리&#39; 및 &#39;얼음컵&#39; 배치</li>
+</ul>
+</li>
+<li><strong>카운터 앞 &#39;포스(POS) 진열대&#39; 활용</strong><ul>
+<li>잔돈이나 남은 금액으로 가볍게 집어 들 수 있는 젤리, 껌, 립밤, 숙취해소 스틱 등을 카운터 주변에 배치하여 연쇄 구매를 이끌어냅니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="night-sales"></a>4. 3단계: 심야 시간대(22시~06시) 매출 극대화 전략</h2>
+<p>심야 시간대는 객수(방문객 수)는 줄어들지만 <strong>객단가(1인당 구매 금액)</strong>가 높아지는 골든 타임입니다.</p>
+<ul>
+<li><strong>심야 전용 매대 전면화</strong>: 밤 10시 이후에는 주류, 간편 안주류, 컵라면, 숙취해소제 품목의 진열 면적을 전면 배치하거나 조명을 강화하세요.</li>
+<li><strong>배달·픽업 주문 대응 강화</strong>: 심야 시간대 배달 앱(요기요, 배달의민족 등)을 통한 야식 주문 수주를 위해 배달 인기 품목의 재고를 사전에 확보합니다.</li>
+<li><strong>안전하고 밝은 매장 환경 유지</strong>: 야간 조도를 최대로 유지하여 여성 고객 및 야간 이용객이 안심하고 들어올 수 있는 밝은 분위기를 조성해야 합니다.</li>
+</ul>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 매출을 떨어뜨리는 3가지 진열 실수</h2>
+<ol>
+<li><strong>&#39;이빨 빠진&#39; 빈 진열대 방치</strong><br>진열대 중앙이 비어 있으면 매장 전체가 침체되어 보입니다. 상품이 전면으로 보이도록 끌어당기는 <strong>&#39;전진 진열(Facing)&#39;</strong>을 매시각 유지하세요.</li>
+<li><strong>가격표 미부착 및 오기재</strong><br>가격표가 없거나 다른 가격이 붙어 있으면 고객은 구매를 포기합니다. 행사 품목(1+1) POP 태그는 즉시 교체해야 합니다.</li>
+<li><strong>통로를 막는 입고 상자 방치</strong><br>물류 박스가 통로를 막고 있으면 고객의 이동 동선이 끊깁니다. 입고 직후 빠르게 정리하는 것이 매장 인상의 기본입니다.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 상권 분석과 브랜드 선택</strong><br>➔ <a href="https://rework5060.com/convenience-store-brand-location-analysis">GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지</a></li>
+<li><strong>[2편] 계약 형태와 수익 정산 구조</strong><br>➔ <a href="https://rework5060.com/convenience-store-contract-profit-structure">위탁가맹 vs 완전가맹, 매출 대비 실제 내 손에 쥐는 &#39;순수익&#39; 계산법</a></li>
+<li><strong>[3편] 초기 창업비용과 가맹계약 독소조항</strong><br>➔ <a href="https://rework5060.com/convenience-store-startup-cost-toxic-clauses">계약서 도장 찍기 전 반드시 확인해야 할 5대 독소조항과 위약금</a></li>
+<li><strong>[4편] 발주·재고 관리와 로스(Loss) 방어</strong><br>➔ <a href="https://rework5060.com/convenience-store-inventory-loss-management">폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스 방지 시스템</a></li>
+<li><strong>[5편] 아르바이트 채용과 노무 관리</strong><br>➔ <a href="https://rework5060.com/convenience-store-part-time-labor-management">주휴수당, 야간가산수당, 근로계약서 작성법 등 점주가 알아야 할 필수 노무 가이드</a></li>
+<li><strong>[6편] 골든존 진열 법칙과 야간 매출 전략</strong><br>➔ [매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략]</li>
+<li><strong>[7편] 양도양수 및 매매 권리금 협상</strong><br>➔ <a href="https://rework5060.com/convenience-store-transfer-takeover-strategy">기존 매장 인수 시 권리금 측정법 및 인수 후 리스크 최소화 노하우</a></li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. PB(자체 브랜드) 상품과 NB(일반 제조사) 상품 중 어디에 골든존을 할애해야 하나요?</strong><br>A1. PB 상품은 일반 NB 상품 대비 마진율이 5-10% 이상 높기 때문에 시선이 가장 잘 닿는 골든존(2-3단)에 우선 배치하는 것이 점주 순수익에 유리합니다.</p>
+<p><strong>Q2. 행사실사(POP) 스티커나 안내판은 많이 붙일수록 좋은가요?</strong><br>A2. 지나치게 많은 POP는 시선을 분산시켜 오히려 전달력을 떨어뜨립니다. 메인 골든존 부근과 카운터 쪽에 핵심 행사(1+1, 신상품) 위주로 깔끔하게 정돈하여 부착하는 것이 시각적 효과가 뛰어납니다.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/chicken-store-startup-franchise-vs-independent-transfer.jpg" alt="[치킨집 창업·운영의 모든 것] ① 프랜차이즈 vs 전수창업 vs 양도양수: 초기 비용과 필수 점포 조건 완벽 비교" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/chicken-store-startup-franchise-vs-independent-transfer.html">[치킨집 창업·운영의 모든 것] ① 프랜차이즈 vs 전수창업 vs 양도양수: 초기 비용과 필수 점포 조건 완벽 비교</a>
+          </h3>
+          <p class="card-text">치킨집 창업의 3가지 길(프랜차이즈, 전수창업/개인, 양도양수)의 장단점, 실제 초기 창업비용 현실 대조, 튀김기·전력·덕트 등 치킨집 필수 시설 조건을 상밀하게 분석합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-31</span>
+            <a href="/post/chicken-store-startup-franchise-vs-independent-transfer.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/convenience-store-transfer-takeover-strategy.jpg" alt="[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/convenience-store-transfer-takeover-strategy.html">[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법</a>
+          </h3>
+          <p class="card-text">신규 창업보다 안전할 수 있는 편의점 양도양수 가이드: POS 매출 데이터 검증법, 적정 권리금 계산 공식, 특약사항 작성 및 명의 변경 절차를 상세히 풀어냅니다.</p>
+          <div class="card-meta">
+            <span>2026-12-30</span>
+            <a href="/post/convenience-store-transfer-takeover-strategy.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/couple-job-part6.jpg" alt="[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ⑥ [커플 동반 무점포 스냅 촬영 &amp; 야외 스튜디오] &quot;찰나의 미소를 평생의 작품으로 담아내다: 촬영과 디렉팅의 완벽한 역할 분담: 2인 1조 야외 스냅 &amp; 감성 커플 포토 듀오 마스터&quot;" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/couple-job-part6.html">[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ⑥ [커플 동반 무점포 스냅 촬영 &amp; 야외 스튜디오] &quot;찰나의 미소를 평생의 작품으로 담아내다: 촬영과 디렉팅의 완벽한 역할 분담: 2인 1조 야외 스냅 &amp; 감성 커플 포토 듀오 마스터&quot;</a>
+          </h3>
+          <p class="card-text">특별한 자본 없이 건강한 몸과 2인 1조 촬영·디렉팅 분담 호흡으로 고수익을 거두는 부부·커플 창업 7선 6부 가이드입니다. 비싼 실내 스튜디오 임대료 없이 카메라와 소품 가방으로 야외 스냅, 소상공인 프로필 출장, 포토북 D2C로 높은 순수익을 달성하는 실전 SOP를 해부합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-29</span>
+            <a href="/post/couple-job-part6.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

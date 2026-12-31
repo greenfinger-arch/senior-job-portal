@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법 - 시니어내일포럼</title>
+  <meta name="robots" content="index,follow" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="시니어내일포럼" />
+
+<style>
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .post-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .post-breadcrumb a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .post-category,
+    .article-category {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .post-title,
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .post-meta,
+    .article-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .post-content,
+    .article-body {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .post-content h2,
+    .article-body h2 {
+      margin: 34px 0 14px;
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.38;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-content h3,
+    .article-body h3 {
+      margin: 26px 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .post-content p,
+    .article-body p {
+      margin: 0 0 16px;
+    }
+
+    .post-content ul,
+    .post-content ol,
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+
+    .post-content li,
+    .article-body li {
+      margin-bottom: 8px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .post-content blockquote,
+    .article-body blockquote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-sub);
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .callout-table-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      min-width: 0;
+    }
+
+    .callout-table-box h4 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .callout-table-box .table-wrap {
+      margin: 0;
+    }
+
+    .post-content table,
+    .article-body table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .post-content th,
+    .post-content td,
+    .article-body th,
+    .article-body td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .post-content th,
+    .article-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .post-content a,
+    .article-body a {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .article-thumb {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .post-status {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-sub);
+    }
+
+    .post-status a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .post-shell {
+        padding: 20px 14px 56px;
+      }
+
+      .post-card {
+        padding: 22px 16px;
+      }
+
+      .post-content blockquote,
+      .article-body blockquote {
+        margin: 18px 0;
+        padding: 14px 12px;
+      }
+
+      .post-content ul,
+      .post-content ol,
+      .article-body ul,
+      .article-body ol {
+        padding-left: 18px;
+      }
+
+      .callout-table-box {
+        padding: 14px 12px;
+      }
+
+      .post-content table,
+      .article-body table {
+        min-width: 500px;
+        font-size: 0.86rem;
+      }
+
+      .post-content th,
+      .post-content td,
+      .article-body th,
+      .article-body td {
+        padding: 8px 10px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+<meta name="description" content="신규 창업보다 안전할 수 있는 편의점 양도양수 가이드: POS 매출 데이터 검증법, 적정 권리금 계산 공식, 특약사항 작성 및 명의 변경 절차를 상세히 풀어냅니다.">
+  <link rel="canonical" href="https://rework5060.com/post/convenience-store-transfer-takeover-strategy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="시니어내일포럼">
+  <meta property="og:title" content="[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법 - 시니어내일포럼">
+  <meta property="og:description" content="신규 창업보다 안전할 수 있는 편의점 양도양수 가이드: POS 매출 데이터 검증법, 적정 권리금 계산 공식, 특약사항 작성 및 명의 변경 절차를 상세히 풀어냅니다.">
+  <meta property="og:image" content="https://rework5060.com/images/uploads/convenience-store-transfer-takeover-strategy.jpg">
+  <meta property="og:url" content="https://rework5060.com/post/convenience-store-transfer-takeover-strategy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법">
+  <meta name="twitter:description" content="신규 창업보다 안전할 수 있는 편의점 양도양수 가이드: POS 매출 데이터 검증법, 적정 권리금 계산 공식, 특약사항 작성 및 명의 변경 절차를 상세히 풀어냅니다.">
+  <meta name="twitter:image" content="https://rework5060.com/images/uploads/convenience-store-transfer-takeover-strategy.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법","description":"신규 창업보다 안전할 수 있는 편의점 양도양수 가이드: POS 매출 데이터 검증법, 적정 권리금 계산 공식, 특약사항 작성 및 명의 변경 절차를 상세히 풀어냅니다.","image":["https://rework5060.com/images/uploads/convenience-store-transfer-takeover-strategy.jpg"],"datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"},"publisher":{"@type":"Organization","name":"시니어내일포럼","url":"https://rework5060.com"}},{"@type":"BreadcrumbList","@id":"https://rework5060.com/post/convenience-store-transfer-takeover-strategy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://rework5060.com/"},{"@type":"ListItem","position":2,"name":"시니어 재취업","item":"https://rework5060.com/jobs.html"},{"@type":"ListItem","position":3,"name":"[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법","item":"https://rework5060.com/post/convenience-store-transfer-takeover-strategy.html"}]}]}</script>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+        <span class="brand-mark">5060</span>
+        <span class="brand-text">시니어내일포럼</span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="/index.html">홈</a>
+        <a href="/jobs.html">시니어 재취업</a>
+        <a href="/side-hustle.html">중장년 부업/N잡</a>
+        <a href="/education.html">교육/자격증</a>
+        <a href="/welfare.html">정부 지원금</a>
+        <a href="/senior-startup.html">시니어 창업</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <nav class="post-breadcrumb" aria-label="경로">
+      <a href="/index.html">홈</a>
+      <span>/</span>
+      <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
+      <span>/</span>
+      <span id="crumbTitle">본문</span>
+    </nav>
+
+    <article class="post-card">
+      <div id="postStatus" class="post-status">기사를 불러오는 중입니다...</div>
+      <div id="postHeader" style="display: none;">
+        <span id="postCategory" class="post-category">가이드</span>
+        <h1 id="postTitle" class="post-title"></h1>
+        <div class="post-meta">
+          <span id="postDate"></span>
+          <span id="postAuthor">시니어내일포럼 편집부</span>
+        </div>
+      </div>
+      <div id="articleContent" class="post-content" style="display: none;">
+<div data-slug="convenience-store-transfer-takeover-strategy">
+      <article class="article-header">
+        <span class="article-category">시니어 재취업</span>
+        <h1 class="article-title">[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법</h1>
+        <div class="article-meta-info">
+          <span>발행일: 2026-12-30</span>
+          <span>•</span>
+          <span>시니어내일포럼 편집국</span>
+          <span>•</span>
+          <span>소요 시간 약 28분</span>
+        </div>
+      </article>
+      <img src="https://rework5060.com/images/uploads/convenience-store-transfer-takeover-strategy.jpg" class="article-thumb" alt="[편의점 창업·운영의 모든 것] ⑦ 편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법">
+      <div class="article-body">
+        <h2>목차</h2>
+<ol>
+<li><a href="#prologue">프롤로그: 신규 창업 vs 양도양수, 왜 양도양수가 더 선호될까?</a></li>
+<li><a href="#sales-verification">1단계: 양도양수의 핵심 - POS 매출 데이터와 진짜 순수익 검증법</a></li>
+<li><a href="#key-money">2단계: 적정 권리금 산정 공식과 감가상각 계산법</a></li>
+<li><a href="#contract-safety">3단계: 가계약금 날리지 않는 양도양수 계약서 특약사항 및 절차</a></li>
+<li><a href="#solution">전문가 한 끗 솔루션: 인수 직후 점주가 반드시 해야 할 3가지 체크리스트</a></li>
+<li><a href="#series">관련 시리즈 모아보기</a></li>
+<li><a href="#faq">자주 묻는 질문 (FAQ)</a></li>
+</ol>
+<hr>
+<h2><a id="prologue"></a>1. 프롤로그: 신규 창업 vs 양도양수, 왜 양도양수가 더 선호될까?</h2>
+<p>편의점 창업을 고민할 때 신규 입점보다 <strong>기존 매장을 인수하는 &#39;양도양수&#39;</strong>를 선택하는 예비 점주들이 점점 늘고 있습니다.</p>
+<p>신규 창업은 상권 분석 실패나 담배 소권 확보 미비 등의 불확실성이 큰 반면, 양도양수는 <strong>이미 검증된 일매출과 상권 데이터</strong>를 바탕으로 안정적으로 첫발을 내딛을 수 있다는 명확한 장점이 있습니다. 그러나 이전 점주의 매출 조작이나 과도한 권리금 요구, 가맹계약 명의 변경 승인 거절 등의 리스크를 제대로 파악하지 못하면 더 큰 손실을 입을 수 있습니다. 7편 시리즈의 완결판에서는 안전한 양도양수의 모든 절차를 다룹니다.</p>
+<hr>
+<h2><a id="sales-verification"></a>2. 1단계: 양도양수의 핵심 - POS 매출 데이터와 진짜 순수익 검증법</h2>
+<p>매도 점주나 컨설팅 업체의 말만 믿고 양수하는 것은 매우 위험합니다. 반드시 숫자로 검증해야 합니다.</p>
+<ol>
+<li><strong>최소 1년 치 POS 데이터 및 부가가치세 신고 자료 대조</strong><ul>
+<li>성수기(여름)와 비수기(겨울)의 일매출 기복을 함께 확인해야 합니다.</li>
+<li>POS 매출액과 실제 국세청 신고 부가가치세 과세표준 증명원을 대조하여 일치 여부를 파악하세요.</li>
+</ul>
+</li>
+<li><strong>매출 착시 현상 제거 (담배, 상품권, 교통카드)</strong><ul>
+<li>담배나 상품권, 복권 충전 등은 결제 금액만 크고 마진율(약 9%)이 매우 낮습니다. 전체 매출 중 <strong>&#39;담배 비중&#39;이 40~50% 이상으로 지나치게 높은지</strong> 확인하여 실속 없는 &#39;배부른 매출&#39;을 가려내야 합니다.</li>
+</ul>
+</li>
+<li><strong>가맹본부 정산서(월별 매출총이익 정산 내역) 확인</strong><ul>
+<li>본사 정산서에는 실제 지원금, 폐기 지원비, 로열티 차감 후 &#39;점주 실수령액&#39;이 명확히 찍힙니다. 6개월 이상의 본사 정산서를 요구하세요.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="key-money"></a>3. 2단계: 적정 권리금 산정 공식과 감가상각 계산법</h2>
+<p>편의점 양도양수 시 요구받는 권리금은 보통 <strong>영업권리금(순수익 기준) + 시설권리금(시설 잔존 가치)</strong>으로 구성됩니다.</p>
+<div class="callout-table-box"><h4>📊 편의점 적정 권리금 계산 가이드라인</h4><div class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">권리금 항목</th>
+<th align="left">산정 기준 및 계산 공식</th>
+<th align="left">주의사항</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>영업권리금</strong></td>
+<td align="left"><strong>(월 순수익 - 점주 본인 노동가치) × 6~12개월</strong></td>
+<td align="left">월 순수익이 300만 원이라도 알바 비용을 뺀 점주 노동 대가라면 영업권리금은 낮게 책정되어야 함</td>
+</tr>
+<tr>
+<td align="left"><strong>시설권리금</strong></td>
+<td align="left">인테리어 및 집기 감가상각 적용 (내용연수 5년 기준)</td>
+<td align="left">완전가맹(점주 임차)인 경우에만 적용. 위탁가맹(본사 시설 투자) 매장은 시설권리금이 없음</td>
+</tr>
+<tr>
+<td align="left"><strong>바닥권리금</strong></td>
+<td align="left">A급 상권, 대형 유동인구 입지 시 발생</td>
+<td align="left">편의점 업종 특성상 1km 이내 동일 브랜드 또는 타 브랜드 입점 가능성을 고려하여 과도한 지급 금지</td>
+</tr>
+</tbody></table></div></div>
+<p>*(※ 일반적인 편의점 권리금은 <strong>월 순수익의 6개월~12개월 수준</strong>에서 형성되며, 재계약 임박 매장이나 임대료 인상 예정 매장은 한 단계 낮게 재산정해야 합니다.)*</p>
+<hr>
+<h2><a id="contract-safety"></a>4. 3단계: 가계약금 날리지 않는 양도양수 계약서 특약사항 및 절차</h2>
+<p>양도양수 계약을 체결할 때는 반드시 <strong>본사 가맹 승인</strong>과 <strong>건물주와의 임대차 계약 재체결</strong>이라는 2가지 관문을 넘어야 합니다.</p>
+<ol>
+<li><strong>계약서 필수 보호 특약 넣기</strong><ul>
+<li><em>&quot;본 계약은 가맹본부의 가맹계약 명의 변경 승인 및 건물주의 동일 조건 임대차 계약 체결을 조건으로 하며, 승인 불허 또는 조건 변경(임대료 인상 등) 시 본 계약은 무효로 하고 수령한 가계약금(계약금) 전액을 즉시 반환한다.&quot;</em></li>
+</ul>
+</li>
+<li><strong>임대차 조건 사전 확인</strong><ul>
+<li>건물주가 양도양수를 계기로 월세를 대폭 인상하거나 재건축/명도 계획을 통보하는 사례가 빈번합니다. 건물주와의 면담을 먼저 진행해야 합니다.</li>
+</ul>
+</li>
+<li><strong>재고 조사 및 재고대금 정산</strong><ul>
+<li>잔금 지급 당일, 양도인과 양수인, 본사 담당자(OFC) 3자 입회 하에 정밀 재고 조사를 수행하고 유통기한 경과 상품은 전량 양도인 부담으로 폐기 정산합니다.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><a id="solution"></a>5. 전문가 한 끗 솔루션: 인수 직후 점주가 반드시 해야 할 3가지 체크리스트</h2>
+<ol>
+<li><strong>기존 단골 고객 및 인근 상권 동향 재파악</strong><br>양도양수 직후에는 이전 점주의 서비스 방식에 익숙했던 단골들을 위해 신절하고 깨끗한 매장 이미지를 재각인시켜야 합니다.</li>
+<li><strong>기존 인력(알바생) 승계 여부 신중 결정</strong><br>숙련된 알바생을 승계받는 것은 초기 안정화에 유리하지만, 근로계약서는 기존 점주와의 관계를 완전히 종료한 후 <strong>새로운 점주 명의로 신규 작성</strong>해야 합니다.</li>
+<li><strong>사업자등록증 재발급 및 담배소매인 지정 명의 변경 신청</strong><br>관할 구청/군청에 담배소매인 지정 명의 변경 승인을 차질 없이 완료하여 담배 판매에 공백이 생기지 않도록 미리 서류를 준비하세요.</li>
+</ol>
+<hr>
+<h2><a id="series"></a>6. 관련 시리즈 모아보기</h2>
+<ul>
+<li><strong>[1편] 상권 분석과 브랜드 선택</strong><br>➔ <a href="https://rework5060.com/convenience-store-brand-location-analysis">GS25·CU·세븐일레븐·이마트24 비교부터 담배 소권 확보까지</a></li>
+<li><strong>[2편] 계약 형태와 수익 정산 구조</strong><br>➔ <a href="https://rework5060.com/convenience-store-contract-profit-structure">위탁가맹 vs 완전가맹, 매출 대비 실제 내 손에 쥐는 &#39;순수익&#39; 계산법</a></li>
+<li><strong>[3편] 초기 창업비용과 가맹계약 독소조항</strong><br>➔ <a href="https://rework5060.com/convenience-store-startup-cost-toxic-clauses">계약서 도장 찍기 전 반드시 확인해야 할 5대 독소조항과 위약금</a></li>
+<li><strong>[4편] 발주·재고 관리와 로스(Loss) 방어</strong><br>➔ <a href="https://rework5060.com/convenience-store-inventory-loss-management">폐기율 낮추고 매출 올리는 실전 발주 노하우 및 로스 방지 시스템</a></li>
+<li><strong>[5편] 아르바이트 채용과 노무 관리</strong><br>➔ <a href="https://rework5060.com/convenience-store-part-time-labor-management">주휴수당, 야간가산수당, 근로계약서 작성법 등 점주가 알아야 할 필수 노무 가이드</a></li>
+<li><strong>[6편] 골든존 진열 법칙과 야간 매출 전략</strong><br>➔ <a href="https://rework5060.com/convenience-store-display-night-sales-strategy">매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략</a></li>
+<li><strong>[7편] 양도양수 및 매매 권리금 협상</strong><br>➔ [편의점 양도양수 매매 노하우와 권리금 책정·가계약 리스크 방어법]</li>
+</ul>
+<hr>
+<h2><a id="faq"></a>7. 자주 묻는 질문 (FAQ)</h2>
+<p><strong>Q1. 본사 가맹 계약 기간이 남아있는 매장을 인수하면 기존 기간을 승계하나요?</strong><br>A1. 양도양수 방식에 따라 다릅니다. 기존 계약 기간과 정산 비율을 그대로 넘겨받는 &#39;승계 양도&#39;가 있고, 신규 5년 계약을 다시 체결하는 방식이 있으므로 본사 담당자(OFC)와 정산 조건 및 잔여 기간을 명확히 협의해야 합니다.</p>
+<p><strong>Q2. 기존 점주의 재고(상품)는 무조건 다 사서 넘겨받아야 하나요?</strong><br>A2. 유통기한이 지난 상품이나 유행이 지나 안 팔리는 이월 상품, 훼손된 제품은 인수 대상에서 제외하는 것이 원칙입니다. 정밀 재고 조사 시 불량 재고는 양도인이 일괄 정산(폐기)하도록 계약서에 명시하세요.</p>
+<hr>
+
+      </div>
+      <section class="related-articles" aria-label="관련 가이드">
+      <h2>함께 읽으면 좋은 가이드</h2>
+      <div class="card-grid">
+        <article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/chicken-store-startup-franchise-vs-independent-transfer.jpg" alt="[치킨집 창업·운영의 모든 것] ① 프랜차이즈 vs 전수창업 vs 양도양수: 초기 비용과 필수 점포 조건 완벽 비교" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/chicken-store-startup-franchise-vs-independent-transfer.html">[치킨집 창업·운영의 모든 것] ① 프랜차이즈 vs 전수창업 vs 양도양수: 초기 비용과 필수 점포 조건 완벽 비교</a>
+          </h3>
+          <p class="card-text">치킨집 창업의 3가지 길(프랜차이즈, 전수창업/개인, 양도양수)의 장단점, 실제 초기 창업비용 현실 대조, 튀김기·전력·덕트 등 치킨집 필수 시설 조건을 상밀하게 분석합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-31</span>
+            <a href="/post/chicken-store-startup-franchise-vs-independent-transfer.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/couple-job-part6.jpg" alt="[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ⑥ [커플 동반 무점포 스냅 촬영 &amp; 야외 스튜디오] &quot;찰나의 미소를 평생의 작품으로 담아내다: 촬영과 디렉팅의 완벽한 역할 분담: 2인 1조 야외 스냅 &amp; 감성 커플 포토 듀오 마스터&quot;" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/couple-job-part6.html">[가진 것은 건강한 몸뿐이다: 부부·커플 창업 7선] 시리즈 1. ⑥ [커플 동반 무점포 스냅 촬영 &amp; 야외 스튜디오] &quot;찰나의 미소를 평생의 작품으로 담아내다: 촬영과 디렉팅의 완벽한 역할 분담: 2인 1조 야외 스냅 &amp; 감성 커플 포토 듀오 마스터&quot;</a>
+          </h3>
+          <p class="card-text">특별한 자본 없이 건강한 몸과 2인 1조 촬영·디렉팅 분담 호흡으로 고수익을 거두는 부부·커플 창업 7선 6부 가이드입니다. 비싼 실내 스튜디오 임대료 없이 카메라와 소품 가방으로 야외 스냅, 소상공인 프로필 출장, 포토북 D2C로 높은 순수익을 달성하는 실전 SOP를 해부합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-29</span>
+            <a href="/post/couple-job-part6.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+<article class="info-card">
+        <div class="card-image">
+          <span class="badge badge-blue">시니어 재취업</span>
+          <img src="https://rework5060.com/images/uploads/convenience-store-display-night-sales-strategy.jpg" alt="[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략" loading="lazy">
+        </div>
+        <div class="card-body">
+          
+          <h3 class="card-title">
+            <a href="/post/convenience-store-display-night-sales-strategy.html">[편의점 창업·운영의 모든 것] ⑥ 매출 30% 올리는 골든존 진열 법칙과 야간 매출 극대화 전략</a>
+          </h3>
+          <p class="card-text">매장 동선 설계부터 시선을 사로잡는 골든존 진열법, 팝업 상품 배치, 심야·야간 시간대 매출을 극대화하는 실전 매장 연출 노하우를 공개합니다.</p>
+          <div class="card-meta">
+            <span>2026-12-29</span>
+            <a href="/post/convenience-store-display-night-sales-strategy.html" class="read-more">자세히 보기 &rarr;</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+</div>
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <strong>시니어내일포럼</strong>
+      <p>5060 재취업, 자격증·국비교육, 부업/N잡 및 시니어 창업 정보 아카이브입니다.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="사이트 안내 및 정책">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 시니어내일포럼. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const SITE_ORIGIN = 'https://rework5060.com';
+
+      const progressBar = document.getElementById('readingProgressBar');
+      const statusEl = document.getElementById('postStatus');
+      const headerEl = document.getElementById('postHeader');
+      const contentEl = document.getElementById('articleContent');
+      const titleEl = document.getElementById('postTitle');
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      function extractSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const querySlug = params.get('slug');
+        if (typeof querySlug === 'string' && querySlug.trim()) {
+          return decodeURIComponent(querySlug.trim()).replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '');
+        }
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (!pathParts.length) return '';
+        const last = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+        if (!last || last === 'article' || last === 'article.html' || last === 'index.html') return '';
+        return last.replace(/\.html$/i, '').replace(/\.md$/i, '');
+      }
+
+      function hasPreRenderedStaticArticle() {
+        if (!contentEl) return false;
+        const injectedTitle = contentEl.querySelector('.article-title');
+        const injectedBody = contentEl.querySelector('.article-body');
+        const hasInjectedArticle = Boolean(
+          injectedBody &&
+          injectedBody.textContent &&
+          injectedBody.textContent.trim().length > 0
+        );
+        const hasLegacyHeaderAndBody = Boolean(
+          titleEl &&
+          titleEl.textContent &&
+          titleEl.textContent.trim().length > 0 &&
+          contentEl.textContent &&
+          contentEl.textContent.trim().length > 0
+        );
+        return hasInjectedArticle || (hasLegacyHeaderAndBody && !injectedTitle);
+      }
+
+      function purgeLegacyPostCache(slug) {
+        if (!slug) return;
+        try {
+          sessionStorage.removeItem(`snf_post_v1_${slug}`);
+        } catch (e) {}
+      }
+
+      function updateCanonicalUrl(slug) {
+        if (!slug) return;
+        const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
+        const canonicalTag = document.getElementById('canonicalLink');
+        const ogUrl = document.getElementById('ogUrl');
+        if (canonicalTag) canonicalTag.setAttribute('href', url);
+        if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function renderNotFound(message) {
+        if (headerEl) headerEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `
+            <p>${message}</p>
+            <a href="/jobs.html">시니어 재취업 목록으로 이동</a>
+          `;
+        }
+      }
+
+      function init() {
+        const slug = extractSlug();
+        purgeLegacyPostCache(slug);
+        updateCanonicalUrl(slug);
+
+        if (hasPreRenderedStaticArticle()) {
+          if (statusEl) statusEl.style.display = 'none';
+          const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
+          if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
+          if (contentEl) contentEl.style.display = 'block';
+          updateProgress();
+          return;
+        }
+
+        renderNotFound(
+          slug
+            ? '정적 기사 본문을 찾을 수 없습니다. 빌드 산출물(post/*.html) 상태를 확인해 주세요.'
+            : '표시할 기사 슬러그가 지정되지 않았습니다.'
+        );
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
