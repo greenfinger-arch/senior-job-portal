@@ -8,7 +8,7 @@ const SITE_NAME = '시니어내일포럼';
 const ROOT_DIR = __dirname;
 const POSTS_DIR = path.join(ROOT_DIR, 'posts');
 const POST_OUT_DIR = path.join(ROOT_DIR, 'post');
-const HOME_CARD_LIMIT = 12;
+const HOME_CARD_LIMIT = 9;
 
 const CATEGORY_MAP = {
   '시니어 재취업': 'jobs',
