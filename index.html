@@ -297,7 +297,7 @@
   </footer>
 
   <script src="/js/app.js" defer></script>
-  <script>
+<script>
   (function () {
     const input = document.getElementById('liveSearchInput');
     const clearBtn = document.getElementById('liveSearchClear');
@@ -308,6 +308,13 @@
     const initialGridHtml = grid.innerHTML;
     const initialPaginationDisplay = pagination ? pagination.style.display : '';
     const pageCategory = grid.getAttribute('data-category') || 'all';
+    const categoryKeyMap = {
+      '시니어 재취업': 'jobs',
+      '중장년 부업/N잡': 'side-hustle',
+      '교육/자격증': 'education',
+      '정부 지원금': 'welfare',
+      '시니어 창업': 'senior-startup'
+    };
     let allPosts = null;
 
     async function loadPosts() {
@@ -318,16 +325,26 @@
       return Array.isArray(allPosts) ? allPosts : [];
     }
 
-    const esc = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const esc = v => String(v || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
 
     function renderFiltered(items, query) {
       if (!items.length) {
         grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:36px 0;">"${esc(query)}"에 맞는 글이 없습니다.</p>`;
         return;
       }
-      grid.innerHTML = items.map(item => {
+      grid.innerHTML = items.map((item, idx) => {
         const slug = encodeURIComponent(item.slug || '');
-        return `<article class="info-card"><div class="card-image"><span class="badge badge-blue">${esc(item.category || '기타')}</span><img src="${esc(item.thumbnail || '/images/logo.png')}" alt="${esc(item.title)}" loading="lazy"></div><div class="card-body"><h3 class="card-title"><a href="/post/${slug}.html">${esc(item.title)}</a></h3><p class="card-text">${esc(item.summary)}</p><div class="card-meta"><span>${esc(item.dateStr)}</span><a href="/post/${slug}.html" class="read-more">자세히 보기 &rarr;</a></div></div></article>`;
+        const cleanTitle = String(item.title || '').replace(/^\[(?:기획\s*연재|연재|시리즈)[^\]]*\]\s*/, '');
+        const seriesHtml = item.series ? `<span class="card-series-tag">${esc(item.series)}</span>` : '';
+        const readingTime = Number(item.readingTime) > 0 ? ` · 약 ${Number(item.readingTime)}분` : '';
+        const imgAttrs = idx === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+        return `<article class="info-card"><div class="card-image"><span class="badge badge-blue">${esc(item.category || '기타')}</span><img src="${esc(item.thumbnail || '/images/logo.png')}" alt="${esc(cleanTitle)}" ${imgAttrs}></div><div class="card-body">${seriesHtml}<h3 class="card-title"><a href="/post/${slug}.html">${esc(cleanTitle)}</a></h3><p class="card-text">${esc(item.summary)}</p><div class="card-meta"><span>${esc(item.dateStr)}${readingTime}</span><a href="/post/${slug}.html" class="read-more">자세히 보기 &rarr;</a></div></div></article>`;
       }).join('');
     }
 
@@ -340,8 +357,10 @@
       }
       try {
         const posts = await loadPosts();
-        const scoped = pageCategory === 'all' ? posts : posts.filter(p => p.categoryKey === pageCategory);
-        const matched = scoped.filter(p => `${p.title||''} ${p.summary||''} ${p.category||''} ${p.series||''}`.toLowerCase().includes(q));
+        const scoped = pageCategory === 'all'
+          ? posts
+          : posts.filter(p => (p.categoryKey || categoryKeyMap[p.category] || '') === pageCategory);
+        const matched = scoped.filter(p => `${p.title || ''} ${p.summary || ''} ${p.category || ''} ${p.series || ''}`.toLowerCase().includes(q));
         if (pagination) pagination.style.display = 'none';
         renderFiltered(matched, input.value.trim());
       } catch (e) { console.error(e); }
