@@ -8,6 +8,7 @@ const SITE_NAME = '시니어내일포럼';
 const ROOT_DIR = __dirname;
 const POSTS_DIR = path.join(ROOT_DIR, 'posts');
 const POST_OUT_DIR = path.join(ROOT_DIR, 'post');
+const HOME_CARD_LIMIT = 12;
 
 const CATEGORY_MAP = {
   '시니어 재취업': 'jobs',
@@ -166,13 +167,14 @@ function renderPillarHtml(pillarArticle) {
   const title = escapeHtml(pillarArticle.title);
   const summary = escapeHtml(pillarArticle.summary);
   const dateStr = escapeHtml(pillarArticle.dateStr);
+  const readingTime = pillarArticle.readingTime || calculateReadingTime(pillarArticle.body || pillarArticle.summary || '');
   const url = buildArticleUrl(pillarArticle.slug);
 
   return `
     <article class="info-card pillar-card" style="margin-bottom: 32px; border: 1px solid var(--border-color); background: #ffffff;">
       <div class="card-image">
         <span class="badge" style="background-color: var(--primary);">EXPERT INSIGHT</span>
-        <img src="${thumb}" alt="${title}" loading="lazy">
+        <img src="${thumb}" alt="${title}" loading="eager" fetchpriority="high">
       </div>
       <div class="card-body">
         <h2 class="card-title" style="font-size: 1.4rem; font-weight: 800;">
@@ -180,7 +182,7 @@ function renderPillarHtml(pillarArticle) {
         </h2>
         <p class="card-text">${summary}</p>
         <div class="card-meta">
-          <span>${dateStr}</span>
+          <span>${dateStr} · 약 ${readingTime}분</span>
           <a href="${url}" class="read-more" style="font-weight: 700;">전체 가이드 읽기 &rarr;</a>
         </div>
       </div>
@@ -188,12 +190,13 @@ function renderPillarHtml(pillarArticle) {
   `.trim();
 }
 
-function renderCardsHtml(articles) {
+function renderCardsHtml(articles, options = {}) {
+  const { eagerFirst = false } = options;
   if (!articles.length) {
     return '<p style="grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; text-align: center;">등록된 기사가 곧 업데이트될 예정입니다.</p>';
   }
 
-  return articles.map(article => {
+  return articles.map((article, idx) => {
     const thumb = escapeHtml(normalizeThumbnail(article.thumbnail));
     const cleanTitle = escapeHtml(
       article.title.replace(/^\[(?:기획\s*연재|연재|시리즈)[^\]]*\]\s*/, '')
@@ -204,13 +207,16 @@ function renderCardsHtml(articles) {
     const category = escapeHtml(article.category);
     const summary = escapeHtml(article.summary);
     const dateStr = escapeHtml(article.dateStr);
+    const readingTime = article.readingTime || calculateReadingTime(article.body || article.summary || '');
     const url = buildArticleUrl(article.slug);
+    const loadingAttr = eagerFirst && idx === 0 ? 'eager' : 'lazy';
+    const fetchPriorityAttr = eagerFirst && idx === 0 ? ' fetchpriority="high"' : '';
 
     return `
       <article class="info-card">
         <div class="card-image">
           <span class="badge badge-blue">${category}</span>
-          <img src="${thumb}" alt="${cleanTitle}" loading="lazy">
+          <img src="${thumb}" alt="${cleanTitle}" loading="${loadingAttr}"${fetchPriorityAttr}>
         </div>
         <div class="card-body">
           ${seriesTag}
@@ -219,7 +225,7 @@ function renderCardsHtml(articles) {
           </h3>
           <p class="card-text">${summary}</p>
           <div class="card-meta">
-            <span>${dateStr}</span>
+            <span>${dateStr} · 약 ${readingTime}분</span>
             <a href="${url}" class="read-more">자세히 보기 &rarr;</a>
           </div>
         </div>
@@ -306,7 +312,7 @@ function buildArticlePage(templateHtml, article, allArticles = []) {
   htmlBody = normalizeTablesForMobile(htmlBody);
   htmlBody = htmlBody.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
 
-  const readingTime = calculateReadingTime(article.body);
+  const readingTime = article.readingTime || calculateReadingTime(article.body);
   const relatedArticles = selectRelatedArticles(article, allArticles, 3);
   const relatedHtml = renderRelatedSectionHtml(relatedArticles);
 
@@ -435,6 +441,7 @@ function run() {
       const category = String(meta.category || '기타').trim();
       const categoryKey = String(CATEGORY_MAP[category] || meta.categoryKey || '').trim();
       const series = String(meta.series || extractSeriesName(title) || '').trim();
+      const readingTime = calculateReadingTime(body);
 
       return {
         file,
@@ -447,6 +454,7 @@ function run() {
         thumbnail: String(meta.thumbnail || '').trim(),
         isPillar: meta.is_pillar === true,
         featured: meta.featured === true || meta.recommended === true,
+        readingTime,
         rawDate,
         dateStr: formatDateStr(meta.date, rawDate),
         body
@@ -473,10 +481,14 @@ function run() {
 
     if (pageName === 'index.html') {
       html = injectIntoSlot(html, 'pillarArea', '');
-      html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(filtered));
+      html = injectIntoSlot(
+        html,
+        'articleGrid',
+        renderCardsHtml(filtered.slice(0, HOME_CARD_LIMIT), { eagerFirst: true })
+      );
     } else {
       html = injectIntoSlot(html, 'pillarArea', renderPillarHtml(pillar));
-      html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(regular));
+      html = injectIntoSlot(html, 'articleGrid', renderCardsHtml(regular, { eagerFirst: true }));
     }
     fs.writeFileSync(pagePath, html, 'utf8');
   }
@@ -501,7 +513,7 @@ function run() {
   );
 
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), buildSitemap(published), 'utf8');
-  console.log(`빌드 완료: 발행 글 ${published.length}개 처리, post/*.html 저장 및 sitemap.xml 갱신됨.`);
+  console.log(`빌드 완료: 발행 글 ${published.length}개 처리, 홈 정적 카드 ${HOME_CARD_LIMIT}개 반영, post/*.html 저장 및 sitemap.xml 갱신됨.`);
 }
 
 run();
