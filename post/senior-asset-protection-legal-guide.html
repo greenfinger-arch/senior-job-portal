@@ -311,12 +311,12 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/index.html" class="brand-logo" aria-label="시니어내일포럼 홈">
+      <a href="/" class="brand-logo" aria-label="시니어내일포럼 홈">
         <span class="brand-mark">5060</span>
         <span class="brand-text">시니어내일포럼</span>
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="/index.html">홈</a>
+        <a href="/">홈</a>
         <a href="/jobs.html">시니어 재취업</a>
         <a href="/side-hustle.html">중장년 부업/N잡</a>
         <a href="/education.html">교육/자격증</a>
@@ -328,7 +328,7 @@
 
   <main class="post-shell">
     <nav class="post-breadcrumb" aria-label="경로">
-      <a href="/index.html">홈</a>
+      <a href="/">홈</a>
       <span>/</span>
       <a id="crumbCategoryLink" href="/jobs.html">가이드</a>
       <span>/</span>
@@ -558,12 +558,21 @@
   <script>
     (function () {
       const SITE_ORIGIN = 'https://rework5060.com';
+      const CATEGORY_LINKS = {
+        '시니어 재취업': '/jobs.html',
+        '중장년 부업/N잡': '/side-hustle.html',
+        '교육/자격증': '/education.html',
+        '정부 지원금': '/welfare.html',
+        '시니어 창업': '/senior-startup.html'
+      };
 
       const progressBar = document.getElementById('readingProgressBar');
       const statusEl = document.getElementById('postStatus');
       const headerEl = document.getElementById('postHeader');
       const contentEl = document.getElementById('articleContent');
       const titleEl = document.getElementById('postTitle');
+      const crumbCategoryLink = document.getElementById('crumbCategoryLink');
+      const crumbTitle = document.getElementById('crumbTitle');
 
       function updateProgress() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
@@ -614,13 +623,27 @@
         } catch (e) {}
       }
 
-      function updateCanonicalUrl(slug) {
+      function syncCanonicalUrl(slug) {
         if (!slug) return;
         const url = `${SITE_ORIGIN}/post/${encodeURIComponent(slug)}.html`;
-        const canonicalTag = document.getElementById('canonicalLink');
-        const ogUrl = document.getElementById('ogUrl');
+        const canonicalTag = document.getElementById('canonicalLink') || document.querySelector('link[rel="canonical"]');
+        const ogUrl = document.getElementById('ogUrl') || document.querySelector('meta[property="og:url"]');
         if (canonicalTag) canonicalTag.setAttribute('href', url);
         if (ogUrl) ogUrl.setAttribute('content', url);
+      }
+
+      function syncBreadcrumb() {
+        if (!contentEl) return;
+        const categoryText = (contentEl.querySelector('.article-category')?.textContent || '').trim();
+        const articleTitleText = (contentEl.querySelector('.article-title')?.textContent || '').trim();
+
+        if (categoryText && crumbCategoryLink) {
+          crumbCategoryLink.textContent = categoryText;
+          crumbCategoryLink.setAttribute('href', CATEGORY_LINKS[categoryText] || '/');
+        }
+        if (articleTitleText && crumbTitle) {
+          crumbTitle.textContent = articleTitleText;
+        }
       }
 
       function renderNotFound(message) {
@@ -638,13 +661,14 @@
       function init() {
         const slug = extractSlug();
         purgeLegacyPostCache(slug);
-        updateCanonicalUrl(slug);
+        syncCanonicalUrl(slug);
 
         if (hasPreRenderedStaticArticle()) {
           if (statusEl) statusEl.style.display = 'none';
           const hasInjectedHeader = Boolean(contentEl && contentEl.querySelector('.article-header'));
           if (headerEl) headerEl.style.display = hasInjectedHeader ? 'none' : 'block';
           if (contentEl) contentEl.style.display = 'block';
+          syncBreadcrumb();
           updateProgress();
           return;
         }
