@@ -28,6 +28,8 @@ jobs:
 
       - name: Install Dependencies & Run SSG Build
         run: |
+          git rev-parse --short HEAD
+          nl -ba build.js | sed -n '140,170p'
           npm install
           node build.js
 
