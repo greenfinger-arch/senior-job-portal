@@ -1,5 +1,31 @@
 [
   {
+    "slug": "welfare-career-part3",
+    "title": "[리워크5060 실전 가이드 3부] 국민내일배움카드·폴리텍 중장년 특화 과정 매칭 가이드: 취업까지 이어지는 알짜 교육 고르는 법",
+    "series": "",
+    "category": "정부 지원금",
+    "categoryKey": "welfare",
+    "summary": "리워크5060 실전 가이드 3부입니다. 단순 취미 강좌가 아니라 실제 현장 수요가 있는 기술·돌봄·디지털 과정을 국민내일배움카드와 한국폴리텍대학 신중년 특화 과정으로 매칭하는 기준, 자비부담률 확인과 수료 후 취업 연계 팁을 알기 쉽게 정리했습니다.",
+    "thumbnail": "/images/uploads/welfare-career-part3.jpg",
+    "isPillar": false,
+    "featured": false,
+    "readingTime": 28,
+    "dateStr": "2027-01-01"
+  },
+  {
+    "slug": "chicken-store-margin-delivery-app-cost",
+    "title": "[치킨집 창업·운영의 모든 것] ② 2만 원짜리 치킨 한 마리 팔면 내 손에 얼마 남을까? 마진율과 원가율 완벽 해부",
+    "series": "",
+    "category": "시니어 재취업",
+    "categoryKey": "jobs",
+    "summary": "치킨 한 마리 2만 원 판매 시 실제 정산금 분석: 계육·파우더·식용유 원가율, 배달 앱 수수료(중개 수수료·배달비) 폭탄 피하는 법, 홀·포장·배달 형태별 마진 구조를 실전 데이터로 파헤칩니다.",
+    "thumbnail": "/images/uploads/chicken-store-margin-delivery-app-cost.jpg",
+    "isPillar": false,
+    "featured": false,
+    "readingTime": 29,
+    "dateStr": "2027-01-01"
+  },
+  {
     "slug": "welfare-career-part2",
     "title": "[리워크5060 실전 가이드 2부] 5060 재취업 장려금·채용 연계 지원제도 실전 활용: 기업과 구직자가 함께 혜택받는 취업 공식",
     "series": "",
